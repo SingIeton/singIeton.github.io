@@ -1,4 +1,4 @@
-/* Absent Amulet / 리그: Forbidden Rites / 수집: 2026-11-29T20:31:59Z */
+/* Absent Amulet / 리그: Forbidden Rites / 수집: 2026-11-29T20:56:10Z */
 window.AA_DATA = {
  "groups": [
   {
@@ -246,5 +246,5 @@ window.AA_DATA = {
   }
  ],
  "league": "Forbidden Rites",
- "stamp": "2026-11-29T20:31:59Z"
+ "stamp": "2026-11-29T20:56:10Z"
 };
