@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko" data-game="poe2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부재 목걸이 스킬 | PoE 2 | PoE Tools</title>
+<meta name="description" content="스킬 레벨 유저군별 부재 목걸이 implicit 스킬 옵션 사용 현황">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M3 26V12a9 9 0 0 1 18 0v14z' fill='none' stroke='%23cf8a45' stroke-width='2'/%3E%3Cpath d='M12 9.5l3 4.5-3 6.5-3-6.5z' fill='%23cf8a45'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style/theme.css">
+<script src="../../style/bg.js"></script>
+<script src="../../style/site-bar.js"></script>
+<style>
+/* 폰트·색·상단 바·패널·푸터 등 공통 모양은 style/theme.css. 여기에는 이 페이지 전용 스타일만 둡니다. */
+.fit{width:fit-content;max-width:100%;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(3,max-content);gap:12px;align-items:start}
+.cols .panel{margin-bottom:0;border:0;padding:16px 12px 10px}
+.cols .panel>h2{margin:0 0 10px;padding:0;border:0;background:none}
+.cols .panel>h2::before{content:none}   /* theme.css 의 제목 앞 마름모 제거 */
+.tot{margin-left:auto;font:500 14px var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
+.rows{list-style:none;margin:0 -8px;padding:0}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:var(--r)}
+.rows li:nth-child(even)>.row{background:var(--sf2)}   /* 짝수 번째 행만 회색 */
+.ic{width:36px;height:36px;border-radius:var(--r);background:var(--bg);display:block;object-fit:cover}
+.nm{display:block;font-size:16px;line-height:1.3;font-weight:500;white-space:nowrap}
+.tl{margin-left:6px;color:var(--mute);text-decoration:none;font-size:12px}  /* 거래소 링크 (overquality-flip.html 과 동일) */
+.tl:hover{color:var(--g)}
+.en{display:block;margin-top:1px;color:var(--mute);font-size:13px;line-height:1.3;white-space:nowrap}
+.cnt{text-align:right;margin-left:20px;line-height:1.05;white-space:nowrap}
+.cnt b{display:block;font:600 22px/1.15 var(--serif);font-variant-numeric:tabular-nums}
+.cnt small{display:block;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.row.unset{opacity:.5}
+.row.unset .cnt b{color:var(--mute)}
+.sect{grid-column:1/-1;margin:20px 0 0;font:600 17px/1.4 var(--serif)}
+.meta{margin:18px 0 0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+@media(max-width:1000px){.fit{width:auto}.cols{grid-template-columns:minmax(0,1fr)}.nm,.en{white-space:normal}}
+</style>
+</head>
+<body>
+<button class="skip" id="skip" type="button"></button>
+<main class="wrap" id="main" tabindex="-1"></main>
+<footer class="foot" id="foot"></footer>
+<script src="absent-amulet-prices.js"></script>
+<script>
+const ROOT="../../../",PAGE="poe2";
+const MAX_ROWS=5;                  /* 패널당 최대 표시 항목 수 */
+const ICON_DIR="../icon/skill/";   /* poe2/icon/skill/<스킬키(_ 를 - 로)>.webp */
+
+const SITE={ko:"PoE Tools",en:"PoE Tools"};
+const GAME={id:"poe2",num:"2",short:"PoE 2"};
+const TITLE={ko:"부재 목걸이 스킬",en:"Absent Amulet Skills"};
+const SUB={
+  ko:"스킬 레벨 유저군(근접 · 투사체 · 주문)별로 부재 목걸이 implicit 스킬 옵션의 경매장 매물 수를 비교합니다.",
+  en:"Compares trade listing counts of Absent Amulet implicit skills for each skill-level group (melee, projectile, spell)."};
+
+let LANG="ko";try{LANG=localStorage.getItem("lang")||"ko"}catch(e){}
+if(LANG!=="en")LANG="ko";
+const $=id=>document.getElementById(id);
+const T=(ko,en)=>LANG==="en"?en:ko;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nm=o=>LANG==="en"?o.en:o.ko;
+const fmt=n=>Number(n).toLocaleString(LANG==="en"?"en-US":"ko-KR");
+
+function rowsOf(D,g,nk,uk){
+  const order=new Map(D.skills.map((s,i)=>[s.key,i]));
+  const byKey=new Map(D.skills.map(s=>[s.key,s]));
+  return D.items.filter(it=>it.g===g.key&&byKey.has(it.s))
+    .map(it=>({skill:byKey.get(it.s),n:typeof it[nk]==="number"?it[nk]:null,u:it[uk]||null,idx:order.get(it.s)}))
+    .sort((a,b)=>(b.n??-1)-(a.n??-1)||a.idx-b.idx);
+}
+
+function panel(D,g,nk,uk){
+  const rows=rowsOf(D,g,nk,uk);
+  const total=rows.reduce((t,r)=>t+(r.n||0),0);
+  const lis=rows.slice(0,MAX_ROWS).map((r,i)=>{
+    const has=r.n!==null;
+    const pct=has&&total?Math.round(r.n/total*100):0;
+    const cls="row"+(has?"":" unset");
+    const inner=`<img class="ic" src="${ICON_DIR}${esc(r.skill.key.replace(/_/g,"-"))}.webp" width="36" height="36" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`
+      +`<span><span class="nm">${esc(nm(r.skill))}${r.u&&has?`<a class="tl" href="${esc(r.u)}" target="_blank" rel="noopener" title="${T("거래소에서 보기","Open in trade site")}" aria-label="${T("거래소에서 보기","Open in trade site")}">↗</a>`:""}</span>${LANG==="en"?"":`<span class="en">${esc(r.skill.en)}</span>`}</span>`
+      +`<span class="cnt"><b>${has?fmt(r.n):"—"}</b><small>${has?pct+"%":T("미설정","Unset")}</small></span>`;
+    return `<li><div class="${cls}">${inner}</div></li>`;
+  }).join("");
+  return `<section class="panel"><h2>${esc(nm(g))}<span class="tot">${T("총 "+fmt(total)+"건",fmt(total)+" listings")}</span></h2><ul class="rows">${lis}</ul></section>`;
+}
+
+function stampText(s){
+  const d=new Date(s);
+  if(isNaN(d))return "";
+  return d.toLocaleString(LANG==="en"?"en-US":"ko-KR",{year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+
+function render(){
+  const D=window.AA_DATA;
+  document.documentElement.dataset.game="poe2";
+  document.documentElement.lang=LANG;
+  $("skip").textContent=T("본문으로 건너뛰기","Skip to content");
+  const head=`<div class="ghead sm"><span class="mini" aria-hidden="true">${GAME.num}</span><div><a class="game" href="${ROOT}poetools/poe2/poe2.html">${GAME.short}</a><h1>${TITLE[LANG]}</h1><p class="sub">${SUB[LANG]}</p></div></div>`;
+  let body;
+  if(!D||!D.groups||!D.items){
+    body=`<p class="empty">${T("데이터를 불러오지 못했습니다. absent_amulet.py 를 실행해 absent-amulet-prices.js 를 생성하세요.","Failed to load data. Run absent_amulet.py to generate absent-amulet-prices.js.")}</p>`;
+  }else{
+    const st=stampText(D.stamp);
+    const sp=D.items.some(it=>"fs" in it);
+    body=`<div class="cols">${D.groups.map(g=>panel(D,g,"n","u")).join("")}${sp?`<h2 class="sect">${T("Spirit 43+ 분열 매물","Spirit 43+ Fractured Listings")}</h2>${D.groups.map(g=>panel(D,g,"fs","fu")).join("")}`:""}</div>`
+      +`<p class="note meta">${D.league?`<span>${T("리그","League")}: ${esc(D.league)}</span>`:""}${st?`<span>${T("수집","Collected")}: ${esc(st)}</span>`:""}</p>`;
+  }
+  $("main").innerHTML=`<div class="fit">${head}${body}</div>`;
+  $("foot").innerHTML=`<div class="wrap"><p class="pcnote">${T("이 사이트는 PC 환경에 최적화되어 있습니다.","This site is optimized for desktop.")}</p>${T("비공식 팬 사이트입니다. Grinding Gear Games와 관련이 없으며, Path of Exile과 관련 명칭은 Grinding Gear Games의 것입니다.","Unofficial fan site, not affiliated with Grinding Gear Games. Path of Exile and related names belong to Grinding Gear Games.")}</div>`;
+  document.title=[TITLE[LANG],GAME.short,SITE[LANG]].join(" | ");
+}
+$("skip").addEventListener("click",()=>$("main").focus());
+/* 다른 탭/뒤로가기에서 언어가 바뀌면 style/site-bar.js 가 이 이벤트를 보냅니다 */
+addEventListener("sitebar:lang",e=>{if(e.detail!==LANG){LANG=e.detail;render()}});
+render();
+</script>
+</body>
+</html>
