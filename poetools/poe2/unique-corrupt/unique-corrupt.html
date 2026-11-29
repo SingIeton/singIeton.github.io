@@ -146,8 +146,8 @@ function fitList(){
     while(el.scrollWidth>el.clientWidth+0.5&&fs>9){fs-=0.5;el.style.fontSize=fs+"px"}
   });
 }
-/* 아이콘: ../icon/uniques/<이름>.webp (이름 = 괄호 부분을 뺀 영문 이름을 소문자·하이픈으로. 데이터에 icon 이 있으면 그 값 사용) */
-const iconOf=it=>{const s=it.icon||String(it.name).replace(/\s*\(.*\)\s*$/,"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return s?"../icon/uniques/"+s+".webp":""};
+/* 아이콘: ../icon/unique/<이름>.webp (이름 = 괄호 부분을 뺀 영문 이름을 소문자·하이픈으로. 데이터에 icon 이 있으면 그 값 사용) */
+const iconOf=it=>{const s=it.icon||String(it.name).replace(/\s*\(.*\)\s*$/,"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return s?"../icon/unique/"+s+".webp":""};
 function renderList(){
   $("list").innerHTML=items.length?items.map((it,i)=>`<button class="row hi${i===sel?" on":""}" data-i="${i}"><img class="ic" src="${esc(iconOf(it))}" alt="" width="36" height="36" onerror="this.parentNode.classList.remove('hi');this.remove()"><span class="nm">${esc(pk(it,"name"))}</span><span class="rt ${cls(it.rate)}">${spct(it.rate)}</span><small>${esc([LANG==="ko"&&it.ko?it.name:"",(LANG==="ko"&&it.baseKo?it.baseKo:(it.base||"")).replace(/샘플\s*/g,"")].filter(Boolean).join(" · "))}</small><small style="text-align:right">${fp(it.baseCost)} → ${fp(it.avg)} ${esc(unitOf(it))}</small></button>`).join(""):`<div class="empty">${tt("분석된 장비가 없습니다.","No items analyzed.")}</div>`;
 }
