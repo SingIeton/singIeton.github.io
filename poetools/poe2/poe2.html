@@ -35,8 +35,8 @@ main.home{display:flex;align-items:center}
 /* 게임 페이지: 머리·푸터의 좌우 끝선을 카드 묶음의 바깥 끝선에 맞춤. (상단 바는 공용 site-bar 와 같게 1200px 폭 그대로 두고 들여쓰지 않음)
    카드 묶음 폭 = 255px x 4열 + 간격 12px x 3 = 1056px = 1200(최대 폭) - 좌우 border 56px x 2 - padding 16px x 2.
    머리 왼쪽 끝선 = 첫 카드 왼쪽 끝선.
-   열 수나 카드 폭(.items 의 255px)을 바꾸면 이 56px 도 함께 계산해서 바꿔야 합니다. */
-html[data-game]:not([data-game=home]) :is(main,.foot)>.wrap{box-sizing:border-box;border-inline:70px solid transparent}
+   열 수나 카드 폭(.items 의 255px)을 바꾸면 border-inline 도 함께 계산해서 바꿔야 합니다. */
+html[data-game]:not([data-game=home]) :is(main,.foot)>.wrap{box-sizing:border-box;border-inline:86px solid transparent}
 @media(max-width:600px){html[data-game]:not([data-game=home]) :is(main,.foot)>.wrap{border-inline-width:0}}
 .item{--pg:var(--g);display:flex;flex-direction:column;background:var(--sf);border:1px solid color-mix(in oklab,var(--pg) 50%,var(--ln));border-radius:3px;text-decoration:none;color:inherit}
 .item.soon{--pg:var(--mute)}
