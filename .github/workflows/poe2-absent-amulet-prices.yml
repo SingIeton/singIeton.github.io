@@ -1,0 +1,61 @@
+name: poe2 / absent-amulet prices
+
+on:
+  schedule:
+    # 4시간마다 (UTC 기준). 정각(:00)은 GitHub Actions 부하가 몰려 지연/누락되기 쉬워 23분에 실행합니다.
+    #   00:23, 04:23, 08:23, 12:23, 16:23, 20:23 UTC (KST 09:23, 13:23, 17:23 ...)
+    - cron: "23 */4 * * *"
+  workflow_dispatch:             # Actions 탭의 "Run workflow" 버튼으로 수동 실행
+
+permissions:
+  contents: write                # absent-amulet-prices.js 를 커밋·푸시하기 위해 필요
+
+concurrency:
+  group: poe2-absent-amulet-prices       # 이전 실행이 끝나기 전에는 다음 실행을 시작하지 않음
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60          # 21개 조합 x 3회 검색(최대 63회) + 레이트리밋 대기 시간을 감안한 값 ← 실제 소요 시간에 맞게 조정
+    env:
+      # 수집 스크립트가 있는 폴더 (리포지토리 루트 기준) ← 실제 위치에 맞게 수정하세요.
+      # 결과(absent-amulet-prices.js)는 --out 을 주지 않으면 스크립트와 같은 폴더에 생기며, absent-amulet.html 이 같은 폴더의 파일을 읽습니다.
+      SCRIPT_DIR: poetools/poe2/absent-amulet
+      SCRIPT_NAME: absent_amulet.py
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      # 기본값(--league latest)으로 최신 리그만 수집
+      - name: Collect prices
+        working-directory: ${{ env.SCRIPT_DIR }}
+        run: python -u "$SCRIPT_NAME"
+
+      # 커밋 전에 결과 파일이 올바른 JSON인지 검사 (깨진 파일은 커밋하지 않음)
+      # 파일은 첫 줄 주석 뒤에 'window.AA_DATA = {...};' 형식이라 첫 '{' ~ 마지막 '}' 사이만 잘라서 검사합니다.
+      - name: Validate absent-amulet-prices.js
+        if: ${{ success() }}
+        run: |
+          python -c "import json; t=open('${SCRIPT_DIR}/absent-amulet-prices.js', encoding='utf-8').read(); d=json.loads(t[t.find('{'):t.rfind('}')+1]); assert d.get('items'), 'items 가 비어 있습니다'"
+
+      # 스크립트가 성공했을 때만 커밋 (실패하면 기존 결과 파일을 그대로 유지)
+      - name: Commit absent-amulet-prices.js
+        if: ${{ success() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${SCRIPT_DIR}/absent-amulet-prices.js"
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "chore: update absent-amulet-prices.js ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
