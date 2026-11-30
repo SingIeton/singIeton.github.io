@@ -1,10 +1,10 @@
-/* The_Taming / 리그: Forbidden Rites / 수집: 2026-11-30T10:46:08Z */
+/* The_Taming / 리그: Forbidden Rites / 수집: 2026-11-30T23:51:42Z */
 window.UC_DATA.push({
  "name": "The Taming",
  "base": "",
  "unit": "d",
  "cost": 17.0,
- "vaalCost": 0.01758,
+ "vaalCost": 0.01739,
  "rootText": [
   "Damage per Ailment type ≥18%",
   "All Ele Resist ≥18%"
@@ -15,7 +15,7 @@ window.UC_DATA.push({
    "label": "No change",
    "ko": "변화 없음",
    "p": 0.5,
-   "price": 22.0,
+   "price": 30.0,
    "n": 16,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VT3WrDIBR-leF1GR7_7VOM0btRirN2FRKTGrO1lLz7TBpKO-LFLgLmfD8ePZ9X1CWT-g6tr6hpk28CWqPO2T6az8qhYYWCqV2ubY7uZWNqH77QatJkyccVpUs7oibsc_ngq-TiDfD7XHbntvLWp9dRsCMag1ZCcpy536bq3bhrtkRrQoZhtSiiVCmGucL8HyKCJVZUMsrQsB05c5uhSYttBns0YdYC5jh_k3a1RCCaUKYE4bpAYExLogAKsFQaQGqsiv73a1omUA2SZRNGSg7AGWGCi5KDlpgABV0yoJwLRZiG4hGxwgyUYKVLokSAwkCZKBIUZ5CPOk5o-zCU27B2D_8Py2iiT5ensPbBn3IohpyFHIvOFpS2ibFvk9s_iVPsp5DXPsYm_gEPpuomNP1463bLDndSZ4JN_uBL-Kk31dz7Lb04b2vO42KYmp8z-hZ9V5vk7cv7-NiGX3jAW52iAwAA"
   },
@@ -45,7 +45,7 @@ window.UC_DATA.push({
    "label": "Life Regeneration rate",
    "p": 0.020833333333333332,
    "price": 30.0,
-   "n": 5,
+   "n": 6,
    "ko": "생명력 재생 속도 % 증가",
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lchnVJlXMfmKqsqtitDWmGYlMMRet4mQ_73moZZUyaG39c7M7nh2ZJaAnGX7kfUDYa_ZnlklnYH3VjEfMQ2dCr3DSe0O0KH-YNGsCZK3kdF1mFDQdWg32JIyC4B1aKvL0KJEepoEVVLyuBTPRc4D9xNap6atYSTbJ4n30V1RmgqR8Vzw_B-ihBdcpEWWZuyXoeUJ9ErIsrJIRBwzf_THjfHlQ9XmvSkNGKTrTVJO4zk48sFI8GTlA6XsjXEDqfpGTMbNCXdoTG_-gA20dkbpC6Wq7k_4IVnQkrDBR_jZQbt6X6LjYS1cpsLP5tc7vhi0HRDK3et0af8N8iCgyh8CAAA",
    "range": "15—25"
@@ -107,7 +107,7 @@ window.UC_DATA.push({
    "label": "Critical Damage Bonus",
    "p": 0.020833333333333332,
    "price": 17.0,
-   "n": 1,
+   "n": 0,
    "ko": "치명타 피해 보너스 % 증가",
    "low": true,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR3W6DMAyFX6XKNZpSfkrgKaapd1OFvBBWSxBo4mytUN59AbqNTu3F7hwff_aJPTJLQM6ycmT9QNhrVjKrpDPw1irmI6ahUyG3P6rNHjrU7yyamYC8jowuw6SCrkO6wZaUWQSsQ1qdhxYl0tMEVHHBt4XY5RkPtR_QOjVNDS1ZGcfeR3ehJBEi5Zng2T-gmOdcJHmapOy3Qssj6O-uWbYTcVpsC-YP_rCyvnypWr1XoQGDdLnZldN4Cp58sBJcWfmAlL0xbiBV38Bk3LzjDo3pzR-xgdbOKn2iVNX9Dj9FFrQkbPCRfnLQXr0vy-NhLJynwM_mr5d8Nmg7IJSbl-nW_gtp8Ji7IQIAAA",
@@ -148,8 +148,8 @@ window.UC_DATA.push({
    "label": "Dmg per Ailment ≤20%",
    "p": 0.08333333333333333,
    "ko": "상태 이상당 피해 ≤ 20%",
-   "price": 19.0,
-   "n": 15,
+   "price": 18.0,
+   "n": 13,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VTW2vDIBT-K8PnMLwcb_0VY_RtlOKsXYXEpMZsLSX_faYNXTviQ8Cc7-LR83lBfTJp6NHqgtou-TagFeqdHaL5rB0aKxRM43JtfXAva9P48IWqqyZLPi4onbsJNWGXy3tfJxdvgN_lsjt1tbc-vU6CLdWYaCUkx5n7berBTbtmS7SidByrRRFjSgHmCvMnkTllES6JKJZYMQkM0LiZOHOboU2LbQZ7MGHWEsxx_q7aaolANWWgBOW6QADQkipCCrBUmhCpsSr6369pmcA0kZBNgJYcCAcKgouSg5aYEkZ0yYBxLhQFTYpHxAoDUQJKl8SoIAoTBqJIUBxIPuo0oc3DUG7D2j78PyyjiT6dn8I6BH_MoRhzFnKWeltQ2jbGoUtu9yROcbiGvPExtvEfuDd1f0XTj7duu-xwJ_Um2OT3voQfB1PPvd8ij6u_GE_Nzxl9i75vTPL25X16bOMvz_s2sqIDAAA"
   },
   {
@@ -157,7 +157,7 @@ window.UC_DATA.push({
    "label": "Dmg per Ailment 22—24%",
    "p": 0.08333333333333333,
    "ko": "상태 이상당 피해 22—24%",
-   "price": 22.0,
+   "price": 30.0,
    "n": 12,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VTW2vDIBT-K8PnMLwcb_0VY_RtlOKsXYXEpMZsLSX_fSbtSjvig6Dnu-To-XJBfTJp6NHqgtou-TagFeqdHaL5rB0aKxRM43JtfXAva9P48IWqWZMlHxeUzt2EmrDL5b2vk4tXwO9y2Z262lufXifBlmpMtBKS48z9NvXgpq9mS7SidByrRRFjSgHmCvMFUYUac8obKKkpllgxCQzQuJk4t35Dmxb7DfZgwk1LMMd5zdpqiUA1ZaAE5bpAANCSKkIKsFSaEKmxKvrf32uZwDSRkE2AlhwIBwqCi5KDlpgSRnTJgHEuFAVNilfECgNRAkqPxKggChMGokhQHEi-6jShzcNQrsPaPpwfttFEn85PqR2CP-Z0jDkLOR-9LShtG-PQJbd7Eqc4zGlvfIxt_AfuTd3PaPrx1m2XHe6k3gSb_N6X8ONg6lvv1xjjvxjjcW7-ltG36PvGJG9f3qe_bvwFsim4MasDAAA"
   },
@@ -174,11 +174,11 @@ window.UC_DATA.push({
  "searches": {
   "cf909f88d8c9": [
    17.0,
-   61,
+   64,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WQwWrDMBBEfyXs2RQltmvFXxFKbiWEray0C7LsrlalwejfKzs9OJAeepNm9u0sM0EQlBignWAYhQYPLQRrIuObs5AK8NjbrB0_7OaIPfl3KBYmI68TyHWcXfRdli_kxPLNoC7L9nt0ZEieZuC826vtXj83tcqzX-iinVPzSmi3OqXiIVSWWleq1qr-B7RTjdJlU5UVpFM6rS67XXxe_VdPRia53lURPX3myJSTcmgwf5BmYI6j2O4OvqALS4c9MQ_82F1W_9Z4YAo9CpnNy1x0-gGBNro6ngEAAA"
   ],
   "db9a436f51d6": [
-   22.0,
+   30.0,
    16,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VT3WrDIBR-leF1GR7_7VOM0btRirN2FRKTGrO1lLz7TBpKO-LFLgLmfD8ePZ9X1CWT-g6tr6hpk28CWqPO2T6az8qhYYWCqV2ubY7uZWNqH77QatJkyccVpUs7oibsc_ngq-TiDfD7XHbntvLWp9dRsCMag1ZCcpy536bq3bhrtkRrQoZhtSiiVCmGucL8HyKCJVZUMsrQsB05c5uhSYttBns0YdYC5jh_k3a1RCCaUKYE4bpAYExLogAKsFQaQGqsiv73a1omUA2SZRNGSg7AGWGCi5KDlpgABV0yoJwLRZiG4hGxwgyUYKVLokSAwkCZKBIUZ5CPOk5o-zCU27B2D_8Py2iiT5ensPbBn3IohpyFHIvOFpS2ibFvk9s_iVPsp5DXPsYm_gEPpuomNP1463bLDndSZ4JN_uBL-Kk31dz7Lb04b2vO42KYmp8z-hZ9V5vk7cv7-NiGX3jAW52iAwAA"
   ],
@@ -194,7 +194,7 @@ window.UC_DATA.push({
   ],
   "9322cba9ce06": [
    30.0,
-   5,
+   6,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lchnVJlXMfmKqsqtitDWmGYlMMRet4mQ_73moZZUyaG39c7M7nh2ZJaAnGX7kfUDYa_ZnlklnYH3VjEfMQ2dCr3DSe0O0KH-YNGsCZK3kdF1mFDQdWg32JIyC4B1aKvL0KJEepoEVVLyuBTPRc4D9xNap6atYSTbJ4n30V1RmgqR8Vzw_B-ihBdcpEWWZuyXoeUJ9ErIsrJIRBwzf_THjfHlQ9XmvSkNGKTrTVJO4zk48sFI8GTlA6XsjXEDqfpGTMbNCXdoTG_-gA20dkbpC6Wq7k_4IVnQkrDBR_jZQbt6X6LjYS1cpsLP5tc7vhi0HRDK3et0af8N8iCgyh8CAAA"
   ],
   "b09df221ff7c": [
@@ -224,7 +224,7 @@ window.UC_DATA.push({
   ],
   "989cb224c06b": [
    null,
-   1,
+   0,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR3W6DMAyFX6XKNZpSfkrgKaapd1OFvBBWSxBo4mytUN59AbqNTu3F7hwff_aJPTJLQM6ycmT9QNhrVjKrpDPw1irmI6ahUyG3P6rNHjrU7yyamYC8jowuw6SCrkO6wZaUWQSsQ1qdhxYl0tMEVHHBt4XY5RkPtR_QOjVNDS1ZGcfeR3ehJBEi5Zng2T-gmOdcJHmapOy3Qssj6O-uWbYTcVpsC-YP_rCyvnypWr1XoQGDdLnZldN4Cp58sBJcWfmAlL0xbiBV38Bk3LzjDo3pzR-xgdbOKn2iVNX9Dj9FFrQkbPCRfnLQXr0vy-NhLJynwM_mr5d8Nmg7IJSbl-nW_gtp8Ji7IQIAAA"
   ],
   "3ee584e75e45": [
@@ -243,12 +243,12 @@ window.UC_DATA.push({
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR227CMAyGXwX5uppCD2vgKdDE3YQqL02HpTQtOWygKu--tGVbmeBid45_f_YfewDr0HkL2wG63lGnYQtWCm_wTUkICWhsZcztj3K1x5b0OyQTE5HXAdylH1XUdUw3pJw0s0B1TMtzr0iQexqBKt2w9YY_lwWLtR-ovBynxpawTdMQkrtQlnGes4Kz4h9QykrGszLPcvit0OKI-rtryot8Hf1AOITDwvn8o2rxXoQGDbnLzaq8plO0FKKTaMqKB6TojPG9k_UN7IyfVtySMZ35Izao7KS6TxKyut_hp8iiFo4aeqSfPKqr93l3LI7F8xiEyfz1kDtDtkVHYvUynjp8AaQyIm0gAgAA"
   ],
   "4f19b01ada22": [
-   19.0,
-   15,
+   18.0,
+   13,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VTW2vDIBT-K8PnMLwcb_0VY_RtlOKsXYXEpMZsLSX_faYNXTviQ8Cc7-LR83lBfTJp6NHqgtou-TagFeqdHaL5rB0aKxRM43JtfXAva9P48IWqqyZLPi4onbsJNWGXy3tfJxdvgN_lsjt1tbc-vU6CLdWYaCUkx5n7berBTbtmS7SidByrRRFjSgHmCvMnkTllES6JKJZYMQkM0LiZOHOboU2LbQZ7MGHWEsxx_q7aaolANWWgBOW6QADQkipCCrBUmhCpsSr6369pmcA0kZBNgJYcCAcKgouSg5aYEkZ0yYBxLhQFTYpHxAoDUQJKl8SoIAoTBqJIUBxIPuo0oc3DUG7D2j78PyyjiT6dn8I6BH_MoRhzFnKWeltQ2jbGoUtu9yROcbiGvPExtvEfuDd1f0XTj7duu-xwJ_Um2OT3voQfB1PPvd8ij6u_GE_Nzxl9i75vTPL25X16bOMvz_s2sqIDAAA"
   ],
   "2306f30c4479": [
-   22.0,
+   30.0,
    12,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VTW2vDIBT-K8PnMLwcb_0VY_RtlOKsXYXEpMZsLSX_fSbtSjvig6Dnu-To-XJBfTJp6NHqgtou-TagFeqdHaL5rB0aKxRM43JtfXAva9P48IWqWZMlHxeUzt2EmrDL5b2vk4tXwO9y2Z262lufXifBlmpMtBKS48z9NvXgpq9mS7SidByrRRFjSgHmCvMFUYUac8obKKkpllgxCQzQuJk4t35Dmxb7DfZgwk1LMMd5zdpqiUA1ZaAE5bpAANCSKkIKsFSaEKmxKvrf32uZwDSRkE2AlhwIBwqCi5KDlpgSRnTJgHEuFAVNilfECgNRAkqPxKggChMGokhQHEi-6jShzcNQrsPaPpwfttFEn85PqR2CP-Z0jDkLOR-9LShtG-PQJbd7Eqc4zGlvfIxt_AfuTd3PaPrx1m2XHe6k3gSb_N6X8ONg6lvv1xjjvxjjcW7-ltG36PvGJG9f3qe_bvwFsim4MasDAAA"
   ],
@@ -261,7 +261,7 @@ window.UC_DATA.push({
  "steps": [
   {
    "label": "Quality 20%",
-   "cost": 17.67,
+   "cost": 17.7,
    "ko": "퀄리티 20%"
   }
  ],
@@ -272,5 +272,5 @@ window.UC_DATA.push({
  ],
  "ko": "조련",
  "league": "Forbidden Rites",
- "stamp": "2026-11-30T10:46:08Z"
+ "stamp": "2026-11-30T23:51:42Z"
 });

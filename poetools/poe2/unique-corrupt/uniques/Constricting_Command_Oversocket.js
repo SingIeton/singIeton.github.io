@@ -1,10 +1,10 @@
-/* Constricting_Command_Oversocket / 리그: Forbidden Rites / 수집: 2026-11-30T10:40:46Z */
+/* Constricting_Command_Oversocket / 리그: Forbidden Rites / 수집: 2026-11-30T23:46:21Z */
 window.UC_DATA.push({
  "name": "Constricting Command (Oversocket)",
  "base": "",
  "unit": "d",
  "cost": 54.0,
- "vaalCost": 0.01758,
+ "vaalCost": 0.01739,
  "rootText": [
   "Sockets ≥2",
   "Surrounded =-4"
@@ -143,7 +143,7 @@ window.UC_DATA.push({
    "p": 0.1388888888888889,
    "ko": "포위 -4",
    "price": 4.0,
-   "n": 72,
+   "n": 71,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27DIBD8lYhzWvGygVzzD71UkUUd0qLa4PBoE0X8e7Hjtk4bbrAzw-wucwE-yBA92FyAHYK2BmyAV2108qVTIK2Bkb3Kta01PjjdBm1eV1vb99LswXpSZ_HzBYTzMPKu5YPugnJXQO9zWZ2GTrc6PI6ChmAhCGWQksz9kF1Uo3-vszmCVUrruypEmKAIcVKDAoMQXHFOIC4yMK5ZVVPE0T_nB7oGvTyNh5R2o34eydhwdyTTvknz3RumvBIQwoXxEic1EZhVUOAigdWIogqiEkHwbAIZqwsEnN_HebNVAeeQMMJqUjKgVDDMUQlmXCDEBOQle1RjKBit8oS7tFss7LrIZnFfHJ10Opxv4heNPuZ_STkH-Wd8W1C21rk4BLW_EQcXp9j22jnr_oAH2fkJDZ-6Vc39F35IXpoc94Mu4ccou7n3KUAYTi2rY9RDr0woTRyNarxt31Xwv9o5ezhNb8zJe9KDcqutHED6ArUY2PypAwAA"
   },
   {
@@ -151,7 +151,7 @@ window.UC_DATA.push({
    "label": "Surround -3 or higher",
    "p": 0.05555555555555555,
    "ko": "포위 -3 이하",
-   "price": 0.09695,
+   "price": 0.07862,
    "n": 124,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSyU7DMBT8lcrngrzFS6_9By6oiozrgkXipF6gVeV_x00LpFCf4ryZefO2EwhRxRTA6gSGMdrBgRUIRievXjoD8hI41ZsSWw8uRG91tO51sR76XrktWE7qIn4-gXgcz7xLeGe7aPwFsNsSNoexs9rGx7OgJVhKQjmkpHA_VJfM2b-3xRzBJuflXRUiXFKEBGGgwiAEN0IQiKsMjBlvGEUC_XN-IDlvzrJrJ26Idztx-k2575IwFY2EEM785jhhRGLeQImrBM4QRQ1ENYIUxQRyzioEXPLjMtCmggtIOOGM1AwolRwLVIO5kAhxCUXNHjEMJadN6XCTN7OBXQbZzv5nT6-8jcebq0vO7ss6cll_WUjQFaUevE9jNNsbcfRputbeej_4P-BOdWFC46fVpr2f4YcUlCtXvrM1fJ9Ud619uhsMp5LNPtmxNy7WOk7OtGHQ7yaGX22pWB3KN085rpf3ZEfjF2s1gvwFWd_fq6ADAAA"
   }
@@ -224,11 +224,11 @@ window.UC_DATA.push({
   ],
   "c155d94ba888": [
    4.0,
-   72,
+   71,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27DIBD8lYhzWvGygVzzD71UkUUd0qLa4PBoE0X8e7Hjtk4bbrAzw-wucwE-yBA92FyAHYK2BmyAV2108qVTIK2Bkb3Kta01PjjdBm1eV1vb99LswXpSZ_HzBYTzMPKu5YPugnJXQO9zWZ2GTrc6PI6ChmAhCGWQksz9kF1Uo3-vszmCVUrruypEmKAIcVKDAoMQXHFOIC4yMK5ZVVPE0T_nB7oGvTyNh5R2o34eydhwdyTTvknz3RumvBIQwoXxEic1EZhVUOAigdWIogqiEkHwbAIZqwsEnN_HebNVAeeQMMJqUjKgVDDMUQlmXCDEBOQle1RjKBit8oS7tFss7LrIZnFfHJ10Opxv4heNPuZ_STkH-Wd8W1C21rk4BLW_EQcXp9j22jnr_oAH2fkJDZ-6Vc39F35IXpoc94Mu4ccou7n3KUAYTi2rY9RDr0woTRyNarxt31Xwv9o5ezhNb8zJe9KDcqutHED6ArUY2PypAwAA"
   ],
   "fa9e280bf9c1": [
-   0.09695,
+   0.07862,
    124,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSyU7DMBT8lcrngrzFS6_9By6oiozrgkXipF6gVeV_x00LpFCf4ryZefO2EwhRxRTA6gSGMdrBgRUIRievXjoD8hI41ZsSWw8uRG91tO51sR76XrktWE7qIn4-gXgcz7xLeGe7aPwFsNsSNoexs9rGx7OgJVhKQjmkpHA_VJfM2b-3xRzBJuflXRUiXFKEBGGgwiAEN0IQiKsMjBlvGEUC_XN-IDlvzrJrJ26Idztx-k2575IwFY2EEM785jhhRGLeQImrBM4QRQ1ENYIUxQRyzioEXPLjMtCmggtIOOGM1AwolRwLVIO5kAhxCUXNHjEMJadN6XCTN7OBXQbZzv5nT6-8jcebq0vO7ss6cll_WUjQFaUevE9jNNsbcfRputbeej_4P-BOdWFC46fVpr2f4YcUlCtXvrM1fJ9Ud619uhsMp5LNPtmxNy7WOk7OtGHQ7yaGX22pWB3KN085rpf3ZEfjF2s1gvwFWd_fq6ADAAA"
   ]
@@ -241,5 +241,5 @@ window.UC_DATA.push({
  ],
  "ko": "목 죄이는 명령 (오버소켓)",
  "league": "Forbidden Rites",
- "stamp": "2026-11-30T10:40:46Z"
+ "stamp": "2026-11-30T23:46:21Z"
 });
