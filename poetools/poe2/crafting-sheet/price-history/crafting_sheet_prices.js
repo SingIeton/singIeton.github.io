@@ -1,5 +1,5 @@
 window.CRAFT_PRICES = {
- "generated_at": "2026-12-01T23:40:56+00:00",
+ "generated_at": "2026-12-01T23:52:58+00:00",
  "source": "poe.ninja",
  "league": "Forbidden Rites",
  "league_id": "Forbidden Rites",
