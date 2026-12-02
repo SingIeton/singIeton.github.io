@@ -81,6 +81,7 @@ main.wrap{box-sizing:border-box;max-width:884px;margin-inline:auto;padding-inlin
 .step.col .ib.fold svg{transform:none}
 .step.col>.sb,.step.col>.xdel,.step.col>.no,.step.col>.brk{display:none}
 .step.col .sh{border-bottom:0}
+.step.col .sc2{opacity:.5} /* 접힌 단계의 비용: 표시만 하고 계산에서는 제외되므로 흐리게 */
 .step.lk .sb{padding-bottom:9px} /* 잠긴 단계: 하단 여백 2px 줄임 */
 .it{display:grid;grid-template-columns:minmax(0,1fr) 32px 72px 60px 28px;gap:8px;align-items:center;margin:0 0 5px}
 .it input[type=text],.it input[type=number]{width:100%;max-width:none;height:34px;min-height:0;box-sizing:border-box;padding-block:0}
@@ -441,7 +442,7 @@ function sums(skip){
   const costs=R.steps.map(s=>cost(totals(s.items),s.items));
   document.querySelectorAll(".step").forEach(el=>{
     const i=+el.dataset.i;
-    el.querySelector(".sc2").textContent=R.steps[i].collapsed?"—":cs(costs[i]);
+    el.querySelector(".sc2").textContent=cs(costs[i]); /* 접힌 단계도 비용은 표시 (총 비용·총 재화 계산에서만 제외) */
     el.querySelectorAll(".it").forEach((r,j)=>{
       const it=R.steps[i].items[j],c=it.c.trim(),b=r.querySelector(".pr"),p=c?price(c):null; /* 가격 칸은 항상 수정 가능 (잠긴 단계만 readonly) */
       const raw=c&&p!=null&&it.n>0?it.n*p:0,rc=Math.round(it.p>0?it.p:raw); /* 디바인은 기본 정수. it.p = 이름 없이 직접 적은 비용 */
@@ -514,8 +515,9 @@ const json=()=>{
 };
 /* 레시피 파일과 목록 파일은 <script> 로 읽는 .js 형식입니다 (file:// 로 열어도 동작).
    recipe/<이름>.js : window.CRAFT_RECIPE = {레시피};
-   recipe/index.js  : window.CRAFT_RECIPE_INDEX = [{"file":"<이름>.js","name":"표시 이름"}, ...]; */
+   recipe/index.js  : window.CRAFT_RECIPE_INDEX = ["<이름>.js", ...];  (파일 이름만 적고, name·category 는 각 레시피 파일의 값을 씀) */
 const recipeJs=()=>"window.CRAFT_RECIPE = "+json()+";\n";
+const idxList=a=>a.map(x=>typeof x=="string"?x:x&&x.file).filter(f=>f&&typeof f=="string").map(file=>({file})); /* index.js 항목: 파일 이름 문자열 (예전 {"file":...} 형식도 읽음) */
 const indexJs=idx=>"window.CRAFT_RECIPE_INDEX = "+JSON.stringify(idx,null,2)+";\n";
 /* "window.X = {...};" 형태 또는 순수 JSON 텍스트 → 값 (코드를 실행하지 않고 JSON 으로만 해석) */
 /* JSON 이 아닌 JS 표기(주석, 마지막 항목 뒤 쉼표)가 섞인 경우를 위한 보정: 코드를 실행하지 않고 주석·쉼표만 걸러 냄 */
@@ -589,15 +591,15 @@ async function loadList(){ /* recipe/index.js 를 읽어 window.CRAFT_RECIPE_IND
   window.CRAFT_RECIPE_INDEX=undefined;
   try{await loadScript("recipe/index.js")}catch(e){}
   const a=window.CRAFT_RECIPE_INDEX;
-  LIST=Array.isArray(a)?a.filter(x=>x&&x.file):null; /* index.js 순서 그대로 (최근 저장순 정렬 비활성) */
+  LIST=Array.isArray(a)?idxList(a):null; /* index.js 는 파일 이름과 순서만 사용 (name·category 는 레시피 파일에서 읽음) */
   fillList();
   loadNames();
 }
-function loadNames(){ /* 목록의 표시 이름을 각 레시피 파일의 name 으로 (이미 내용을 가진 항목은 건너뜀). 순서대로 하나씩 처리 */
+function loadNames(){ /* 목록의 표시 이름·category 를 각 레시피 파일의 값으로 (이미 내용을 가진 항목은 건너뜀). 순서대로 하나씩 처리 */
   const L=LIST;if(!L)return;
   NAMES=NAMES.then(async()=>{
-    for(const x of L){if(x.data)continue;try{window.CRAFT_RECIPE=undefined;await loadScript("recipe/"+encodeURIComponent(x.file));const n=window.CRAFT_RECIPE&&window.CRAFT_RECIPE.name;if(n)x.name=String(n)}catch(e){}}
-    window.CRAFT_RECIPE=undefined;if(LIST===L)fillList();
+    for(const x of L){if(x.data)continue;try{window.CRAFT_RECIPE=undefined;await loadScript("recipe/"+encodeURIComponent(x.file));const o=window.CRAFT_RECIPE||{};if(o.name)x.name=String(o.name);if(typeof o.category==="string"&&o.category)x.category=o.category}catch(e){}}
+    window.CRAFT_RECIPE=undefined;if(LIST===L){sortList(L);fillList()} /* category 를 모두 읽은 뒤 카테고리 순서로 정렬 */
   });
 }
 let NAMES=Promise.resolve(); /* 레시피 이름 읽기가 끝날 때까지 loadSel 이 기다림 (같은 window.CRAFT_RECIPE 를 공유) */
@@ -606,13 +608,13 @@ function fillList(){
   const s=$("list");if(!s)return;
   s.disabled=!LIST||!LIST.length;
   const op=x=>`<option value="${esc(x.file)}">${esc(x.name||x.file)}</option>`;
-  const grp=L=>{ /* category 별로 묶기: 그룹 순서는 PoE2DB 아이템 타입 드롭다운과 같고(목록에 없는 값은 index.js 에 나온 순서로 그 뒤), category 없는 항목은 맨 끝의 "기타" 그룹 */
-    const m=new Map(),kr=new Map(MOD_TYPES.flatMap(([g,l])=>l.map(([n,s])=>[s.toLowerCase(),n])));kr.set("weapon","무기");kr.set("weapons","무기"); /* 영문 category(PoE2DB slug)는 한글 이름으로 환산해 같은 그룹으로 묶음 */
-    L.forEach(x=>{const r=x.category||"",c=kr.get(r.toLowerCase())||r;if(!m.has(c))m.set(c,[]);m.get(c).push(x)});
-    const flat=MOD_TYPES.flatMap(([g,l])=>l.map(([n])=>[g,n])); /* PoE2DB 아이템 타입 드롭다운의 순서 */
-    const rk=c=>{const i=flat.findIndex(([g,n])=>n===c||n.startsWith(c+"(")||(c==="무기"&&g.endsWith(" 무기")));return i<0?9999:i}; /* "방패" = 방패(str) 등의 위치, "무기" = 한손·양손 무기의 위치 */
-    const keys=[...m.keys()].filter(k=>k).sort((a,b)=>rk(a)-rk(b));
-    return keys.map(k=>`<optgroup label="${esc(k)}">${m.get(k).map(op).join("")}</optgroup>`).join("")+(m.get("")?`<optgroup label="${T("기타","Other")}">${m.get("").map(op).join("")}</optgroup>`:"");
+  const grp=L=>{ /* category 별로 묶기: 그룹 순서는 index.js 에서 카테고리가 처음 나온 순서이고, category 없는 항목은 맨 끝의 "기타" 그룹 */
+    const m=new Map(),lab=new Map(),lk=new Map(),sg=e=>/^(Boots|Gloves)$/.test(e)?e:/ci$/.test(e)?e.replace(/ci$/,"cus"):e.replace(/ves$/,"ff").replace(/s$/,""),nz=r=>r.replace(/(_(str|dex|int))+$/,"").replace(/_/g," ").toLowerCase();
+    MOD_TYPES.forEach(([g,l])=>l.forEach(([n,s])=>{const ko=n.replace(/\(.*\)$/,""),e=s.replace(/(_(str|dex|int))+$/,"").replace(/_/g," "),v=[ko,sg(e)];[ko,e,sg(e)].forEach(k=>{k=k.toLowerCase();if(!lk.has(k))lk.set(k,v)})}));
+    ["weapon","weapons","무기"].forEach(k=>lk.set(k,["무기","Weapon"])); /* 한글·영문(단수·복수) category 를 모두 같은 그룹으로 묶고, 그룹 이름은 "한글 English" 로 표시 */
+    L.forEach(x=>{const r=x.category||"",h=lk.get(nz(r)),c=h?h[0]:r;if(!m.has(c)){m.set(c,[]);lab.set(c,h?h[0]+" "+h[1]:r)}m.get(c).push(x)});
+    const keys=[...m.keys()].filter(k=>k); /* Map 삽입 순서 = index.js 에서 처음 발견된 카테고리 순서 */
+    return keys.map(k=>`<optgroup label="${esc(lab.get(k)||k)}">${m.get(k).map(op).join("")}</optgroup>`).join("")+(m.get("")?`<optgroup label="${T("기타","Other")}">${m.get("").map(op).join("")}</optgroup>`:"");
   };
   s.innerHTML=LIST&&LIST.length?`<option value="" disabled hidden selected>${T("레시피 선택","Select recipe")}</option>`+grp(LIST):`<option>${LIST?T("저장된 레시피 없음","No saved recipes"):"-"}</option>`;
   if(SEL&&LIST&&LIST.some(x=>x.file===SEL))s.value=SEL;
@@ -642,8 +644,7 @@ async function loadSel(){ /* 목록에서 고른 레시피를 바로 불러옴 (
     let o=(LIST.find(x=>x.file===f)||{}).data; /* 파일로 직접 추가한 항목은 내용을 이미 가지고 있음 */
     if(!o){await NAMES;window.CRAFT_RECIPE=undefined;await loadScript("recipe/"+encodeURIComponent(f));o=window.CRAFT_RECIPE;window.CRAFT_RECIPE=undefined}
     if(!o)throw new Error("empty");
-    const en=LIST.find(x=>x.file===f);if(en&&en.category&&!o.category)o={...o,category:en.category};
-    if(apply(o))LOADED=f;
+        if(apply(o))LOADED=f;
   }catch(e){msg(T(`레시피 파일을 읽지 못했습니다: recipe/${f}`,`Could not read recipe file: recipe/${f}`))}
 }
 function askSave(){ /* 저장 / 저장 안 함 / 취소 */
@@ -655,10 +656,26 @@ function askSave(){ /* 저장 / 저장 안 함 / 취소 */
     document.body.appendChild(d);d.showModal();
   });
 }
-function saveList(){ /* 현재 목록을 index.js 로 저장 (파일로 직접 추가한 항목의 내용은 넣지 않고 file·name·category 만) */
+/* index.js 저장 순서: 카테고리를 장신구 → 방어구 → 무기 → 그 외(주얼·플라스크·유물·서판) → 카테고리 없음 순으로, 각 묶음 안에서는 PoE2DB 아이템 타입 순서(MOD_TYPES)를 따름. 같은 카테고리 안에서는 기존 순서 유지 */
+const CAT_GROUP={"장신구·허리띠":0,"투구":1,"갑옷":1,"장갑":1,"장화":1,"보조 장비":1,"한손 무기":2,"양손 무기":2};
+function catRank(cat){
+  const nz=r=>String(r).replace(/(_(str|dex|int))+$/,"").replace(/_/g," ").toLowerCase(),sg=e=>/^(Boots|Gloves)$/.test(e)?e:/ci$/.test(e)?e.replace(/ci$/,"cus"):e.replace(/ves$/,"ff").replace(/s$/,"");
+  const k=nz(cat||"");if(!k)return[4,0];
+  if(["weapon","weapons","무기"].includes(k))return[2,999];
+  let idx=0;
+  for(const [g,l] of MOD_TYPES)for(const [n,s] of l){
+    const ko=n.replace(/\(.*\)$/,""),e=s.replace(/(_(str|dex|int))+$/,"").replace(/_/g," ");
+    if([ko,e,sg(e)].some(x=>x.toLowerCase()===k))return[CAT_GROUP[g]??3,idx];
+    idx++;
+  }
+  return[3,998]; /* 목록에 없는 카테고리는 그 외 묶음의 끝 */
+}
+const sortList=L=>{const s=L.map((x,i)=>({x,i,r:catRank(x.category)})).sort((a,b)=>a.r[0]-b.r[0]||a.r[1]-b.r[1]||a.i-b.i).map(o=>o.x);L.splice(0,L.length,...s)}; /* 목록을 카테고리 순서로 정렬 (제자리) */
+function saveList(){ /* 현재 목록을 index.js 로 저장 (파일 이름만 기록) */
   if(!LIST||!LIST.length)return;
+  sortList(LIST);fillList(); /* 화면의 목록·드롭다운도 같은 순서로 */
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([indexJs(LIST.map(({data,at,...x})=>x))],{type:"text/javascript"}));a.download="index.js";a.click();URL.revokeObjectURL(a.href);
+  a.href=URL.createObjectURL(new Blob([indexJs(LIST.map(x=>x.file))],{type:"text/javascript"}));a.download="index.js";a.click();URL.revokeObjectURL(a.href);
 }
 /* 단계 i 에 재화 줄을 추가하고, 새로 생긴 재화 칸으로 바로 포커스 ("+ 추가" 버튼과 Ctrl+Enter 가 함께 사용) */
 function addItem(i){
@@ -936,7 +953,7 @@ $("app").addEventListener("change",e=>{
   if(e.target.id==="list"){loadSel();return}
   if(e.target.id==="idxfile"){ /* index.js 로 목록 교체 */
     const f=e.target.files[0];if(!f)return;
-    f.text().then(t=>{const a=parseJs(t);if(!Array.isArray(a))throw 0;LIST=a.filter(x=>x&&x.file);SEL=null;fillList();loadNames()}).catch(()=>alert(T("목록 파일(index.js)을 읽지 못했습니다.","Could not read the list file (index.js)."))).finally(()=>{e.target.value=""});
+    f.text().then(t=>{const a=parseJs(t);if(!Array.isArray(a))throw 0;LIST=idxList(a);SEL=null;fillList();loadNames()}).catch(()=>alert(T("목록 파일(index.js)을 읽지 못했습니다.","Could not read the list file (index.js)."))).finally(()=>{e.target.value=""});
     return;
   }
   if(e.target.id!=="file"||!e.target.files[0])return;
