@@ -1,6 +1,6 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "81 원소 무기",
+  "name": "81 원소",
   "category": "Weapon",
   "steps": [
     {

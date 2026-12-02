@@ -1,11 +1,11 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "저항 Recycle 반지",
+  "name": "저항 Recycle",
   "category": "Ring",
   "steps": [
     {
       "title": "Base",
-      "note": "All Res + Ele Res, Empty Prefix >= 1,  Empty Suffix = 1",
+      "note": "All Res + Res, Empty Prefix 1,  Empty Suffix 1",
       "items": [
         {
           "c": "Base",
@@ -58,7 +58,7 @@ window.CRAFT_RECIPE = {
     },
     {
       "title": "접두",
-      "note": "",
+      "note": "써 진다면 균열 유효 유효에서는 절사를 하지 않고 균열에 혈흔을 박아도 된다. 균열 비유효 유효일 경우, 균열에 혈흔을 쓰면 군왕을 써도 비유효가 남을 가능성이 생기므로 혈흔을 마지막에 사용. 절사를 쳐도 비유효 비유효 유효가 될 수도 있지만 적어도 고를 수 있다.",
       "items": [
         {
           "c": "절사의 징조",
