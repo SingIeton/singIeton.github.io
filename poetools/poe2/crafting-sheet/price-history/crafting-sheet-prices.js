@@ -1,5 +1,5 @@
 window.CRAFT_PRICES = {
- "generated_at": "2026-12-04T10:23:59+00:00",
+ "generated_at": "2026-12-04T10:59:17+00:00",
  "source": "poe.ninja",
  "league": "Forbidden Rites",
  "league_id": "Forbidden Rites",
@@ -29,20 +29,20 @@ window.CRAFT_PRICES = {
   "Blacksmith's Whetstone": 0.01067,
   "Arcanist's Etcher": 0.0668,
   "Armourer's Scrap": 0.01293,
-  "essence-of-the-breach": 0.4407,
-  "essence-of-the-abyss": 0.1782,
-  "greater-essence-of-the-body": 0.002456,
-  "perfect-essence-of-the-body": 0.1003,
-  "greater-essence-of-the-mind": 0.001228,
-  "perfect-essence-of-the-mind": 0.02674,
-  "greater-essence-of-insulation": 0.25,
-  "greater-essence-of-thawing": 0.02456,
+  "essence-of-the-breach": 0.4355,
+  "essence-of-the-abyss": 0.1753,
+  "greater-essence-of-the-body": 0.01624,
+  "perfect-essence-of-the-body": 0.2,
+  "greater-essence-of-the-mind": 0.001239,
+  "perfect-essence-of-the-mind": 0.02706,
+  "greater-essence-of-insulation": 0.03861,
+  "greater-essence-of-thawing": 0.02477,
   "greater-essence-of-grounding": 0.1,
   "greater-essence-of-ruin": 0.2,
-  "perfect-essence-of-ruin": 0.06878,
-  "greater-essence-of-opulence": 0.04215,
-  "perfect-essence-of-opulence": 0.004913,
-  "perfect-essence-of-enhancement": 0.3248,
+  "perfect-essence-of-ruin": 0.06936,
+  "greater-essence-of-opulence": 0.08118,
+  "perfect-essence-of-opulence": 0.004954,
+  "perfect-essence-of-enhancement": 0.3243,
   "preserved-jawbone": 0.05337,
   "preserved-rib": 0.01294,
   "preserved-collarbone": 0.137,
@@ -229,42 +229,42 @@ window.CRAFT_PRICES = {
   "essence-of-the-breach": {
    "category": "Essences",
    "id": "essence-of-the-breach",
-   "volume": 8.67
+   "volume": 9.0
   },
   "essence-of-the-abyss": {
    "category": "Essences",
    "id": "essence-of-the-abyss",
-   "volume": 6.0
+   "volume": 5.67
   },
   "greater-essence-of-the-body": {
    "category": "Essences",
    "id": "greater-essence-of-the-body",
-   "volume": 0.002866
+   "volume": 0.01353
   },
   "perfect-essence-of-the-body": {
    "category": "Essences",
    "id": "perfect-essence-of-the-body",
-   "volume": 0.06684
+   "volume": 0.1667
   },
   "greater-essence-of-the-mind": {
    "category": "Essences",
    "id": "greater-essence-of-the-mind",
-   "volume": 0.0004094
+   "volume": 0.0004129
   },
   "perfect-essence-of-the-mind": {
    "category": "Essences",
    "id": "perfect-essence-of-the-mind",
-   "volume": 0.02674
+   "volume": 0.02706
   },
   "greater-essence-of-insulation": {
    "category": "Essences",
    "id": "greater-essence-of-insulation",
-   "volume": 0.6667
+   "volume": 0.1094
   },
   "greater-essence-of-thawing": {
    "category": "Essences",
    "id": "greater-essence-of-thawing",
-   "volume": 0.09416
+   "volume": 0.09496
   },
   "greater-essence-of-grounding": {
    "category": "Essences",
@@ -274,27 +274,27 @@ window.CRAFT_PRICES = {
   "greater-essence-of-ruin": {
    "category": "Essences",
    "id": "greater-essence-of-ruin",
-   "volume": 0.6667
+   "volume": 0.3333
   },
   "perfect-essence-of-ruin": {
    "category": "Essences",
    "id": "perfect-essence-of-ruin",
-   "volume": 0.03439
+   "volume": 0.03468
   },
   "greater-essence-of-opulence": {
    "category": "Essences",
    "id": "greater-essence-of-opulence",
-   "volume": 0.1756
+   "volume": 0.4871
   },
   "perfect-essence-of-opulence": {
    "category": "Essences",
    "id": "perfect-essence-of-opulence",
-   "volume": 0.03685
+   "volume": 0.03716
   },
   "perfect-essence-of-enhancement": {
    "category": "Essences",
    "id": "perfect-essence-of-enhancement",
-   "volume": 16.83
+   "volume": 16.0
   },
   "preserved-jawbone": {
    "category": "Abyss",
