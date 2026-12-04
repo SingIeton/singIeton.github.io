@@ -1,10 +1,10 @@
-/* Svalinn_2-5 / 리그: Forbidden Rites / 수집: 2026-12-04T09:24:22Z */
+/* Svalinn_2-5 / 리그: Forbidden Rites / 수집: 2026-12-04T18:28:21Z */
 window.UC_DATA.push({
  "name": "Svalinn (2-5%)",
  "base": "",
  "unit": "d",
- "cost": 5.0,
- "vaalCost": 0.01605,
+ "cost": 9.0,
+ "vaalCost": 0.01548,
  "rootText": [
   "Armour ≥250%",
   "Blocked Hits 2-5%"
@@ -43,7 +43,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Increased Thorns Damage",
    "p": 0.03571428571428571,
-   "price": 4.41,
+   "price": 4.88,
    "n": 4,
    "ko": "가시 피해 % 증가",
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27CMBD8FbTnqMrLLeXKJ9BbhSLX2YhVEzux1wWE_O81CUWhCjd7Z2dnPOsLOJbsHWwuYHomo2EDDpW38qtFCAlo2WGs7X5kS1pDMhJi_-cF-NxfIanrWG6oZbQTQHUs46lvSRG_XAlVlr7mebouyzL2xlker5IdRb1cpCEki6z8PRUiE4VYYCXQyRNsxIyr1UHqP8EiE29lsS5yCPuwnxmcjFez--xopSU-P8ThNQ1ROEShKO3UE6Yy1vqesX4gs_VjjB1Za-w_sJGtG1E-ksJqecK9yUmtmBp6hg8-rmjyPiWUjpZx8NR3qPnZi73Gyhn1jezu3OyWbhbGGbdNb61XFP_F6sMc0a52B8K2hvAL4u9E4EUCAAA",
@@ -74,7 +74,7 @@ window.UC_DATA.push({
    "label": "Life on Block",
    "p": 0.03571428571428571,
    "price": 2.0,
-   "n": 3,
+   "n": 2,
    "ko": "막아낼 시 생명력 획득",
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3WS3W6DMAyFX6XyNZoCa-jW2z1CdzdVKAtGtQaBJs7aCuXdF35U0YneJT7-fBw7PThW7B3se2g7ptbAHhxqb9V3jRASMKrBGDv8qpqMgWQEYv5XD3zrBkmZMoYrqhntJFAZw3jtatLELwNQpCLPMvG23W5jbqzlcbBsKPplUoSQrFLZu5Ayla9yhUqgUVfYywVr9EmZGd3lWS7ELpMQjuG46G_qu1jcF0erLPHtYRre0Dn6hugTnZ1-QurWWt8xlg8wWz9OsSFrW_tPrFTtRpUvpLFYr3BPcspopoqe6WcfNzT1Pg1IjC3j2VPXoOFnL_YGC9fqH2R3Z9N5uGkYa8yL_rBeU_wWm8_2gnZzOBHWJYQ_sjo9v0QCAAA",
    "range": "20—25"
@@ -110,7 +110,7 @@ window.UC_DATA.push({
  ],
  "searches": {
   "063a331de750": [
-   5.0,
+   9.0,
    110,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VQQW7CMBD8CtpzVIUQI8iVJ9AbQsg4i7qSY6druwVF_ns3gUOQ0ps9szOzOwOEqGMK0Azg-0jeQQMBTWJ9tQi5AKc7FOz4oy05B8UkkPnTAPHRj5R2rcA3shH5SVArMN57S4bixyi4rMttVZW7uq5lVrwSjpEdSV6lypyLRVW1L5Vaq41aUBXQ6Ts0KudzPs_yn3tdZv_ZkzVTfLxdmxx9i2-WHcQ5mH-UxjOnPmL7Jr5pG6aaOmL2vMxO1q-yDpwMSbWrT_-LvDp-EdoW8h8mc5HuiAEAAA"
   ],
@@ -130,7 +130,7 @@ window.UC_DATA.push({
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3WS227CMAyGXwX5upp6Clu55RHY3YSqLDXCWpu2iTNAVd596UGoTHCX-Pfn37EzgGXJzsJugLZjajXswKJyRn7XCD4CLRsMscOvrElriCYg5H8NwLdulKSuQvhENaOZBapCGK9dTYr4bQTKJN6mafyR53nIDbUcjpYNBb9UxN5HT6m0iIVIRCaeUBE08go7sWK1Oku9oNk2K9J3ERcp-KM_rhqcGy9X99XRSEN8exiH09QHYx-MgrVVL0jVGuM6xuoBZuOmMTZkTGv-iSdZ20nlCyksn1e4J1mpFdOJXum9Cyuae58nFE8tY--oa1Dzqxc7jaVt1Q-yvbPJMt3ETzWWTe-NUxT-xeazvaDZHM6EdQX-D0TMV6JFAgAA"
   ],
   "686d27c48796": [
-   4.41,
+   4.88,
    4,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27CMBD8FbTnqMrLLeXKJ9BbhSLX2YhVEzux1wWE_O81CUWhCjd7Z2dnPOsLOJbsHWwuYHomo2EDDpW38qtFCAlo2WGs7X5kS1pDMhJi_-cF-NxfIanrWG6oZbQTQHUs46lvSRG_XAlVlr7mebouyzL2xlker5IdRb1cpCEki6z8PRUiE4VYYCXQyRNsxIyr1UHqP8EiE29lsS5yCPuwnxmcjFez--xopSU-P8ThNQ1ROEShKO3UE6Yy1vqesX4gs_VjjB1Za-w_sJGtG1E-ksJqecK9yUmtmBp6hg8-rmjyPiWUjpZx8NR3qPnZi73Gyhn1jezu3OyWbhbGGbdNb61XFP_F6sMc0a52B8K2hvAL4u9E4EUCAAA"
   ],
@@ -146,7 +146,7 @@ window.UC_DATA.push({
   ],
   "722b82f52a9b": [
    2.0,
-   3,
+   2,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3WS3W6DMAyFX6XyNZoCa-jW2z1CdzdVKAtGtQaBJs7aCuXdF35U0YneJT7-fBw7PThW7B3se2g7ptbAHhxqb9V3jRASMKrBGDv8qpqMgWQEYv5XD3zrBkmZMoYrqhntJFAZw3jtatLELwNQpCLPMvG23W5jbqzlcbBsKPplUoSQrFLZu5Ayla9yhUqgUVfYywVr9EmZGd3lWS7ELpMQjuG46G_qu1jcF0erLPHtYRre0Dn6hugTnZ1-QurWWt8xlg8wWz9OsSFrW_tPrFTtRpUvpLFYr3BPcspopoqe6WcfNzT1Pg1IjC3j2VPXoOFnL_YGC9fqH2R3Z9N5uGkYa8yL_rBeU_wWm8_2gnZzOBHWJYQ_sjo9v0QCAAA"
   ],
   "7106f900d09e": [
@@ -168,5 +168,5 @@ window.UC_DATA.push({
  ],
  "ko": "스발린 (2-5%)",
  "league": "Forbidden Rites",
- "stamp": "2026-12-04T09:24:22Z"
+ "stamp": "2026-12-04T18:28:21Z"
 });
