@@ -6,7 +6,7 @@
 가격은 모두 디바인 오브(Divine Orb) 1개 기준 단가로 변환해 저장합니다(페이지의 PRICES 형식과 동일).
 
 사용법:
-  python crafting_sheet_prices.py                              # CURRENCIES 목록을 받아 crafting_sheet_prices.js 생성
+  python crafting_sheet_prices.py                              # CURRENCIES 목록을 받아 crafting-sheet-prices.js 생성
   python crafting_sheet_prices.py --list                       # poe.ninja가 알려주는 리그 목록 출력
   python crafting_sheet_prices.py --league "Runes of Aldur"    # LEAGUE 설정 대신 리그를 직접 지정(이름 또는 id)
   python crafting_sheet_prices.py --dump-currencies all.txt    # 조회 가능한 전체 재화 이름을 붙여넣기용 텍스트로 저장
@@ -15,7 +15,7 @@
   python crafting_sheet_prices.py --out "C:\\path\\to\\folder" # 결과 저장 폴더 지정(기본: 이 스크립트 옆 price-history 폴더)
 
 저장 위치(기본값: 이 스크립트 옆 price-history 폴더):
-  crafting_sheet_prices.js             결과(페이지가 <script> 로 읽음. 파일을 직접 열어도 동작)
+  crafting-sheet-prices.js             결과(페이지가 <script> 로 읽음. 파일을 직접 열어도 동작)
   raw_data/                               poe.ninja 원본 응답 캐시(지워도 됩니다)
 
 데이터 출처: poe.ninja 공식 이코노미 API  https://poe.ninja/docs/api
@@ -121,6 +121,8 @@ Omen of the Blackblooded        검은 피의 징조 (쿠르갈)
 
 
 [Ritual]
+Omen of Sanctification              축성의 징조
+Omen of the Blessed                 축복받은 자의 징조
 Omen of Whittling                   절사의 징조
 Omen of Sinistral Annulment         좌측 소멸의 징조
 Omen of Sinistral Erasure           좌측 말소의 징조
@@ -134,6 +136,7 @@ Omen of Dextral Exaltation          우측 찬미의 징조
 Omen of Catalysing Exaltation       촉진하는 찬미의 징조
 Omen of Sinistral Necromancy        좌측 강령술의 징조
 Omen of Dextral Necromancy          우측 강령술의 징조
+
 
 
 [Breach]
@@ -154,7 +157,6 @@ Vaal Blacksmith's Infuser   바알 대장장이의 주입기
 Vaal Arcanist's Infuser     바알 신비학자의 주입기
 Vaal Armourer's Infuser     바알 방어구 장인의 주입기
 Vaal Catalysing Infuser     바알 촉진시키는 주입기
-
 Architect's Orb             건축가의 오브
 Vaal Cultivation Orb        바알 함양 오브
 Crystallised Corruption     결정화된 타락
@@ -226,7 +228,7 @@ ALIASES = {
 SEARCH_UNIQUES = True
 
 # ---- 기타 --------------------------------------------------------------------
-OUTPUT_JS_FILE = "crafting_sheet_prices.js"  # 결과 JS 파일 이름(페이지가 <script> 로 읽음)
+OUTPUT_JS_FILE = "crafting-sheet-prices.js"  # 결과 JS 파일 이름(페이지가 <script> 로 읽음)
 JS_VARIABLE = "CRAFT_PRICES"  # JS 파일이 만드는 전역 변수 이름(window.CRAFT_PRICES). 페이지 쪽과 같아야 함
 FORCE_CACHE = False       # --use-cache 지정 시 True: 만료 시간 무시
 CACHE_MINUTES = 30        # 이 시간(분) 안에 받은 원본 응답이 있으면 재사용. 0 이면 캐시 안 씀
