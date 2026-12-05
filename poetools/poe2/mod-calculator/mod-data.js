@@ -36,6 +36,7 @@ window.MODDATA.Amulet={
 [{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,1000,"(6—10)","of Plunder"],[24,1000,"(11—14)","of Raiding"],[40,1000,"(15—18)","of Archaeology"]]}],
 [{"id":"DamageTakenGainedAsLife","ko":"받은 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of Damage taken [Recouped] as Life","tags":["life"],"tiers":[[30,500,"(10—12)","of Mending"],[44,500,"(13—15)","of Bandaging"],[56,500,"(16—18)","of Stitching"],[68,500,"(19—21)","of Suturing"],[79,500,"(22—24)","of Fleshbinding"]]}],
 [{"id":"PercentDamageGoesToMana","ko":"받은 피해의 {v}%를 마나로 [회생]","en":"{v}% of Damage taken [Recouped] as Mana","tags":["life","mana"],"tiers":[[31,500,"(10—12)","of Reprieve"],[45,500,"(13—15)","of Solace"],[57,500,"(16—18)","of Tranquility"],[69,500,"(19—21)","of Serenity"],[80,500,"(22—24)","of Zen"]]}],
-[{"id":"IncreasedCastSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[1,1,"(9—12)","of Talent"],[18,1,"(13—15)","of Nimbleness"],[35,1,"(16—18)","of Expertise"],[51,1,"(19—21)","of Sortilege"],[60,1,"(22—24)","of Legerdemain"],[66,1,"(25—28)","of Prestidigitation"]]}]
+/* 시전 속도(IncreasedCastSpeed): PoE2DB 에는 weight 가 숨김 값(1)으로 표시되지만, 실제로는 500일 가능성이 매우 높다는 사용자 개인 정보에 따라 모든 티어를 500으로 지정함 (비공식 값) */
+[{"id":"IncreasedCastSpeed","est":1,"ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[1,500,"(9—12)","of Talent"],[18,500,"(13—15)","of Nimbleness"],[35,500,"(16—18)","of Expertise"],[51,500,"(19—21)","of Sortilege"],[60,500,"(22—24)","of Legerdemain"],[66,500,"(25—28)","of Prestidigitation"]]}]
 ]
 };
