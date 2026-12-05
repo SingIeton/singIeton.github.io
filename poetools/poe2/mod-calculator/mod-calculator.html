@@ -50,6 +50,8 @@ body{background:#161617}
 .blk:hover:not(:has(.tiers:hover)){background:#000}
 .line{display:flex;align-items:center;gap:8px;padding:0 2px;min-height:22px;font-family:var(--mod-font);font-size:16px;cursor:pointer;color:var(--blue)}
 .line .txt{flex:1;min-width:0}
+.line.ex{opacity:.38}.line.ex .txt{text-decoration:line-through} /* weight 풀에서 제외된 모드 */
+.b.wt.x{text-decoration:line-through}
 .line.sel{box-shadow:inset 1px 0 #ffc107!important;background:#ffc10718}
 .multi .line{margin-right:88px;border-bottom:1px solid #8888ff66}
 .multi .line:last-child{border-bottom:0}
@@ -72,7 +74,7 @@ body{background:#161617}
 .total .b.lv,.total .b.wt{padding:.35em .65em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .off{opacity:.38}
 /* 펼친 티어 표: poe2db 모달의 table-dark table-striped table-hover table-sm 과 동일한 값 */
-.tiers{width:100%;border-collapse:collapse;background:#212529;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif}
+.tiers{width:100%;border-collapse:collapse;background:#212529;color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif}
 .mc .tiers td{padding:0 4px;line-height:25px;border-bottom:1px solid #4d5154;text-align:left;vertical-align:middle} /* 티어 한 줄 = 25px + 테두리 1px = 26px */
 .mc .tiers td:nth-child(4){font-family:var(--mod-font)}
 .tiers tr{cursor:pointer}
@@ -110,7 +112,7 @@ body{background:#161617}
 /* ▼ 촉진하는 찬미의 징조 · 수량 · 기폭제 (커런시 줄 오른쪽 끝) */
 #currency{position:relative}
 #currency .omen{display:flex;align-items:center;gap:2px;margin-left:auto}
-.omen-ic{width:48px;height:48px;display:grid;place-items:center}
+.omen-ic{width:48px;height:48px;display:grid;place-items:center;cursor:pointer}
 .omen-ic img{width:40px;height:40px;object-fit:contain}
 .omen-ic .alt{font-size:11px}
 .qual{display:flex;align-items:center;gap:3px;margin:0 6px;color:#adb5bd}
@@ -180,21 +182,27 @@ const CAT=[
 const GRADE=["Normal","Greater","Perfect"],ROMAN=["","II","III"];
 
 const DEFAULT_COLORS={prefix:"#ffc107",suffix:"#ffc107"}; /* 선택 배경색 기본값: 여기서 바꾸면 초기 색과 초기화 버튼 색이 함께 바뀜 */
-const S={type:"Amulet",openType:null,cur:"transmute",grade:0,min:1,tags:{},open:new Set(),sel:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:""}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
+const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:""}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
+const ilvl=()=>{const n=parseInt(S.ilvl,10);return isNaN(n)?100:n}; /* 아이템 레벨: 비워두면 100으로 계산 */
 const quality=()=>parseInt(S.quality,10)||0; /* 퀄리티: 비워두면 0으로 계산 */
 const $=id=>document.getElementById(id);
 const en=()=>document.documentElement.lang==="en";
 const T=(ko,e)=>en()?e:ko;
 const btn=(attrs,label)=>`<button type="button" ${attrs}>${label}</button>`;
 const sel=()=>S.sel[S.type]||(S.sel[S.type]={});
+/* Ctrl+클릭으로 weight 계산 풀에서 제외한 모드 (그룹별) */
+const excl=()=>S.excl[S.type]||(S.excl[S.type]={});
+const isEx=m=>!!excl()[m.id];
+const pool=m=>isEx(m)?[]:eligible(m); /* 제외된 모드는 풀에 weight 0 */
 const allMods=()=>{const d=(window.MODDATA||{})[S.type];return d?[...d.prefix,...d.suffix].flat():[]};
 const SKILL_LV=m=>/Level of all .*(Spell|Minion|Melee|Projectile).* Skills/i.test(m.en)||/모든.*(주문|소환수|근접|투사체).*레벨/.test(m.ko);
 const skillLv=id=>{const m=allMods().find(x=>x.id===id);return !!m&&SKILL_LV(m)};
 
 /* 최소 레벨 이상인 티어만 나옴. 해당 모드에 그런 티어가 하나도 없으면 최상위 티어는 남음 */
 function eligible(m){
-  const ok=m.tiers.filter(t=>t[0]>=S.min);
-  return ok.length?ok:m.tiers.slice(-1);
+  const cap=m.tiers.filter(t=>t[0]<=ilvl()); /* 아이템 레벨(iLv) 이하의 티어만 붙을 수 있음 */
+  const ok=cap.filter(t=>t[0]>=S.min); /* S.min: 선택한 커런시의 최소 모드 레벨 (내부 계산용) */
+  return ok.length?ok:cap.slice(-1);
 }
 /* 기폭제 퀄리티: 선택한 기폭제의 태그가 붙은 모드는 weight × (1 + 퀄리티/100) */
 const CAT_TAGID={flesh:["life"],neural:["mana"],carapace:["defences","armour","evasion","energy_shield"],adaptive:["attribute"],reaver:["attack"],sibilant:["caster"],skittering:["speed"],necrotic:["minion"],xoph:["fire"],tul:["cold"],esh:["lightning"],uul:["physical"],chayula:["chaos"]};
@@ -208,7 +216,7 @@ const wt=t=>t[1]*(FACT.get(t)||1);
 const fw=x=>+x.toFixed(2);
 const wcls=a=>a.some(t=>(FACT.get(t)||1)!==1)?" mw":""; /* 기폭제 배율이 적용된 weight 인지 */
 const sum=a=>a.reduce((n,t)=>n+wt(t),0);
-const picked=m=>sel()[m.id]==null?[]:eligible(m).filter(t=>t[0]>=sel()[m.id]);
+const picked=m=>isEx(m)||sel()[m.id]==null?[]:eligible(m).filter(t=>t[0]>=sel()[m.id]);
 const pct=(w,all)=>(all?w/all*100:0).toFixed(2)+"%";
 const tagName=id=>{const t=TAGS.find(x=>x[0]===id);return t?T(t[1],t[2]):id};
 const tagsHtml=m=>m.tags.map(t=>`<span class="tag t-${t}">${tagName(t)}</span>`).join("");
@@ -235,10 +243,22 @@ function renderTypes(){
   const p=TYPES.find(t=>t[0]===S.openType);
   $("subs").innerHTML=p?`<div class="sub">${p[3].map(([id,ko,e])=>btn(`data-sub="${id}" aria-pressed="${S.type===id}"`,T(ko,e))).join("")}</div>`:"";
 }
+const RES={}; /* 미리 불러와 성공한 아이콘: 이름 → {n:파일명 순번, x:확장자 순번} */
+function preload(c,done){
+  const names=[].concat(c.file||slug(c.en));let n=0,x=0;
+  const next=()=>{
+    const im=new Image();
+    im.onload=()=>{RES[c.en]={n,x};done()};
+    im.onerror=()=>{if(++x>=EXT.length){x=0;n++} n<names.length?next():done()}; /* icon() 과 같은 순서로 시도 */
+    im.src=ICON+names[n]+"."+EXT[x];
+  };
+  next();
+}
 function icon(c,g){
   const name=(g?GRADE[g]+" ":"")+c.en;
   const names=[].concat(c.file||slug(c.en)); /* c.file 로 파일명을 직접 지정 (여러 개면 순서대로 시도) */
-  return `<img src="${ICON}${names[0]}.${EXT[0]}" data-names="${names.join("|")}" data-n="0" data-x="0" alt="${name}" data-short="${c.en.replace(/^Orb of | Orb$| Catalyst$/,"").slice(0,5)}">${g?`<sub>${ROMAN[g]}</sub>`:""}`;
+  const r=RES[c.en]||{n:0,x:0}; /* 미리 불러온 아이콘이면 바로 그 파일을 사용 */
+  return `<img src="${ICON}${names[r.n]}.${EXT[r.x]}" data-names="${names.join("|")}" data-n="${r.n}" data-x="${r.x}" alt="${name}" data-short="${c.en.replace(/^Orb of | Orb$| Catalyst$/,"").slice(0,5)}">${g?`<sub>${ROMAN[g]}</sub>`:""}`;
 }
 const catTip=c=>T(c.ko,c.en)+" ("+T(c.tag[0],c.tag[1])+")"; /* 마우스 오버: 기폭제 이름 (기폭 태그) */
 function renderCurrency(){
@@ -249,10 +269,10 @@ function renderCurrency(){
     if(!catOn())return `<span style="margin-left:auto"></span>`; /* iLv 은 계속 맨 오른쪽 */
     const cc=CAT.find(x=>x.id===S.catalyst),tip=catTip(cc),on=T(OMEN.ko,OMEN.en),ql=T("퀄리티","Quality");
     const pick=S.catOpen?`<div class="catpick">${CAT.map(c=>btn(`class="cur" data-cat="${c.id}" aria-pressed="${c.id===S.catalyst}" title="${catTip(c)}" aria-label="${catTip(c)}"`,icon(c,0))).join("")}</div>`:"";
-    return `<span class="omen"><span class="omen-ic" title="${on}" aria-label="${on}">${icon(OMEN,0)}</span><label class="qual"><input id="catqual" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="${S.quality}" title="${ql}" aria-label="${ql}">%</label>${btn(`class="cur" data-catopen="1" aria-expanded="${S.catOpen}" title="${tip}" aria-label="${tip}"`,icon(cc,0))}${pick}</span>`;
-  })()+`<label class="ilvl" style="margin:0 0 0 24px">${T("iLv","iLv")} <input id="minlv" type="number" min="0" max="99" value="${S.min}"></label>`;
+    return `<span class="omen"><span class="omen-ic" data-omen="1" title="${on}" aria-label="${on}">${icon(OMEN,0)}</span><label class="qual"><input id="catqual" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="${S.quality}" title="${ql}" aria-label="${ql}">%</label>${btn(`class="cur" data-catopen="1" aria-expanded="${S.catOpen}" title="${tip}" aria-label="${tip}"`,icon(cc,0))}${pick}</span>`;
+  })()+`<label class="ilvl" style="margin:0 0 0 24px">${T("iLv","iLv")} <input id="minlv" type="number" min="0" max="100" value="${S.ilvl}" title="${T("아이템 레벨","Item level")}"></label>`;
   const c=CUR.find(x=>x.id===S.cur);
-  $("variants").innerHTML=`<div class="grades">${c.min.map((lv,g)=>btn(`data-grade="${g}" aria-pressed="${g===S.grade}"`,`${GRADE[g]} <span class="b lv">${lv}</span>`)).join("")}</div>`;
+  $("variants").innerHTML=!c||!S.gradeOpen?"":`<div class="grades">${c.min.map((lv,g)=>btn(`data-grade="${g}" aria-pressed="${g===S.grade}"`,`${GRADE[g]} <span class="b lv">${lv}</span>`)).join("")}</div>`;
 }
 function renderTags(){
   $("tagbar").innerHTML=TAGS.map(([id,ko,e])=>{
@@ -266,24 +286,25 @@ function tierTable(m){
     `<tr class="${ok.has(t)?(on.has(t)?"sel":""):"off"}" data-mod="${m.id}" data-lv="${t[0]}"${ok.has(t)?' tabindex="0"':""} aria-selected="${on.has(t)}"><td>T${n-i}</td><td>${t[3]}</td><td>${t[0]}</td><td>${text(m,t[2])} ${tagsHtml(m)}</td><td><span class="b wt${wcls([t])}${m.est?" est":""}">${fw(wt(t))}</span></td></tr>`).join("")}</tbody></table>`;
 }
 function badges(mods){
-  return `<span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${Math.max(...mods.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(mods.flatMap(eligible))}${mods.some(m=>m.est)?" est":""}" title="Weight">${fw(mods.reduce((n,m)=>n+sum(eligible(m)),0))}</span></span>`;
+  const live=mods.filter(m=>!isEx(m)),src=live.length?live:mods,x=!live.length; /* 전부 제외된 경우: 원래 weight 를 취소선으로 표시 */
+  return `<span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${Math.max(...mods.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(src.flatMap(eligible))}${mods.some(m=>m.est)?" est":""}${x?" x":""}" title="Weight">${fw(src.reduce((n,m)=>n+sum(eligible(m)),0))}</span></span>`;
 }
 function renderTable(){
   const data=(window.MODDATA||{})[S.type];
   if(!data){$("table").innerHTML=`<div class="empty">${T("이 그룹의 모드 데이터는 아직 없습니다.","No modifier data for this group yet.")}</div>`;return}
   applyCat();
-  const all=[...data.prefix,...data.suffix].flat().reduce((n,m)=>n+sum(eligible(m)),0);
+  const all=[...data.prefix,...data.suffix].flat().reduce((n,m)=>n+sum(pool(m)),0);
   $("table").innerHTML=`<div class="cols">${[["prefix",T("기본 접두어","Base Prefix")],["suffix",T("기본 접미어","Base Suffix")]].map(([k,title])=>{
     const flat=data[k].flat(), chosen=flat.flatMap(picked), anySel=flat.some(m=>sel()[m.id]!=null);
     const rows=data[k].map(block=>{
       const shown=block.filter(visible); if(!shown.length)return "";
       const multi=block.length>1;
       return `<div class="blk${multi?" multi":""}">${multi?badges(block):""}${shown.map(m=>{
-        const p=picked(m),open=S.open.has(m.id);
-        return `<div class="line${p.length?" sel":""}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${pct(sum(p),all)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
+        const p=picked(m),ex=isEx(m),open=S.open.has(m.id)&&!ex;
+        return `<div class="line${p.length?" sel":""}${ex?" ex":""}${eligible(m).length?"":" off"}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"${ex?` title="${T("weight 계산에서 제외됨 (Ctrl+클릭으로 복원)","Excluded from the pool (Ctrl+click to restore)")}"`:""}><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${pct(sum(p),all)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
       }).join("")}</div>`;
     }).join("");
-    return `<section><h2><span>${title}</span><span class="h2tools"><input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${pct(sum(chosen),all)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}<span class="b lv">${Math.max(...flat.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.flatMap(eligible))}" title="${T("전체 weight","Total weight")}">${fw(flat.reduce((n,m)=>n+sum(eligible(m)),0))}</span></span></div></section>`;
+    return `<section><h2><span>${title}</span><span class="h2tools"><input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${pct(sum(chosen),all)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}<span class="b lv">${Math.max(...flat.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(flat.reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
   }).join("")}</div>`;
 }
 function render(){renderTypes();renderCurrency();renderTags();renderTable()}
@@ -298,7 +319,7 @@ function keep(el,fn){
    스킬 레벨 모드는 동시에 하나만 선택할 수 있으므로 대상에서 뺌 */
 function bulkTag(tag){
   const data=(window.MODDATA||{})[S.type]; if(!data)return;
-  const s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>m.tags.includes(tag)&&visible(m)&&!SKILL_LV(m));
+  const s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>m.tags.includes(tag)&&visible(m)&&!SKILL_LV(m)&&!isEx(m)&&eligible(m).length);
   if(!list.length)return;
   const full=list.every(m=>picked(m).length===eligible(m).length);
   list.forEach(m=>{if(full)delete s[m.id];else s[m.id]=eligible(m)[0][0]});
@@ -309,12 +330,22 @@ function act(el,ev){
     const t=TYPES.find(x=>x[0]===d.type);
     if(t[3])S.openType=S.openType===d.type?null:d.type; else{S.type=d.type;S.openType=null;S.open.clear()}
   }else if(d.sub){S.type=d.sub;S.openType=null;S.open.clear()}
-  else if(d.cur){if(d.cur===S.cur)return; /* 이미 선택된 커런시를 다시 눌러도 등급 유지 */ S.cur=d.cur;S.grade=0;S.min=CUR.find(c=>c.id===S.cur).min[0]}
+  else if(d.cur){if(d.cur===S.cur)S.gradeOpen=!S.gradeOpen; /* 선택된 커런시 재클릭: 하위(등급) 항목 숨김/표시 */ else{ /* 이미 선택된 커런시를 다시 눌러도 등급 유지 */ S.cur=d.cur;S.gradeOpen=true;S.grade=0;S.min=CUR.find(c=>c.id===S.cur).min[0]}}
+  else if(d.omen){S.quality=""} /* 징조 아이콘 클릭: 퀄리티 초기화(빈 값 = 0) */
   else if(d.catopen){S.catOpen=!S.catOpen}
   else if(d.cat){S.catalyst=d.cat;S.catOpen=false}
-  else if(d.grade){S.grade=+d.grade;S.min=CUR.find(c=>c.id===S.cur).min[S.grade]}
+  else if(d.grade){
+    if(+d.grade===S.grade){S.cur=null;S.grade=0;S.min=1;S.gradeOpen=true} /* 이미 선택된 등급 재클릭: 커런시까지 선택 해제, 하위 항목 숨김 */
+    else{S.grade=+d.grade;S.min=CUR.find(c=>c.id===S.cur).min[S.grade]}
+  }
   else if(d.tag){if(ev&&(ev.ctrlKey||ev.metaKey))bulkTag(d.tag);else S.tags[d.tag]=((S.tags[d.tag]||0)+1)%3}
-  else if(d.line){S.open.has(d.line)?S.open.delete(d.line):S.open.add(d.line)}
+  else if(d.line){
+    if(ev&&(ev.ctrlKey||ev.metaKey)){ /* Ctrl+클릭: 풀에서 제외 / 복원 */
+      const x=excl();
+      if(x[d.line])delete x[d.line]; else{x[d.line]=1;delete sel()[d.line];S.open.delete(d.line)} /* 제외 시 선택 해제·접기 */
+    }else if(excl()[d.line])return; /* 제외된 모드는 펼치기·선택 불가 */
+    else S.open.has(d.line)?S.open.delete(d.line):S.open.add(d.line)
+  }
   else if(d.mod){
     if(el.classList.contains("off"))return;
     const s=sel();
@@ -327,12 +358,12 @@ function act(el,ev){
   }else if(d.reset){
     /* 해당 열(접두어/접미어)의 선택만 모두 해제 */
     const s=sel(),data=(window.MODDATA||{})[S.type];
-    if(data&&data[d.reset])data[d.reset].flat().forEach(m=>delete s[m.id]);
+    if(data&&data[d.reset])data[d.reset].flat().forEach(m=>{delete s[m.id];S.open.delete(m.id);delete excl()[m.id]}); /* 펼쳐진 항목도 닫고, 제외한 모드도 복원 */
     S.colors[d.reset]=DEFAULT_COLORS[d.reset]; /* 선택 배경색도 기본값으로 */
   }else return;
   keep(el,render);
 }
-const HIT="[data-type],[data-sub],[data-cur],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],tr[data-mod]";
+const HIT="[data-type],[data-sub],[data-cur],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],tr[data-mod]";
 $("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el)act(el,e)});
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
 $("app").addEventListener("keydown",e=>{
@@ -344,13 +375,20 @@ $("app").addEventListener("input",e=>{
   if(e.target.id==="catqual"){let v=e.target.value.replace(/\D/g,"").slice(0,2);if(v!==e.target.value)e.target.value=v;S.quality=v;renderTable();return} /* 퀄리티: 숫자 2자리, 다시 그리지 않음 */
   if(e.target.id!=="minlv")return;
   let v=e.target.value;
-  if(v!==""&&!/^\d{1,2}$/.test(v)){v=v.replace(/\D/g,"").slice(0,2);e.target.value=v} /* 숫자 2자리까지만 입력됨 (3번째 자리부터는 무시) */
-  const n=parseInt(v,10);
-  S.min=isNaN(n)?1:n;
+  if(v!==""&&!/^\d{1,3}$/.test(v)){v=v.replace(/\D/g,"").slice(0,3);e.target.value=v} /* 숫자 3자리까지만 입력됨 */
+  let n=parseInt(v,10);
+  if(n>100){n=100;e.target.value=100} /* 아이템 레벨 최대 100 */
+  S.ilvl=isNaN(n)?"":n; /* 비워두면 내부적으로 100 */
   renderTable(); /* 입력칸은 다시 그리지 않음 */
 });
 addEventListener("sitebar:lang",render);
 render();
+/* 여유 시간(idle)에 기폭제·커런시·징조 아이콘을 하나씩 백그라운드에서 미리 불러옴 */
+(function(){
+  const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:2000}):f=>setTimeout(f,300),q=[...CAT,OMEN,...CUR];
+  const step=()=>{const c=q.shift();if(c)preload(c,()=>idle(step))};
+  idle(step);
+})();
 })();
 </script>
 <!-- ▼ 선택 배경색 후보 (현재 적용 중인 색)
