@@ -6,7 +6,6 @@
 <title>모드 계산기 | PoE 2 | PoE Tools</title>
 <!-- theme.css 는 공용 상단 바·푸터를 위해서만 불러옵니다. 본문 모양은 아래 <style> 이 따로 정합니다. -->
 <link rel="stylesheet" href="../../style/theme.css">
-<script>window.__sitebg=true; /* 공용 배경 이미지 사용 안 함 */</script>
 <script src="../../style/site-bar.js"></script>
 <style>
 /* ▼ 모드 이름·태그 글꼴 순서: 앞의 글꼴이 없을 때 다음 글꼴이 쓰입니다.
@@ -15,8 +14,14 @@
 /* ▼ 흰색 스탯 숫자 글꼴 순서 (poe2db 와 동일하게 FontinSmallCaps 우선) */
 :root{--value-font:"FontinSmallCaps",Verdana,Arial,sans-serif}
 @font-face{font-family:"FontinSmallCaps";src:url("https://web.poecdn.com/font/fontin-smallcaps-webfont.woff") format("woff")}
-.mc{--blue:#8888ff;--line:#495057;width:100%;max-width:1160px;margin:0 auto;padding:14px 12px 24px;color:#dee2e6;font:14px/1.5 Verdana,Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-variant-numeric:normal}
+.mc{--blue:#8888ff;--line:#495057;width:100%;margin:0 auto;padding:14px 12px 24px;color:#dee2e6;font:14px/1.5 Verdana,Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-variant-numeric:normal}
 body{background:#161617}
+/* 컨텐츠 가로 폭: poe2db(Bootstrap 5.3.8 .container)와 동일한 구간별 최대 폭 */
+@media(min-width:576px){.mc{max-width:540px}}
+@media(min-width:768px){.mc{max-width:720px}}
+@media(min-width:992px){.mc{max-width:960px}}
+@media(min-width:1200px){.mc{max-width:1140px}}
+@media(min-width:1400px){.mc{max-width:1320px}}
 .mc button,.mc input{font:inherit}
 .mc button{cursor:pointer;color:#dee2e6;background:#212529;border:1px solid var(--line);border-radius:3px;padding:4px 9px}
 .mc button:hover{border-color:#adb5bd}
@@ -38,7 +43,10 @@ body{background:#161617}
 .mc .tags button:hover{background:#333;border-color:#aa9e82}
 .mc .tags button[data-state="1"]{background:#673ab7}
 .mc .tags button[data-state="2"]{background:#673ab7;text-decoration:line-through;border-color:#55617d}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,var(--colw,1fr)));gap:12px;align-items:start} /* --colw: fitCols() 가 계산한 접두·접미 공통 폭 */
+.mc.meas{position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;width:max-content;max-width:none;margin:0;padding:0;white-space:nowrap} /* 폭 측정용 숨김 영역 */
+.mc.meas .tiers{width:auto}
+.mc.meas .tiers td:last-child{width:auto} /* 마지막 칸 width:1% 가 측정 영역에서 폭을 100배로 키우는 것을 막음 */
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .mc h2{font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;margin:0;padding:2px 0;border-top:1px solid var(--line)}
 .mc h2{display:flex;align-items:center;gap:6px}
@@ -52,6 +60,34 @@ body{background:#161617}
 .line .txt{flex:1;min-width:0}
 .line.ex{opacity:.38}.line.ex .txt{text-decoration:line-through} /* weight 풀에서 제외된 모드 */
 .b.wt.x{text-decoration:line-through}
+.desrow{margin-top:12px} /* 훼손된 속성: 접두어·접미어 두 열이 같은 줄에서 시작하도록 Total 아래 별도 행 */
+.deshead{display:flex;align-items:center;gap:6px;padding:2px 0;border-top:1px solid var(--line);font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;color:#fff;cursor:pointer;user-select:none}
+.deshead .desic{width:28px;height:28px;object-fit:contain;flex:none}
+.deshead .deschev{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#dee2e6;color:#212529;flex:none}
+.deshead .deschev svg{transition:transform .15s}
+.deshead[aria-expanded=false] .deschev svg{transform:rotate(180deg)}
+.desbox{position:relative;border:solid #63732e;border-width:0 1px}
+.bothtotal{margin-top:16px} /* 기본+훼손 합산 Total: 훼손 박스와 띄워서 별개 영역처럼 */
+/* 훼손된 속성 모드 줄 배경 (poe2db 캡처의 색을 측정해 맞춤): 모드 줄마다 ① 좌우 가장자리에서 안쪽으로 약 120px 번지는 올리브 ② 위·아래 가장자리 선(옆에서 안쪽으로 사라짐) ③ 옅은 이끼 질감 */
+.desbox .blk{border-bottom:0;isolation:isolate;background-repeat:no-repeat;
+ background-image:
+  linear-gradient(to right,rgba(88,102,50,.9),rgba(88,102,50,.75) 15px,rgba(88,102,50,.3) 48px,rgba(88,102,50,.08) 85px,transparent 105px),
+  linear-gradient(to right,rgba(88,102,50,.9),rgba(88,102,50,.75) 15px,rgba(88,102,50,.3) 48px,rgba(88,102,50,.08) 85px,transparent 105px),
+  linear-gradient(to left,rgba(88,102,50,.9),rgba(88,102,50,.75) 15px,rgba(88,102,50,.3) 48px,rgba(88,102,50,.08) 85px,transparent 105px),
+  linear-gradient(to left,rgba(88,102,50,.9),rgba(88,102,50,.75) 15px,rgba(88,102,50,.3) 48px,rgba(88,102,50,.08) 85px,transparent 105px),
+  linear-gradient(to right,rgba(62,88,5,0.32),rgba(62,88,5,0.3) 8px,rgba(62,88,5,0.27) 25px,rgba(62,88,5,0.19) 35px,rgba(62,88,5,0.13) 45px,rgba(62,88,5,0.1) 60px,rgba(62,88,5,0.07) 75px,rgba(62,88,5,0.03) 100px,rgba(62,88,5,0) 120px),
+  linear-gradient(to left,rgba(62,88,5,0.32),rgba(62,88,5,0.3) 8px,rgba(62,88,5,0.27) 25px,rgba(62,88,5,0.19) 35px,rgba(62,88,5,0.13) 45px,rgba(62,88,5,0.1) 60px,rgba(62,88,5,0.07) 75px,rgba(62,88,5,0.03) 100px,rgba(62,88,5,0) 120px);
+ background-size:100% 2px,100% 2px,100% 2px,100% 2px,100% 100%,100% 100%;
+ background-position:0 0,0 100%,0 0,0 100%,0 0,0 0}
+.desbox .blk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06 .22' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .48 0 0 0 0 .06 0 0 0 .8 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ -webkit-mask-image:linear-gradient(to right,#000,transparent 100px),linear-gradient(to left,#000,transparent 100px);
+ mask-image:linear-gradient(to right,#000,transparent 100px),linear-gradient(to left,#000,transparent 100px)}
+.desbox .line{align-items:flex-start;min-height:0;padding-top:2px;padding-bottom:2px}
+.desbox .line .badges{margin-top:3px}
+.desbox .v{white-space:nowrap}
+.tag.t-ulaman_mod,.tag.t-amanamu_mod,.tag.t-kurgal_mod{font:italic 900 10px/1 "Arial Black","Segoe UI",Verdana,sans-serif;letter-spacing:.3px;padding:4px;border-radius:7px}
+.gr{background:#2d8655}
 .line.sel{box-shadow:inset 1px 0 #ffc107!important;background:#ffc10718}
 .multi .line{margin-right:88px;border-bottom:1px solid #8888ff66}
 .multi .line:last-child{border-bottom:0}
@@ -69,8 +105,8 @@ body{background:#161617}
  /* 기폭제 퀄리티로 바뀐 weight: 원래 값(빨강)과 구분 */
 /* 보관용 접미어 녹색: 배경 rgba(140,200,90,.16) / 띠·확률 rgb(140,200,90) (쓰려면 .cols>section:nth-child(2) .pr{background:rgb(140,200,90)} + paint()의 SUF 값을 교체) */
 /* iLvl·weight 숫자 글꼴 (poe2db 와 동일): 모드·티어 행 = FontinSmallCaps, Total = 기본 UI 글꼴 */
-.badges .b.lv,.b.wt{font-family:"FontinSmallCaps",Verdana,sans-serif;font-size:12px;font-variant-numeric:normal}
-.badges .b.lv,.badges .b.wt{padding:3px}
+.badges .b.lv,.b.gr,.b.wt{font-family:"FontinSmallCaps",Verdana,sans-serif;font-size:12px;font-variant-numeric:normal}
+.badges .b.lv,.badges .b.gr,.badges .b.wt{padding:3px}
 .total .b.lv,.total .b.wt{padding:.35em .65em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .off{opacity:.38}
 /* 펼친 티어 표: poe2db 모달의 table-dark table-striped table-hover table-sm 과 동일한 값 */
@@ -111,6 +147,13 @@ body{background:#161617}
 .mc #currency .ilvl input{border:0;outline:0;border-radius:0;background:#343434}
 /* ▼ 촉진하는 찬미의 징조 · 수량 · 기폭제 (커런시 줄 오른쪽 끝) */
 #currency{position:relative}
+#currency .bones{display:flex;gap:2px;margin-left:48px} /* 커런시와 한 칸 띄움 */
+#currency .echo{margin-left:10px}
+#currency .modrange{display:flex;gap:2px;margin-left:24px} /* 훼손 커런시 오른쪽 Min/Max Mod 입력칸 */
+.mc #currency .modrange input{box-sizing:border-box;width:68px;height:29px;padding:0 4px;margin:0;text-align:center;font:inherit;font-size:13px;color:#fff;background:#343434;border:0;border-radius:0;outline:0}
+.mc #currency .modrange input::placeholder{color:#adb5bd;opacity:1}
+.mc #currency .modrange input:focus{background:#3c3c3c}
+#currency .echo[aria-disabled=true]{opacity:.35;cursor:default;background:#2a2a2a}
 #currency .omen{display:flex;align-items:center;gap:2px;margin-left:auto}
 .omen-ic{width:48px;height:48px;display:grid;place-items:center;cursor:pointer}
 .omen-ic img{width:40px;height:40px;object-fit:contain}
@@ -147,6 +190,52 @@ body{background:#161617}
 <script>
 (function(){
 "use strict";
+/* ▼ 훼손된 속성 모드 (심연의 메아리로 나오는 전용 옵션). 티어 없음 = 티어 1개짜리로 취급, 펼쳐지지 않음.
+   [접두/접미, 적용 그룹, id, 영어, 한국어, 태그, 모드 레벨, 수치, 이름]
+   weight 는 비공식 추정값(모드당 3500). 시전 속도처럼 est 색상으로 표시 */
+const DES_WEIGHT=3500;
+const DES=[
+ ["prefix",["Amulet"],"des_AllDefences","{v}% increased Global [Armour], [Evasion] and [Energy Shield]","일반 [방어도], [회피], [에너지 보호막] {v}% 증가",["amanamu_mod"],65,"(15—25)","Amanamu's"],
+ ["prefix",["Amulet"],"des_BodyArmourFromBodyArmour","{v}% increased [Armour] from Equipped Body Armour","장착한 갑옷으로 얻는 [방어도] {v}% 증가",["amanamu_mod","armour"],65,"(35—50)","Amanamu's"],
+ ["prefix",["Amulet","Ring"],"des_IncreasedMinionDamageIfYouHitEnemy","[Minions] deal {v}% increased Damage if you've [Hit] [Recently]","[최근 4초 이내] 플레이어가 [명중]한 경우 [소환수]가 주는 피해 {v}% 증가",["amanamu_mod","damage","minion"],65,"(15—25)","Amanamu's"],
+ ["prefix",["Amulet","Ring"],"des_RemnantEffect","[Remnants] you create have {v}% increased effect","플레이어가 생성하는 [잔류물]의 효과 {v}% 증가",["amanamu_mod"],65,"(8—15)","Amanamu's"],
+ ["prefix",["Amulet","Ring"],"des_IncreasedSpellDamageOnFullEnergyShield","{v}% increased [Spell] Damage while on Full [Energy Shield]","[에너지 보호막]이 최대일 때 [주문] 피해 {v}% 증가",["kurgal_mod","damage","caster"],65,"(15—25)","Kurgal's"],
+ ["prefix",["Amulet"],"des_MaximumEnergyShieldFromBodyArmour","{v}% increased [Energy Shield] from Equipped Body Armour","장착한 갑옷으로 얻는 [에너지 보호막] {v}% 증가",["kurgal_mod","energy_shield"],65,"(35—50)","Kurgal's"],
+ ["prefix",["Amulet"],"des_InvocatedSpellHalfEnergyChance","[Invocated] [Spells] have {v}% chance to consume half as much [Energy]","[기원] [주문]이 {v}% 확률로 절반의 [에너지] 소모",["kurgal_mod","caster"],65,"(10—20)","Kurgal's"],
+ ["suffix",["Amulet"],"des_AuraEffect","[Aura] Skills have {v}% increased [Magnitudes]","[오라] 스킬의 [강도] {v}% 증가",["amanamu_mod"],65,"(8—16)","of Amanamu"],
+ ["suffix",["Amulet"],"des_GlobalItemAttributeRequirements","Equipment and Skill Gems have {v}% reduced [Attribute] Requirements","장비 및 스킬 젬의 [능력치] 요구사항 {v}% 감소",["amanamu_mod"],65,"(10—15)","of Amanamu"],
+ ["suffix",["Amulet","Ring"],"des_SkillEffectDuration","{v}% increased Skill Effect Duration","스킬 효과 지속시간 {v}% 증가",["amanamu_mod"],65,"(8—12)","of Amanamu"],
+ ["suffix",["Amulet","Ring"],"des_RemnantPickupRadius","[Remnants] can be collected from {v}% further away","[잔류물]을 {v}% 더 먼 곳에서 획득 가능",["amanamu_mod"],65,"(20—30)","of Amanamu"],
+ ["suffix",["Amulet","Ring"],"des_Strength_Intelligence","{v} to [Strength] and [Intelligence]","[힘] 및 [지능] {v}",["amanamu_mod","attribute"],65,"+(9—15)","of Amanamu"],
+ ["suffix",["Amulet","Ring"],"des_FireAndChaosDamageResistance","{v}% to Fire and Chaos Resistances","화염 및 카오스 저항 {v}%",["amanamu_mod","elemental","fire","chaos","resistance"],65,"+(13—17)","of Amanamu"],
+ ["suffix",["Amulet"],"des_GlobalSkillGemQuality","{v}% to [Quality] of all Skills","모든 스킬의 [퀄리티] {v}%",["kurgal_mod","gem"],65,"+(3—5)","of Kurgal"],
+ ["suffix",["Amulet","Ring"],"des_ExposureEffect","{v}% increased [Exposure] Effect","[노출] 효과 {v}% 증가",["kurgal_mod","elemental","fire","cold","lightning"],65,"(10—15)","of Kurgal"],
+ ["suffix",["Amulet","Ring"],"des_CooldownRecovery","{v}% increased [Cooldown Recovery Rate]","[재사용 대기시간 회복 속도] {v}% 증가",["kurgal_mod"],65,"(8—12)","of Kurgal"],
+ ["suffix",["Amulet","Ring"],"des_ManaGainedOnKillPercentage","Recover {v}% of maximum Mana on Kill","처치 시 마나의 {v}% 회복",["kurgal_mod","mana"],65,"(2—3)","of Kurgal"],
+ ["suffix",["Amulet","Ring"],"des_ColdAndChaosDamageResistance","{v}% to Cold and Chaos Resistances","냉기 및 카오스 저항 {v}%",["kurgal_mod","elemental","cold","chaos","resistance"],65,"+(13—17)","of Kurgal"],
+ ["suffix",["Amulet","Ring"],"des_Dexterity_Intelligence","{v} to [Dexterity] and [Intelligence]","[민첩] 및 [지능] {v}",["kurgal_mod","attribute"],65,"+(9—15)","of Kurgal"],
+ ["suffix",["Amulet"],"des_MinionCooldown","Minions have {v}% increased Cooldown Recovery Rate","소환수의 재사용 대기시간 회복 속도 {v}% 증가",["kurgal_mod","minion"],65,"(12—20)","of Kurgal"],
+ ["suffix",["Amulet"],"des_DamageRemovedFromManaBeforeLife","{v}% of Damage is taken from Mana before Life","받는 피해의 {v}%를 생명력 대신 마나로 소모",["kurgal_mod","life","mana"],65,"(8—16)","of Kurgal"],
+ ["suffix",["Amulet","Ring"],"des_Strength_Dexterity","{v} to [Strength] and [Dexterity]","[힘] 및 [민첩] {v}",["ulaman_mod","attribute"],65,"+(9—15)","of Ulaman"],
+ ["suffix",["Amulet","Ring"],"des_LightningAndChaosDamageResistance","{v}% to Lightning and Chaos Resistances","번개 및 카오스 저항 {v}%",["ulaman_mod","elemental","lightning","chaos","resistance"],65,"+(13—17)","of Ulaman"],
+ ["suffix",["Amulet"],"des_IncreaseSocketedGemLevel","{v} to Level of all Skills","모든 스킬 레벨 {v}",["ulaman_mod","gem"],65,"+1","of Ulaman"],
+ ["suffix",["Amulet"],"des_HeraldReservationEfficiency","{v}% increased [Reservation] [Efficiency] of [Herald] Skills","[전령] 스킬의 [점유] 효율 {v}% 증가",["ulaman_mod"],65,"(10—20)","of Ulaman"],
+ ["suffix",["Amulet","Ring"],"des_IncreasedSpeed","{v}% increased [Skill Speed]","[스킬 속도] {v}% 증가",["ulaman_mod","speed"],65,"(3—6)","of Ulaman"],
+ ["suffix",["Amulet","Ring"],"des_RecoverPercentMaxLifeOnKill","Recover {v}% of maximum Life on Kill","처치 시 생명력의 {v}% 회복",["ulaman_mod","life"],65,"(2—3)","of Ulaman"],
+ ["prefix",["Amulet","Ring"],"des_AttackDamage","{v}% increased [Attack] Damage while on [Low Life]","[낮은 생명력] 상태인 동안 [공격] 피해 {v}% 증가",["ulaman_mod"],65,"(15—25)","Ulaman's"],
+ ["prefix",["Amulet"],"des_GloryChanceToNotConsume","{v}% chance for Skills to retain 40% of [Glory] on use","스킬 사용 시 {v}% 확률로 [영광]의 40%를 유지",["ulaman_mod"],65,"(20—30)","Ulaman's"],
+ ["prefix",["Amulet"],"des_GlobalDeflectionRating","{v}% increased [Deflection Rating]","[튕겨내기 평점] {v}% 증가",["ulaman_mod","evasion"],65,"(10—20)","Ulaman's"],
+ ["prefix",["Amulet"],"des_EvasionRatingFromBodyArmour","{v}% increased [Evasion] Rating from Equipped Body Armour","갑옷이 제공하는 [회피] {v}% 증가",["ulaman_mod","evasion"],65,"(35—50)","Ulaman's"],
+ ["suffix",["Ring"],"des_LifeLeechAmount","{v}% increased amount of Life Leeched","생명력 흡수량 {v}% 증가",["amanamu_mod","life"],65,"(12—20)","of Amanamu"],
+ ["suffix",["Ring"],"des_ManaLeechAmount","{v}% increased amount of Mana Leeched","마나 흡수량 {v}% 증가",["kurgal_mod","mana"],65,"(12—20)","of Kurgal"]];
+(function(){
+  const D=window.MODDATA||{};
+  DES.forEach(([k,types,id,e,ko,tags,lv,val,name])=>types.forEach(t=>{
+    if(!D[t]||!D[t][k])return;
+    if(D[t][k].flat().some(m=>m.id===id))return; /* 이미 있으면 중복 추가 안 함 */
+    D[t][k].push([{id,en:e,ko,tags,tiers:[[lv,DES_WEIGHT,val,name]],est:1,des:1}]);
+  }));
+})();
 /* [id, 한국어, 영어, 하위 그룹] */
 const TYPES=[
  ["OneHand","한손 무기","One Handed Weapons",[["Claw","클로","Claw"],["Dagger","단검","Dagger"],["Wand","마법봉","Wand"],["OneHandSword","한손 검","One Hand Sword"],["OneHandAxe","한손 도끼","One Hand Axe"],["OneHandMace","한손 철퇴","One Hand Mace"],["Sceptre","셉터","Sceptre"],["Spear","창","Spear"],["Flail","도리깨","Flail"]]],
@@ -164,6 +253,14 @@ const CUR=[
  {id:"chaos",en:"Chaos Orb",ko:"카오스 오브",img:"CurrencyRerollRare",min:[1,35,50]},
  {id:"exalt",en:"Exalted Orb",ko:"엑잘티드 오브",img:"CurrencyAddModToRare",min:[1,35,50]}];
 const OMEN={en:"Omen of Catalysing Exaltation",ko:"촉진하는 찬미의 징조"};
+/* 심연의 뼈: 장비 타입에 따라 종류가 바뀜. 커런시와 선택 상태(S.cur) 공유. min = 최소 모드 레벨 (1 = 제한 없음) */
+const BONE_KIND={jaw:["Jawbone","턱뼈"],rib:["Rib","갈비뼈"],collar:["Collarbone","쇄골"]};
+const bones=()=>{
+  const weapon=TYPES.some(t=>(t[0]==="OneHand"||t[0]==="TwoHand")&&t[3].some(s=>s[0]===S.type));
+  const [en,ko]=BONE_KIND[weapon?"jaw":["Ring","Amulet","Belt"].includes(S.type)?"collar":"rib"];
+  return [{id:"preserved",en:"Preserved "+en,ko:"보존된 "+ko,min:1},{id:"ancient",en:"Ancient "+en,ko:"고대 "+ko,min:40}];
+};
+const ECHO={en:"Omen of Abyssal Echoes",ko:"심연의 메아리의 징조"}; /* 뼈 선택 중에만 켤 수 있음. 상태는 S.echo, 효과: 확률을 두 번 시도 기준(1-(1-p)²)으로 표시 */
 /* 기폭제: tag = [한국어, 영어] 기폭 태그 타입 (아이콘 파일명: 이름의 소문자-하이픈, 아포스트로피 제외 예: xophs-catalyst) */
 const CAT=[
  {id:"flesh",en:"Flesh Catalyst",ko:"육체 기폭제",tag:["생명력","Life"]},
@@ -182,7 +279,7 @@ const CAT=[
 const GRADE=["Normal","Greater","Perfect"],ROMAN=["","II","III"];
 
 const DEFAULT_COLORS={prefix:"#ffc107",suffix:"#ffc107"}; /* 선택 배경색 기본값: 여기서 바꾸면 초기 색과 초기화 버튼 색이 함께 바뀜 */
-const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:""}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
+const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:"",echo:false,minMod:"",maxMod:"",desClosed:{}}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
 const ilvl=()=>{const n=parseInt(S.ilvl,10);return isNaN(n)?100:n}; /* 아이템 레벨: 비워두면 100으로 계산 */
 const quality=()=>parseInt(S.quality,10)||0; /* 퀄리티: 비워두면 0으로 계산 */
 const $=id=>document.getElementById(id);
@@ -190,7 +287,7 @@ const en=()=>document.documentElement.lang==="en";
 const T=(ko,e)=>en()?e:ko;
 const btn=(attrs,label)=>`<button type="button" ${attrs}>${label}</button>`;
 const sel=()=>S.sel[S.type]||(S.sel[S.type]={});
-/* Ctrl+클릭으로 weight 계산 풀에서 제외한 모드 (그룹별) */
+/* Shift+클릭으로 weight 계산 풀에서 제외한 모드 (그룹별) */
 const excl=()=>S.excl[S.type]||(S.excl[S.type]={});
 const isEx=m=>!!excl()[m.id];
 const pool=m=>isEx(m)?[]:eligible(m); /* 제외된 모드는 풀에 weight 0 */
@@ -198,19 +295,21 @@ const allMods=()=>{const d=(window.MODDATA||{})[S.type];return d?[...d.prefix,..
 const SKILL_LV=m=>/Level of all .*(Spell|Minion|Melee|Projectile).* Skills/i.test(m.en)||/모든.*(주문|소환수|근접|투사체).*레벨/.test(m.ko);
 const skillLv=id=>{const m=allMods().find(x=>x.id===id);return !!m&&SKILL_LV(m)};
 
-/* 최소 레벨 이상인 티어만 나옴. 해당 모드에 그런 티어가 하나도 없으면 최상위 티어는 남음 */
+/* Min Mod 이상, Max Mod 이하 티어만 나옴. Min Mod 이상인 티어가 하나도 없으면 최상위 티어는 남음 */
 function eligible(m){
   const cap=m.tiers.filter(t=>t[0]<=ilvl()); /* 아이템 레벨(iLv) 이하의 티어만 붙을 수 있음 */
-  const ok=cap.filter(t=>t[0]>=S.min); /* S.min: 선택한 커런시의 최소 모드 레벨 (내부 계산용) */
-  return ok.length?ok:cap.slice(-1);
+  const lo=parseInt(S.minMod,10)||0,hi=parseInt(S.maxMod,10); /* Min Mod / Max Mod 입력값 (커런시를 고르면 Min Mod 가 그 커런시의 최소 모드 레벨로 바뀜) */
+  let ok=cap.filter(t=>t[0]>=lo);
+  if(!ok.length)ok=cap.slice(-1); /* 최소 레벨 이상인 티어가 없으면 최상위 티어는 남음 */
+  return isNaN(hi)?ok:ok.filter(t=>t[0]<=hi); /* Max Mod: 이 레벨 이하 티어만 */
 }
-/* 기폭제 퀄리티: 선택한 기폭제의 태그가 붙은 모드는 weight × (1 + 퀄리티/100) */
+/* 기폭제 퀄리티: 선택한 기폭제의 태그가 붙은 모드는 weight × (1 + min(퀄리티×5, 100)/100), 즉 퀄리티 1%당 +5%, 최대 +100% */
 const CAT_TAGID={flesh:["life"],neural:["mana"],carapace:["defences","armour","evasion","energy_shield"],adaptive:["attribute"],reaver:["attack"],sibilant:["caster"],skittering:["speed"],necrotic:["minion"],xoph:["fire"],tul:["cold"],esh:["lightning"],uul:["physical"],chayula:["chaos"]};
 const catOn=()=>["Ring","Amulet","Belt"].includes(S.type); /* 징조·기폭제는 반지·목걸이·허리띠에서만 */
 const FACT=new WeakMap(); /* 티어 → weight 배율 */
 function applyCat(){
-  const c=S.catalyst,q=catOn()?quality():0;
-  allMods().forEach(m=>{const f=q&&m.tags.some(t=>CAT_TAGID[c].includes(t))?1+q/100:1;m.tiers.forEach(t=>FACT.set(t,f))});
+  const c=S.catalyst,q=catOn()&&!boneOn()?quality():0; /* 훼손(뼈 선택) 시에는 촉진 불가 → 퀄리티 미적용 */
+  allMods().forEach(m=>{const f=q&&!m.des&&m.tags.some(t=>CAT_TAGID[c].includes(t))?1+Math.min(q*5,100)/100:1;m.tiers.forEach(t=>FACT.set(t,f))});
 }
 const wt=t=>t[1]*(FACT.get(t)||1);
 const fw=x=>+x.toFixed(2);
@@ -218,8 +317,30 @@ const wcls=a=>a.some(t=>(FACT.get(t)||1)!==1)?" mw":""; /* 기폭제 배율이 �
 const sum=a=>a.reduce((n,t)=>n+wt(t),0);
 const picked=m=>isEx(m)||sel()[m.id]==null?[]:eligible(m).filter(t=>t[0]>=sel()[m.id]);
 const pct=(w,all)=>(all?w/all*100:0).toFixed(2)+"%";
+/* ▼ 훼손(뼈 선택) 시 기본 모드가 나올 확률. 접두/접미 풀은 따로 계산.
+   드러내기 선택지 3개 = 훼손 모드 1개(고정) + 2개(같은 쪽의 기본+훼손 합친 풀에서 weight 비례, 같은 모드 중복 없음).
+   고정으로 뽑힌 훼손 모드는 나머지 2개의 풀에서 빠짐.
+   스킬 레벨 모드끼리는 선택지에 함께 나올 수 있다고 가정 (게임에서 미확인). 반환값 = 2개 중 want 티어가 하나라도 나올 확률(0~1). all=true 면 고정 훼손 슬롯까지 포함한 3개 전체 기준 */
+const boneOn=()=>bones().some(b=>b.id===S.cur);
+/* 심연의 메아리의 징조: 같은 조건의 3개 선택지를 서로 독립적으로 두 번 볼 수 있음 → 한 번의 확률 p 가 1-(1-p)² 로 */
+const twice=p=>S.echo&&boneOn()?1-(1-p)*(1-p):p;
+function revealChance(mods,want,all){
+  const T2=new Set(want);
+  const units=mods.map(m=>{const a=pool(m);return{des:!!m.des,w:sum(a),s:sum(a.filter(t=>T2.has(t)))}}).filter(u=>u.w>0);
+  const two=list=>{ /* 비복원 2회 추첨에서 하나 이상 성공할 확률 */
+    const P=list.reduce((n,u)=>n+u.w,0),hit=list.reduce((n,u)=>n+u.s,0);
+    if(!P)return 0;
+    let miss=0;
+    list.forEach(u=>{const rest=P-u.w;miss+=(u.w-u.s)/P*(rest>1e-9?(rest-(hit-u.s))/rest:1)});
+    return 1-miss;
+  };
+  const des=units.filter(u=>u.des),D=des.reduce((n,u)=>n+u.w,0);
+  if(!D)return two(units); /* 훼손 모드 데이터가 없는 그룹: 기본 풀만으로 계산 */
+  return des.reduce((n,g)=>n+g.w/D*(all&&g.s>0?1:two(units.filter(u=>u!==g))),0); /* all: 고정 훼손 슬롯이 선택한 모드면 성공 */
+}
 const tagName=id=>{const t=TAGS.find(x=>x[0]===id);return t?T(t[1],t[2]):id};
-const tagsHtml=m=>m.tags.map(t=>`<span class="tag t-${t}">${tagName(t)}</span>`).join("");
+const MODER={ulaman_mod:"ULAMAN",amanamu_mod:"AMANAMU",kurgal_mod:"KURGAL"}; /* 울라만·아마나무·쿠르갈 태그는 영문 굵은 이탤릭 */
+const tagsHtml=m=>m.tags.map(t=>`<span class="tag t-${t}">${MODER[t]||tagName(t)}</span>`).join("");
 const text=(m,v)=>(en()?m.en:m.ko).replace(/\[(.+?)\]/g,'<span class="kw">$1</span>').replace("{v}",`<span class="v">${v.replace(/—/g,'<span class="nd">—</span>')}</span>`);
 const visible=m=>{
   const inc=Object.keys(S.tags).filter(k=>S.tags[k]===1),exc=Object.keys(S.tags).filter(k=>S.tags[k]===2);
@@ -265,7 +386,13 @@ function renderCurrency(){
   $("currency").innerHTML=CUR.map(c=>{
     const g=c.id===S.cur?S.grade:0,n=T(c.ko,c.en);
     return btn(`class="cur" data-cur="${c.id}" aria-pressed="${c.id===S.cur}" title="${n}" aria-label="${n}"`,icon(c,g));
-  }).join("")+(()=>{
+  }).join("")+`<span class="bones">${bones().map(b=>{
+    const n=T(b.ko,b.en)+(b.min>1?T(` (최소 모드 레벨 ${b.min})`,` (Minimum Modifier Level ${b.min})`):"");
+    return btn(`class="cur" data-bone="${b.id}" aria-pressed="${b.id===S.cur}" title="${n}" aria-label="${n}"`,icon(b,0));
+  }).join("")}</span>`+(()=>{
+    const n=T(ECHO.ko,ECHO.en),usable=bones().some(b=>b.id===S.cur);
+    return btn(`class="cur echo" data-echo="1" aria-pressed="${S.echo}" aria-disabled="${!usable}" title="${n}" aria-label="${n}"`,icon(ECHO,0));
+  })()+`<span class="modrange"><input data-mm="minMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Min Mod" value="${S.minMod}" aria-label="Min Mod"><input data-mm="maxMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Max Mod" value="${S.maxMod}" aria-label="Max Mod"></span>`+(()=>{
     if(!catOn())return `<span style="margin-left:auto"></span>`; /* iLv 은 계속 맨 오른쪽 */
     const cc=CAT.find(x=>x.id===S.catalyst),tip=catTip(cc),on=T(OMEN.ko,OMEN.en),ql=T("퀄리티","Quality");
     const pick=S.catOpen?`<div class="catpick">${CAT.map(c=>btn(`class="cur" data-cat="${c.id}" aria-pressed="${c.id===S.catalyst}" title="${catTip(c)}" aria-label="${catTip(c)}"`,icon(c,0))).join("")}</div>`:"";
@@ -287,27 +414,63 @@ function tierTable(m){
 }
 function badges(mods){
   const live=mods.filter(m=>!isEx(m)),src=live.length?live:mods,x=!live.length; /* 전부 제외된 경우: 원래 weight 를 취소선으로 표시 */
+  if(mods.every(m=>m.des))return `<span class="badges"><span class="b lv">${mods[0].tiers[mods[0].tiers.length-1][0]}</span><span class="b wt est">${DES_WEIGHT}</span></span>`; /* 훼손된 속성: 레벨 / 추정 weight */
   return `<span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${Math.max(...mods.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(src.flatMap(eligible))}${mods.some(m=>m.est)?" est":""}${x?" x":""}" title="Weight">${fw(src.reduce((n,m)=>n+sum(eligible(m)),0))}</span></span>`;
 }
 function renderTable(){
   const data=(window.MODDATA||{})[S.type];
   if(!data){$("table").innerHTML=`<div class="empty">${T("이 그룹의 모드 데이터는 아직 없습니다.","No modifier data for this group yet.")}</div>`;return}
   applyCat();
-  const all=[...data.prefix,...data.suffix].flat().reduce((n,m)=>n+sum(pool(m)),0);
-  $("table").innerHTML=`<div class="cols">${[["prefix",T("기본 접두어","Base Prefix")],["suffix",T("기본 접미어","Base Suffix")]].map(([k,title])=>{
-    const flat=data[k].flat(), chosen=flat.flatMap(picked), anySel=flat.some(m=>sel()[m.id]!=null);
-    const rows=data[k].map(block=>{
+  const desParts=[];
+  const colsHtml=[["prefix",T("기본 접두어","Base Prefix")],["suffix",T("기본 접미어","Base Suffix")]].map(([k,title])=>{
+    const flat=data[k].flat().filter(m=>!m.des), chosen=flat.flatMap(picked), anySel=flat.some(m=>sel()[m.id]!=null); /* Total 은 기본 모드만 */
+    const poolSum=des=>sum(data[k].flat().filter(m=>!!m.des===des).flatMap(pool)),baseAll=poolSum(false),desAll=poolSum(true); /* 확률 분모: 표마다 따로 (접두/접미, 기본/훼손) */
+    const chance=(des,want)=>boneOn()?pct(twice(revealChance(data[k].flat(),want,true)),1):pct(twice(desAll||baseAll?sum(want)/(des?desAll:baseAll):0),1); /* 뼈 선택 시 기본 모드만 드러내기 확률 */
+    const mkRows=des=>data[k].map(block=>{
+      if(!!block[0].des!==des)return "";
       const shown=block.filter(visible); if(!shown.length)return "";
       const multi=block.length>1;
       return `<div class="blk${multi?" multi":""}">${multi?badges(block):""}${shown.map(m=>{
-        const p=picked(m),ex=isEx(m),open=S.open.has(m.id)&&!ex;
-        return `<div class="line${p.length?" sel":""}${ex?" ex":""}${eligible(m).length?"":" off"}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"${ex?` title="${T("weight 계산에서 제외됨 (Ctrl+클릭으로 복원)","Excluded from the pool (Ctrl+click to restore)")}"`:""}><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${pct(sum(p),all)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
+        const p=picked(m),ex=isEx(m),open=S.open.has(m.id)&&!ex&&!m.des;
+        return `<div class="line${p.length?" sel":""}${ex?" ex":""}${eligible(m).length?"":" off"}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"${ex?` title="${T("weight 계산에서 제외됨 (Shift+클릭으로 복원)","Excluded from the pool (Shift+click to restore)")}"`:""}><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${chance(des,p)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
       }).join("")}</div>`;
     }).join("");
-    return `<section><h2><span>${title}</span><span class="h2tools"><input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${pct(sum(chosen),all)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}<span class="b lv">${Math.max(...flat.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(flat.reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
-  }).join("")}</div>`;
+    const rows=mkRows(false),desRows=mkRows(true),desOpen=!S.desClosed[k];
+    const desFlat=data[k].flat().filter(m=>m.des),desChosen=desFlat.flatMap(picked),desSel=desFlat.some(m=>sel()[m.id]!=null);
+    const desTotal=`<div class="total"><span>Total</span><span class="badges">${desSel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${boneOn()?pct(twice(revealChance(data[k].flat(),desChosen,true)),1):pct(twice(desAll?sum(desChosen)/desAll:0),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(desChosen))}</span>`:""}<span class="b lv">${Math.max(...desFlat.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(desFlat.reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
+    const bothTotal=desRows&&boneOn()?(()=>{ /* 훼손 시 맨 아래: 기본 + 훼손 합친 Total (선택한 모드가 3개 선택지 안에 나올 확률) */
+      const all=data[k].flat(),both=chosen.concat(desChosen),any=anySel||desSel;
+      return `<div class="total bothtotal"><span>Total</span><span class="badges">${any?`<span class="b pr" title="${T("선택한 모드가 나올 확률 (기본 + 훼손)","Chance of selected (base + desecrated)")}">${pct(twice(revealChance(all,both,true)),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(both))}</span>`:""}<span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(all.reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
+    })():"";
+    desParts.push(desRows?`<div class="deshead" data-destoggle="${k}" role="button" tabindex="0" aria-expanded="${desOpen}"><img class="desic" src="${ICON}desecrated-symbol.webp" alt="" onerror="this.style.display='none'"><span>${k==="prefix"?T(`<span class="kw">훼손된 속성</span> 접두어`,"Desecrated Prefix"):T(`<span class="kw">훼손된 속성</span> 접미어`,"Desecrated Suffix")}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${desOpen?`<div class="desbox">${desRows}${desTotal}</div>`:""}${bothTotal}`:"");
+    return `<section><h2><span>${title}</span><span class="h2tools"><input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}<span class="b lv">${Math.max(...flat.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(flat.reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
+  }).join("");
+  $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+(desParts.some(Boolean)?`<div class="cols desrow">${desParts.map(h=>`<section>${h}</section>`).join("")}</div>`:"");
 }
-function render(){renderTypes();renderCurrency();renderTags();renderTable()}
+/* ▼ 접두·접미 열 공통 가로 폭(--colw): 전체 모드(티어 표 펼친 상태 포함) 중 가장 긴 것이 한 줄에 들어가는 최소 폭.
+   확률 배지(99.99%)까지 포함해서 선택해도 줄바꿈이 생기지 않음. 언어가 바뀌거나 글꼴이 로드되면 다시 계산 */
+let colKey="";
+function fitCols(){
+  const key=en()?"en":"ko"; if(colKey===key)return; colKey=key;
+  const seen=new Set(); let html="";
+  Object.values(window.MODDATA||{}).forEach(d=>["prefix","suffix"].forEach(k=>((d&&d[k])||[]).forEach(block=>block.forEach(m=>{
+    const multi=block.length>1,sig=m.id+"|"+multi+"|"+m.tiers.map(t=>t.join(":")).join(",");
+    if(seen.has(sig))return; seen.add(sig);
+    const last=m.tiers[m.tiers.length-1],tot=m.tiers.reduce((n,t)=>n+t[1],0);
+    const bd=multi?"":`<span class="badges"><span class="b lv">${last[0]}</span><span class="b wt">${m.des?DES_WEIGHT:(tot*3).toFixed(1)}</span></span>`;
+    html+=`<div class="blk${multi?" multi":""}" data-x="${m.des?2:0}"><div class="line" style="width:max-content"><span class="txt" style="flex:none">${text(m,last[2])} ${tagsHtml(m)}</span><span class="b pr">99.99%</span>${bd}</div>${m.des?"":tierTable(m)}</div>`;
+  }))));
+  const box=document.createElement("div"); box.className="mc meas"; box.innerHTML=html; document.body.appendChild(box);
+  let w=0;
+  box.querySelectorAll(".blk").forEach(b=>{
+    const l=b.querySelector(".line"),tb=b.querySelector(".tiers");
+    w=Math.max(w,l.getBoundingClientRect().width+(parseFloat(getComputedStyle(l).marginRight)||0)+(+b.dataset.x),tb?tb.getBoundingClientRect().width:0);
+  });
+  box.remove();
+  if(w)document.documentElement.style.setProperty("--colw",Math.ceil(w)+1+"px");
+}
+if(document.fonts)document.fonts.addEventListener("loadingdone",()=>{colKey="";fitCols()});
+function render(){fitCols();renderTypes();renderCurrency();renderTags();renderTable()}
 
 /* 다시 그린 뒤에도 키보드 위치 유지 */
 function keep(el,fn){
@@ -317,6 +480,13 @@ function keep(el,fn){
 }
 /* Ctrl+태그 클릭: 지금 보이는(선택 가능한) 해당 태그 모드를 전부 선택, 이미 전부 선택돼 있으면 전부 해제.
    스킬 레벨 모드는 동시에 하나만 선택할 수 있으므로 대상에서 뺌 */
+function selectAll(id){
+  const m=allMods().find(x=>x.id===id); if(!m||!eligible(m).length)return;
+  const s=sel();
+  if(picked(m).length===eligible(m).length){delete s[id];return}
+  s[id]=eligible(m)[0][0];
+  if(SKILL_LV(m))allMods().filter(x=>x.id!==id&&SKILL_LV(x)).forEach(x=>{delete s[x.id];S.open.delete(x.id)}); /* 스킬 레벨 모드는 하나만 */
+}
 function bulkTag(tag){
   const data=(window.MODDATA||{})[S.type]; if(!data)return;
   const s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>m.tags.includes(tag)&&visible(m)&&!SKILL_LV(m)&&!isEx(m)&&eligible(m).length);
@@ -324,27 +494,49 @@ function bulkTag(tag){
   const full=list.every(m=>picked(m).length===eligible(m).length);
   list.forEach(m=>{if(full)delete s[m.id];else s[m.id]=eligible(m)[0][0]});
 }
+/* Shift+태그 클릭: 지금 보이는 해당 태그 모드를 전부 풀에서 제외, 이미 전부 제외돼 있으면 전부 복원 */
+function bulkExclude(tag){
+  const data=(window.MODDATA||{})[S.type]; if(!data)return;
+  const x=excl(),s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>m.tags.includes(tag)&&visible(m));
+  if(!list.length)return;
+  const full=list.every(isEx);
+  list.forEach(m=>{if(full)delete x[m.id]; else{x[m.id]=1;delete s[m.id];S.open.delete(m.id)}});
+}
 function act(el,ev){
   const d=el.dataset;
   if(d.type){
     const t=TYPES.find(x=>x[0]===d.type);
     if(t[3])S.openType=S.openType===d.type?null:d.type; else{S.type=d.type;S.openType=null;S.open.clear()}
   }else if(d.sub){S.type=d.sub;S.openType=null;S.open.clear()}
-  else if(d.cur){if(d.cur===S.cur)S.gradeOpen=!S.gradeOpen; /* 선택된 커런시 재클릭: 하위(등급) 항목 숨김/표시 */ else{ /* 이미 선택된 커런시를 다시 눌러도 등급 유지 */ S.cur=d.cur;S.gradeOpen=true;S.grade=0;S.min=CUR.find(c=>c.id===S.cur).min[0]}}
+  else if(d.cur){if(d.cur===S.cur){S.cur=null;S.grade=0;S.min=1;S.gradeOpen=true} /* 선택된 커런시 재클릭: 선택 해제 */ else{ S.cur=d.cur;S.gradeOpen=true;S.grade=0;S.min=CUR.find(c=>c.id===S.cur).min[0]}}
+  else if(d.bone){ /* 뼈: 등급 없음, 선택된 뼈 재클릭 시 해제 */
+    const off=d.bone===S.cur;
+    S.cur=off?null:d.bone;S.grade=0;S.gradeOpen=true;S.min=off?1:bones().find(b=>b.id===d.bone).min}
+  else if(d.echo){if(!bones().some(b=>b.id===S.cur))return;S.echo=!S.echo}
+  else if(d.destoggle){S.desClosed[d.destoggle]=!S.desClosed[d.destoggle]}
   else if(d.omen){S.quality=""} /* 징조 아이콘 클릭: 퀄리티 초기화(빈 값 = 0) */
   else if(d.catopen){S.catOpen=!S.catOpen}
   else if(d.cat){S.catalyst=d.cat;S.catOpen=false}
   else if(d.grade){
-    if(+d.grade===S.grade){S.cur=null;S.grade=0;S.min=1;S.gradeOpen=true} /* 이미 선택된 등급 재클릭: 커런시까지 선택 해제, 하위 항목 숨김 */
-    else{S.grade=+d.grade;S.min=CUR.find(c=>c.id===S.cur).min[S.grade]}
+    if(+d.grade===S.grade)return; /* 이미 선택된 등급 재클릭: 아무 동작 없음 */
+    S.grade=+d.grade;S.min=CUR.find(c=>c.id===S.cur).min[S.grade]
   }
-  else if(d.tag){if(ev&&(ev.ctrlKey||ev.metaKey))bulkTag(d.tag);else S.tags[d.tag]=((S.tags[d.tag]||0)+1)%3}
+  else if(d.tag){if(ev&&(ev.ctrlKey||ev.metaKey))bulkTag(d.tag);else if(ev&&ev.shiftKey)bulkExclude(d.tag);else S.tags[d.tag]=((S.tags[d.tag]||0)+1)%3}
   else if(d.line){
-    if(ev&&(ev.ctrlKey||ev.metaKey)){ /* Ctrl+클릭: 풀에서 제외 / 복원 */
+    if(ev&&ev.shiftKey){ /* Shift+클릭: 풀에서 제외 / 복원 */
       const x=excl();
       if(x[d.line])delete x[d.line]; else{x[d.line]=1;delete sel()[d.line];S.open.delete(d.line)} /* 제외 시 선택 해제·접기 */
     }else if(excl()[d.line])return; /* 제외된 모드는 펼치기·선택 불가 */
-    else S.open.has(d.line)?S.open.delete(d.line):S.open.add(d.line)
+    else if(ev&&(ev.ctrlKey||ev.metaKey)){ /* Ctrl+클릭: 그 모드의 선택 가능한 티어 전부 선택, 이미 전부면 해제 */
+      selectAll(d.line)
+    }else{
+      const m=allMods().find(x=>x.id===d.line);
+      if(m&&m.des){ /* 훼손 모드: 티어가 없으므로 줄 클릭이 곧 선택/해제 */
+        if(!eligible(m).length)return;
+        const s=sel(),lv=m.tiers[0][0];
+        if(s[m.id]===lv)delete s[m.id]; else s[m.id]=lv;
+      }else S.open.has(d.line)?S.open.delete(d.line):S.open.add(d.line)
+    }
   }
   else if(d.mod){
     if(el.classList.contains("off"))return;
@@ -361,17 +553,21 @@ function act(el,ev){
     if(data&&data[d.reset])data[d.reset].flat().forEach(m=>{delete s[m.id];S.open.delete(m.id);delete excl()[m.id]}); /* 펼쳐진 항목도 닫고, 제외한 모드도 복원 */
     S.colors[d.reset]=DEFAULT_COLORS[d.reset]; /* 선택 배경색도 기본값으로 */
   }else return;
+  if(d.cur||d.bone||d.grade)S.minMod=S.cur?String(S.min):""; /* 커런시·뼈·등급을 고르면 Min Mod 가 그 최소 모드 레벨로 바뀜 (선택 해제 시 비움) */
+  if(!bones().some(b=>b.id===S.cur))S.echo=false; /* 뼈 선택이 풀리면 징조도 해제 */
   keep(el,render);
 }
-const HIT="[data-type],[data-sub],[data-cur],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],tr[data-mod]";
+const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],tr[data-mod]";
+$("app").addEventListener("mousedown",e=>{if(e.shiftKey&&e.target.closest("[data-line]"))e.preventDefault()}); /* Shift+클릭 시 글자 선택 방지 */
 $("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el)act(el,e)});
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
 $("app").addEventListener("keydown",e=>{
   if(e.target.id==="minlv"&&/^[-+.eE]$/.test(e.key)){e.preventDefault();return} /* 음수·소수·지수 입력 차단 */
-  if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-line],tr[data-mod]")){e.preventDefault();act(e.target)}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-line],[data-destoggle],tr[data-mod]")){e.preventDefault();act(e.target)}
 });
 $("app").addEventListener("input",e=>{
   if(e.target.dataset.color){S.colors[e.target.dataset.color]=e.target.value;dispatchEvent(new Event("selcolor"));return} /* 선택 배경색: 다시 그리지 않고 색만 갱신 */
+  if(e.target.dataset.mm){let v=e.target.value.replace(/\D/g,"").slice(0,3);if(+v>100)v="100";if(v!==e.target.value)e.target.value=v;S[e.target.dataset.mm]=v;renderTable();return} /* Min/Max Mod: 숫자만(최대 100), 입력칸은 다시 그리지 않고 표만 갱신 */
   if(e.target.id==="catqual"){let v=e.target.value.replace(/\D/g,"").slice(0,2);if(v!==e.target.value)e.target.value=v;S.quality=v;renderTable();return} /* 퀄리티: 숫자 2자리, 다시 그리지 않음 */
   if(e.target.id!=="minlv")return;
   let v=e.target.value;
@@ -385,7 +581,7 @@ addEventListener("sitebar:lang",render);
 render();
 /* 여유 시간(idle)에 기폭제·커런시·징조 아이콘을 하나씩 백그라운드에서 미리 불러옴 */
 (function(){
-  const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:2000}):f=>setTimeout(f,300),q=[...CAT,OMEN,...CUR];
+  const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:2000}):f=>setTimeout(f,300),q=[...CAT,OMEN,ECHO,...CUR,...Object.values(BONE_KIND).flatMap(([k])=>[{en:"Preserved "+k},{en:"Ancient "+k}])];
   const step=()=>{const c=q.shift();if(c)preload(c,()=>idle(step))};
   idle(step);
 })();
