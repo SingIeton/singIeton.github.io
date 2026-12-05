@@ -1,10 +1,10 @@
-/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-05T01:32:14Z */
+/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-05T09:57:22Z */
 window.UC_DATA.push({
  "name": "The Taming",
  "base": "",
  "unit": "d",
- "cost": 22.0,
- "vaalCost": 0.01627,
+ "cost": 20.0,
+ "vaalCost": 0.01601,
  "rootText": [
   "Damage per Ailment type ≥18%",
   "All Ele Resist ≥18%"
@@ -33,7 +33,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Chaos Resistance",
    "p": 0.020833333333333332,
-   "price": 22.0,
+   "price": 20.0,
    "n": 0,
    "ko": "카오스 저항 +%",
    "low": true,
@@ -64,7 +64,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "All Elemental Resistances",
    "p": 0.020833333333333332,
-   "price": 22.0,
+   "price": 20.0,
    "n": 1,
    "ko": "모든 원소 저항 +%",
    "low": true,
@@ -85,7 +85,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Increased Damage",
    "p": 0.020833333333333332,
-   "price": 22.0,
+   "price": 20.0,
    "n": 0,
    "ko": "피해 % 증가",
    "low": true,
@@ -106,7 +106,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Critical Damage Bonus",
    "p": 0.020833333333333332,
-   "price": 22.0,
+   "price": 20.0,
    "n": 0,
    "ko": "치명타 피해 보너스 % 증가",
    "low": true,
@@ -173,8 +173,8 @@ window.UC_DATA.push({
  ],
  "searches": {
   "cf909f88d8c9": [
-   22.0,
-   51,
+   20.0,
+   48,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WQwWrDMBBEfyXs2RQltmvFXxFKbiWEray0C7LsrlalwejfKzs9OJAeepNm9u0sM0EQlBignWAYhQYPLQRrIuObs5AK8NjbrB0_7OaIPfl3KBYmI68TyHWcXfRdli_kxPLNoC7L9nt0ZEieZuC826vtXj83tcqzX-iinVPzSmi3OqXiIVSWWleq1qr-B7RTjdJlU5UVpFM6rS67XXxe_VdPRia53lURPX3myJSTcmgwf5BmYI6j2O4OvqALS4c9MQ_82F1W_9Z4YAo9CpnNy1x0-gGBNro6ngEAAA"
   ],
   "db9a436f51d6": [
@@ -261,7 +261,7 @@ window.UC_DATA.push({
  "steps": [
   {
    "label": "Quality 20%",
-   "cost": 22.45,
+   "cost": 20.47,
    "ko": "퀄리티 20%"
   }
  ],
@@ -272,5 +272,5 @@ window.UC_DATA.push({
  ],
  "ko": "조련",
  "league": "Forbidden Rites",
- "stamp": "2026-12-05T01:32:14Z"
+ "stamp": "2026-12-05T09:57:22Z"
 });
