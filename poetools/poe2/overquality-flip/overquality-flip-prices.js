@@ -321,13 +321,13 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.83,
        "confidence": "low",
        "skipped": 0,
-       "age": 5.3,
-       "group_age": 2.7,
-       "reason": "매물 4개(같은 판매자 보정 후 2.8개 상당), 최저가/중앙값 95%; 최저가 매물이 5일 전 등록이라 신뢰도 1단계 하향"
+       "age": 5.5,
+       "group_age": 3.0,
+       "reason": "매물 4개(같은 판매자 보정 후 2.8개 상당), 최저가/중앙값 95%; 최저가 매물이 6일 전 등록이라 신뢰도 1단계 하향"
       }
      },
      "buy0": {
-      "total": 101,
+      "total": 99,
       "listings": [
        {
         "a": 3,
@@ -350,14 +350,6 @@ window.OVERQUALITY_DATA = {
         "c": "divine"
        },
        {
-        "a": 3,
-        "c": "divine"
-       },
-       {
-        "a": 3,
-        "c": "divine"
-       },
-       {
         "a": 4,
         "c": "divine"
        },
@@ -371,6 +363,14 @@ window.OVERQUALITY_DATA = {
        },
        {
         "a": 4,
+        "c": "divine"
+       },
+       {
+        "a": 5,
+        "c": "divine"
+       },
+       {
+        "a": 5,
         "c": "divine"
        },
        {
@@ -412,14 +412,14 @@ window.OVERQUALITY_DATA = {
        "c": "divine",
        "n": 19,
        "n_eff": 19.0,
-       "confidence": "high",
+       "confidence": "low",
        "skipped": 0,
-       "age": 1.2,
-       "group_age": 0.5,
-       "reason": "매물 19개, 최저가/중앙값 75%"
+       "age": 0.6,
+       "group_age": 1.0,
+       "reason": "매물 19개, 최저가/중앙값 60%"
       }
      },
-     "collectedAt": "2026-12-05T07:49:10Z"
+     "collectedAt": "2026-12-05T13:47:06Z"
     },
     {
      "base": "desolate-crossbow",
@@ -899,8 +899,8 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.7,
-       "group_age": 0.2,
+       "age": 0.9,
+       "group_age": 0.4,
        "reason": "매물 2개, 최저가/중앙값 99%; 매물 2개뿐이라 이상치 판정 불가, 최저가 사용"
       }
      },
@@ -992,12 +992,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 19.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.2,
-       "group_age": 0.9,
+       "age": 1.2,
+       "group_age": 1.2,
        "reason": "매물 19개, 최저가/중앙값 50%"
       }
      },
-     "collectedAt": "2026-12-05T07:50:11Z"
+     "collectedAt": "2026-12-05T13:47:07Z"
     },
     {
      "base": "massive-greathammer",
@@ -1268,14 +1268,18 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.5,
        "confidence": "low",
        "skipped": 0,
-       "age": 45.5,
-       "group_age": 54.1,
-       "reason": "매물 3개(같은 판매자 보정 후 2.5개 상당), 최저가/중앙값 78%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 45일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 54일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
+       "age": 45.7,
+       "group_age": 54.4,
+       "reason": "매물 3개(같은 판매자 보정 후 2.5개 상당), 최저가/중앙값 78%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 46일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 54일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
      "buy0": {
-      "total": 40,
+      "total": 41,
       "listings": [
+       {
+        "a": 35,
+        "c": "divine"
+       },
        {
         "a": 39,
         "c": "divine"
@@ -1285,7 +1289,7 @@ window.OVERQUALITY_DATA = {
         "c": "divine"
        },
        {
-        "a": 42,
+        "a": 40,
         "c": "divine"
        },
        {
@@ -1301,7 +1305,7 @@ window.OVERQUALITY_DATA = {
         "c": "divine"
        },
        {
-        "a": 45,
+        "a": 50,
         "c": "divine"
        },
        {
@@ -1351,26 +1355,22 @@ window.OVERQUALITY_DATA = {
        {
         "a": 85,
         "c": "divine"
-       },
-       {
-        "a": 100,
-        "c": "divine"
        }
       ],
       "fair": {
        "status": "ok",
-       "a": 39,
+       "a": 35,
        "c": "divine",
        "n": 20,
        "n_eff": 18.33,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.3,
-       "group_age": 0.4,
-       "reason": "매물 20개(같은 판매자 보정 후 18.3개 상당), 최저가/중앙값 60%"
+       "age": 0.0,
+       "group_age": 0.0,
+       "reason": "매물 20개(같은 판매자 보정 후 18.3개 상당), 최저가/중앙값 55%"
       }
      },
-     "collectedAt": "2026-12-05T07:53:59Z"
+     "collectedAt": "2026-12-05T13:47:16Z"
     },
     {
      "base": "death-mail",
@@ -1495,13 +1495,13 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 29.8,
-       "group_age": 29.8,
+       "age": 30.1,
+       "group_age": 30.1,
        "reason": "매물 2개, 최저가/중앙값 89%; 매물 2개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 30일 전이지만 최저가 근처 매물층(하위 2개)의 나이 중앙값이 30일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
      "buy0": {
-      "total": 310,
+      "total": 309,
       "listings": [
        {
         "a": 1,
@@ -1584,12 +1584,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 17.0,
        "confidence": "medium",
        "skipped": 0,
-       "age": 3.0,
-       "group_age": 5.3,
-       "reason": "매물 18개(같은 판매자 보정 후 17.0개 상당), 최저가/중앙값 100%; 최저가 매물은 3일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 5일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 1단계 하향"
+       "age": 0.9,
+       "group_age": 5.9,
+       "reason": "매물 18개(같은 판매자 보정 후 17.0개 상당), 최저가/중앙값 100%; 최저가 매물은 1일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 6일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 1단계 하향"
       }
      },
-     "collectedAt": "2026-12-05T07:54:10Z"
+     "collectedAt": "2026-12-05T13:47:18Z"
     },
     {
      "base": "sacrificial-regalia",
@@ -1665,63 +1665,63 @@ window.OVERQUALITY_DATA = {
     }
    ],
    "rates": {
-    "div": 441.1,
-    "chaos": 36.1,
+    "div": 383.2,
+    "chaos": 30.75,
     "inf": {
      "blacksmith": {
-      "v": 0.7874,
+      "v": 0.3195,
       "u": "d"
      },
      "armourer": {
-      "v": 1.056,
+      "v": 1.379,
       "u": "d"
      },
      "arcanist": {
-      "v": 0.5,
-      "u": "c"
+      "v": 0.1558,
+      "u": "d"
      },
      "catalysing": {
-      "v": 11.0,
+      "v": 9.132,
       "u": "d"
      }
     },
     "q": {
      "whetstone": {
-      "v": 0.01584,
+      "v": 0.01765,
       "u": "d"
      },
      "scrap": {
-      "v": 0.01134,
+      "v": 0.008969,
       "u": "d"
      },
      "etcher": {
-      "v": 0.0551,
+      "v": 0.04112,
       "u": "d"
      },
      "catalyst": {
-      "v": 0.7519,
-      "u": "c",
-      "from": "tul"
+      "v": 0.04502,
+      "u": "d",
+      "from": "esh"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-05T07:48:33Z",
+    "updatedAt": "2026-12-05T13:46:58Z",
     "cat": {
      "xoph": {
-      "v": 0.2421,
+      "v": 0.2053,
       "u": "d"
      },
      "tul": {
-      "v": 0.7519,
+      "v": 0.8621,
       "u": "c"
      },
      "esh": {
-      "v": 27.63,
-      "u": "e"
+      "v": 0.04502,
+      "u": "d"
      }
     }
    },
-   "collectedAt": "2026-12-05T07:54:11Z",
+   "collectedAt": "2026-12-05T13:47:18Z",
    "stopped": {
     "obliterator-bow:81": {
      "since": "2026-11-10T05:48:36Z",
@@ -1954,8 +1954,8 @@ window.OVERQUALITY_DATA = {
        "n_eff": 1.5,
        "confidence": "low",
        "skipped": 0,
-       "age": 39.8,
-       "group_age": 39.8,
+       "age": 40.1,
+       "group_age": 40.1,
        "reason": "매물 2개(같은 판매자 보정 후 1.5개 상당), 최저가/중앙값 100%; 매물 2개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 40일 전이지만 최저가 근처 매물층(하위 2개)의 나이 중앙값이 40일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
@@ -2015,12 +2015,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 11.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 18.4,
-       "group_age": 65.8,
-       "reason": "매물 11개, 최저가/중앙값 100%; 최저가 매물은 18일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 66일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
+       "age": 144.7,
+       "group_age": 107.2,
+       "reason": "매물 11개, 최저가/중앙값 100%; 최저가 매물이 145일 전 등록이라 신뢰도 2단계 하향"
       }
      },
-     "collectedAt": "2026-12-05T07:54:21Z"
+     "collectedAt": "2026-12-05T13:47:27Z"
     },
     {
      "base": "warmonger-bow",
@@ -2088,13 +2088,13 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.5,
        "confidence": "low",
        "skipped": 0,
-       "age": 39.8,
-       "group_age": 39.8,
+       "age": 40.1,
+       "group_age": 40.1,
        "reason": "매물 3개(같은 판매자 보정 후 2.5개 상당), 최저가/중앙값 100%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 40일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 40일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
      "buy0": {
-      "total": 1007,
+      "total": 1005,
       "listings": [
        {
         "a": 150,
@@ -2169,12 +2169,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 16.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.1,
-       "group_age": 36.2,
+       "age": 0.3,
+       "group_age": 36.4,
        "reason": "매물 16개, 최저가/중앙값 75%; 최저가 매물은 0일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 36일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
-     "collectedAt": "2026-12-05T07:54:50Z"
+     "collectedAt": "2026-12-05T13:47:28Z"
     },
     {
      "base": "siege-crossbow",
@@ -2407,8 +2407,8 @@ window.OVERQUALITY_DATA = {
        "n_eff": 3.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 10.9,
-       "group_age": 38.9,
+       "age": 11.1,
+       "group_age": 39.1,
        "reason": "매물 3개, 최저가/중앙값 92%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 11일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 39일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
@@ -2504,12 +2504,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 20.0,
        "confidence": "high",
        "skipped": 0,
-       "age": 2.0,
-       "group_age": 2.0,
+       "age": 2.3,
+       "group_age": 2.3,
        "reason": "매물 20개, 최저가/중앙값 78%"
       }
      },
-     "collectedAt": "2026-12-05T07:54:51Z"
+     "collectedAt": "2026-12-05T13:47:37Z"
     },
     {
      "base": "sinister-quarterstaff",
@@ -2913,18 +2913,14 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 114.4,
-       "group_age": 95.7,
-       "reason": "매물 2개, 최저가/중앙값 47%; 매물 2개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물이 114일 전 등록이라 신뢰도 2단계 하향"
+       "age": 114.7,
+       "group_age": 95.9,
+       "reason": "매물 2개, 최저가/중앙값 47%; 매물 2개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물이 115일 전 등록이라 신뢰도 2단계 하향"
       }
      },
      "buy0": {
-      "total": 334,
+      "total": 336,
       "listings": [
-       {
-        "a": 1,
-        "c": "divine"
-       },
        {
         "a": 1,
         "c": "divine"
@@ -2970,16 +2966,16 @@ window.OVERQUALITY_DATA = {
        "status": "ok",
        "a": 1,
        "c": "divine",
-       "n": 11,
-       "n_eff": 11.0,
+       "n": 10,
+       "n_eff": 10.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 163.5,
-       "group_age": 160.7,
-       "reason": "매물 11개, 최저가/중앙값 100%; 최저가 매물이 164일 전 등록이라 신뢰도 2단계 하향"
+       "age": 163.8,
+       "group_age": 150.7,
+       "reason": "매물 10개, 최저가/중앙값 100%; 최저가 매물이 164일 전 등록이라 신뢰도 2단계 하향"
       }
      },
-     "collectedAt": "2026-12-05T07:55:00Z"
+     "collectedAt": "2026-12-05T13:48:06Z"
     },
     {
      "base": "massive-greathammer",
@@ -3260,9 +3256,9 @@ window.OVERQUALITY_DATA = {
        "n_eff": 3.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 41.3,
-       "group_age": 60.3,
-       "reason": "매물 3개, 최저가/중앙값 35%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 41일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 60일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
+       "age": 41.6,
+       "group_age": 60.5,
+       "reason": "매물 3개, 최저가/중앙값 35%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 42일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 61일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
      "buy0": {
@@ -3357,12 +3353,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 19.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.5,
-       "group_age": 12.1,
+       "age": 0.8,
+       "group_age": 12.4,
        "reason": "매물 20개(같은 판매자 보정 후 19.0개 상당), 최저가/중앙값 75%; 최저가 매물은 1일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 12일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
-     "collectedAt": "2026-12-05T07:55:02Z"
+     "collectedAt": "2026-12-05T13:48:08Z"
     },
     {
      "base": "death-mail",
@@ -3392,9 +3388,9 @@ window.OVERQUALITY_DATA = {
        "n_eff": 3.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 6.7,
-       "group_age": 110.1,
-       "reason": "매물 3개, 최저가/중앙값 100%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 7일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 110일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
+       "age": 110.3,
+       "group_age": 110.3,
+       "reason": "매물 3개, 최저가/중앙값 100%; 매물 3개뿐이라 이상치 판정 불가, 최저가 사용; 최저가 매물은 110일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 110일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
      "buy0": {
@@ -3489,12 +3485,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 20.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 29.2,
-       "group_age": 29.2,
-       "reason": "매물 20개, 최저가/중앙값 30%; 중앙값의 50% 미만이지만 29일째 안 팔린 매물이라 제외하지 않음(그 가격에 거래되지 않는다는 뜻); 최저가 매물은 29일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 29일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
+       "age": 29.4,
+       "group_age": 69.1,
+       "reason": "매물 20개, 최저가/중앙값 30%; 중앙값의 50% 미만이지만 29일째 안 팔린 매물이라 제외하지 않음(그 가격에 거래되지 않는다는 뜻); 최저가 매물은 29일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 69일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
-     "collectedAt": "2026-12-05T07:55:11Z"
+     "collectedAt": "2026-12-05T13:48:17Z"
     },
     {
      "base": "dastard-armour",
@@ -3528,8 +3524,8 @@ window.OVERQUALITY_DATA = {
        "n_eff": 4.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 98.1,
-       "group_age": 105.6,
+       "age": 98.3,
+       "group_age": 105.9,
        "reason": "매물 4개, 최저가/중앙값 27%; 중앙값의 50% 미만이지만 98일째 안 팔린 매물이라 제외하지 않음(그 가격에 거래되지 않는다는 뜻); 최저가 15 divine가 다음 매물보다 220% 싸게 혼자 떨어져 있어, 윗 매물층(65 divine)과의 중간쪽인 40 divine를 적정 시장가로 사용; 고립된 최저가라 신뢰도 1단계 하향; 최저가 매물은 98일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 106일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향",
        "raw": {
         "a": 15,
@@ -3617,12 +3613,12 @@ window.OVERQUALITY_DATA = {
        "n_eff": 17.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 5.5,
-       "group_age": 69.3,
-       "reason": "매물 17개, 최저가/중앙값 22%; 중앙값의 50% 미만이지만 6일째 안 팔린 매물이라 제외하지 않음(그 가격에 거래되지 않는다는 뜻); 최저가 매물은 6일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 69일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
+       "age": 5.8,
+       "group_age": 69.5,
+       "reason": "매물 17개, 최저가/중앙값 22%; 중앙값의 50% 미만이지만 6일째 안 팔린 매물이라 제외하지 않음(그 가격에 거래되지 않는다는 뜻); 최저가 매물은 6일 전이지만 최저가 근처 매물층(하위 3개)의 나이 중앙값이 70일이라 (재등록으로 새것처럼 보였을 수 있음) 신뢰도 2단계 하향"
       }
      },
-     "collectedAt": "2026-12-05T07:55:12Z"
+     "collectedAt": "2026-12-05T13:48:18Z"
     },
     {
      "base": "sleek-jacket",
@@ -3764,19 +3760,19 @@ window.OVERQUALITY_DATA = {
     }
    ],
    "rates": {
-    "div": 529.3,
-    "chaos": 67.51,
+    "div": 577.2,
+    "chaos": 75.06,
     "inf": {
      "blacksmith": {
-      "v": 0.7042,
+      "v": 0.9804,
       "u": "d"
      },
      "armourer": {
-      "v": 0.7812,
+      "v": 1.313,
       "u": "d"
      },
      "catalysing": {
-      "v": 8.41,
+      "v": 17.09,
       "u": "d"
      },
      "arcanist": {
@@ -3786,41 +3782,41 @@ window.OVERQUALITY_DATA = {
     },
     "q": {
      "whetstone": {
-      "v": 9.05,
-      "u": "e"
-     },
-     "scrap": {
-      "v": 0.006494,
+      "v": 0.04762,
       "u": "d"
      },
+     "scrap": {
+      "v": 1.49,
+      "u": "e"
+     },
      "etcher": {
-      "v": 7.246,
+      "v": 14.86,
       "u": "e"
      },
      "catalyst": {
-      "v": 10.0,
+      "v": 4.684,
       "u": "e",
-      "from": "tul"
+      "from": "esh"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-05T07:48:40Z",
+    "updatedAt": "2026-12-05T13:47:05Z",
     "cat": {
      "xoph": {
-      "v": 13.94,
-      "u": "e"
+      "v": 0.2488,
+      "u": "d"
      },
      "tul": {
-      "v": 10.0,
+      "v": 11.39,
       "u": "e"
      },
      "esh": {
-      "v": 0.03333,
-      "u": "d"
+      "v": 4.684,
+      "u": "e"
      }
     }
    },
-   "collectedAt": "2026-12-05T07:55:12Z",
+   "collectedAt": "2026-12-05T13:48:18Z",
    "stopped": {
     "warmonger-bow:82": {
      "since": "2026-11-10T06:20:25Z",
