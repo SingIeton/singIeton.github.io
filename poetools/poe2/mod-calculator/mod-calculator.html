@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko" data-game="poe2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모드 계산기 | PoE 2 | PoE Tools</title>
+<!-- theme.css 는 공용 상단 바·푸터를 위해서만 불러옵니다. 본문 모양은 아래 <style> 이 따로 정합니다. -->
+<link rel="stylesheet" href="../../style/theme.css">
+<script>window.__sitebg=true; /* 공용 배경 이미지 사용 안 함 */</script>
+<script src="../../style/site-bar.js"></script>
+<style>
+/* ▼ 모드 이름·태그 글꼴 순서: 앞의 글꼴이 없을 때 다음 글꼴이 쓰입니다.
+   poe2db 글꼴을 우선하려면 "FontinSmallCaps" 를 Verdana 앞으로 옮기세요. (한글은 FontinSmallCaps 에 없어 다음 글꼴로 표시) */
+:root{--mod-font:Verdana,"FontinSmallCaps",Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+/* ▼ 흰색 스탯 숫자 글꼴 순서 (poe2db 와 동일하게 FontinSmallCaps 우선) */
+:root{--value-font:"FontinSmallCaps",Verdana,Arial,sans-serif}
+@font-face{font-family:"FontinSmallCaps";src:url("https://web.poecdn.com/font/fontin-smallcaps-webfont.woff") format("woff")}
+.mc{--blue:#8888ff;--line:#495057;width:100%;max-width:1160px;margin:0 auto;padding:14px 12px 24px;color:#dee2e6;font:14px/1.5 Verdana,Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-variant-numeric:normal}
+body{background:#161617}
+.mc button,.mc input{font:inherit}
+.mc button{cursor:pointer;color:#dee2e6;background:#212529;border:1px solid var(--line);border-radius:3px;padding:4px 9px}
+.mc button:hover{border-color:#adb5bd}
+.mc button[aria-pressed=true]{background:#366492;border-color:#9ec5fe;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;align-items:center}
+.sub{display:flex;flex-wrap:wrap;gap:4px;margin:-2px 0 8px;padding:6px;background:#222;border:1px solid var(--line);border-radius:3px;max-width:none;color:inherit}
+.mc .cur{width:48px;height:48px;padding:3px;position:relative;display:grid;place-items:center}
+.mc .cur img{width:40px;height:40px;object-fit:contain}
+.cur .alt{font-size:11px}
+.cur sub{position:absolute;right:3px;bottom:7px;font:700 11px/1 serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.ilvl{margin-left:auto;display:flex;align-items:center;gap:6px}
+.mc .ilvl input{width:70px;padding:4px 7px;background:#212529;color:#fff;border:1px solid var(--line);border-radius:3px}
+.grades{display:inline-flex;margin-bottom:8px}
+.mc .grades button{border-radius:0}
+.mc .grades button+button{margin-left:-1px}
+.mc .grades button[aria-pressed=true]{border-color:var(--line)}
+.tags{margin:4px 0 12px}
+.mc .tags button{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;background:#00000044;border:1px solid #aa9e82;border-radius:0;padding:4px}
+.mc .tags button:hover{background:#333;border-color:#aa9e82}
+.mc .tags button[data-state="1"]{background:#673ab7}
+.mc .tags button[data-state="2"]{background:#673ab7;text-decoration:line-through;border-color:#55617d}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.mc h2{font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;margin:0;padding:2px 0;border-top:1px solid var(--line)}
+.blk{position:relative;background:#212529;border-bottom:1px solid #4d5154}
+.blk:nth-child(odd){background:#2c3034}
+.blk:hover:not(:has(.tiers:hover)){background:#000}
+.line{display:flex;align-items:center;gap:8px;padding:0 2px;min-height:22px;font-family:var(--mod-font);font-size:16px;cursor:pointer;color:var(--blue)}
+.line .txt{flex:1;min-width:0}
+.line.sel{box-shadow:inset 3px 0 #ffc107!important;background:#ffc10718}
+.multi .line{margin-right:88px;border-bottom:1px solid #8888ff66}
+.multi .line:last-child{border-bottom:0}
+.multi>.badges{position:absolute;right:2px;top:2px}
+.multi .tiers+.line{border-top:1px solid #8888ff66}
+.v{color:#fff;font-family:var(--value-font)}
+.v .nd{color:#7f7f7f}
+.kw{text-decoration:underline dotted;text-underline-offset:.2em}
+.tag{display:inline-block;background:#366492;color:#fff;font:700 12px/1 var(--mod-font);padding:3px;border-radius:4px;margin-left:2px;vertical-align:1px}
+.badges{display:flex;gap:2px;flex:none}
+.b{display:inline-block;font:700 12px/1 Verdana,sans-serif;padding:3px 5px;border-radius:9px;color:#fff;white-space:nowrap}
+.lv{background:#6c757d}.wt{background:#dc3545}.pr{background:#ffc107;color:#000}
+/* iLvl·weight 숫자 글꼴 (poe2db 와 동일): 모드·티어 행 = FontinSmallCaps, Total = 기본 UI 글꼴 */
+.badges .b.lv,.b.wt{font-family:"FontinSmallCaps",Verdana,sans-serif;font-size:12px;font-variant-numeric:normal}
+.badges .b.lv,.badges .b.wt{padding:3px}
+.total .b.lv,.total .b.wt{padding:.35em .65em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.off{opacity:.38}
+/* 펼친 티어 표: poe2db 모달의 table-dark table-striped table-hover table-sm 과 동일한 값 */
+.tiers{width:100%;border-collapse:collapse;background:#212529;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif}
+.mc .tiers td{padding:4px;border-bottom:1px solid #4d5154;text-align:left;vertical-align:middle}
+.mc .tiers td:nth-child(4){font-family:var(--mod-font)}
+.tiers tr{cursor:pointer}
+.tiers tr:nth-child(odd){background:#2c3034}
+.tiers tr:hover{background:#323539}
+.tiers tr.sel{background:#4a4220}
+.tiers tr.off{cursor:default}
+.mc .tiers td:last-child{text-align:right;width:1%}
+.total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;background:#555;color:#fff;font:700 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;border-top:1px dashed #fff}
+.total .badges{margin-left:auto}
+.total .sum{order:0}
+.empty{padding:40px 12px;text-align:center;color:#adb5bd;border:1px dashed var(--line)}
+/* 태그 바 글자색 (poe2db .crafting* 색. 행 안 태그 배지 색과 일부 다름) */
+.mc .tags .t-life{color:#c96e6e!important}.mc .tags .t-damage{color:#e22626!important}
+/* 태그 글자색 (poe2db) */
+.t-caster{color:#b3f8fe!important}.t-physical{color:#c79d93!important}.t-fire{color:#ff9a77!important}.t-cold{color:#93d8ff!important}.t-lightning{color:#f8cb76!important}.t-chaos{color:#d8a7d3!important}.t-speed{color:#cfeea5!important}.t-critical{color:#b2a7d6!important}.t-life{color:#e08080!important}.t-attack{color:#da814d!important}.t-damage{color:#ff5c5c!important}
+.t-ulaman_mod{text-shadow:2px 2px 2px darkblue,-2px -2px 2px darkblue}.t-amanamu_mod{text-shadow:2px 2px 2px darkred,-2px -2px 2px darkred}.t-kurgal_mod{text-shadow:2px 2px 2px darkgreen,-2px -2px 2px darkgreen}
+</style>
+</head>
+<body>
+<main class="mc" id="app">
+  <div class="bar" id="types"></div>
+  <div id="subs"></div>
+  <div class="bar" id="currency"></div>
+  <div id="variants"></div>
+  <div class="bar tags" id="tagbar"></div>
+  <div id="table"></div>
+</main>
+<script src="mod-data.js"></script>
+<script>
+(function(){
+"use strict";
+/* [id, 한국어, 영어, 하위 그룹] */
+const TYPES=[
+ ["OneHand","한손 무기","One Handed Weapons",[["Claw","클로","Claw"],["Dagger","단검","Dagger"],["Wand","마법봉","Wand"],["OneHandSword","한손 검","One Hand Sword"],["OneHandAxe","한손 도끼","One Hand Axe"],["OneHandMace","한손 철퇴","One Hand Mace"],["Sceptre","셉터","Sceptre"],["Spear","창","Spear"],["Flail","도리깨","Flail"]]],
+ ["TwoHand","양손 무기","Two Handed Weapons",[["TwoHandSword","양손 검","Two Hand Sword"],["TwoHandAxe","양손 도끼","Two Hand Axe"],["TwoHandMace","양손 철퇴","Two Hand Mace"],["Quarterstaff","육척봉","Quarterstaff"],["Staff","지팡이","Staff"],["Bow","활","Bow"],["Crossbow","쇠뇌","Crossbow"],["Talisman","부적","Talisman"]]],
+ ["Offhand","보조 장비","Offhands"],["Helmet","투구","Helmets"],["BodyArmour","갑옷","Body Armours"],["Gloves","장갑","Gloves"],["Boots","장화","Boots"],["Belt","허리띠","Belts"],["Amulet","목걸이","Amulets"],["Ring","반지","Rings"]];
+const TAGS=[["ulaman_mod","울라만","Ulaman"],["amanamu_mod","아마나무","Amanamu"],["kurgal_mod","쿠르갈","Kurgal"],["armour","방어도","Armour"],["gem","젬","Gem"],["caster","시전","Caster"],["fire","화염","Fire"],["cold","냉기","Cold"],["lightning","번개","Lightning"],["chaos","카오스","Chaos"],["physical","물리","Physical"],["life","생명력","Life"],["elemental","원소","Elemental"],["attack","공격","Attack"],["minion","소환수","Minion"],["aura","오라","Aura"],["mana","마나","Mana"],["speed","속도","Speed"],["critical","치명타","Critical"],["evasion","회피","Evasion"],["energy_shield","에너지 보호막","Energy Shield"],["damage","피해","Damage"],["resistance","저항","Resistance"],["attribute","능력치","Attribute"],["ailment","상태 이상","Ailment"],["curse","저주","Curse"],["charm","호신부","Charm"]];
+/* 커런시: min = [normal, greater, perfect] 의 최소 모드 레벨 */
+const ICON="https://cdn.poe2db.tw/image/Art/2DItems/Currency/";
+const CUR=[
+ {id:"transmute",en:"Orb of Transmutation",ko:"진화의 오브",img:"CurrencyUpgradeToMagic",min:[1,44,70]},
+ {id:"augment",en:"Orb of Augmentation",ko:"확장의 오브",img:"CurrencyAddModToMagic",min:[1,44,70]},
+ {id:"regal",en:"Regal Orb",ko:"제왕의 오브",img:"CurrencyUpgradeMagicToRare",min:[1,35,50]},
+ {id:"chaos",en:"Chaos Orb",ko:"카오스 오브",img:"CurrencyRerollRare",min:[1,35,50]},
+ {id:"exalt",en:"Exalted Orb",ko:"엑잘티드 오브",img:"CurrencyAddModToRare",min:[1,35,50]}];
+const GRADE=["Normal","Greater","Perfect"],ROMAN=["","II","III"];
+
+const S={type:"Amulet",openType:null,cur:"transmute",grade:0,min:1,tags:{},open:new Set(),sel:{}}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
+const $=id=>document.getElementById(id);
+const en=()=>document.documentElement.lang==="en";
+const T=(ko,e)=>en()?e:ko;
+const btn=(attrs,label)=>`<button type="button" ${attrs}>${label}</button>`;
+const sel=()=>S.sel[S.type]||(S.sel[S.type]={});
+
+/* 최소 레벨 이상인 티어만 나옴. 해당 모드에 그런 티어가 하나도 없으면 최상위 티어는 남음 */
+function eligible(m){
+  const ok=m.tiers.filter(t=>t[0]>=S.min);
+  return ok.length?ok:m.tiers.slice(-1);
+}
+const sum=a=>a.reduce((n,t)=>n+t[1],0);
+const picked=m=>sel()[m.id]==null?[]:eligible(m).filter(t=>t[0]>=sel()[m.id]);
+const pct=(w,all)=>(all?w/all*100:0).toFixed(2)+"%";
+const tagName=id=>{const t=TAGS.find(x=>x[0]===id);return t?T(t[1],t[2]):id};
+const tagsHtml=m=>m.tags.map(t=>`<span class="tag t-${t}">${tagName(t)}</span>`).join("");
+const text=(m,v)=>(en()?m.en:m.ko).replace(/\[(.+?)\]/g,'<span class="kw">$1</span>').replace("{v}",`<span class="v">${v.replace(/—/g,'<span class="nd">—</span>')}</span>`);
+const visible=m=>{
+  const inc=Object.keys(S.tags).filter(k=>S.tags[k]===1),exc=Object.keys(S.tags).filter(k=>S.tags[k]===2);
+  return (!inc.length||inc.some(t=>m.tags.includes(t)))&&!exc.some(t=>m.tags.includes(t));
+};
+
+/* 아이콘을 못 불러오면 약칭 글자로 표시 */
+document.addEventListener("error",e=>{
+  const i=e.target;
+  if(i.matches&&i.matches(".cur img"))i.replaceWith(Object.assign(document.createElement("span"),{className:"alt",textContent:i.dataset.short}));
+},true);
+function renderTypes(){
+  $("types").innerHTML=TYPES.map(([id,ko,e,subs])=>{
+    const child=subs&&subs.find(s=>s[0]===S.type), on=S.type===id||!!child;
+    return btn(`data-type="${id}" aria-pressed="${on}"${subs?` aria-expanded="${S.openType===id}"`:""}`,(child?T(child[1],child[2]):T(ko,e))+(subs?" ▾":""));
+  }).join("");
+  const p=TYPES.find(t=>t[0]===S.openType);
+  $("subs").innerHTML=p?`<div class="sub">${p[3].map(([id,ko,e])=>btn(`data-sub="${id}" aria-pressed="${S.type===id}"`,T(ko,e))).join("")}</div>`:"";
+}
+function icon(c,g){
+  const name=(g?GRADE[g]+" ":"")+c.en;
+  return `<img src="${ICON}${c.img}.webp" alt="${name}" data-short="${c.en.replace(/^Orb of | Orb$/,"").slice(0,5)}" referrerpolicy="no-referrer">${g?`<sub>${ROMAN[g]}</sub>`:""}`;
+}
+function renderCurrency(){
+  $("currency").innerHTML=CUR.map(c=>{
+    const g=c.id===S.cur?S.grade:0,n=T(c.ko,c.en);
+    return btn(`class="cur" data-cur="${c.id}" aria-pressed="${c.id===S.cur}" title="${n}" aria-label="${n}"`,icon(c,g));
+  }).join("")+`<label class="ilvl" style="margin:0 0 0 auto">${T("최소 iLvl","Min iLvl")} <input id="minlv" type="number" min="1" max="100" value="${S.min}"></label>`;
+  const c=CUR.find(x=>x.id===S.cur);
+  $("variants").innerHTML=`<div class="grades">${c.min.map((lv,g)=>btn(`data-grade="${g}" aria-pressed="${g===S.grade}"`,`${GRADE[g]} <span class="b lv">${lv}</span>`)).join("")}</div>`;
+}
+function renderTags(){
+  $("tagbar").innerHTML=TAGS.map(([id,ko,e])=>{
+    const st=S.tags[id]||0,hint=["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][st];
+    return btn(`class="t-${id}" data-tag="${id}" data-state="${st}" title="${hint}"`,T(ko,e));
+  }).join("");
+}
+function tierTable(m){
+  const ok=new Set(eligible(m)),on=new Set(picked(m)),n=m.tiers.length;
+  return `<table class="tiers"><tbody>${m.tiers.map((t,i)=>
+    `<tr class="${ok.has(t)?(on.has(t)?"sel":""):"off"}" data-mod="${m.id}" data-lv="${t[0]}"${ok.has(t)?' tabindex="0"':""} aria-selected="${on.has(t)}"><td>T${n-i}</td><td>${t[3]}</td><td>${t[0]}</td><td>${text(m,t[2])} ${tagsHtml(m)}</td><td><span class="b wt">${t[1]}</span></td></tr>`).join("")}</tbody></table>`;
+}
+function badges(mods){
+  return `<span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${Math.max(...mods.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt" title="Weight">${mods.reduce((n,m)=>n+sum(eligible(m)),0)}</span></span>`;
+}
+function renderTable(){
+  const data=(window.MODDATA||{})[S.type];
+  if(!data){$("table").innerHTML=`<div class="empty">${T("이 그룹의 모드 데이터는 아직 없습니다.","No modifier data for this group yet.")}</div>`;return}
+  const all=[...data.prefix,...data.suffix].flat().reduce((n,m)=>n+sum(eligible(m)),0);
+  $("table").innerHTML=`<div class="cols">${[["prefix",T("기본 접두어","Base Prefix")],["suffix",T("기본 접미어","Base Suffix")]].map(([k,title])=>{
+    const flat=data[k].flat(), chosen=flat.flatMap(picked), anySel=flat.some(m=>sel()[m.id]!=null);
+    const rows=data[k].map(block=>{
+      const shown=block.filter(visible); if(!shown.length)return "";
+      const multi=block.length>1;
+      return `<div class="blk${multi?" multi":""}">${multi?badges(block):""}${shown.map(m=>{
+        const p=picked(m),open=S.open.has(m.id);
+        return `<div class="line${p.length?" sel":""}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${pct(sum(p),all)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
+      }).join("")}</div>`;
+    }).join("");
+    return `<section><h2>${title}</h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${pct(sum(chosen),all)}</span><span class="b wt" title="${T("선택한 weight 합","Selected weight")}">${sum(chosen)}</span>`:""}<span class="b lv">${Math.max(...flat.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt" title="${T("전체 weight","Total weight")}">${flat.reduce((n,m)=>n+sum(eligible(m)),0)}</span></span></div></section>`;
+  }).join("")}</div>`;
+}
+function render(){renderTypes();renderCurrency();renderTags();renderTable()}
+
+/* 다시 그린 뒤에도 키보드 위치 유지 */
+function keep(el,fn){
+  const a=[...el.attributes].filter(x=>x.name.startsWith("data-")&&x.name!=="data-state").map(x=>`[${x.name}="${x.value}"]`).join("");
+  fn();
+  const n=a&&$("app").querySelector(a); if(n)n.focus({preventScroll:true});
+}
+function act(el){
+  const d=el.dataset;
+  if(d.type){
+    const t=TYPES.find(x=>x[0]===d.type);
+    if(t[3])S.openType=S.openType===d.type?null:d.type; else{S.type=d.type;S.openType=null;S.open.clear()}
+  }else if(d.sub){S.type=d.sub;S.openType=null;S.open.clear()}
+  else if(d.cur){S.cur=d.cur;S.grade=0;S.min=CUR.find(c=>c.id===S.cur).min[0]}
+  else if(d.grade){S.grade=+d.grade;S.min=CUR.find(c=>c.id===S.cur).min[S.grade]}
+  else if(d.tag){S.tags[d.tag]=((S.tags[d.tag]||0)+1)%3}
+  else if(d.line){S.open.has(d.line)?S.open.delete(d.line):S.open.add(d.line)}
+  else if(d.mod){
+    if(el.classList.contains("off"))return;
+    const s=sel(); s[d.mod]===+d.lv?delete s[d.mod]:s[d.mod]=+d.lv; /* 같은 티어를 다시 누르면 해제 */
+  }else return;
+  keep(el,render);
+}
+const HIT="[data-type],[data-sub],[data-cur],[data-grade],button[data-tag],[data-line],tr[data-mod]";
+$("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el)act(el)});
+$("app").addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-line],tr[data-mod]")){e.preventDefault();act(e.target)}
+});
+$("app").addEventListener("input",e=>{
+  if(e.target.id!=="minlv")return;
+  S.min=Math.min(100,Math.max(1,parseInt(e.target.value,10)||1));
+  renderTable(); /* 입력칸은 다시 그리지 않음 */
+});
+addEventListener("sitebar:lang",render);
+render();
+})();
+</script>
+</body>
+</html>
