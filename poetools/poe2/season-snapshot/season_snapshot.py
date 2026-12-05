@@ -5,15 +5,16 @@ POE2 커런시 일별 가격(Exalted 기준) 수집 - poe2scout API
 수집할 리그와 커런시는 이 파일 맨 위의 '사용자 설정' 구간에서 수정합니다.
 
 사용법:
-  python fetch_currency_history.py                              # CURRENCIES_INCLUDE 기준으로 수집
-  python fetch_currency_history.py --list                       # API가 알려주는 리그 이름(시작일) 정보를 출력
-  python fetch_currency_history.py --all-currencies             # 조회 가능한 모든 커런시를 수집(EXCLUDE만 적용)
-  python fetch_currency_history.py --use-cache                  # 이미 받은 응답은 재요청하지 않음(중단 후 이어받기)
-  python fetch_currency_history.py --dump-currencies all.txt    # API 전체 커런시를 붙여넣기용 텍스트로 저장
-  python fetch_currency_history.py --leagues "리그 이름,2025-08-29"   # LEAGUES 대신 수집할 리그를 직접 지정
+  python season_snapshot.py                              # CURRENCIES_INCLUDE 기준으로 수집
+  python season_snapshot.py --list                       # API가 알려주는 리그 이름(시작일) 정보를 출력
+  python season_snapshot.py --all-currencies             # 조회 가능한 모든 커런시를 수집(EXCLUDE만 적용)
+  python season_snapshot.py --unique-only                # 유니크 장비만 수집(CURRENCIES_INCLUDE 중 [Unique] 항목)
+  python season_snapshot.py --use-cache                  # 이미 받은 응답은 재요청하지 않음(중단 후 이어받기)
+  python season_snapshot.py --dump-currencies all.txt    # API 전체 커런시를 붙여넣기용 텍스트로 저장
+  python season_snapshot.py --leagues "리그 이름,2025-08-29"   # LEAGUES 대신 수집할 리그를 직접 지정
 
 저장 위치(기본값: 이 스크립트가 있는 폴더):
-  currency_data.js                        가격 이력 결과(HTML에서 <script src>로 읽음)
+  season-snapshot-prices.js                        가격 이력 결과(HTML에서 <script src>로 읽음)
   raw_data/                               API 원본 응답
     ├ 리그__커런시.json                      커런시별 가격 이력
     └ catalog_id.json                       커런시 이름 -> item id 목록
@@ -35,7 +36,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent  # 결과 파일의 기본 저장 �
 # =============================================================================
 # 사용자 설정 - 이 구간만 수정하면 됩니다
 #   · 한 줄에 이름 하나. 앞에 '#'을 붙이면 그 줄(또는 '#' 뒤)은 무시됩니다.
-#   · 빈 줄, [카테고리] 제목 줄은 무시되므로 그룹 구분용으로 자유롭게 쓰세요.
+#   · 빈 줄은 무시됩니다. [카테고리] 제목 줄은 그 아래 항목들의 카테고리 이름(드롭다운 그룹 제목)으로 그대로 기록됩니다.
 #   · 대소문자는 구분하지 않습니다.
 # =============================================================================
 
@@ -43,6 +44,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent  # 결과 파일의 기본 저장 �
 # 출력 JSON의 quote_currency 에 기록되는 값. API 가격이 이 통화 기준이라는 전제를 적어두는 용도이며,
 # 스크립트가 환산하거나 API에 요청하는 값은 아닙니다.
 QUOTE_CURRENCY = "Exalted Orb"
+
+# ---- 한글 이름표를 갱신할 HTML ------------------------------------------------
+# 수집한 리그·아이템 중 이 HTML의 NAME_KO 에 없는 이름은 실행할 때 `"이름": "",` 로 자동 추가됩니다(번역은 직접 채우세요).
+# 비워 두면 영어로 표시됩니다. 결과 폴더(--out)에서 이 파일을 찾으며, 없으면 건너뜁니다.
+HTML_FILE = "season-snapshot.html"
 
 # ---- 수집할 리그 + 시즌 시작일 ----------------------------------------------
 # 한 줄에 리그 하나. 아래 두 형식 모두 읽습니다(패치 번호는 선택, 구분은 쉼표·탭·공백 모두 가능).
@@ -73,7 +79,7 @@ LEAGUES = """
 # API의 전체 커런시 이름은 `--dump-currencies 파일.txt` 로 같은 형식으로 뽑아낼 수 있습니다.
 CURRENCIES_INCLUDE = """
 
-[Currency]
+[화폐 Currency]
 Mirror of Kalandra
 Hinekora's Lock
 Divine Orb
@@ -86,7 +92,8 @@ Fracturing Orb
 Orb of Annulment
 Perfect Jewellers Orb
 
-[Abyss]
+
+[심연 Abyss]
 Preserved Collarbone
 # Preserved Cranium
 Ancient Jawbone
@@ -95,14 +102,18 @@ Ancient Collarbone
 Altered Collarbone
 Omen of Light
 
-[Omen]
+
+[의식 Ritual]
 Omen of Whittling
 Omen of Sinistral Annulment
 Omen of Sinistral Erasure
 Omen of Dextral Annulment
 Omen of Dextral Erasure
 
-[Lineage Gem]
+
+[젬 Gem]
+Uncut Skill Gem (Level 20)
+Uncut Spirit Gem (Level 20)
 Uul-Netol's Embrace
 Uhtred's Exodus
 Uhtred's Augury
@@ -111,51 +122,64 @@ Dialla's Desire
 Rakiata's Flow
 # Rigwald's Ferocity
 
-[Unique]
-The Last Flame
-Temporalis
-Voices
-Mageblood
-Headhunter
 
-[Gem]
-Uncut Skill Gem (Level 20)
-Uncut Spirit Gem (Level 20)
-
-[Essences]
+[에센스 Essences]
 # Essence of the Breach
 
-[Breach]
+
+[균열 Breach]
 Refined Sibilant Catalyst
 Refined Reaver Catalyst
 
-[Temple]
 
+[사원 Temple]
 Vaal Blacksmith's Infuser
 Vaal Arcanist's Infuser 
 Vaal Armourer's Infuser 
 Vaal Catalysing Infuser
-
 Architect's Orb
 Vaal Cultivation Orb
 Crystallised Corruption
-
 Jiquani's Thesis
 Quipolatl's Thesis
 Guatelitzi's Thesis
 
 
-[Expedition]
+[탐험 Expedition]
 Aldur's Legacy
+Serle's Triumph
+Cadigan's Epiphany
+Astrid's Creativity
+Uhtred's Sidereus
+Kolr's Hunt
+Vorana's Carnage
+Thrud's Might
+Katla's Gloom
+Medved's Tending
+Perfect Flux
+Blazing Flux
+Chilling Flux
+Crackling Flux
+Void Flux
 
-[Key]
+
+[키 Key]
 # Ancient Crisis Fragment
 # Weathered Crisis Fragment
 # Faded Crisis Fragment
 # Origin Cradle
 # Origin Spark
 # Breachlord Sac
-# Raven-Touched Shard
+Raven-Touched Shard
+
+
+[고유 Unique]
+# The Last Flame
+# Temporalis
+# Voices
+# Mageblood
+# Headhunter
+
 
 """
 
@@ -164,8 +188,9 @@ CURRENCIES_EXCLUDE = """
 """
 
 # ---- 카테고리 표시 이름 -------------------------------------------------------
-# API가 주는 카테고리 id(예: currency, abyss, lineagesupportgems)를 currency_data.js 에 기록하기 전에 바꿉니다.
+# API가 주는 카테고리 id(예: currency, abyss, lineagesupportgems)를 season-snapshot-prices.js 에 기록하기 전에 바꿉니다.
 #   · 왼쪽 키워드가 카테고리 id에 들어 있으면(대소문자·기호 무시) 오른쪽 이름으로 바꿉니다. 위에서부터 먼저 맞는 것을 씁니다.
+#   · CURRENCIES_INCLUDE 의 [카테고리] 제목이 있는 항목은 이 규칙 대신 그 제목을 씁니다(--all-currencies 일 때만 이 규칙 적용).
 #   · 같은 이름으로 바꾸면 한 카테고리로 합쳐집니다(incursion, vaal -> Temple).
 #   · 아래 키워드에 걸리지 않는 카테고리는 첫 글자만 대문자로 바꿔 기록합니다(currency -> Currency, abyss -> Abyss).
 #   · 한글 이름은 season-snapshot.html 의 NAME_KO.categories 에서 이 영어 이름을 키로 지정합니다.
@@ -230,6 +255,20 @@ def parse_leagues(items):
 
 def excluded_keys():
     return {n.lower() for n in parse_block(CURRENCIES_EXCLUDE)}
+
+
+def parse_groups(text):
+    """설정 블록 -> {소문자 이름: [카테고리] 제목}. 제목 줄 아래의 이름들이 그 제목에 속합니다(제목 앞 항목은 제외)."""
+    groups, cur = {}, None
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            cur = line[1:-1].strip() or None
+        elif cur:
+            groups.setdefault(line.lower(), cur)
+    return groups
 
 
 def selected_currency_names():
@@ -335,9 +374,78 @@ _catalog_league = None  # catalog_id.json 에 저장되는 기준 리그(나머�
 _use_cache = False
 
 
+_cat_cache = {}         # (리그, 카테고리, 종류) -> [{"name", "id", "alias"(유니크만)}]
+_categories_cache = {}  # 리그 -> Items/Categories 응답
+
+
+def _catalog_file(league, suffix):
+    return _catalog_path.parent / "catalog" / f"{safe_name(league)}__{suffix}.json" if _catalog_path else None
+
+
+def get_categories(league):
+    """리그의 카테고리 목록(CurrencyCategories / UniqueCategories). --use-cache 이면 저장된 파일을 재사용."""
+    if league in _categories_cache:
+        return _categories_cache[league]
+    path = _catalog_file(league, "categories")
+    if path and _use_cache and path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        data = get_json(f"/poe2/Leagues/{q(league)}/Items/Categories", label="카테고리 목록")
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    _categories_cache[league] = data
+    return data
+
+
+def category_items(league, cat, kind="currency"):
+    """리그의 카테고리 하나에 속한 아이템 목록. kind 는 'currency' 또는 'unique'.
+    같은 실행 안에서는 재사용하고, --use-cache 이면 raw_data/catalog/ 의 파일도 재사용한다.
+    유니크는 Text(전체 이름)가 name, Name(짧은 이름)이 alias 로 들어간다."""
+    key = (league, cat, kind)
+    if key in _cat_cache:
+        return _cat_cache[key]
+    path = _catalog_file(league, safe_name(cat) if kind == "currency" else f"unique__{safe_name(cat)}")
+    if path and _use_cache and path.exists():
+        _cat_cache[key] = json.loads(path.read_text(encoding="utf-8"))
+        return _cat_cache[key]
+    log(f"  [{league}] {'유니크 ' if kind == 'unique' else ''}카테고리 '{cat}' 조회 중...")
+    endpoint = "Uniques" if kind == "unique" else "Currencies"
+    items, page = [], 1
+    while True:
+        data = get_json(
+            f"/poe2/Leagues/{q(league)}/{endpoint}/ByCategory",
+            {"category": cat, "page": page, "perPage": 100},
+            label=f"카테고리 '{cat}'",
+        )
+        for item in as_list(data, "Items"):
+            name = pick(item, "Text", "Name", "ItemName")
+            item_id = pick(item, "ItemId", "Id", "ApiId")
+            if name and item_id is not None:
+                entry = {"name": str(name), "id": item_id}
+                alias = pick(item, "Name") if kind == "unique" else None
+                if alias and str(alias) != str(name):
+                    entry["alias"] = str(alias)
+                items.append(entry)
+        pages = pick(data, "Pages", default=1) or 1
+        if page >= pages:
+            break
+        page += 1
+    _cat_cache[key] = items
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    return items
+
+
+def _category_keys(cats):
+    keys = [c if isinstance(c, str) else pick(c, "ApiId", "Id", "Name", "Text") for c in cats]
+    return [k for k in keys if k]
+
+
 def fetch_catalog(league):
-    """리그의 모든 커런시 -> {소문자 이름: {name, id, category}}. 리그당 1회만 조회.
-    기준 리그의 카탈로그는 catalog_id.json 에 저장되며, --use-cache 이면 그 파일을 재사용한다."""
+    """기준 리그의 모든 커런시 -> {소문자 이름: {name, id, category, api_category, kind}}.
+    catalog_id.json 에 저장되며, --use-cache 이면 그 파일을 재사용한다."""
     if league in _catalog_cache:
         return _catalog_cache[league]
     cpath = _catalog_path if league == _catalog_league else None
@@ -345,32 +453,41 @@ def fetch_catalog(league):
         catalog = json.loads(cpath.read_text(encoding="utf-8"))
         _catalog_cache[league] = catalog
         return catalog
-    cats_data = get_json(f"/poe2/Leagues/{q(league)}/Items/Categories", label="카테고리 목록")
-    cats = pick(cats_data, "CurrencyCategories", default=[])
-    keys = [c if isinstance(c, str) else pick(c, "ApiId", "Id", "Name", "Text") for c in cats]
-    keys = [k for k in keys if k]
     catalog = {}
-    for cat in keys:
-        page = 1
-        while True:
-            data = get_json(
-                f"/poe2/Leagues/{q(league)}/Currencies/ByCategory",
-                {"category": cat, "page": page, "perPage": 100},
-                label=f"카테고리 '{cat}'",
-            )
-            for item in as_list(data, "Items"):
-                name = pick(item, "Text", "Name", "ItemName")
-                item_id = pick(item, "ItemId", "Id", "ApiId")
-                if name and item_id is not None:
-                    catalog.setdefault(str(name).lower(), {"name": str(name), "id": item_id, "category": cat})
-            pages = pick(data, "Pages", default=1) or 1
-            if page >= pages:
-                break
-            page += 1
+    for cat in _category_keys(pick(get_categories(league), "CurrencyCategories", default=[])):
+        for it in category_items(league, cat):
+            catalog.setdefault(it["name"].lower(), {"name": it["name"], "id": it["id"], "category": cat,
+                                                    "api_category": cat, "kind": "currency"})
     _catalog_cache[league] = catalog
     if cpath:
         cpath.parent.mkdir(parents=True, exist_ok=True)
         cpath.write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8")
+    return catalog
+
+
+_unique_catalog = {}
+
+
+def fetch_unique_catalog(league):
+    """리그의 유니크 장비 -> {소문자 이름: {name, id, category, api_category, kind}}.
+    전체 이름(Text)과 짧은 이름(Name) 어느 쪽으로 적어도 찾을 수 있다. 카탈로그에 없는 이름이 있을 때만 조회한다."""
+    if league in _unique_catalog:
+        return _unique_catalog[league]
+    found = []
+    for cat in _category_keys(pick(get_categories(league), "UniqueCategories", default=[])):
+        try:
+            found += [(cat, it) for it in category_items(league, cat, "unique")]
+        except RuntimeError as e:
+            warn(f"  경고: 유니크 카테고리 '{cat}' 조회 실패: {e}")
+    catalog = {}
+    for cat, it in found:  # 전체 이름(Text)이 우선
+        catalog.setdefault(it["name"].lower(), {"name": it["name"], "id": it["id"], "category": "unique",
+                                                "api_category": cat, "kind": "unique"})
+    for cat, it in found:  # 짧은 이름(Name)은 별칭
+        if it.get("alias"):
+            catalog.setdefault(it["alias"].lower(), {"name": it["alias"], "id": it["id"], "category": "unique",
+                                                     "api_category": cat, "kind": "unique"})
+    _unique_catalog[league] = catalog
     return catalog
 
 
@@ -385,14 +502,16 @@ def display_category(cat):
     return " ".join(w[:1].upper() + w[1:] for w in re.split(r"[_\-\s]+", s) if w)
 
 
-def resolve_currencies(names, catalog):
+def resolve_currencies(names, catalog, groups=None):
+    ucat = fetch_unique_catalog(_catalog_league) if any(n.lower() not in catalog for n in names) else {}
     resolved = []
     for name in names:
-        hit = catalog.get(name.lower())
+        hit = catalog.get(name.lower()) or ucat.get(name.lower())
         if hit is None:
             warn(f"  경고: '{name}' 을(를) 카탈로그에서 찾지 못해 건너뜁니다.")
             continue
-        resolved.append({"name": hit["name"], "id": hit["id"], "category": display_category(hit["category"])})
+        resolved.append({"name": hit["name"], "id": hit["id"], "category": (groups or {}).get(name.lower()) or display_category(hit["category"]),
+                         "api_category": hit.get("api_category", hit["category"]), "kind": hit.get("kind", "currency")})
     return resolved
 
 
@@ -449,11 +568,50 @@ def write_output(result, out):
     out.mkdir(parents=True, exist_ok=True)
     text = json.dumps(result, ensure_ascii=False, indent=1)
     # file:// 로 열린 HTML은 fetch()로 JSON을 못 읽으므로 <script src>로 읽는 JS 파일 하나로 저장
-    (out / "currency_data.js").write_text(f"window.CURRENCY_DATA = {text};\n", encoding="utf-8")
+    (out / "season-snapshot-prices.js").write_text(f"window.CURRENCY_DATA = {text};\n", encoding="utf-8")
+
+
+def sync_ko_names(html_path, leagues, items):
+    """HTML 의 NAME_KO 에 없는 리그·아이템 이름을 `"이름": "",` 로 추가한다. leagues: [(이름, 주석)], items: [이름]."""
+    if not html_path.exists():
+        log(f"(참고) {html_path} 을(를) 찾지 못해 한글 이름표 갱신은 건너뜁니다.")
+        return
+    with open(html_path, encoding="utf-8", newline="") as f:
+        text = f.read()
+    eol = "\r" if "\r\n" in text else ""  # 원본 줄바꿈(CRLF)을 유지
+    lines = text.split("\n")
+    base = next((i for i, l in enumerate(lines) if "const NAME_KO" in l), 0)
+
+    def add(section, entries, header=None):
+        start = next((i for i in range(base, len(lines)) if re.match(rf"\s*{section}\s*:\s*\{{\s*$", lines[i])), None)
+        end = next((i for i in range(start + 1, len(lines)) if re.match(r"\s*\},?\s*$", lines[i])), None) if start is not None else None
+        if end is None:
+            warn(f"  경고: {html_path.name} 에서 NAME_KO.{section} 를 찾지 못해 건너뜁니다.")
+            return []
+        have = set()
+        for l in lines[start + 1:end]:
+            m = re.match(r'\s*"((?:[^"\\]|\\.)*)"\s*:', l)
+            if m:
+                have.add(json.loads(f'"{m.group(1)}"'))
+        new = [(n, c) for n, c in dict(entries).items() if n not in have]
+        if new:
+            add_lines = [f'    {(json.dumps(n, ensure_ascii=False) + ":").ljust(30)} "",' + (f"   /* {c} */" if c else "") + eol
+                         for n, c in new]
+            lines[end:end] = ([f"    /* {header} */{eol}"] if header else []) + add_lines
+        return [n for n, _ in new]
+
+    added_l = add("leagues", leagues)
+    added_i = add("items", [(n, None) for n in items], "자동 추가 - 한글 이름을 채워 주세요 (비워 두면 영어로 표시)")
+    if added_l or added_i:
+        with open(html_path, "w", encoding="utf-8", newline="") as f:
+            f.write("\n".join(lines))
+        log(f"{html_path.name} 의 NAME_KO 에 한글 이름이 없는 항목을 추가했습니다: 리그 {len(added_l)}개, 아이템 {len(added_i)}개")
+        for n in added_l + added_i:
+            log(f"  + {n}")
 
 
 class HistoryLoader:
-    """(리그, 커런시)별 이력 캐시. itemId는 대개 리그 간 동일하므로 먼저 재사용하고, 비면 해당 리그 카탈로그로 재조회."""
+    """(리그, 커런시)별 이력 캐시. itemId는 대개 리그 간 동일하므로 먼저 재사용하고, 비면 해당 리그의 같은 카테고리만 재조회."""
 
     def __init__(self, days, raw_dir, use_cache, starts):
         self.days, self.raw_dir, self.use_cache, self.starts = days, raw_dir, use_cache, starts
@@ -473,7 +631,8 @@ class HistoryLoader:
         try:
             rows = self._load(league, cur, cur["id"])
             if not rows:
-                alt = fetch_catalog(league).get(cur["name"].lower())
+                alt = next((it for it in category_items(league, cur["api_category"], cur["kind"])
+                            if cur["name"].lower() in (it["name"].lower(), it.get("alias", "").lower())), None)
                 if alt and alt["id"] != cur["id"]:
                     used = alt["id"]
                     rows = self._load(league, cur, used)
@@ -489,6 +648,8 @@ def main():
     ap.add_argument("--list", action="store_true", help="리그 목록만 출력")
     ap.add_argument("--all-currencies", action="store_true",
                     help="CURRENCIES_INCLUDE 대신 조회 가능한 모든 커런시를 수집(CURRENCIES_EXCLUDE는 적용)")
+    ap.add_argument("--unique-only", action="store_true",
+                    help="유니크 장비만 수집(CURRENCIES_INCLUDE 에서 '#'을 푼 유니크 이름만 대상)")
     ap.add_argument("--dump-currencies", metavar="PATH", help="전체 커런시 목록을 붙여넣기용 텍스트로 저장하고 종료")
     ap.add_argument("--leagues", nargs="+", metavar="이름,시작일",
                     help="수집할 리그를 '[패치번호,]리그 이름,YYYY-MM-DD' 형식으로 직접 지정(스크립트 상단 LEAGUES보다 우선)")
@@ -567,9 +728,16 @@ def main():
         skip = excluded_keys()
         names = [c["name"] for c in sorted(catalog.values(), key=lambda c: (str(c["category"]), c["name"]))
                  if c["name"].lower() not in skip]
-    currencies = resolve_currencies(names, catalog)
+    currencies = resolve_currencies(names, catalog, None if args.all_currencies else parse_groups(CURRENCIES_INCLUDE))
+    if args.unique_only:
+        currencies = [c for c in currencies if c["kind"] == "unique"]
+        if not currencies:
+            sys.exit("수집할 수 있는 유니크가 없습니다. CURRENCIES_INCLUDE 의 [Unique] 항목에서 '#'을 지웠는지 확인하세요.")
     if not currencies:
         sys.exit("수집할 수 있는 커런시가 없습니다.")
+
+    sync_ko_names(out / HTML_FILE, [(lg, ", ".join(x for x in (patches.get(lg), starts[lg]) if x)) for lg in starts],
+                  [c["name"] for c in currencies])
 
     # 가장 오래된 시작일까지 이력이 닿도록 조회 일수를 확장
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -617,7 +785,7 @@ def main():
         log("\n중단됨. 지금까지 받은 결과는 저장되어 있습니다. --use-cache 로 다시 실행하면 이어받습니다.")
     write_output(result, out)
     state = "완료" if result["complete"] else "부분 저장(중단됨)"
-    log(f"\n{state}: {out / 'currency_data.js'}")
+    log(f"\n{state}: {out / 'season-snapshot-prices.js'}")
 
 
 if __name__ == "__main__":

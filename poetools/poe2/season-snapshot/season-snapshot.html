@@ -141,7 +141,7 @@ const CFG={
   firstDay:2,              /* 진입 가능한 가장 이른 일차. 1일차는 가격이 불안정해서 2부터 */
   priceTolDays:1,          /* 해당 일차에 가격이 없을 때 앞뒤 며칠까지 대체값으로 쓸지 */
   listSize:8,              /* 구간별 추천 목록 개수 (디바인·카오스 오브 고정 줄 제외) */
-  lineageCategory:"Gem",   /* 혈통 젬으로 취급할 데이터 카테고리 이름 (체크박스로 켜고 끔) */
+  lineageCategory:"젬 Gem", /* 혈통 젬으로 취급할 데이터 카테고리 이름 (체크박스로 켜고 끔) */
   lineageNames:[           /* 카테고리와 별개로, 이름으로 혈통 젬을 직접 지정 (카테고리가 맞지 않을 때 대비) */
     "Uul-Netol's Embrace","Uhtred's Exodus","Uhtred's Augury","Garukhan's Resolve","Dialla's Desire","Rakiata's Flow","Rigwald's Ferocity",
   ],
@@ -149,7 +149,7 @@ const CFG={
   iconDir:"../icon/",      /* 화폐 아이콘 폴더 (이 HTML 기준 상대경로). poetools/poe2/icon/ */
   iconExt:".webp",         /* 아이콘 확장자 */
   uniqueIconDir:"../icon/unique/", /* 유니크 장비 아이콘 폴더 (이 HTML 기준 상대경로) */
-  uniqueCategory:"Unique", /* 유니크로 취급할 데이터 카테고리 이름 */
+  uniqueCategory:"고유 Unique", /* 유니크로 취급할 데이터 카테고리 이름 */
   iconSize:28,             /* 추천 표의 아이콘 크기(px) */
 
   /* ---- 투자 기간에 따른 보유 화폐 추천 (현재 시점 기준) ---- */
@@ -253,7 +253,21 @@ const NAME_KO={
 	
 	/* Expedition */
 	"Aldur's Legacy":              "알두르의 유산",
-
+    "Serle's Triumph":             "세를의 승릴",
+    "Cadigan's Epiphany":          "캐디건의 통찰",
+    "Astrid's Creativity":         "아스트리드의 창의성",
+    "Uhtred's Sidereus":           "우트레드의 성좌",
+    "Kolr's Hunt":                 "콜르의 사냥",
+    "Vorana's Carnage":            "보라나의 학살",
+    "Thrud's Might":               "스루드의 완력",
+    "Katla's Gloom":               "카틀라의 순흑",
+    "Medved's Tending":            "메드베드의 보살핌",
+	"Perfect Flux":				   "완벽한 유동체",
+	"Blazing Flux":				   "맹렬한 유동체",
+	"Chilling Flux":			   "오싹한 유동체",
+	"Crackling Flux":			   "치직대는 유동체",
+	"Void Flux":				   "공허 유동체",
+	
 	/* Key */
 	"Ancient Crisis Fragment":     "고대 위기 조각",
 	"Weathered Crisis Fragment":   "풍화된 위기 조각",
@@ -262,9 +276,9 @@ const NAME_KO={
 	"Origin Spark":                "",
 	"Breachlord Sac":              "균열 군주 낭",
 	"Raven-Touched Shard":         "큰까마귀의 손길에 닿은 파편",
-	
   },
-  /* 카테고리(드롭다운 그룹 제목): 키는 season_snapshot.py 가 기록하는 영어 이름(첫 글자 대문자)과 같아야 합니다. */
+  /* 카테고리(드롭다운 그룹 제목): season_snapshot.py 가 CURRENCIES_INCLUDE 의 [한글 English] 제목을 그대로 기록하므로 한글/영어는 자동 분리됩니다.
+     여기는 제목이 영어만 있는 경우(예: [Key])에만 쓰이며, 키는 그 제목과 같아야 합니다. */
   categories:{
     "Currency": "화폐",
     "Abyss":    "심연",
@@ -274,6 +288,7 @@ const NAME_KO={
   },
 };
 const nm=(kind,name)=>(LANG!=="en"&&NAME_KO[kind][name])||name; /* 한글 이름이 있으면 한글, 없으면 영어 */
+const catNm=c=>{const m=/^([가-힣]+)\s+(.+)$/.exec(c);return m?(LANG==="en"?m[2]:c):nm("categories",c)}; /* "화폐 Currency": 한국어는 그대로(한글+영문), 영어는 영문만 */
 
 /* ========== 제외 목록 (수동 편집) ==========
    여기에 적은 화폐는 두 추천 표(투자 기간 · 진입 시점)의 순위와 "추천 표에 나오지 않은 화폐" 목록에서 빠집니다.
@@ -423,7 +438,7 @@ function build(){
   const chips=chipsHtml();
   const unitOpts=`<option value="auto">${uname("exalted")} ${T("(자동)","(Auto)")}</option>`+["exalted","chaos","divine"].map(u=>`<option value="${u}"${u!=="exalted"&&!HAVE[u]?" disabled":""}>${uname(u)}</option>`).join("");
   const cats=[...new Set(CUR.map(c=>c.category))];
-  const curOpts=cats.map(cat=>`<optgroup label="${esc(nm("categories",cat))}">${CUR.filter(c=>c.category===cat).map(c=>`<option value="${esc(c.name)}">${esc(nm("items",c.name))}</option>`).join("")}</optgroup>`).join("");
+  const curOpts=cats.map(cat=>`<optgroup label="${esc(catNm(cat))}">${CUR.filter(c=>c.category===cat).map(c=>`<option value="${esc(c.name)}">${esc(nm("items",c.name))}</option>`).join("")}</optgroup>`).join("");
   const gen=DATA.generated_at?DATA.generated_at.replace("T"," ").slice(0,16)+" UTC":"";
   $("app").innerHTML=head+`
 <section class="panel"><div class="phead"><h2>${T("일별 가격 추이","Daily price trend")}</h2></div>
