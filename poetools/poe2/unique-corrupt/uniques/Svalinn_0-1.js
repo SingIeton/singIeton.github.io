@@ -1,10 +1,10 @@
-/* Svalinn_0-1 / 리그: Forbidden Rites / 수집: 2026-12-06T01:16:25Z */
+/* Svalinn_0-1 / 리그: Forbidden Rites / 수집: 2026-12-06T09:29:22Z */
 window.UC_DATA.push({
  "name": "Svalinn (0-1%)",
  "base": "",
  "unit": "d",
  "cost": 5.0,
- "vaalCost": 0.01713,
+ "vaalCost": 0.01557,
  "rootText": [
   "Armour ≥250%",
   "Blocked Hits 0-1%"
@@ -117,7 +117,7 @@ window.UC_DATA.push({
  "searches": {
   "704acc8882e4": [
    5.0,
-   42,
+   43,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VQQW7CMBD8CtpzhJI0RjTXPoHeKoSMs6grOXa6tiko8t-7CRwSid7smZ2Z3RkhRB1TgHYEP0TyDloIaBLrs0XIBTjdo2CHq7bkHBSzQOa_Roj3YaK06wS-kI3ID4I6gfE2WDIUt5PgVJW7ui73TdPIrHglnCJ7krxalTkXL1X1e6lUpd7UWqVv0FY5H_NxkfvY57T4L56smeJ9dWVy9CN-WbJlj2D-URrPnIaI3Up80TbM9fTE7Pk1O1s_S_rgZEgq3Xz6X-TN4ZvQdpD_AG9ZKxOAAQAA"
   ],
   "548ed33f742f": [
@@ -174,5 +174,5 @@ window.UC_DATA.push({
  ],
  "ko": "스발린 (0-1%)",
  "league": "Forbidden Rites",
- "stamp": "2026-12-06T01:16:25Z"
+ "stamp": "2026-12-06T09:29:22Z"
 });

@@ -1,10 +1,10 @@
-/* Constricting_Command / 리그: Forbidden Rites / 수집: 2026-12-06T01:16:02Z */
+/* Constricting_Command / 리그: Forbidden Rites / 수집: 2026-12-06T09:28:59Z */
 window.UC_DATA.push({
  "name": "Constricting Command",
  "base": "",
  "unit": "d",
- "cost": 0.7642,
- "vaalCost": 0.01713,
+ "cost": 0.9167,
+ "vaalCost": 0.01557,
  "rootText": [
   "Sockets =1",
   "Surrounded =-4"
@@ -15,8 +15,8 @@ window.UC_DATA.push({
    "label": "No change",
    "ko": "변화 없음",
    "p": 0.25,
-   "price": 1.0,
-   "n": 97,
+   "price": 0.8319,
+   "n": 99,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27DIBD8lYhzWvGygVzzD71UkUUd0qLa4PBoE0X8e7Hjtk4bbrAzw-wucwE-yBA92FyAHYK2BmyAV2108qVTIK2Bkb3Kta01PjjdBm1eV1vb99LswXpSZ_HzBYTzMPKu5YPugnJXQO9zWZ2GTrc6PI6ChmAhCGWQksz9kF1Uo3-vszlCMKX1XRUiTFCEOKlBgUEIrjgnEBcZGNesqini6J_zA12DXp7GQ0q7UT-PZGy4O5Jp36T57g1TXgkI4cJ4iZOaCMwqKHCRwGpEUQVRiSB4NoGM1QUCzu_jvNmqgHNIGGE1KRlQKhjmqAQzLhBiAvKSPaoxFIxWecJd2i0Wdl1ks7gvjk46Hc438YtGH_O_pJyD_DO-LShb61wcgtrfiIOLU2x77Zx1f8CD7PyEhk_dqub-Cz8kL02O-0GX8GOU3dz7FCAMp5bVMeqhVyaUJo5GNd627yr439jP2UNpemNO3pMelFtt5QDSF4gbfuapAwAA"
   },
   {
@@ -64,7 +64,7 @@ window.UC_DATA.push({
    "label": "Maximum Power Charges +1",
    "p": 0.027777777777777776,
    "price": 1.0,
-   "n": 25,
+   "n": 24,
    "ko": "권능 충전 최대치 +1",
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VS227CMAz9FZTnbmqSlhZe-Ye9TKjKQtisNRcSZwOh_PvSgljZ6Jtjn-NzbOdMAgqMgazPxDoEa8iaBCWjF2-9IqkgRmiVcxtrAnqQCOZ9sbFaC7MjxcjO5NczwZMbcJf0HnpU_lKAXU6ro-tBAj4PhI6z1YpXTVnxjP0SfVSDvoYsTmmZUvGQRXmzqiht-ZLMIDhnddvyks0iGFs29bKiLf2n_FQVRIvjEEwcGPkhzI3c1Cx7r0napu1kysv03eQ9Cb3wgKe7BUcDh6ycsk7WDnKGKa330aHa3ZHRx_EwGry3_k9xL_owVvEbpOoed7iBgjD5oHuYqx-i6K_exxWxcrSsDhGcVgbnJo5GdcHKT4Xh97DX7dI09rh-lxdwyi82wpH0A-HuxH2LAgAA",
    "range": "1"
@@ -115,7 +115,7 @@ window.UC_DATA.push({
    "ko": "소켓 +1",
    "p": 0.25,
    "price": 4.0,
-   "n": 61,
+   "n": 57,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3WSy27CMBBFfwV5nVZJHEjCNv_QTYUi1wzVqPEj9rgFIf97nYBaaMnOnnvPvOwz8yQoeLY9M2MJjWZb5kEGJ94GYDFjWihIsc5oTw4loX5fdUYpofcsm-kEv54Znezku4QPOBC4i4D7FIajHVAiPU9Az8u25VWdVzx5P8UQYKqvMBUv8ibG7CFV8LqtiqLhG7bg4LxcNw3Py0VHWW7q9aYqmuJf5acqY0ocp0OMu7i7meIyXX9zvzk64ZBOdwsMGseUOaZJUm4vF0hpnAuWYH8Hkwvz4hU6Z9wf8SAGP6v0hRL6xxl-TF7o9GAHXNLHIIZr7_MKynxuGcaAVoGmpYmDht4b-QHkf9k4s9dv8IIW3KoTlsVv3q0S82MCAAA"
   },
   {
@@ -132,8 +132,8 @@ window.UC_DATA.push({
    "label": "Surround -4",
    "p": 0.1388888888888889,
    "ko": "포위 -4",
-   "price": 1.0,
-   "n": 137,
+   "price": 0.8319,
+   "n": 138,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27DIBD8lYhzWvGygVzzD71UkUUd0qLa4PBoE0X8e7Hjtk4bbrAzw-wucwE-yBA92FyAHYK2BmyAV2108qVTIK2Bkb3Kta01PjjdBm1eV1vb99LswXpSZ_HzBYTzMPKu5YPugnJXQO9zWZ2GTrc6PI6ChmAhCGWQksz9kF1Uo3-vszmCVUrruypEmKAIcVKDAoMQXHFOIC4yMK5ZVVPE0T_nB7oGvTyNh5R2o34eydhwdyTTvknz3RumvBIQwoXxEic1EZhVUOAigdWIogqiEkHwbAIZqwsEnN_HebNVAeeQMMJqUjKgVDDMUQlmXCDEBOQle1RjKBit8oS7tFss7LrIZnFfHJ10Opxv4heNPuZ_STkH-Wd8W1C21rk4BLW_EQcXp9j22jnr_oAH2fkJDZ-6Vc39F35IXpoc94Mu4ccou7n3KUAYTi2rY9RDr0woTRyNarxt31Xwv7Gfs4fS9MacvCc9KLfaygGkL_MfIpKpAwAA"
   },
   {
@@ -141,20 +141,20 @@ window.UC_DATA.push({
    "label": "Surround -3 or higher",
    "p": 0.05555555555555555,
    "ko": "포위 -3 이하",
-   "price": 0.08425,
-   "n": 97,
+   "price": 0.08319,
+   "n": 95,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSyU7DMBT8lcrngrzFS6_9By6oiozrgkXipF6gVeV_x00LpFCf4ryZefO2EwhRxRTA6gSGMdrBgRUIRievXjoD8hI41ZsSWw8uRG91tO51sR76XrktWE7qIn4-gXgcz7xLeGe7aPwFsNsSNoexs9rGx7OgJVhKQjmkpHA_VJfM2b-3xRzBJuflXRUiXFKEBGGgwiAEN0IQiKsMjBlvGEUC_XN-IDlvzrJrJ26Idztx-k2575IwFY2EEM785jhhRGLeQImrBM4QRQ1ENYIUxQRyzioEXPLjMtCmggtIOOGM1AwolRwLVIO5kAhxCUXNHjEMJadN6XCTN7OBXQbZzv5nT6-8jcebq0vO7ss6cll_WUjQFaUevE9jNNsbcfRputbeej_4P-BOdWFC46fVpr2f4YcUlCtXvrM1fJ9Ud619uhsMp5LNPtmxNy7WOk7OtGHQ7yaG32svFatD-eYpx_Xynuxo_GKtRpC_AB_YJcWgAwAA"
   }
  ],
  "searches": {
   "abd88e71ace4": [
-   0.7642,
-   223,
+   0.9167,
+   222,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VQyW6DMBD9lWjOtMI2YcmVf-iliiIXnGokvGRsqkTI_14DPRA13GZ5i96bwAcZRg-nCawLaA2cwKtuJPk1KIgZGKlVurXW-EDYBTTfh9ZqLU0P2cJO5M8JwsPNuPV8xSEoWh_Yp7O6uwE7DO8z4SJ404iiyguRsD9yGNXsrzGZM5bHmL1kMVE1BWO1KGEHIQQ_1rXI-S6C87I6lgWr2T_ntyIDLe_zEOM5njcp1nSXzb4ZSRKGx1OBo8FbUo4pSdL23Q6zs0SjC6p_Il_l4JfmNRJZev1dpP8q_0Cn6NBKB_EXpyvuS88BAAA"
   ],
   "072fd47da174": [
-   1.0,
-   97,
+   0.8319,
+   99,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27DIBD8lYhzWvGygVzzD71UkUUd0qLa4PBoE0X8e7Hjtk4bbrAzw-wucwE-yBA92FyAHYK2BmyAV2108qVTIK2Bkb3Kta01PjjdBm1eV1vb99LswXpSZ_HzBYTzMPKu5YPugnJXQO9zWZ2GTrc6PI6ChmAhCGWQksz9kF1Uo3-vszlCMKX1XRUiTFCEOKlBgUEIrjgnEBcZGNesqini6J_zA12DXp7GQ0q7UT-PZGy4O5Jp36T57g1TXgkI4cJ4iZOaCMwqKHCRwGpEUQVRiSB4NoGM1QUCzu_jvNmqgHNIGGE1KRlQKhjmqAQzLhBiAvKSPaoxFIxWecJd2i0Wdl1ks7gvjk46Hc438YtGH_O_pJyD_DO-LShb61wcgtrfiIOLU2x77Zx1f8CD7PyEhk_dqub-Cz8kL02O-0GX8GOU3dz7FCAMp5bVMeqhVyaUJo5GNd627yr439jP2UNpemNO3pMelFtt5QDSF4gbfuapAwAA"
   ],
   "8b4b664d328c": [
@@ -179,7 +179,7 @@ window.UC_DATA.push({
   ],
   "c385dca29f18": [
    1.0,
-   25,
+   24,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VS227CMAz9FZTnbmqSlhZe-Ye9TKjKQtisNRcSZwOh_PvSgljZ6Jtjn-NzbOdMAgqMgazPxDoEa8iaBCWjF2-9IqkgRmiVcxtrAnqQCOZ9sbFaC7MjxcjO5NczwZMbcJf0HnpU_lKAXU6ro-tBAj4PhI6z1YpXTVnxjP0SfVSDvoYsTmmZUvGQRXmzqiht-ZLMIDhnddvyks0iGFs29bKiLf2n_FQVRIvjEEwcGPkhzI3c1Cx7r0napu1kysv03eQ9Cb3wgKe7BUcDh6ycsk7WDnKGKa330aHa3ZHRx_EwGry3_k9xL_owVvEbpOoed7iBgjD5oHuYqx-i6K_exxWxcrSsDhGcVgbnJo5GdcHKT4Xh97DX7dI09rh-lxdwyi82wpH0A-HuxH2LAgAA"
   ],
   "19da03b346d4": [
@@ -204,7 +204,7 @@ window.UC_DATA.push({
   ],
   "ca1855442b49": [
    4.0,
-   61,
+   57,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3WSy27CMBBFfwV5nVZJHEjCNv_QTYUi1wzVqPEj9rgFIf97nYBaaMnOnnvPvOwz8yQoeLY9M2MJjWZb5kEGJ94GYDFjWihIsc5oTw4loX5fdUYpofcsm-kEv54Znezku4QPOBC4i4D7FIajHVAiPU9Az8u25VWdVzx5P8UQYKqvMBUv8ibG7CFV8LqtiqLhG7bg4LxcNw3Py0VHWW7q9aYqmuJf5acqY0ocp0OMu7i7meIyXX9zvzk64ZBOdwsMGseUOaZJUm4vF0hpnAuWYH8Hkwvz4hU6Z9wf8SAGP6v0hRL6xxl-TF7o9GAHXNLHIIZr7_MKynxuGcaAVoGmpYmDht4b-QHkf9k4s9dv8IIW3KoTlsVv3q0S82MCAAA"
   ],
   "534d07b628e7": [
@@ -213,13 +213,13 @@ window.UC_DATA.push({
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy07DMBD8FeRzQH7Fj177D1xQFRnXBYvESf2AVlX-HScpkKL6luzM7Oyu5wJCVDEFsLmAfoi2d2ADgtHJq9fWgLECTnUm17a9C9FbHa17e9j2XafcHlSzOotfLiCeh4m3lA-2jcYvgN3nsjkNrdU2Pk2ChmApCeWQksz9VG0yk39nszmC9ThWd1WIcEkREoSBAoMQXAtBIC4yMGa8ZhQJdOOsTmDzmI13k-y6ievj3U2cflfuZyRMRS0hhCu_NU4YkZjXUOIigTNEUQ1RiSBFNoGcswIB5_44H7Qu4AISTjgjJQNKJccClWAuJEJcQlGyRwxDyWmdN9yNu9XBlkM2q__Vp1fexvNN6pKzx_wcY37-HIWgC0rde5-GaPY34ujTnNbOet_7f-BBtWFG45fVprnf4ZcUlMspP9gSfkyqvc4-JxbDeWRzTHbojIuljZMzTej1h4nhL-3Vkj00zj2uyXu2g_EPWzWA8RtBGlGAoAMAAA"
   ],
   "6dd7f5ee6e8b": [
-   1.0,
-   137,
+   0.8319,
+   138,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSy27DIBD8lYhzWvGygVzzD71UkUUd0qLa4PBoE0X8e7Hjtk4bbrAzw-wucwE-yBA92FyAHYK2BmyAV2108qVTIK2Bkb3Kta01PjjdBm1eV1vb99LswXpSZ_HzBYTzMPKu5YPugnJXQO9zWZ2GTrc6PI6ChmAhCGWQksz9kF1Uo3-vszmCVUrruypEmKAIcVKDAoMQXHFOIC4yMK5ZVVPE0T_nB7oGvTyNh5R2o34eydhwdyTTvknz3RumvBIQwoXxEic1EZhVUOAigdWIogqiEkHwbAIZqwsEnN_HebNVAeeQMMJqUjKgVDDMUQlmXCDEBOQle1RjKBit8oS7tFss7LrIZnFfHJ10Opxv4heNPuZ_STkH-Wd8W1C21rk4BLW_EQcXp9j22jnr_oAH2fkJDZ-6Vc39F35IXpoc94Mu4ccou7n3KUAYTi2rY9RDr0woTRyNarxt31Xwv7Gfs4fS9MacvCc9KLfaygGkL_MfIpKpAwAA"
   ],
   "babe6a92aa1c": [
-   0.08425,
-   97,
+   0.08319,
+   95,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VSyU7DMBT8lcrngrzFS6_9By6oiozrgkXipF6gVeV_x00LpFCf4ryZefO2EwhRxRTA6gSGMdrBgRUIRievXjoD8hI41ZsSWw8uRG91tO51sR76XrktWE7qIn4-gXgcz7xLeGe7aPwFsNsSNoexs9rGx7OgJVhKQjmkpHA_VJfM2b-3xRzBJuflXRUiXFKEBGGgwiAEN0IQiKsMjBlvGEUC_XN-IDlvzrJrJ26Idztx-k2575IwFY2EEM785jhhRGLeQImrBM4QRQ1ENYIUxQRyzioEXPLjMtCmggtIOOGM1AwolRwLVIO5kAhxCUXNHjEMJadN6XCTN7OBXQbZzv5nT6-8jcebq0vO7ss6cll_WUjQFaUevE9jNNsbcfRputbeej_4P-BOdWFC46fVpr2f4YcUlCtXvrM1fJ9Ud619uhsMp5LNPtmxNy7WOk7OtGHQ7yaG32svFatD-eYpx_Xynuxo_GKtRpC_AB_YJcWgAwAA"
   ]
  },
@@ -231,5 +231,5 @@ window.UC_DATA.push({
  ],
  "ko": "목 죄이는 명령",
  "league": "Forbidden Rites",
- "stamp": "2026-12-06T01:16:02Z"
+ "stamp": "2026-12-06T09:28:59Z"
 });
