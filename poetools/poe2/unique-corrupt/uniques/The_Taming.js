@@ -1,10 +1,10 @@
-/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-06T09:34:21Z */
+/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-06T18:21:26Z */
 window.UC_DATA.push({
  "name": "The Taming",
  "base": "",
  "unit": "d",
  "cost": 20.0,
- "vaalCost": 0.01557,
+ "vaalCost": 0.01537,
  "rootText": [
   "Damage per Ailment type ≥18%",
   "All Ele Resist ≥18%"
@@ -45,7 +45,7 @@ window.UC_DATA.push({
    "label": "Life Regeneration rate",
    "p": 0.020833333333333332,
    "price": 30.0,
-   "n": 6,
+   "n": 7,
    "ko": "생명력 재생 속도 % 증가",
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lchnVJlXMfmKqsqtitDWmGYlMMRet4mQ_73moZZUyaG39c7M7nh2ZJaAnGX7kfUDYa_ZnlklnYH3VjEfMQ2dCr3DSe0O0KH-YNGsCZK3kdF1mFDQdWg32JIyC4B1aKvL0KJEepoEVVLyuBTPRc4D9xNap6atYSTbJ4n30V1RmgqR8Vzw_B-ihBdcpEWWZuyXoeUJ9ErIsrJIRBwzf_THjfHlQ9XmvSkNGKTrTVJO4zk48sFI8GTlA6XsjXEDqfpGTMbNCXdoTG_-gA20dkbpC6Wq7k_4IVnQkrDBR_jZQbt6X6LjYS1cpsLP5tc7vhi0HRDK3et0af8N8iCgyh8CAAA",
    "range": "15—25"
@@ -148,7 +148,7 @@ window.UC_DATA.push({
    "label": "Dmg per Ailment ≤20%",
    "p": 0.08333333333333333,
    "ko": "상태 이상당 피해 ≤ 20%",
-   "price": 20.0,
+   "price": 25.0,
    "n": 7,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VTW2vDIBT-K8PnMLwcb_0VY_RtlOKsXYXEpMZsLSX_faYNXTviQ8Cc7-LR83lBfTJp6NHqgtou-TagFeqdHaL5rB0aKxRM43JtfXAva9P48IWqqyZLPi4onbsJNWGXy3tfJxdvgN_lsjt1tbc-vU6CLdWYaCUkx5n7berBTbtmS7SidByrRRFjSgHmCvMnkTllES6JKJZYMQkM0LiZOHOboU2LbQZ7MGHWEsxx_q7aaolANWWgBOW6QADQkipCCrBUmhCpsSr6369pmcA0kZBNgJYcCAcKgouSg5aYEkZ0yYBxLhQFTYpHxAoDUQJKl8SoIAoTBqJIUBxIPuo0oc3DUG7D2j78PyyjiT6dn8I6BH_MoRhzFnKWeltQ2jbGoUtu9yROcbiGvPExtvEfuDd1f0XTj7duu-xwJ_Um2OT3voQfB1PPvd8ij6u_GE_Nzxl9i75vTPL25X16bOMvz_s2sqIDAAA"
   },
@@ -194,7 +194,7 @@ window.UC_DATA.push({
   ],
   "9322cba9ce06": [
    30.0,
-   6,
+   7,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lchnVJlXMfmKqsqtitDWmGYlMMRet4mQ_73moZZUyaG39c7M7nh2ZJaAnGX7kfUDYa_ZnlklnYH3VjEfMQ2dCr3DSe0O0KH-YNGsCZK3kdF1mFDQdWg32JIyC4B1aKvL0KJEepoEVVLyuBTPRc4D9xNap6atYSTbJ4n30V1RmgqR8Vzw_B-ihBdcpEWWZuyXoeUJ9ErIsrJIRBwzf_THjfHlQ9XmvSkNGKTrTVJO4zk48sFI8GTlA6XsjXEDqfpGTMbNCXdoTG_-gA20dkbpC6Wq7k_4IVnQkrDBR_jZQbt6X6LjYS1cpsLP5tc7vhi0HRDK3et0af8N8iCgyh8CAAA"
   ],
   "b09df221ff7c": [
@@ -243,7 +243,7 @@ window.UC_DATA.push({
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR227CMAyGXwX5uppCD2vgKdDE3YQqL02HpTQtOWygKu--tGVbmeBid45_f_YfewDr0HkL2wG63lGnYQtWCm_wTUkICWhsZcztj3K1x5b0OyQTE5HXAdylH1XUdUw3pJw0s0B1TMtzr0iQexqBKt2w9YY_lwWLtR-ovBynxpawTdMQkrtQlnGes4Kz4h9QykrGszLPcvit0OKI-rtryot8Hf1AOITDwvn8o2rxXoQGDbnLzaq8plO0FKKTaMqKB6TojPG9k_UN7IyfVtySMZ35Izao7KS6TxKyut_hp8iiFo4aeqSfPKqr93l3LI7F8xiEyfz1kDtDtkVHYvUynjp8AaQyIm0gAgAA"
   ],
   "4f19b01ada22": [
-   20.0,
+   25.0,
    7,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA3VTW2vDIBT-K8PnMLwcb_0VY_RtlOKsXYXEpMZsLSX_faYNXTviQ8Cc7-LR83lBfTJp6NHqgtou-TagFeqdHaL5rB0aKxRM43JtfXAva9P48IWqqyZLPi4onbsJNWGXy3tfJxdvgN_lsjt1tbc-vU6CLdWYaCUkx5n7berBTbtmS7SidByrRRFjSgHmCvMnkTllES6JKJZYMQkM0LiZOHOboU2LbQZ7MGHWEsxx_q7aaolANWWgBOW6QADQkipCCrBUmhCpsSr6369pmcA0kZBNgJYcCAcKgouSg5aYEkZ0yYBxLhQFTYpHxAoDUQJKl8SoIAoTBqJIUBxIPuo0oc3DUG7D2j78PyyjiT6dn8I6BH_MoRhzFnKWeltQ2jbGoUtu9yROcbiGvPExtvEfuDd1f0XTj7duu-xwJ_Um2OT3voQfB1PPvd8ij6u_GE_Nzxl9i75vTPL25X16bOMvz_s2sqIDAAA"
   ],
@@ -261,7 +261,7 @@ window.UC_DATA.push({
  "steps": [
   {
    "label": "Quality 20%",
-   "cost": 20.38,
+   "cost": 24.05,
    "ko": "퀄리티 20%"
   }
  ],
@@ -272,5 +272,5 @@ window.UC_DATA.push({
  ],
  "ko": "조련",
  "league": "Forbidden Rites",
- "stamp": "2026-12-06T09:34:21Z"
+ "stamp": "2026-12-06T18:21:26Z"
 });
