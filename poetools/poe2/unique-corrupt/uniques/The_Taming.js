@@ -1,10 +1,10 @@
-/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-06T18:21:26Z */
+/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-07T00:45:02Z */
 window.UC_DATA.push({
  "name": "The Taming",
  "base": "",
  "unit": "d",
  "cost": 20.0,
- "vaalCost": 0.01537,
+ "vaalCost": 0.01568,
  "rootText": [
   "Damage per Ailment type ≥18%",
   "All Ele Resist ≥18%"
@@ -45,7 +45,7 @@ window.UC_DATA.push({
    "label": "Life Regeneration rate",
    "p": 0.020833333333333332,
    "price": 30.0,
-   "n": 7,
+   "n": 6,
    "ko": "생명력 재생 속도 % 증가",
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lchnVJlXMfmKqsqtitDWmGYlMMRet4mQ_73moZZUyaG39c7M7nh2ZJaAnGX7kfUDYa_ZnlklnYH3VjEfMQ2dCr3DSe0O0KH-YNGsCZK3kdF1mFDQdWg32JIyC4B1aKvL0KJEepoEVVLyuBTPRc4D9xNap6atYSTbJ4n30V1RmgqR8Vzw_B-ihBdcpEWWZuyXoeUJ9ErIsrJIRBwzf_THjfHlQ9XmvSkNGKTrTVJO4zk48sFI8GTlA6XsjXEDqfpGTMbNCXdoTG_-gA20dkbpC6Wq7k_4IVnQkrDBR_jZQbt6X6LjYS1cpsLP5tc7vhi0HRDK3et0af8N8iCgyh8CAAA",
    "range": "15—25"
@@ -96,9 +96,10 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Skill Speed",
    "p": 0.020833333333333332,
-   "price": 90.0,
-   "n": 2,
+   "price": 20.0,
+   "n": 1,
    "ko": "스킬 속도 % 증가",
+   "low": true,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lWjPqDIGCuQrqiq3KkJbY5qVwBA_2kTI_17zUEuq5NDbemdmdzw7grFonYH9CP1gqVewByOF0_jeSvARKOxk6B1OcnfAjtQHRLMmSN5GsNdhQlHVod1Qa6VeAKpDW16GlgTZp0lQ8ZLFZfGcZyxwP7F1ctoaRsKec--ju6IkKYqUZQXL_iHiLGdFkqdJCr8MJU6oVkKZMx4nccnBH_1x43z5UbV5b0qNmuz1Jiqn6Bws-eAkmDLigVL0WrvByvpGbLWbI-5I617_ARtszYzaLxKyuj_hh2RQCUsNPcLPDtvV-5IdC2vxMhV-Nr8e8kWT6dCS2L1Op_bfnagskyACAAA",
    "range": "4—6"
   },
@@ -174,7 +175,7 @@ window.UC_DATA.push({
  "searches": {
   "cf909f88d8c9": [
    20.0,
-   55,
+   50,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WQwWrDMBBEfyXs2RQltmvFXxFKbiWEray0C7LsrlalwejfKzs9OJAeepNm9u0sM0EQlBignWAYhQYPLQRrIuObs5AK8NjbrB0_7OaIPfl3KBYmI68TyHWcXfRdli_kxPLNoC7L9nt0ZEieZuC826vtXj83tcqzX-iinVPzSmi3OqXiIVSWWleq1qr-B7RTjdJlU5UVpFM6rS67XXxe_VdPRia53lURPX3myJSTcmgwf5BmYI6j2O4OvqALS4c9MQ_82F1W_9Z4YAo9CpnNy1x0-gGBNro6ngEAAA"
   ],
   "db9a436f51d6": [
@@ -194,7 +195,7 @@ window.UC_DATA.push({
   ],
   "9322cba9ce06": [
    30.0,
-   7,
+   6,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lchnVJlXMfmKqsqtitDWmGYlMMRet4mQ_73moZZUyaG39c7M7nh2ZJaAnGX7kfUDYa_ZnlklnYH3VjEfMQ2dCr3DSe0O0KH-YNGsCZK3kdF1mFDQdWg32JIyC4B1aKvL0KJEepoEVVLyuBTPRc4D9xNap6atYSTbJ4n30V1RmgqR8Vzw_B-ihBdcpEWWZuyXoeUJ9ErIsrJIRBwzf_THjfHlQ9XmvSkNGKTrTVJO4zk48sFI8GTlA6XsjXEDqfpGTMbNCXdoTG_-gA20dkbpC6Wq7k_4IVnQkrDBR_jZQbt6X6LjYS1cpsLP5tc7vhi0HRDK3et0af8N8iCgyh8CAAA"
   ],
   "b09df221ff7c": [
@@ -218,8 +219,8 @@ window.UC_DATA.push({
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lchnVDm8w1dUVW5VhLbGNCsZQ-x1mwj532sgbUmVHHpb78zsjmdHZgnIWVaNrB8Ie80qZqVwBt6UZD5iGjoZevuj3OyhQ_3OolkTJK8jo8swoaCb0G5RkTQLgE1oy_OgUCA9TYI63vHtrsyLjAfuBygnp61hJKvi2PvorihJyjLlWcmzf4hiXvAyKdIkZb8MLY6gvwnbLI3TPMs58wd_WFlfvlSv3qvSgEG63GTlNJ6CJx-sBFdWPFCK3hg3kGxuxGTcnHGHxvTmD9iCsjNKnyhkfX_CD8mCFoQtPsJPDtTV-xIeD2vhPBV-Nn-95LNB2wGh2LxMt_Zfy2_L1CECAAA"
   ],
   "35516f3fcdbe": [
-   90.0,
-   2,
+   null,
+   1,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5VRy26DMBD8lWjPqDIGCuQrqiq3KkJbY5qVwBA_2kTI_17zUEuq5NDbemdmdzw7grFonYH9CP1gqVewByOF0_jeSvARKOxk6B1OcnfAjtQHRLMmSN5GsNdhQlHVod1Qa6VeAKpDW16GlgTZp0lQ8ZLFZfGcZyxwP7F1ctoaRsKec--ju6IkKYqUZQXL_iHiLGdFkqdJCr8MJU6oVkKZMx4nccnBH_1x43z5UbV5b0qNmuz1Jiqn6Bws-eAkmDLigVL0WrvByvpGbLWbI-5I617_ARtszYzaLxKyuj_hh2RQCUsNPcLPDtvV-5IdC2vxMhV-Nr8e8kWT6dCS2L1Op_bfnagskyACAAA"
   ],
   "989cb224c06b": [
@@ -261,7 +262,7 @@ window.UC_DATA.push({
  "steps": [
   {
    "label": "Quality 20%",
-   "cost": 24.05,
+   "cost": 20.97,
    "ko": "퀄리티 20%"
   }
  ],
@@ -272,5 +273,5 @@ window.UC_DATA.push({
  ],
  "ko": "조련",
  "league": "Forbidden Rites",
- "stamp": "2026-12-06T18:21:26Z"
+ "stamp": "2026-12-07T00:45:02Z"
 });
