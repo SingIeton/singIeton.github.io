@@ -1,10 +1,10 @@
-/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-07T00:45:02Z */
+/* The_Taming / 리그: Forbidden Rites / 수집: 2026-12-07T09:04:27Z */
 window.UC_DATA.push({
  "name": "The Taming",
  "base": "",
  "unit": "d",
  "cost": 20.0,
- "vaalCost": 0.01568,
+ "vaalCost": 0.01693,
  "rootText": [
   "Damage per Ailment type ≥18%",
   "All Ele Resist ≥18%"
@@ -75,7 +75,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Rarity of Items",
    "p": 0.020833333333333332,
-   "price": 138.0,
+   "price": 98.0,
    "n": 4,
    "ko": "아이템 희귀도 % 증가",
    "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR3W6DMAyFX6XKNZrC3wh9imrq3VQhL4TVEgSaOFsrlHdfgG6jU3uxO8fHn31ij8wSkLNsO7J-IOw12zKrpDPw1irmI6ahUyG3P6rNHjrU7yyamYC8jowuw6SCrkO6wZaUWQSsQ1qdhxYl0tMEVEnJ41I8FzkPtR_QOjVNDS3ZNkm8j-5CaSpExnPB839ACS-4SIsszdhvhZZH0N9dy7jIRBlnCfMHf1hZX75Urd6r0IBButzsymk8BU8-WAmurHxAyt4YN5Cqb2Aybt5xh8b05o_YQGtnlT5Rqup-h58iC1oSNvhIPzlor96X5fEwFs5T4Gfz10vuDNoOCOXmZbq1_wLk_N5PIQIAAA",
@@ -175,7 +175,7 @@ window.UC_DATA.push({
  "searches": {
   "cf909f88d8c9": [
    20.0,
-   50,
+   47,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WQwWrDMBBEfyXs2RQltmvFXxFKbiWEray0C7LsrlalwejfKzs9OJAeepNm9u0sM0EQlBignWAYhQYPLQRrIuObs5AK8NjbrB0_7OaIPfl3KBYmI68TyHWcXfRdli_kxPLNoC7L9nt0ZEieZuC826vtXj83tcqzX-iinVPzSmi3OqXiIVSWWleq1qr-B7RTjdJlU5UVpFM6rS67XXxe_VdPRia53lURPX3myJSTcmgwf5BmYI6j2O4OvqALS4c9MQ_82F1W_9Z4YAo9CpnNy1x0-gGBNro6ngEAAA"
   ],
   "db9a436f51d6": [
@@ -209,7 +209,7 @@ window.UC_DATA.push({
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR3U7DMAyFX2XKdYVCf2jWp0Bod2iqTJoyS2naJQ5sqvLupO0EHWwX3Dk-PvYXe2SOgLxj1cj6gbA3rGJOSW_hTSsWEmagUzG3O6jNDjo07yyZPdHyOjI6D5MKponpFjUpuwjYxLQ6DRol0sNkqNMtf9yKp7LgsfYDtFfT1NiSVWkaQnLTlGVC5LwQvPiHKeUlF1mZZzn7qTDyAOYvStiH_Qp9-VK9eq9CCxbpfLUrb_AYmUJEiVRO3nHK3lo_kGquzGT9vOMOre3tL7EF7WaVPlGq-naH7yIHRhK2eE8_etAX9mV5PI6F0xSEGf5yyWeLrgNCuXmZbh2-APmjA2chAgAA"
   ],
   "aedc5d025f2f": [
-   138.0,
+   98.0,
    4,
    "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR3W6DMAyFX6XKNZrC3wh9imrq3VQhL4TVEgSaOFsrlHdfgG6jU3uxO8fHn31ij8wSkLNsO7J-IOw12zKrpDPw1irmI6ahUyG3P6rNHjrU7yyamYC8jowuw6SCrkO6wZaUWQSsQ1qdhxYl0tMEVEnJ41I8FzkPtR_QOjVNDS3ZNkm8j-5CaSpExnPB839ACS-4SIsszdhvhZZH0N9dy7jIRBlnCfMHf1hZX75Urd6r0IBButzsymk8BU8-WAmurHxAyt4YN5Cqb2Aybt5xh8b05o_YQGtnlT5Rqup-h58iC1oSNvhIPzlor96X5fEwFs5T4Gfz10vuDNoOCOXmZbq1_wLk_N5PIQIAAA"
   ],
@@ -262,7 +262,7 @@ window.UC_DATA.push({
  "steps": [
   {
    "label": "Quality 20%",
-   "cost": 20.97,
+   "cost": 21.05,
    "ko": "퀄리티 20%"
   }
  ],
@@ -273,5 +273,5 @@ window.UC_DATA.push({
  ],
  "ko": "조련",
  "league": "Forbidden Rites",
- "stamp": "2026-12-07T00:45:02Z"
+ "stamp": "2026-12-07T09:04:27Z"
 });

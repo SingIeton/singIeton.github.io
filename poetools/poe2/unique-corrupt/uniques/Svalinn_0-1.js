@@ -1,10 +1,10 @@
-/* Svalinn_0-1 / 리그: Forbidden Rites / 수집: 2026-12-07T00:40:03Z */
+/* Svalinn_0-1 / 리그: Forbidden Rites / 수집: 2026-12-07T08:59:35Z */
 window.UC_DATA.push({
  "name": "Svalinn (0-1%)",
  "base": "",
  "unit": "d",
  "cost": 5.0,
- "vaalCost": 0.01568,
+ "vaalCost": 0.01693,
  "rootText": [
   "Armour ≥250%",
   "Blocked Hits 0-1%"
@@ -174,5 +174,5 @@ window.UC_DATA.push({
  ],
  "ko": "스발린 (0-1%)",
  "league": "Forbidden Rites",
- "stamp": "2026-12-07T00:40:03Z"
+ "stamp": "2026-12-07T08:59:35Z"
 });
