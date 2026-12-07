@@ -314,7 +314,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const PAL=["var(--g)","var(--b)","var(--p)","var(--y)","var(--gem)","#f97316","#ec4899","#06b6d4"]; /* 앞 5개는 theme.css 변수, 나머지는 리그가 많을 때 쓰는 고정색 */
 const DAY=864e5;
 const FOLD=new Set(); /* 접힌 섹션 */
-const S={lin:true,sel:new Set(),cur:null,cur2:null,metric:"average",x:"day",scale:"lin",hideLow:true,unit:"auto",gm:false,view:null,pr:{inv:false,rec:false}}; /* pr: 섹션별로 예상 가격(true) / 배율(false) 표시 */ /* view: 확대해서 볼 x 구간 {a,b}, null이면 전체 */
+const S={lin:true,sel:new Set(),cur:null,cur2:null,metric:"average",x:"day",scale:"lin",hideLow:true,unit:"auto",gm:false,past:false,view:null,pr:{inv:false,rec:false}}; /* pr: 섹션별로 예상 가격(true) / 배율(false) 표시 */ /* view: 확대해서 볼 x 구간 {a,b}, null이면 전체 */
 let DATA=null,CUR=[],LG=[],LG2=[],SR=[],GM=null,DUAL=null,drawnW=0,UEFF="exalted",HAVE={divine:false,chaos:false};
 const UNITS={exalted:{n:"Exalted Orb",ko:"엑잘티드",en:"Exalted"},chaos:{n:"Chaos Orb",ko:"카오스",en:"Chaos"},divine:{n:"Divine Orb",ko:"디바인",en:"Divine"}};
 const uname=u=>T(UNITS[u].ko,UNITS[u].en);
@@ -455,6 +455,7 @@ function build(){
    <div class="fld"><label class="lbl" for="cur">${T("화폐","Currency")}</label><select id="cur">${curOpts}</select></div>
    <div class="fld"><label class="lbl" for="cur2">${T("비교 화폐","Compare")}</label><select id="cur2"><option value="">${T("선택 안 함","None")}</option>${curOpts}</select></div>
    <div class="fld"><label class="chk" for="gm" id="gmlab"><input type="checkbox" id="gm">${T("기하평균 표시","Show geometric mean")}</label></div>
+   <div class="fld"><label class="chk" for="past" id="pastlab"><input type="checkbox" id="past">${T("최근 시즌 기준 비교","Compare vs. latest season")}</label></div>
    <div class="fld"><label class="lbl" for="unit">${T("표시 단위","Unit")}</label><select id="unit">${unitOpts}</select></div>
   </div>
  </div>
@@ -483,10 +484,18 @@ function update(){
   SR=getSeries();
   GM=S.gm?geoSeries(SR):null;
   DUAL=null;
-  if(S.cur2){ /* 두 화폐 비교: 각 화폐의 (선택한 리그들) 기하평균 선만 표시. 리그가 1개면 그 리그 값 그대로 */
+  const pastOk=SR.length>=3&&!S.cur2; /* 최근 시즌 1개 + 평균을 낼 나머지 2개 이상 */
+  if(!pastOk)S.past=false;
+  if(S.past){ /* 기존 시즌 비교: 선택한 리그 중 최근 시즌만 색으로, 나머지 시즌은 기하평균 점선으로 */
+    const g=geoSeries(SR.slice(1));
+    DUAL=[SR[0],...(g?[g]:[])];
+  }
+  else if(S.cur2){ /* 두 화폐 비교: 각 화폐의 (선택한 리그들) 기하평균 선만 표시. 리그가 1개면 그 리그 값 그대로 */
     const mk=(sr,cur,color)=>{const g=geoSeries(sr,Math.min(2,sr.length));return g&&{...g,color,label:esc(nm("items",cur)),dual:true}};
     DUAL=[mk(SR,S.cur,"var(--g)"),mk(seriesOf(LG2),S.cur2,"var(--b)")].filter(Boolean);
   }
+  $("past").checked=S.past;$("past").disabled=!pastOk;
+  $("pastlab").title=pastOk||S.past?T("선택한 리그 중 가장 최근 시즌만 색으로 표시하고, 나머지 시즌의 기하평균을 점선으로 표시합니다","Shows only the most recent selected season in color, and the geometric mean of the other selected seasons as a dashed line"):T("리그를 3개 이상 선택해야 사용할 수 있습니다 (비교 화폐 사용 중에는 불가)","Select three or more leagues to use this (not available while comparing currencies)");
   $("gm").checked=S.gm;$("gm").disabled=SR.length<2||!!DUAL;
   $("gmlab").title=SR.length<2?T("리그를 2개 이상 선택하면 사용할 수 있습니다","Select two or more leagues to use this"):T("선택한 리그들의 같은 일차 가격의 기하평균을 점선으로 표시합니다","Draws the geometric mean of the selected leagues' prices on each day as a dashed line");
   $("unit").value=S.unit;$("unit").options[0].textContent=uname(UEFF)+" "+T("(자동)","(Auto)");
@@ -590,7 +599,7 @@ function drawPlot(){
   g+=`</g><g${S.view?' clip-path="url(#clipP)"':""}>`; /* 확대했을 때만 영역 밖을 잘라냄 */
   for(const s of PL){
     const pts=around(s.pts,x0,x1);
-    g+=`<path d="${pts.map((p,k)=>(k?"L":"M")+px(p.x).toFixed(1)+","+py(p.y).toFixed(1)).join("")}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"/>`;
+    g+=`<path d="${pts.map((p,k)=>(k?"L":"M")+px(p.x).toFixed(1)+","+py(p.y).toFixed(1)).join("")}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"${s.gm&&!s.dual?' stroke-dasharray="7 4"':""}/>`;
     for(const p of pts)if(p.d&&p.d.partial)g+=`<circle cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="4" fill="var(--sf)" stroke="${s.color}" stroke-width="2"/>`;
   }
   if(GM&&!DUAL){ /* 기하평균: 리그 선 위에 점선으로 */
@@ -979,6 +988,7 @@ $("app").addEventListener("change",e=>{
   else if(t.id==="cur"){S.cur=t.value;prepLeagues();refreshChips();update()} /* build()로 화면 전체를 다시 만들면 스크롤이 맨 위로 튀므로 쓰지 않음 */
   else if(t.id==="unit"){S.unit=t.value;update()}
   else if(t.id==="gm"){S.gm=t.checked;update()}
+  else if(t.id==="past"){S.past=t.checked;update()}
   else if(t.classList.contains("lincb")){S.lin=t.checked;document.querySelectorAll(".lincb").forEach(x=>x.checked=S.lin);recSched()} /* 두 섹션 체크박스는 하나의 설정을 공유 */
 });
 /* 휠: 커서 위치를 기준으로 확대/축소. 이미 전체 범위에서 축소하려는 휠은 페이지 스크롤에 양보합니다.
