@@ -197,12 +197,15 @@ HIDDEN_WEIGHT_COMMENT = ("/* 시전 속도(IncreasedCastSpeed): PoE2DB 에는 we
                          "실제로는 500일 가능성이 매우 높다는 사용자 개인 정보에 따라 모든 티어를 500으로 지정함 (비공식 값) */")
 
 # 한 칸에 묶여 표시할 모드 (같은 접두/접미 안에서, 페이지에 있는 것끼리만 묶임).
-# ModFamilyList 가 겹치는 모드는 자동으로 묶이고, 아래는 기존 mod-data.js 에서 묶여 있던 것을 그대로 유지하기 위한 목록.
+# ModFamilyList[0] 이 같은 모드는 자동으로 묶이고, 아래는 기존 mod-data.js 에서 묶여 있던 것을 그대로 유지하기 위한 목록.
 BLOCK_OVERRIDES = [
     ["IncreaseSocketedGemLevelSpell", "IncreaseSocketedGemLevelMinion",
      "IncreaseSocketedGemLevelMelee", "IncreaseSocketedGemLevelProjectile"],
     ["BeltFlaskLifeRecoveryRate", "BeltFlaskManaRecoveryRate"],
 ]
+
+# 어떤 모드와도 묶지 않고 항상 개별 블록으로 둘 모드 id (힘+지능 / 민첩+지능 / 힘+민첩 은 셋 다 따로 표시)
+NEVER_BLOCK = {"des_Strength_Intelligence", "des_Dexterity_Intelligence", "des_Strength_Dexterity"}
 
 GEN_NAMES = (("1", "prefix"), ("2", "suffix"))  # ModGenerationTypeID
 DES_WEIGHT = 3500  # 훼손된 속성 모드의 weight (비공식 추정값, mod-calculator.html 의 DES_WEIGHT 와 같음)
@@ -454,9 +457,21 @@ def build_group(records, warn, label):
     for r in records:
         by_key.setdefault((r["gen"], r["fam"]), []).append(r)
 
+    # 같은 패밀리인데 같은 iLvl 이 겹치고 문구도 다르면(예: 목걸이의 주문/소환수/근접/투사체 스킬 레벨) 서로 다른 모드이므로 문구별로 분리
+    split = OrderedDict()
+    for (gen, fam), rs in by_key.items():
+        lvs = [r["level"] for r in rs]
+        tpls = OrderedDict((r["us"][0], 1) for r in rs)
+        if len(tpls) > 1 and len(set(lvs)) < len(lvs):
+            for r in rs:
+                split.setdefault((gen, fam, r["us"][0]), []).append(r)
+        else:
+            split[(gen, fam, None)] = rs
+    by_key = split
+
     items = {"1": [], "2": []}  # gen -> [(fam, mod)]
     used_ids = {}
-    for (gen, fam), rs in by_key.items():
+    for (gen, fam, split_tpl), rs in by_key.items():
         rs = sorted(rs, key=lambda r: r["level"])  # iLvl 오름차순 (안정 정렬)
         last = rs[-1]
         des = bool(last.get("des"))
@@ -465,6 +480,13 @@ def build_group(records, warn, label):
             mid = "des_" + (raw[0] if len(raw) == 1 else "_".join(raw))
         else:
             mid = fam[0] if len(fam) == 1 else ("_".join(fam) if fam else last["name"])
+            if split_tpl is not None:  # 문구로 분리된 모드: id 중복 방지용 접미사 (BLOCK_OVERRIDES 의 id 와 같은 규칙)
+                for kw in ("Spell", "Minion", "Melee", "Projectile"):
+                    if "[%s]" % kw in split_tpl:
+                        mid += kw
+                        break
+                else:
+                    mid += "_" + re.sub(r"\W+", "_", split_tpl).strip("_")[:30]
         en_tpl = last["us"][0]
         ko_tpl = last["kr"][0]
         if any(r["us"][0] != en_tpl for r in rs):
@@ -483,7 +505,9 @@ def build_group(records, warn, label):
                 warn("%s: weight 가 숨김 값(1)인 모드, 보정값 없음: %s (HIDDEN_WEIGHT_FIX 에 추가 가능)" % (label, mid))
         mod["ko"] = ko_tpl
         mod["en"] = en_tpl
-        mod["tags"] = last["tags"]
+        mod["tags"] = list(last["tags"])
+        if re.search(r"Level of all .*Skills", en_tpl) and "gem" not in mod["tags"]:
+            mod["tags"].append("gem")  # PoE2DB 가 근접/투사체 스킬 레벨 모드에는 젬 태그를 빠뜨리므로 스킬 레벨 모드에는 항상 gem 태그를 붙임
         mod["tiers"] = [[r["level"], w, "|".join(r["us"][1]), r["name"]] for r, w in zip(rs, weights)]
         if mid in used_ids:
             warn("%s: id 중복 %s (접두/접미 또는 서로 다른 패밀리)" % (label, mid))
@@ -497,7 +521,7 @@ def build_group(records, warn, label):
 
 
 def make_blocks(items):
-    """ModFamilyList 가 겹치는 모드 + BLOCK_OVERRIDES 에 있는 모드를 한 블록으로 묶음."""
+    """ModFamilyList[0] 이 같은 모드(PoE2DB 와 동일) + BLOCK_OVERRIDES 에 있는 모드를 한 블록으로 묶음."""
     n = len(items)
     parent = list(range(n))
 
@@ -512,13 +536,13 @@ def make_blocks(items):
         if ra != rb:
             parent[max(ra, rb)] = min(ra, rb)
 
-    owner = {}
-    for i, (fam, _) in enumerate(items):
-        for f in fam:
-            if f in owner:
-                union(i, owner[f])
+    owner = {}  # PoE2DB(ModsView.js)와 같은 기준: ModFamilyList[0] 이 같은 모드끼리만 한 블록
+    for i, (fam, mod) in enumerate(items):
+        if fam and mod["id"] not in NEVER_BLOCK:
+            if fam[0] in owner:
+                union(i, owner[fam[0]])
             else:
-                owner[f] = i
+                owner[fam[0]] = i
     id_idx = {mod["id"]: i for i, (_, mod) in enumerate(items)}
     for grp in BLOCK_OVERRIDES:
         idx = [id_idx[g] for g in grp if g in id_idx]
