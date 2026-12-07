@@ -54,6 +54,8 @@ body{background:#161617}
 .mc .tags button:hover{background:#333;border-color:#aa9e82}
 .mc .tags button[data-state="1"]{background:#673ab7}
 .mc .tags button[data-state="2"]{background:#673ab7;text-decoration:line-through;border-color:#55617d}
+.mc .tags button.tlock{margin-left:14px;padding:9px 8px;line-height:0;display:inline-grid;place-items:center;color:#dee2e6} /* 필터 풀 잠금 버튼 */
+.mc .tags button.tlock[aria-pressed=true]{background:#673ab7}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,var(--colw,1fr)));gap:12px;align-items:start} /* --colw: fitCols() 가 계산한 접두·접미 공통 폭 */
 .mc.meas{position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;width:max-content;max-width:none;margin:0;padding:0;white-space:nowrap} /* 폭 측정용 숨김 영역 */
 .mc.meas .tiers{width:auto}
@@ -325,7 +327,7 @@ const CAT=[
 const GRADE=["Normal","Greater","Perfect"],ROMAN=["","II","III"];
 
 const DEFAULT_COLORS={prefix:"#ffc107",suffix:"#ffc107"}; /* 선택 배경색 기본값: 여기서 바꾸면 초기 색과 초기화 버튼 색이 함께 바뀜 */
-const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:"",echo:false,minMod:"",maxMod:"",tier:"",desClosed:{},lords:{prefix:{},suffix:{}},lock:{prefix:false,suffix:false}}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
+const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:"",echo:false,minMod:"",maxMod:"",tier:"",desClosed:{},lords:{prefix:{},suffix:{}},lock:{prefix:false,suffix:false},tagLock:false}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
 const ilvl=()=>{const n=parseInt(S.ilvl,10);return isNaN(n)?100:n}; /* 아이템 레벨: 비워두면 100으로 계산 */
 const quality=()=>parseInt(S.quality,10)||0; /* 퀄리티: 비워두면 0으로 계산 */
 const $=id=>document.getElementById(id);
@@ -336,7 +338,8 @@ const sel=()=>S.sel[S.type]||(S.sel[S.type]={});
 /* Shift+클릭으로 weight 계산 풀에서 제외한 모드 (그룹별) */
 const excl=()=>S.excl[S.type]||(S.excl[S.type]={});
 const isEx=m=>!!excl()[m.id];
-const pool=m=>isEx(m)||!visible(m)?[]:eligible(m); /* 제외된 모드와 태그 필터로 가려진 모드는 풀에 weight 0 */
+const pool=m=>isEx(m)||(S.tagLock&&!visible(m))?[]:eligible(m); /* 제외된 모드는 풀에 weight 0. 필터로 가려진 모드는 필터 잠금(S.tagLock)이 켜졌을 때만 weight 0 */
+const vis=l=>S.tagLock?l.filter(visible):l; /* Total weight 합산 대상: 잠금 시 필터된 모드만, 아니면 전체 */
 const allMods=()=>{const d=(window.MODDATA||{})[S.type];return d?[...d.prefix,...d.suffix].flat():[]};
 const lockedOut=sec=>S.cur==="chaos"&&!!sec&&!!S.lock[sec==="prefix"?"suffix":"prefix"]; /* 카오스 오브: 반대쪽 열이 잠겨 있으면 이 열은 선택 불가 */
 const SKILL_LV=m=>/Level of all .*(Spell|Minion|Melee|Projectile).* Skills/i.test(m.en)||/모든.*(주문|소환수|근접|투사체).*레벨/.test(m.ko);
@@ -461,7 +464,10 @@ function renderTags(){
   $("tagbar").innerHTML=TAGS.map(([id,ko,e])=>{
     const st=S.tags[id]||(DEFSUB.includes(id)?S.tags.defences||0:0),hint=["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][st];
     return btn(`class="t-${id}" data-tag="${id}" data-state="${st}" title="${hint}"`,T(ko,e));
-  }).join("");
+  }).join("")+(()=>{
+    const on=S.tagLock,tip=on?T("잠금: 필터된 모드만 weight 풀로 계산","Locked: only filtered mods form the weight pool"):T("잠금 해제: 필터와 관계없이 전체 weight 풀로 계산","Unlocked: full weight pool regardless of filters");
+    return btn(`class="tlock" data-taglock="1" aria-pressed="${on}" title="${tip}" aria-label="${tip}"`,on?`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`);
+  })();
 }
 function tierTable(m){
   const ok=new Set(eligible(m)),on=new Set(picked(m)),n=m.tiers.length;
@@ -522,14 +528,14 @@ function renderTable(){
     }).join("");
     const rows=mkRows(false),desRows=mkRows(true),desOpen=!S.desClosed[k];
     const desFlat=data[k].flat().filter(m=>m.des),desChosen=desFlat.flatMap(picked),desSel=desFlat.some(m=>sel()[m.id]!=null);
-    const desTotal=`<div class="total"><span>Total</span><span class="badges">${desSel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${boneOn()?pct(twice(revealChance(data[k].flat(),desChosen,true)),1):pct(twice(desAll?sum(desChosen)/desAll:0),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(desChosen))}</span>`:""}${cnt(desFlat,true,k)}<span class="b lv">${Math.max(0,...desFlat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(desFlat.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
+    const desTotal=`<div class="total"><span>Total</span><span class="badges">${desSel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${boneOn()?pct(twice(revealChance(data[k].flat(),desChosen,true)),1):pct(twice(desAll?sum(desChosen)/desAll:0),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(desChosen))}</span>`:""}${cnt(desFlat,true,k)}<span class="b lv">${Math.max(0,...desFlat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(vis(desFlat).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
     const lordOn=lordsOn(k).length>0,hasDes=!!desRows||(lordOn&&data[k].flat().some(m=>m.des)); /* 군주 태그가 켜져 보이는 훼손 모드가 0개여도 헤더를 남겨 버튼으로 해제할 수 있게 함 */
     const bothTotal=hasDes&&boneOn()?(()=>{ /* 훼손 시 맨 아래: 기본 + 훼손 합친 Total (선택한 모드가 3개 선택지 안에 나올 확률) */
       const all=data[k].flat(),both=chosen.concat(desChosen),any=anySel||desSel;
-      return `<div class="total bothtotal"><span>Total</span><span class="badges">${any?`<span class="b pr" title="${T("선택한 모드가 나올 확률 (기본 + 훼손)","Chance of selected (base + desecrated)")}">${pct(twice(revealChance(all,both,true)),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(both))}</span>`:""}<span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(all.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
+      return `<div class="total bothtotal"><span>Total</span><span class="badges">${any?`<span class="b pr" title="${T("선택한 모드가 나올 확률 (기본 + 훼손)","Chance of selected (base + desecrated)")}">${pct(twice(revealChance(all,both,true)),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(both))}</span>`:""}<span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(vis(all).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
     })():"";
     desParts.push(hasDes?`<div class="deshead" data-destoggle="${k}" role="button" tabindex="0" aria-expanded="${desOpen}"><img class="desic" src="${ICON}desecrated-symbol.webp" alt="" onerror="this.style.display='none'"><span>${k==="prefix"?T(`<span class="kw">훼손된 속성</span> 접두어`,"Desecrated Prefix"):T(`<span class="kw">훼손된 속성</span> 접미어`,"Desecrated Suffix")}</span><span class="deslords">${[["amanamu_mod","Amanamu"],["kurgal_mod","Kurgal"],["ulaman_mod","Ulaman"]].map(([t,n])=>btn(`class="t-${t}" data-tag="${t}" data-sec="${k}" data-state="${S.lords[k][t]||0}" title="${["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][S.lords[k][t]||0]}"`,n)).join("")}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${desOpen?`<div class="desbox">${desRows}${desTotal}</div>`:""}${bothTotal}`:"");
-    return `<section><h2><span>${title}</span><span class="h2tools">${S.cur==="chaos"?`<button type="button" data-lock="${k}" aria-pressed="${!!S.lock[k]}" title="${S.lock[k]?T("잠금: 이 열이 정해졌다고 보고 열 안에서만 계산","Locked: chance within this column only"):T("잠금 해제: 접두/접미 50% 선택 후 열 안 weight 로 계산","Unlocked: 50% prefix/suffix, then weight within the column")}" aria-label="${T("확률 계산 범위 잠금","Lock chance scope")}">${S.lock[k]?`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`}</button>`:""}<input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.filter(visible).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(flat.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
+    return `<section><h2><span>${title}</span><span class="h2tools">${S.cur==="chaos"?`<button type="button" data-lock="${k}" aria-pressed="${!!S.lock[k]}" title="${S.lock[k]?T("잠금: 이 열이 정해졌다고 보고 열 안에서만 계산","Locked: chance within this column only"):T("잠금 해제: 접두/접미 50% 선택 후 열 안 weight 로 계산","Unlocked: 50% prefix/suffix, then weight within the column")}" aria-label="${T("확률 계산 범위 잠금","Lock chance scope")}">${S.lock[k]?`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`}</button>`:""}<input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}">${(()=>{const ex=flat.some(m=>picked(m).length)&&!flat.some(m=>S.open.has(m.id)),tip=ex?T("선택한 모드 티어 표 펼치기","Expand tiers of selected mods"):T("펼친 티어 표 모두 접기","Collapse all expanded tiers");return `<button type="button" data-collapse="${k}" title="${tip}" aria-label="${tip}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ex?'<path d="M7 6l5 5 5-5"/><path d="M7 13l5 5 5-5"/>':'<path d="M7 11l5-5 5 5"/><path d="M7 18l5-5 5 5"/>'}</svg></button>`})()}<button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(vis(flat).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(vis(flat).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
   }).join("");
   $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+(desParts.some(Boolean)?`<div class="cols desrow">${desParts.map(h=>`<section>${h}</section>`).join("")}</div>`:"");
   updateChaos();
@@ -618,6 +624,15 @@ function act(el,ev){
     const off=d.bone===S.cur;
     S.cur=off?null:d.bone;S.grade=0;S.gradeOpen=true;S.min=off?1:bones().find(b=>b.id===d.bone).min}
   else if(d.echo){if(!bones().some(b=>b.id===S.cur))return;S.echo=!S.echo}
+  else if(d.taglock){S.tagLock=!S.tagLock}
+  else if(d.collapse){ /* 해당 열(접두어/접미어)에서 펼쳐진 티어 표를 모두 접음 */
+    const data=(window.MODDATA||{})[S.type];
+    if(data&&data[d.collapse]){
+      const mods=data[d.collapse].flat().filter(m=>!m.des),chosen=mods.filter(m=>picked(m).length);
+      if(chosen.length&&!mods.some(m=>S.open.has(m.id)))chosen.forEach(m=>S.open.add(m.id)); /* 선택한 모드가 있고 전부 접힌 상태면 반대로 선택한 모드를 펼침 */
+      else mods.forEach(m=>S.open.delete(m.id));
+    }
+  }
   else if(d.destoggle){} /* 훼손된 속성 접기 비활성화 (항상 펼침) */
   else if(d.omen){S.quality=""} /* 징조 아이콘 클릭: 퀄리티 초기화(빈 값 = 0) */
   else if(d.catopen){S.catOpen=!S.catOpen}
@@ -674,7 +689,7 @@ function act(el,ev){
   if(!bones().some(b=>b.id===S.cur))S.echo=false; /* 뼈 선택이 풀리면 징조도 해제 */
   keep(el,render);
 }
-const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],tr[data-mod]";
+const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],button[data-taglock],button[data-collapse],tr[data-mod]";
 $("app").addEventListener("mousedown",e=>{if(e.shiftKey&&e.target.closest("[data-line]"))e.preventDefault()}); /* Shift+클릭 시 글자 선택 방지 */
 $("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el)act(el,e)});
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
