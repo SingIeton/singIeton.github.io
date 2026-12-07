@@ -62,7 +62,8 @@ body{background:#161617}
 .mc h2{font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;margin:0;padding:2px 0;border-top:1px solid var(--line)}
 .mc h2{display:flex;align-items:center;gap:6px}
 .h2tools{margin-left:auto;display:flex;align-items:center;gap:4px}
-.mc .h2tools button{display:grid;place-items:center;padding:3px 5px;line-height:0}
+.mc .h2tools button{display:grid;place-items:center;padding:3px 5px;line-height:0;background:none;border:0} /* 초기화·자물쇠 버튼: 배경·테두리 없음 */
+.mc .h2tools button[data-lock]{background:none;border:0;outline:0}
 .mc .h2tools input[type=color]{width:26px;height:22px;padding:0;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer}
 .blk{position:relative;background:#212529;border-bottom:1px solid #4d5154}
 .blk:nth-child(odd){background:#2c3034}
@@ -171,6 +172,7 @@ body{background:#161617}
 #currency .echo{margin-left:10px}
 #currency .modrange{display:flex;gap:2px;margin-left:24px} /* 훼손 커런시 오른쪽 Min/Max Mod 입력칸 */
 .mc #currency .modrange input{box-sizing:border-box;width:var(--modrange-w);height:var(--input-h);padding:0 4px;margin:0;text-align:center;font:inherit;font-size:13px;color:#fff;background:#343434;border:0;border-radius:0;outline:0}
+.mc #currency .modrange input[data-mm=tier]{margin-left:24px} /* Tier 입력칸은 Min/Max 와 띄움 */
 .mc #currency .modrange input::placeholder{color:#adb5bd;opacity:1}
 .mc #currency .modrange input:focus{background:#3c3c3c}
 #currency .echo[aria-disabled=true]{opacity:.35;cursor:default;background:#2a2a2a}
@@ -323,7 +325,7 @@ const CAT=[
 const GRADE=["Normal","Greater","Perfect"],ROMAN=["","II","III"];
 
 const DEFAULT_COLORS={prefix:"#ffc107",suffix:"#ffc107"}; /* 선택 배경색 기본값: 여기서 바꾸면 초기 색과 초기화 버튼 색이 함께 바뀜 */
-const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:"",echo:false,minMod:"",maxMod:"",desClosed:{},lords:{prefix:{},suffix:{}}}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
+const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:"",echo:false,minMod:"",maxMod:"",tier:"",desClosed:{},lords:{prefix:{},suffix:{}},lock:{prefix:false,suffix:false}}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
 const ilvl=()=>{const n=parseInt(S.ilvl,10);return isNaN(n)?100:n}; /* 아이템 레벨: 비워두면 100으로 계산 */
 const quality=()=>parseInt(S.quality,10)||0; /* 퀄리티: 비워두면 0으로 계산 */
 const $=id=>document.getElementById(id);
@@ -334,8 +336,9 @@ const sel=()=>S.sel[S.type]||(S.sel[S.type]={});
 /* Shift+클릭으로 weight 계산 풀에서 제외한 모드 (그룹별) */
 const excl=()=>S.excl[S.type]||(S.excl[S.type]={});
 const isEx=m=>!!excl()[m.id];
-const pool=m=>isEx(m)?[]:eligible(m); /* 제외된 모드는 풀에 weight 0 */
+const pool=m=>isEx(m)||!visible(m)?[]:eligible(m); /* 제외된 모드와 태그 필터로 가려진 모드는 풀에 weight 0 */
 const allMods=()=>{const d=(window.MODDATA||{})[S.type];return d?[...d.prefix,...d.suffix].flat():[]};
+const lockedOut=sec=>S.cur==="chaos"&&!!sec&&!!S.lock[sec==="prefix"?"suffix":"prefix"]; /* 카오스 오브: 반대쪽 열이 잠겨 있으면 이 열은 선택 불가 */
 const SKILL_LV=m=>/Level of all .*(Spell|Minion|Melee|Projectile).* Skills/i.test(m.en)||/모든.*(주문|소환수|근접|투사체).*레벨/.test(m.ko);
 const skillLv=id=>{const m=allMods().find(x=>x.id===id);return !!m&&SKILL_LV(m)};
 
@@ -359,7 +362,7 @@ const wt=t=>t[1]*(FACT.get(t)||1);
 const fw=x=>+x.toFixed(2);
 const wcls=a=>a.some(t=>(FACT.get(t)||1)!==1)?" mw":""; /* 기폭제 배율이 적용된 weight 인지 */
 const sum=a=>a.reduce((n,t)=>n+wt(t),0);
-const picked=m=>isEx(m)||sel()[m.id]==null?[]:eligible(m).filter(t=>t[0]>=sel()[m.id]);
+const picked=m=>isEx(m)||!visible(m)||sel()[m.id]==null?[]:eligible(m).filter(t=>t[0]>=sel()[m.id]); /* 필터로 가려진 모드는 선택해도 계산에서 제외 */
 const pct=(w,all)=>(all?w/all*100:0).toFixed(2)+"%";
 /* ▼ 훼손(뼈 선택) 시 기본 모드가 나올 확률. 접두/접미 풀은 따로 계산.
    드러내기 선택지 3개 = 훼손 모드 1개(고정) + 2개(같은 쪽의 기본+훼손 합친 풀에서 weight 비례, 같은 모드 중복 없음).
@@ -444,8 +447,8 @@ function renderCurrency(){
   }).join("")}</span>`+(()=>{
     const n=T(ECHO.ko,ECHO.en),usable=bones().some(b=>b.id===S.cur);
     return btn(`class="cur echo" data-echo="1" aria-pressed="${S.echo}" aria-disabled="${!usable}" title="${n}" aria-label="${n}"`,icon(ECHO,0));
-  })()+`<span class="modrange"><input data-mm="minMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Min" value="${S.minMod}" aria-label="Min Mod"><input data-mm="maxMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Max" value="${S.maxMod}" aria-label="Max Mod"></span>`+(()=>{
-    const cx=S.cur==="chaos"?`<span class="chaosx" id="chaosx"></span>`:""; /* 값은 updateChaos() 가 채움 */
+  })()+`<span class="modrange"><input data-mm="minMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Min" value="${S.minMod}" aria-label="Min Mod"><input data-mm="maxMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Max" value="${S.maxMod}" aria-label="Max Mod"><input data-mm="tier" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Tier" value="${S.tier}" aria-label="Tier"></span>`+(()=>{
+    const cx=S.cur==="chaos"||boneOn()?`<span class="chaosx" id="chaosx"></span>`:""; /* 값은 updateChaos() 가 채움 */
     if(!catOn())return cx||`<span style="margin-left:auto"></span>`; /* iLv 은 계속 맨 오른쪽 */
     const cc=CAT.find(x=>x.id===S.catalyst),tip=catTip(cc),on=T(OMEN.ko,OMEN.en),ql=T("퀄리티","Quality");
     const pick=S.catOpen?`<div class="catpick">${CAT.map(c=>btn(`class="cur" data-cat="${c.id}" aria-pressed="${c.id===S.catalyst}" title="${catTip(c)}" aria-label="${catTip(c)}"`,icon(c,0))).join("")}</div>`:"";
@@ -470,18 +473,27 @@ function badges(mods){
   if(mods.every(m=>m.des))return `<span class="badges"><span class="b lv">${mods[0].tiers[mods[0].tiers.length-1][0]}</span><span class="b wt est">${DES_WEIGHT}</span></span>`; /* 훼손된 속성: 레벨 / 추정 weight */
   return `<span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${Math.max(...mods.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(src.flatMap(eligible))}${mods.some(m=>m.est)?" est":""}${x?" x":""}" title="Weight">${fw(src.reduce((n,m)=>n+sum(eligible(m)),0))}</span></span>`;
 }
-/* 카오스 오브 선택 중 + 선택한 모드가 있을 때: 한 번 돌릴 때 선택한 모드가 나올 확률 p = (선택한 티어 weight 합) / (전체 풀 weight 합)
-   → 나올 때까지 필요한 카오스 오브의 기대값 = 1/p. 접두·접미 합친 풀 기준, 훼손 모드는 카오스로 나오지 않으므로 제외 */
+/* 카오스 오브 선택 중 + 선택한 모드가 있을 때: 한 번 돌릴 때 선택한 모드가 나올 확률 p = 0.5 × (접두 선택 weight / 접두 풀) + 0.5 × (접미 선택 weight / 접미 풀)
+   → 나올 때까지 필요한 카오스 오브의 기대값 = 1/p. 접두/접미를 50% 로 먼저 고르고 그 안에서 weight 로 결정, 훼손 모드는 카오스로 나오지 않으므로 제외 */
 function updateChaos(){
   const el=$("chaosx"); if(!el)return;
   const data=(window.MODDATA||{})[S.type];
   let html="";
   if(S.cur==="chaos"&&data){
-    const mods=["prefix","suffix"].flatMap(k=>data[k].flat()).filter(m=>!m.des);
-    const hit=sum(mods.flatMap(picked)),all=sum(mods.flatMap(pool));
-    if(hit>0&&all>0){
-      const e=all/hit,num=e>=100?Math.round(e).toLocaleString("en-US"):String(+e.toFixed(1)),c=CUR.find(x=>x.id==="chaos"),tip=T("선택한 모드가 나올 때까지 필요한 기대 카오스 오브 수","Expected Chaos Orbs until a selected mod appears");
+    const part=["prefix","suffix"].map(k=>{const mods=data[k].flat().filter(m=>!m.des);return{hit:sum(mods.flatMap(picked)),all:sum(mods.flatMap(pool))}});
+    const lk=S.lock.prefix?0:S.lock.suffix?1:-1; /* 잠긴 열: 그 열이 이미 정해진 것으로 보고 100%, 반대쪽은 0 */
+    const f=part.every(x=>x.all>0)?.5:1,hit=lk>=0?(part[lk].all>0?part[lk].hit/part[lk].all:0):part.reduce((n,x)=>n+(x.all>0?f*x.hit/x.all:0),0); /* 접두/접미 50% 선택 후 열 안 weight 비율 */
+    if(hit>0){
+      const e=1/hit,num=e>=100?Math.round(e).toLocaleString("en-US"):String(+e.toFixed(1)),c=CUR.find(x=>x.id==="chaos"),tip=T("선택한 모드가 나올 때까지 필요한 기대 카오스 오브 수","Expected Chaos Orbs until a selected mod appears");
       html=`<span class="cx-ic" title="${tip}">${icon(c,0)}<sub>${["I","II","III"][S.grade]||"I"}</sub></span><span title="${tip}">${num} ${T("회","tries")}</span>`;
+    }
+  }
+  if(boneOn()&&data){ /* 훼손(뼈 선택): 열마다 화면에 표시되는 드러내기 확률(메아리 반영)을 구해 (선택한 열이 둘이면 평균) → 기대 뼈 수 = 1/p */
+    const cols=["prefix","suffix"].map(k=>{const all=data[k].flat();return{all,w:sum(all.flatMap(pool)),want:all.flatMap(picked)}});
+    const on=cols.filter(x=>x.w>0&&x.want.length),hit=on.length?on.reduce((n,x)=>n+twice(revealChance(x.all,x.want,true)),0)/on.length:0; /* 화면에 표시되는 열 확률 그대로 사용 (선택한 열이 둘이면 평균) */
+    if(hit>0){
+      const e=1/hit,num=e>=100?Math.round(e).toLocaleString("en-US"):String(+e.toFixed(1)),b=bones().find(x=>x.id===S.cur),tip=T("선택한 모드가 나올 때까지 필요한 기대 뼈 수","Expected bones until a selected mod appears");
+      html=`<span class="cx-ic" title="${tip}">${icon(b,0)}</span><span title="${tip}">${num} ${T("회","tries")}</span>`;
     }
   }
   el.innerHTML=html;
@@ -497,7 +509,8 @@ function renderTable(){
   const colsHtml=[["prefix",T("기본 접두어","Base Prefix")],["suffix",T("기본 접미어","Base Suffix")]].map(([k,title])=>{
     const flat=data[k].flat().filter(m=>!m.des), chosen=flat.flatMap(picked), anySel=flat.some(m=>sel()[m.id]!=null); /* Total 은 기본 모드만 */
     const poolSum=des=>sum(data[k].flat().filter(m=>!!m.des===des).flatMap(pool)),baseAll=poolSum(false),desAll=poolSum(true); /* 확률 분모: 표마다 따로 (접두/접미, 기본/훼손) */
-    const chance=(des,want)=>boneOn()?pct(twice(revealChance(data[k].flat(),want,true)),1):pct(twice(desAll||baseAll?sum(want)/(des?desAll:baseAll):0),1); /* 뼈 선택 시 기본 모드만 드러내기 확률 */
+    const half=S.cur==="chaos"&&!S.lock[k]&&["prefix","suffix"].every(x=>sum(data[x].flat().filter(m=>!m.des).flatMap(pool))>0)?.5:1; /* 카오스 오브: 접두/접미를 50% 확률로 고른 뒤 그 열 안에서 weight 로 결정 → 열 확률 × 0.5. 잠금 시 그 열이 이미 정해진 것으로 보고 100% */
+    const chance=(des,want)=>boneOn()?pct(twice(revealChance(data[k].flat(),want,true)),1):pct(twice(desAll||baseAll?sum(want)/(des?desAll:baseAll)*(des?1:half):0),1); /* 뼈 선택 시 기본 모드만 드러내기 확률 */
     const mkRows=des=>data[k].map(block=>{
       if(!!block[0].des!==des)return "";
       const shown=block.filter(visible); if(!shown.length)return "";
@@ -516,7 +529,7 @@ function renderTable(){
       return `<div class="total bothtotal"><span>Total</span><span class="badges">${any?`<span class="b pr" title="${T("선택한 모드가 나올 확률 (기본 + 훼손)","Chance of selected (base + desecrated)")}">${pct(twice(revealChance(all,both,true)),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(both))}</span>`:""}<span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(all.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
     })():"";
     desParts.push(hasDes?`<div class="deshead" data-destoggle="${k}" role="button" tabindex="0" aria-expanded="${desOpen}"><img class="desic" src="${ICON}desecrated-symbol.webp" alt="" onerror="this.style.display='none'"><span>${k==="prefix"?T(`<span class="kw">훼손된 속성</span> 접두어`,"Desecrated Prefix"):T(`<span class="kw">훼손된 속성</span> 접미어`,"Desecrated Suffix")}</span><span class="deslords">${[["amanamu_mod","Amanamu"],["kurgal_mod","Kurgal"],["ulaman_mod","Ulaman"]].map(([t,n])=>btn(`class="t-${t}" data-tag="${t}" data-sec="${k}" data-state="${S.lords[k][t]||0}" title="${["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][S.lords[k][t]||0]}"`,n)).join("")}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${desOpen?`<div class="desbox">${desRows}${desTotal}</div>`:""}${bothTotal}`:"");
-    return `<section><h2><span>${title}</span><span class="h2tools"><input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.filter(visible).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(flat.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
+    return `<section><h2><span>${title}</span><span class="h2tools">${S.cur==="chaos"?`<button type="button" data-lock="${k}" aria-pressed="${!!S.lock[k]}" title="${S.lock[k]?T("잠금: 이 열이 정해졌다고 보고 열 안에서만 계산","Locked: chance within this column only"):T("잠금 해제: 접두/접미 50% 선택 후 열 안 weight 로 계산","Unlocked: 50% prefix/suffix, then weight within the column")}" aria-label="${T("확률 계산 범위 잠금","Lock chance scope")}">${S.lock[k]?`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`}</button>`:""}<input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.filter(visible).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(flat.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
   }).join("");
   $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+(desParts.some(Boolean)?`<div class="cols desrow">${desParts.map(h=>`<section>${h}</section>`).join("")}</div>`:"");
   updateChaos();
@@ -544,7 +557,8 @@ function fitCols(){
   if(w)document.documentElement.style.setProperty("--colw",Math.ceil(w)+1+"px");
 }
 if(document.fonts)document.fonts.addEventListener("loadingdone",()=>{colKey="";fitCols()});
-function render(){fitCols();renderTypes();renderCurrency();renderTags();renderTable()}
+function render(){try{localStorage.setItem("mc-type",S.type)}catch(e){} /* 마지막으로 선택한 카테고리 저장 */
+  fitCols();renderTypes();renderCurrency();renderTags();renderTable()}
 
 /* 다시 그린 뒤에도 키보드 위치 유지 */
 function keep(el,fn){
@@ -554,19 +568,36 @@ function keep(el,fn){
 }
 /* Ctrl+태그 클릭: 지금 보이는(선택 가능한) 해당 태그 모드를 전부 선택, 이미 전부 선택돼 있으면 전부 해제.
    스킬 레벨 모드는 동시에 하나만 선택할 수 있으므로 대상에서 뺌 */
-function selectAll(id){
-  const m=allMods().find(x=>x.id===id); if(!m||!eligible(m).length)return;
+/* Tier 입력값이 1 이상이면 그 티어(T번호) 이하만 대상으로 함 (예: 1 → T1만, 3 → T3·T2·T1). 비우거나 0 이면 선택 가능한 티어 전부 */
+function bulkTiers(m){
+  const x=parseInt(S.tier,10)||0,n=m.tiers.length,el=eligible(m);
+  return x>0?el.filter(t=>n-m.tiers.indexOf(t)<=x):el;
+}
+/* Tier 입력값이 바뀌면 이미 선택된 모드의 최저 티어를 그 티어 범위로 올림 (예: T3~T1 선택 중 Tier 2 입력 → T2~T1) */
+function clampSelToTier(){
+  if(!(parseInt(S.tier,10)>0))return;
   const s=sel();
-  if(picked(m).length===eligible(m).length){delete s[id];return}
-  s[id]=eligible(m)[0][0];
+  allMods().forEach(m=>{
+    if(s[m.id]==null)return;
+    const tg=bulkTiers(m);
+    if(!tg.length){if(eligible(m).length)delete s[m.id];return} /* 범위 안에 선택 가능한 티어가 없으면 선택 해제 */
+    if(s[m.id]<tg[0][0])s[m.id]=tg[0][0];
+  });
+}
+function selectAll(id){
+  const m=allMods().find(x=>x.id===id); if(!m)return;
+  const tg=bulkTiers(m); if(!tg.length)return;
+  const s=sel();
+  if(picked(m).length===tg.length){delete s[id];return}
+  s[id]=tg[0][0];
   if(SKILL_LV(m))allMods().filter(x=>x.id!==id&&SKILL_LV(x)).forEach(x=>{delete s[x.id];S.open.delete(x.id)}); /* 스킬 레벨 모드는 하나만 */
 }
 function bulkTag(tag,sec){
   const data=(window.MODDATA||{})[S.type]; if(!data)return;
-  const s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>(!sec||m.sec===sec)&&hasTag(m,tag)&&visible(m)&&!SKILL_LV(m)&&!isEx(m)&&eligible(m).length);
+  const s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>(!sec||m.sec===sec)&&!lockedOut(m.sec)&&hasTag(m,tag)&&visible(m)&&!SKILL_LV(m)&&!isEx(m)&&bulkTiers(m).length);
   if(!list.length)return;
-  const full=list.every(m=>picked(m).length===eligible(m).length);
-  list.forEach(m=>{if(full)delete s[m.id];else s[m.id]=eligible(m)[0][0]});
+  const full=list.every(m=>picked(m).length===bulkTiers(m).length);
+  list.forEach(m=>{if(full)delete s[m.id];else s[m.id]=bulkTiers(m)[0][0]});
 }
 /* Shift+태그 클릭: 지금 보이는 해당 태그 모드를 전부 풀에서 제외, 이미 전부 제외돼 있으면 전부 복원 */
 function bulkExclude(tag,sec){
@@ -603,6 +634,7 @@ function act(el,ev){
       const ids=cm&&cm.tags.includes("gem")?allMods().filter(m=>m.tags.includes("gem")).map(m=>m.id):[d.line]; /* <젬> 태그 모드는 기본·훼손 전부 함께 제외/복원 */
       if(x[d.line])ids.forEach(id=>delete x[id]); else ids.forEach(id=>{x[id]=1;delete sel()[id];S.open.delete(id)}) /* 제외 시 선택 해제·접기 */
     }else if(excl()[d.line])return; /* 제외된 모드는 펼치기·선택 불가 */
+    else if(lockedOut((allMods().find(x=>x.id===d.line)||{}).sec)&&((ev&&(ev.ctrlKey||ev.metaKey))||(allMods().find(x=>x.id===d.line)||{}).des))return; /* 반대쪽 열이 잠겨 있으면 선택 불가 (Ctrl+클릭 전체 선택·훼손 모드 선택만 차단, 펼치기는 허용) */
     else if(ev&&(ev.ctrlKey||ev.metaKey)){ /* Ctrl+클릭: 그 모드의 선택 가능한 티어 전부 선택, 이미 전부면 해제 */
       selectAll(d.line)
     }else{
@@ -616,6 +648,7 @@ function act(el,ev){
   }
   else if(d.mod){
     if(el.classList.contains("off"))return;
+    if(lockedOut((allMods().find(x=>x.id===d.mod)||{}).sec))return; /* 반대쪽 열이 잠겨 있으면 선택 불가 */
     const s=sel();
     if(s[d.mod]===+d.lv)delete s[d.mod]; /* 같은 티어를 다시 누르면 해제 */
     else{
@@ -623,7 +656,15 @@ function act(el,ev){
       /* 모든 주문/소환수/근접/투사체 스킬 레벨 모드는 동시에 하나만 적용 가능 → 하나를 고르면 나머지는 선택 해제 */
       if(skillLv(d.mod))allMods().filter(m=>m.id!==d.mod&&skillLv(m.id)).forEach(m=>{delete s[m.id];S.open.delete(m.id)}); /* 펼쳐진 다른 스킬 레벨 모드는 닫음 */
     }
-  }else if(d.reset){
+  }else if(d.lock){
+    if(S.lock[d.lock])S.lock[d.lock]=false;
+    else{ /* 접두/접미 중 한쪽만 잠금: 반대쪽 잠금 해제 + 반대쪽 선택 전부 해제 */
+      const o=d.lock==="prefix"?"suffix":"prefix",data=(window.MODDATA||{})[S.type],s=sel();
+      S.lock[d.lock]=true;S.lock[o]=false;
+      if(data&&data[o])data[o].flat().forEach(m=>{delete s[m.id];S.open.delete(m.id)});
+    }
+  } /* 카오스 오브 확률 범위 잠금: 켜면 해당 열 안에서만 계산 */
+  else if(d.reset){
     /* 해당 열(접두어/접미어)의 선택만 모두 해제 */
     const s=sel(),data=(window.MODDATA||{})[S.type];
     if(data&&data[d.reset])data[d.reset].flat().forEach(m=>{delete s[m.id];S.open.delete(m.id);delete excl()[m.id]}); /* 펼쳐진 항목도 닫고, 제외한 모드도 복원 */
@@ -633,7 +674,7 @@ function act(el,ev){
   if(!bones().some(b=>b.id===S.cur))S.echo=false; /* 뼈 선택이 풀리면 징조도 해제 */
   keep(el,render);
 }
-const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],tr[data-mod]";
+const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],tr[data-mod]";
 $("app").addEventListener("mousedown",e=>{if(e.shiftKey&&e.target.closest("[data-line]"))e.preventDefault()}); /* Shift+클릭 시 글자 선택 방지 */
 $("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el)act(el,e)});
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
@@ -643,6 +684,7 @@ $("app").addEventListener("keydown",e=>{
 });
 $("app").addEventListener("input",e=>{
   if(e.target.dataset.color){S.colors[e.target.dataset.color]=e.target.value;dispatchEvent(new Event("selcolor"));return} /* 선택 배경색: 다시 그리지 않고 색만 갱신 */
+  if(e.target.dataset.mm==="tier"){let v=e.target.value.replace(/\D/g,"").slice(0,2);if(v!==e.target.value)e.target.value=v;S.tier=v;clampSelToTier();renderTable();return} /* Tier: 숫자 2자리까지(0~99), 입력되면 이미 선택된 티어도 바로 그 범위로 조정 */
   if(e.target.dataset.mm){let v=e.target.value.replace(/\D/g,"").slice(0,3);if(+v>100)v="100";if(v!==e.target.value)e.target.value=v;S[e.target.dataset.mm]=v;renderTable();return} /* Min/Max Mod: 숫자만(최대 100), 입력칸은 다시 그리지 않고 표만 갱신 */
   if(e.target.id==="catqual"){let v=e.target.value.replace(/\D/g,"").slice(0,2);if(v!==e.target.value)e.target.value=v;S.quality=v;renderTable();return} /* 퀄리티: 숫자 2자리, 다시 그리지 않음 */
   if(e.target.id!=="minlv")return;
@@ -654,6 +696,10 @@ $("app").addEventListener("input",e=>{
   renderTable(); /* 입력칸은 다시 그리지 않음 */
 });
 addEventListener("sitebar:lang",render);
+try{ /* 마지막으로 선택한 카테고리 복원 (하위 카테고리면 상위 그룹도 펼침) */
+  const last=localStorage.getItem("mc-type"),top=TYPES.find(t=>t[0]===last),par=TYPES.find(t=>t[3]&&t[3].some(x=>x[0]===last));
+  if(top&&!top[3])S.type=last; else if(par){S.type=last;S.openType=par[0]}
+}catch(e){}
 render();
 /* 페이지가 열리자마자 모든 아이콘(심연의 뼈 3종 · 커런시 · 징조 · 기폭제 · 훼손 기호)을 한꺼번에 미리 불러옴. 장비 종류를 바꿔도 로딩이 보이지 않음 */
 (function(){
