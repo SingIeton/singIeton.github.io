@@ -65,14 +65,14 @@ body{background:#161617}
 .line.ex{opacity:.38}.line.ex .txt{text-decoration:line-through} /* weight 풀에서 제외된 모드 */
 .b.wt.x{text-decoration:line-through}
 .desrow{margin-top:12px} /* 훼손된 속성: 접두어·접미어 두 열이 같은 줄에서 시작하도록 Total 아래 별도 행 */
-.deshead{display:flex;align-items:center;gap:6px;padding:2px 0;border-top:1px solid var(--line);font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;color:#fff;cursor:pointer;user-select:none}
+.deshead{display:flex;align-items:center;gap:6px;padding:2px 0;border-top:1px solid var(--line);font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;color:#fff;cursor:default;user-select:none}
 .deshead .desic{width:28px;height:28px;object-fit:contain;flex:none}
 .deshead .deslords{display:flex;gap:4px;margin-left:8px;flex:none}
 .mc .deshead .deslords button{font:italic 900 12px/1 "Arial Black","Segoe UI",Verdana,sans-serif;letter-spacing:.3px;background:#00000044;border:1px solid #aa9e82;border-radius:7px;padding:4px 6px;color:#fff;cursor:pointer}
 .mc .deshead .deslords button:hover{background:#333;border-color:#aa9e82}
 .mc .deshead .deslords button[data-state="1"]{background:#673ab7}
 .mc .deshead .deslords button[data-state="2"]{background:#673ab7;text-decoration:line-through;border-color:#55617d}
-.deshead .deschev{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#dee2e6;color:#212529;flex:none}
+.deshead .deschev{margin-left:auto;display:none;place-items:center;width:20px;height:20px;border-radius:50%;background:#dee2e6;color:#212529;flex:none}
 .deshead .deschev svg{transition:transform .15s}
 .deshead[aria-expanded=false] .deschev svg{transform:rotate(180deg)}
 .desbox{position:relative;border:solid #63732e;border-width:0 1px}
@@ -275,7 +275,7 @@ const TYPES=[
  ["OneHand","한손 무기","One Handed Weapons",[["Claw","클로","Claw"],["Dagger","단검","Dagger"],["Wand","마법봉","Wand"],["OneHandSword","한손 검","One Hand Sword"],["OneHandAxe","한손 도끼","One Hand Axe"],["OneHandMace","한손 철퇴","One Hand Mace"],["Sceptre","셉터","Sceptre"],["Spear","창","Spear"],["Flail","도리깨","Flail"]]],
  ["TwoHand","양손 무기","Two Handed Weapons",[["TwoHandSword","양손 검","Two Hand Sword"],["TwoHandAxe","양손 도끼","Two Hand Axe"],["TwoHandMace","양손 철퇴","Two Hand Mace"],["Quarterstaff","육척봉","Quarterstaff"],["Staff","지팡이","Staff"],["Bow","활","Bow"],["Crossbow","쇠뇌","Crossbow"],["Talisman","부적","Talisman"]]],
  ["Offhand","보조 장비","Offhands",[["Quiver","화살통","Quiver"],["Shield_str","방패(str)","Shield (str)"],["Shield_str_dex","방패(str_dex)","Shield (str_dex)"],["Shield_str_int","방패(str_int)","Shield (str_int)"],["Buckler","버클러","Buckler"],["Focus","집중구","Focus"]]],["Helmet","투구","Helmets",[["Helmet_str","투구(str)","Helmet (str)"],["Helmet_dex","투구(dex)","Helmet (dex)"],["Helmet_int","투구(int)","Helmet (int)"],["Helmet_str_dex","투구(str_dex)","Helmet (str_dex)"],["Helmet_str_int","투구(str_int)","Helmet (str_int)"],["Helmet_dex_int","투구(dex_int)","Helmet (dex_int)"]]],["BodyArmour","갑옷","Body Armours",[["BodyArmour_str","갑옷(str)","Body Armour (str)"],["BodyArmour_dex","갑옷(dex)","Body Armour (dex)"],["BodyArmour_int","갑옷(int)","Body Armour (int)"],["BodyArmour_str_dex","갑옷(str_dex)","Body Armour (str_dex)"],["BodyArmour_str_int","갑옷(str_int)","Body Armour (str_int)"],["BodyArmour_dex_int","갑옷(dex_int)","Body Armour (dex_int)"],["BodyArmour_str_dex_int","갑옷(str_dex_int)","Body Armour (str_dex_int)"]]],["Gloves","장갑","Gloves",[["Gloves_str","장갑(str)","Gloves (str)"],["Gloves_dex","장갑(dex)","Gloves (dex)"],["Gloves_int","장갑(int)","Gloves (int)"],["Gloves_str_dex","장갑(str_dex)","Gloves (str_dex)"],["Gloves_str_int","장갑(str_int)","Gloves (str_int)"],["Gloves_dex_int","장갑(dex_int)","Gloves (dex_int)"]]],["Boots","장화","Boots",[["Boots_str","장화(str)","Boots (str)"],["Boots_dex","장화(dex)","Boots (dex)"],["Boots_int","장화(int)","Boots (int)"],["Boots_str_dex","장화(str_dex)","Boots (str_dex)"],["Boots_str_int","장화(str_int)","Boots (str_int)"],["Boots_dex_int","장화(dex_int)","Boots (dex_int)"]]],["Belt","허리띠","Belts"],["Amulet","목걸이","Amulets"],["Ring","반지","Rings"]];
-const TAGS=[["ulaman_mod","울라만","Ulaman"],["amanamu_mod","아마나무","Amanamu"],["kurgal_mod","쿠르갈","Kurgal"],["life","생명력","Life"],["mana","마나","Mana"],["defences","방어","Defences"],["armour","방어도","Armour"],["evasion","회피","Evasion"],["energy_shield","에너지 보호막","Energy Shield"],["fire","화염","Fire"],["cold","냉기","Cold"],["lightning","번개","Lightning"],["chaos","카오스","Chaos"],["elemental","원소","Elemental"],["physical","물리","Physical"],["attack","공격","Attack"],["damage","피해","Damage"],["speed","속도","Speed"],["critical","치명타","Critical"],["caster","시전","Caster"],["minion","소환수","Minion"],["gem","젬","Gem"],["aura","오라","Aura"],["resistance","저항","Resistance"],["attribute","능력치","Attribute"],["ailment","상태 이상","Ailment"],["curse","저주","Curse"],["charm","호신부","Charm"],["none","속성 없음","No Tags"]]; /* none: 태그가 하나도 없는 모드 */
+const TAGS=[["attribute","능력치","Attribute"],["life","생명력","Life"],["mana","마나","Mana"],["defences","방어","Defences"],["armour","방어도","Armour"],["evasion","회피","Evasion"],["energy_shield","에너지 보호막","Energy Shield"],["elemental","원소","Elemental"],["fire","화염","Fire"],["cold","냉기","Cold"],["lightning","번개","Lightning"],["chaos","카오스","Chaos"],["resistance","저항","Resistance"],["physical","물리","Physical"],["attack","공격","Attack"],["damage","피해","Damage"],["critical","치명타","Critical"],["speed","속도","Speed"],["caster","시전","Caster"],["minion","소환수","Minion"],["gem","젬","Gem"],["aura","오라","Aura"],["ailment","상태 이상","Ailment"],["curse","저주","Curse"],["charm","호신부","Charm"],["none","속성 없음","No Tags"]]; /* none: 태그가 하나도 없는 모드 */
 const hasTag=(m,t)=>t==="none"?!m.tags.length:t==="defences"?m.tags.some(x=>["defences","armour","evasion","energy_shield"].includes(x)):m.tags.includes(t); /* 방어 = 방어도·회피·에너지 보호막 모두 포함 */
 /* 커런시: min = [normal, greater, perfect] 의 최소 모드 레벨 */
 const ICON="../icon/"; /* poe2/icon/<소문자-하이픈 영문 이름>.webp|png|svg|jpg  예: chaos-orb.webp */
@@ -314,7 +314,7 @@ const CAT=[
 const GRADE=["Normal","Greater","Perfect"],ROMAN=["","II","III"];
 
 const DEFAULT_COLORS={prefix:"#ffc107",suffix:"#ffc107"}; /* 선택 배경색 기본값: 여기서 바꾸면 초기 색과 초기화 버튼 색이 함께 바뀜 */
-const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:"",echo:false,minMod:"",maxMod:"",desClosed:{}}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
+const S={type:"Amulet",openType:null,cur:null,gradeOpen:true,grade:0,min:1,ilvl:"",tags:{},open:new Set(),sel:{},excl:{},colors:{...DEFAULT_COLORS},catalyst:"xoph",catOpen:false,quality:"",echo:false,minMod:"",maxMod:"",desClosed:{},lords:{prefix:{},suffix:{}}}; /* sel: 그룹 → {모드id: 선택한 최저 티어의 iLvl} */
 const ilvl=()=>{const n=parseInt(S.ilvl,10);return isNaN(n)?100:n}; /* 아이템 레벨: 비워두면 100으로 계산 */
 const quality=()=>parseInt(S.quality,10)||0; /* 퀄리티: 비워두면 0으로 계산 */
 const $=id=>document.getElementById(id);
@@ -380,8 +380,12 @@ const tagsHtml=m=>m.tags.map(t=>`<span class="tag t-${t}">${MODER[t]||tagName(t)
 const text=(m,v)=>{const vs=v.split("|");let i=0;return (en()?m.en:m.ko).replace(/\n/g,"<br>").replace(/\[(.+?)\]/g,'<span class="kw">$1</span>').replace(/\{v\}/g,()=>{let x=vs[Math.min(i++,vs.length-1)];if(en())x=x.replace(/~/g," to ");return `<span class="v">${x.replace(/—/g,'<span class="nd">—</span>')}</span>`})};
 const LORDS=["amanamu_mod","kurgal_mod","ulaman_mod"]; /* 군주 태그는 훼손된 속성 모드에만 적용 (일반 모드는 영향 없음) */
 const activeTags=(st,des)=>Object.keys(S.tags).filter(k=>S.tags[k]===st&&(des||!LORDS.includes(k)));
+const DEFSUB=["armour","evasion","energy_shield"]; /* 방어 태그에 포함되는 하위 태그 */
+/* 하위 태그 셋이 모두 같은 상태(선택/제외)가 되면 방어 태그 하나로 합쳐 표시 */
+const normDef=()=>{const v=S.tags[DEFSUB[0]];if(v&&DEFSUB.every(t=>S.tags[t]===v)){S.tags.defences=v;DEFSUB.forEach(t=>{S.tags[t]=0})}};
+const lordsOn=sec=>LORDS.filter(t=>(S.lords[sec]||{})[t]); /* 훼손된 속성 필터는 접두어/접미어 칸마다 따로 */
 const visible=m=>{
-  const inc=activeTags(1,!!m.des),exc=activeTags(2,!!m.des);
+  const inc=[...activeTags(1,false),...(m.des?lordsOn(m.sec):[])],exc=activeTags(2,false);
   return (!inc.length||inc.some(t=>hasTag(m,t)))&&!exc.some(t=>hasTag(m,t));
 };
 
@@ -443,7 +447,7 @@ function renderCurrency(){
 }
 function renderTags(){
   $("tagbar").innerHTML=TAGS.map(([id,ko,e])=>{
-    const st=S.tags[id]||0,hint=["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][st];
+    const st=S.tags[id]||(DEFSUB.includes(id)?S.tags.defences||0:0),hint=["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][st];
     return btn(`class="t-${id}" data-tag="${id}" data-state="${st}" title="${hint}"`,T(ko,e));
   }).join("");
 }
@@ -476,9 +480,10 @@ function updateChaos(){
 function renderTable(){
   const data=(window.MODDATA||{})[S.type];
   if(!data){$("table").innerHTML=`<div class="empty">${T("이 그룹의 모드 데이터는 아직 없습니다.","No modifier data for this group yet.")}</div>`;updateChaos();return}
+  ["prefix","suffix"].forEach(k=>data[k].flat().forEach(m=>{m.sec=k})); /* 모드가 접두어/접미어 어느 쪽인지 표시 */
   applyCat();
-  const tagOnFor=des=>activeTags(1,des).length>0; /* 상단 태그 바에서 "이 태그만 보기"를 고른 경우에만 (군주 태그는 훼손 쪽만) */
-  const cnt=(list,des=false)=>tagOnFor(des)?`<span class="b gr" title="${T("선택한 태그에 해당하는 모드 수","Mods matching the selected tags")}">${list.filter(visible).length}</span>`:""; /* Total 의 모드 레벨 왼쪽에 녹색으로 표시 */
+  const tagOnFor=(des,sec)=>activeTags(1,false).length>0||(des&&lordsOn(sec).length>0); /* 상단 태그 바에서 "이 태그만 보기"를 고른 경우에만 (군주 태그는 훼손 쪽만) */
+  const cnt=(list,des=false,sec)=>tagOnFor(des,sec)?`<span class="b gr" title="${T("선택한 태그에 해당하는 모드 수","Mods matching the selected tags")}">${list.filter(visible).length}</span>`:""; /* Total 의 모드 레벨 왼쪽에 녹색으로 표시 */
   const desParts=[];
   const colsHtml=[["prefix",T("기본 접두어","Base Prefix")],["suffix",T("기본 접미어","Base Suffix")]].map(([k,title])=>{
     const flat=data[k].flat().filter(m=>!m.des), chosen=flat.flatMap(picked), anySel=flat.some(m=>sel()[m.id]!=null); /* Total 은 기본 모드만 */
@@ -495,13 +500,13 @@ function renderTable(){
     }).join("");
     const rows=mkRows(false),desRows=mkRows(true),desOpen=!S.desClosed[k];
     const desFlat=data[k].flat().filter(m=>m.des),desChosen=desFlat.flatMap(picked),desSel=desFlat.some(m=>sel()[m.id]!=null);
-    const desTotal=`<div class="total"><span>Total</span><span class="badges">${desSel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${boneOn()?pct(twice(revealChance(data[k].flat(),desChosen,true)),1):pct(twice(desAll?sum(desChosen)/desAll:0),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(desChosen))}</span>`:""}${cnt(desFlat,true)}<span class="b lv">${Math.max(0,...desFlat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(desFlat.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
-    const lordOn=LORDS.some(t=>S.tags[t]),hasDes=!!desRows||(lordOn&&data[k].flat().some(m=>m.des)); /* 군주 태그가 켜져 보이는 훼손 모드가 0개여도 헤더를 남겨 버튼으로 해제할 수 있게 함 */
+    const desTotal=`<div class="total"><span>Total</span><span class="badges">${desSel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${boneOn()?pct(twice(revealChance(data[k].flat(),desChosen,true)),1):pct(twice(desAll?sum(desChosen)/desAll:0),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(desChosen))}</span>`:""}${cnt(desFlat,true,k)}<span class="b lv">${Math.max(0,...desFlat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(desFlat.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
+    const lordOn=lordsOn(k).length>0,hasDes=!!desRows||(lordOn&&data[k].flat().some(m=>m.des)); /* 군주 태그가 켜져 보이는 훼손 모드가 0개여도 헤더를 남겨 버튼으로 해제할 수 있게 함 */
     const bothTotal=hasDes&&boneOn()?(()=>{ /* 훼손 시 맨 아래: 기본 + 훼손 합친 Total (선택한 모드가 3개 선택지 안에 나올 확률) */
       const all=data[k].flat(),both=chosen.concat(desChosen),any=anySel||desSel;
       return `<div class="total bothtotal"><span>Total</span><span class="badges">${any?`<span class="b pr" title="${T("선택한 모드가 나올 확률 (기본 + 훼손)","Chance of selected (base + desecrated)")}">${pct(twice(revealChance(all,both,true)),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(both))}</span>`:""}<span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(all.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
     })():"";
-    desParts.push(hasDes?`<div class="deshead" data-destoggle="${k}" role="button" tabindex="0" aria-expanded="${desOpen}"><img class="desic" src="${ICON}desecrated-symbol.webp" alt="" onerror="this.style.display='none'"><span>${k==="prefix"?T(`<span class="kw">훼손된 속성</span> 접두어`,"Desecrated Prefix"):T(`<span class="kw">훼손된 속성</span> 접미어`,"Desecrated Suffix")}</span><span class="deslords">${[["amanamu_mod","Amanamu"],["kurgal_mod","Kurgal"],["ulaman_mod","Ulaman"]].map(([t,n])=>btn(`class="t-${t}" data-tag="${t}" data-sec="${k}" data-state="${S.tags[t]||0}" title="${["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][S.tags[t]||0]}"`,n)).join("")}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${desOpen?`<div class="desbox">${desRows}${desTotal}</div>`:""}${bothTotal}`:"");
+    desParts.push(hasDes?`<div class="deshead" data-destoggle="${k}" role="button" tabindex="0" aria-expanded="${desOpen}"><img class="desic" src="${ICON}desecrated-symbol.webp" alt="" onerror="this.style.display='none'"><span>${k==="prefix"?T(`<span class="kw">훼손된 속성</span> 접두어`,"Desecrated Prefix"):T(`<span class="kw">훼손된 속성</span> 접미어`,"Desecrated Suffix")}</span><span class="deslords">${[["amanamu_mod","Amanamu"],["kurgal_mod","Kurgal"],["ulaman_mod","Ulaman"]].map(([t,n])=>btn(`class="t-${t}" data-tag="${t}" data-sec="${k}" data-state="${S.lords[k][t]||0}" title="${["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][S.lords[k][t]||0]}"`,n)).join("")}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${desOpen?`<div class="desbox">${desRows}${desTotal}</div>`:""}${bothTotal}`:"");
     return `<section><h2><span>${title}</span><span class="h2tools"><input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}"><button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(flat.filter(visible).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(flat.filter(visible).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
   }).join("");
   $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+(desParts.some(Boolean)?`<div class="cols desrow">${desParts.map(h=>`<section>${h}</section>`).join("")}</div>`:"");
@@ -547,17 +552,17 @@ function selectAll(id){
   s[id]=eligible(m)[0][0];
   if(SKILL_LV(m))allMods().filter(x=>x.id!==id&&SKILL_LV(x)).forEach(x=>{delete s[x.id];S.open.delete(x.id)}); /* 스킬 레벨 모드는 하나만 */
 }
-function bulkTag(tag){
+function bulkTag(tag,sec){
   const data=(window.MODDATA||{})[S.type]; if(!data)return;
-  const s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>hasTag(m,tag)&&visible(m)&&!SKILL_LV(m)&&!isEx(m)&&eligible(m).length);
+  const s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>(!sec||m.sec===sec)&&hasTag(m,tag)&&visible(m)&&!SKILL_LV(m)&&!isEx(m)&&eligible(m).length);
   if(!list.length)return;
   const full=list.every(m=>picked(m).length===eligible(m).length);
   list.forEach(m=>{if(full)delete s[m.id];else s[m.id]=eligible(m)[0][0]});
 }
 /* Shift+태그 클릭: 지금 보이는 해당 태그 모드를 전부 풀에서 제외, 이미 전부 제외돼 있으면 전부 복원 */
-function bulkExclude(tag){
+function bulkExclude(tag,sec){
   const data=(window.MODDATA||{})[S.type]; if(!data)return;
-  const x=excl(),s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>hasTag(m,tag)&&visible(m));
+  const x=excl(),s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>(!sec||m.sec===sec)&&hasTag(m,tag)&&visible(m));
   if(!list.length)return;
   const full=list.every(isEx);
   list.forEach(m=>{if(full)delete x[m.id]; else{x[m.id]=1;delete s[m.id];S.open.delete(m.id)}});
@@ -573,7 +578,7 @@ function act(el,ev){
     const off=d.bone===S.cur;
     S.cur=off?null:d.bone;S.grade=0;S.gradeOpen=true;S.min=off?1:bones().find(b=>b.id===d.bone).min}
   else if(d.echo){if(!bones().some(b=>b.id===S.cur))return;S.echo=!S.echo}
-  else if(d.destoggle){S.desClosed[d.destoggle]=!S.desClosed[d.destoggle]}
+  else if(d.destoggle){} /* 훼손된 속성 접기 비활성화 (항상 펼침) */
   else if(d.omen){S.quality=""} /* 징조 아이콘 클릭: 퀄리티 초기화(빈 값 = 0) */
   else if(d.catopen){S.catOpen=!S.catOpen}
   else if(d.cat){S.catalyst=d.cat;S.catOpen=false}
@@ -581,7 +586,8 @@ function act(el,ev){
     if(+d.grade===S.grade)return; /* 이미 선택된 등급 재클릭: 아무 동작 없음 */
     S.grade=+d.grade;S.min=CUR.find(c=>c.id===S.cur).min[S.grade]
   }
-  else if(d.tag){if(ev&&(ev.ctrlKey||ev.metaKey))bulkTag(d.tag);else if(ev&&ev.shiftKey)bulkExclude(d.tag);else S.tags[d.tag]=LORDS.includes(d.tag)?(S.tags[d.tag]?0:1):((S.tags[d.tag]||0)+1)%3} /* 군주 태그(훼손 필터)는 제외 상태 없이 켬/끔만 */
+  else if(d.tag){if(ev&&(ev.ctrlKey||ev.metaKey))bulkTag(d.tag,d.sec);else if(ev&&ev.shiftKey)bulkExclude(d.tag,d.sec);else if(LORDS.includes(d.tag))S.lords[d.sec][d.tag]=S.lords[d.sec][d.tag]?0:1;else if(DEFSUB.includes(d.tag)&&S.tags.defences){const base=S.tags.defences;DEFSUB.forEach(t=>{S.tags[t]=S.tags[t]||base});S.tags.defences=0;S.tags[d.tag]=(S.tags[d.tag]+1)%3} /* 방어가 켜진(선택/제외) 상태에서 하위 태그 클릭: 방어를 세 하위 태그의 개별 상태로 풀고, 누른 태그를 평소처럼 선택→제외→없음 순으로 */
+    else{S.tags[d.tag]=((S.tags[d.tag]||0)+1)%3;if(d.tag==="defences")DEFSUB.forEach(t=>{S.tags[t]=0});else normDef()}} /* 군주 태그(훼손 필터)는 제외 상태 없이 켬/끔만 */
   else if(d.line){
     if(ev&&ev.shiftKey){ /* Shift+클릭: 풀에서 제외 / 복원 */
       const x=excl(),cm=allMods().find(m=>m.id===d.line);
