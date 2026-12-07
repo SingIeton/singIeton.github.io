@@ -1,4 +1,4 @@
-/* Absent Amulet / 리그: Forbidden Rites / 수집: 2026-12-06T23:00:55Z */
+/* Absent Amulet / 리그: Forbidden Rites / 수집: 2026-12-07T08:47:17Z */
 window.AA_DATA = {
  "groups": [
   {
@@ -220,7 +220,7 @@ window.AA_DATA = {
   {
    "g": "spell",
    "s": "archmage",
-   "n": 2,
+   "n": 1,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA42S227DIAyGX2XiuopCUq2Huz7HFCECZkODgMBMraK8-6DtpnRLpnED-Lc_25iRROSYIjmOxHnUbiBHEkGkwHsDZNoQvHjItlMfYcCnk00GkGyuYTnqZfxy4IPMZqUNQrgJWhbWuzam4kG8Wf5agHc7nL3RQmNVQIw2W9rSfVtnxAc3CUo9Vudi2uk7xEdI0lW3jQ3J9hCYUwysxwvjSukzs07GX4zmv4yY1iF0mrqCubc7OFxq97GtA93vtofmr6Z-vkPdtDV93rVLMd3UzVIWexRsdp8dhQsheQT5MFjFTbwO1eoQXFhTIx8EaqXXdAn5hwS-Ss-aWhVV4AJTzs00gl3yKesTpC2fCpgCAAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA42S3WoDIRCFX6V4HULcDc3PXZ6jLGJ0bKW6yjiWhLDvXs2mIUuzpd6oczyfHsYLSyQpJ7a_sBDJhp7tWQKVUR4dsGHB6Byh1A7HBD29HHx2QGxxtRXX2-XngOx1KRvrCHAUrK6sT-vcUqL68PK9Am91g1JRRtDLShK8WfOWb9tVYXxJl6E-yNvymna4e2KCrMNynESf_RFQBCPARzoLaYw9CR90-sVo_stIeR7Ch6GrmFvePtCzvHCKzipLY6wd327Wu-avUFMDb1ZNu-Kvm_aZpxu6hytrPSnxsH9YqoCYI4GedNZIl65d9RYx4JyaZK_IGjunayhfBOUsvWhmVrx3XlgCPzlDWPIOdXwDk87N8JgCAAA",
    "fs": 0,
@@ -246,5 +246,5 @@ window.AA_DATA = {
   }
  ],
  "league": "Forbidden Rites",
- "stamp": "2026-12-06T23:00:55Z"
+ "stamp": "2026-12-07T08:47:17Z"
 };
