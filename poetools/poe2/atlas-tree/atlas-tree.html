@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko" data-game="poe2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>패시브 트리 | PoE 2 | PoE Tools</title>
+<meta name="description" content="PoE 2 패시브 트리">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PoE Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="패시브 트리 | PoE 2 | PoE Tools">
+<link rel="canonical" href="https://singieton.github.io/poetools/poe2/atlas-tree/atlas-tree.html">
+<!-- theme.css 는 공용 상단 바·푸터를 위해서만 불러옵니다. 본문 모양은 아래 <style> 이 따로 정합니다. -->
+<link rel="stylesheet" href="../../style/theme.css">
+<script src="../../style/site-bar.js"></script>
+<style>
+.pt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px}
+#cnt{font:600 16px/1.2 sans-serif;color:#e8a860;background:#1a1410;border:1px solid #5a4630;border-radius:6px;padding:6px 14px}
+#cv{width:min(100%,820px);height:auto;display:block}
+</style>
+</head>
+<body>
+<main class="pt" id="app">
+  <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"><h1>패시브 트리</h1></div>
+  <div id="cnt"></div>
+  <canvas id="cv"></canvas>
+</main>
+<script>
+(function(){
+"use strict";
+const D={"nodes": {"T": [957, 64, 35, 23, 23, 70], "L1": [646, 128, 33, 141, 25, 66], "R1": [1270, 127, 33, 257, 25, 66], "a": [488, 308, 33, 373, 25, 66], "b": [647, 305, 32, 490, 26, 64], "c": [804, 305, 32, 606, 26, 64], "g": [886, 226, 49, 705, 9, 98], "h": [1036, 226, 49, 821, 9, 98], "d": [1113, 308, 32, 26, 142, 64], "e": [1271, 311, 32, 142, 142, 64], "f": [1430, 307, 34, 256, 140, 68], "m1": [956, 372, 49, 357, 125, 98], "m2": [956, 487, 49, 473, 125, 98], "m3": [956, 600, 49, 589, 125, 98], "hL": [647, 487, 33, 721, 141, 66], "hR": [1271, 487, 32, 838, 142, 64], "n1": [490, 667, 49, 9, 241, 98], "n2": [647, 667, 49, 125, 241, 98], "n3": [805, 671, 51, 239, 239, 102], "n4": [1110, 666, 49, 357, 241, 98], "n5": [1271, 669, 50, 472, 240, 100], "n6": [1426, 666, 49, 589, 241, 98], "pL": [648, 847, 32, 722, 258, 64], "pR": [1271, 848, 32, 838, 258, 64], "q": [958, 939, 50, 8, 356, 100], "rL": [646, 1027, 50, 124, 356, 100], "rR": [1265, 1027, 50, 240, 356, 100], "s1": [852, 1097, 49, 357, 357, 98], "s2": [1062, 1096, 49, 473, 357, 98], "u1": [528, 1211, 33, 605, 373, 66], "u2": [648, 1211, 33, 721, 373, 66], "u3": [855, 1211, 33, 837, 373, 66], "u4": [1062, 1210, 33, 25, 489, 66], "u5": [1269, 1209, 33, 141, 489, 66], "u6": [1389, 1211, 33, 257, 489, 66], "v1": [748, 1268, 51, 355, 471, 102], "v2": [1469, 1291, 53, 469, 469, 106], "w1": [648, 1391, 33, 605, 489, 66], "w2": [958, 1391, 33, 721, 489, 66], "w3": [1269, 1389, 33, 837, 489, 66], "x1": [567, 1471, 54, 4, 584, 108], "x2": [1349, 1471, 49, 125, 589, 98], "y1": [797, 1513, 33, 257, 605, 66], "y2": [958, 1503, 51, 355, 587, 102], "y3": [1121, 1513, 33, 489, 605, 66], "z1": [650, 1676, 18, 23, 25, 70], "z2": [960, 1675, 18, 489, 605, 66], "z3": [1272, 1675, 17, 257, 25, 66], "pu1": [772, 1750, 48, 705, 9, 98], "pu2": [864, 1803, 31, 606, 26, 64], "pu3": [864, 1983, 17, 606, 26, 64], "gl1": [692, 1857, 31, 490, 26, 64], "gl2": [773, 1938, 49, 355, 471, 102], "gl3": [692, 2038, 17, 490, 26, 64], "st1": [577, 1909, 31, 373, 25, 66], "st2": [496, 1990, 48, 373, 25, 66], "st3": [577, 2090, 17, 373, 25, 66], "bl1": [1148, 1750, 48, 821, 9, 98], "bl2": [1060, 1802, 31, 26, 142, 64], "bl3": [1060, 1985, 17, 26, 142, 64], "cg1": [1230, 1855, 31, 142, 142, 64], "cg2": [1148, 1940, 48, 142, 142, 64], "cg3": [1230, 2038, 17, 142, 142, 64], "ye1": [1344, 1909, 31, 256, 140, 68], "ye2": [1428, 1993, 48, 469, 469, 106], "ye3": [1344, 2090, 17, 256, 140, 68], "S": [960, 2195, 22, 8, 356, 100]}, "edges": [["T", "L1"], ["T", "R1"], ["L1", "a"], ["L1", "b"], ["b", "hL"], ["L1", "c"], ["c", "g"], ["L1", "hL"], ["a", "hL"], ["hL", "n2"], ["n2", "pL"], ["pL", "rL"], ["rL", "u2"], ["u2", "w1"], ["R1", "e"], ["R1", "d"], ["R1", "f"], ["d", "h"], ["e", "hR"], ["hR", "n5"], ["n5", "pR"], ["pR", "rR"], ["rR", "u5"], ["u5", "w3"], ["R1", "hR"], ["d", "hR"], ["f", "hR"], ["hL", "m1"], ["hL", "m2"], ["hL", "m3"], ["hR", "m1"], ["hR", "m2"], ["hR", "m3"], ["hL", "c"], ["hL", "n1"], ["hL", "n3"], ["hR", "n4"], ["hR", "n6"], ["n1", "pL"], ["n3", "pL"], ["n4", "pR"], ["n6", "pR"], ["pL", "q"], ["pR", "q"], ["rL", "q"], ["rR", "q"], ["rL", "u1"], ["rL", "u3"], ["rR", "u4"], ["rR", "u6"], ["rL", "s1"], ["rR", "s2"], ["s1", "u3"], ["s2", "u4"], ["u2", "v1"], ["u6", "v2"], ["u1", "w1"], ["u2", "w1"], ["u3", "w2"], ["u4", "w2"], ["u5", "w3"], ["u6", "w3"], ["w1", "x1"], ["w1", "y1"], ["w2", "y1"], ["w2", "y2"], ["w2", "y3"], ["w3", "y3"], ["w3", "x2"], ["y1", "z1"], ["y1", "z2"], ["y2", "z2"], ["y3", "z2"], ["y3", "z3"], ["z1", "st1"], ["z1", "gl1"], ["z2", "pu2"], ["z2", "bl2"], ["z3", "cg1"], ["z3", "ye1"], ["pu1", "pu2"], ["bl1", "bl2"], ["gl1", "gl2"], ["gl1", "gl3"], ["st1", "st2"], ["st1", "st3"], ["pu2", "pu3"], ["bl2", "bl3"], ["cg1", "cg2"], ["cg1", "cg3"], ["ye1", "ye2"], ["ye1", "ye3"], ["st3", "S"], ["gl3", "S"], ["pu3", "S"], ["bl3", "S"], ["cg3", "S"], ["ye3", "S"]]},N=D.nodes,E=D.edges,X0=410,Y0=20,W=1130,H=2200;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");cv.width=W;cv.height=H;
+const load=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+const fj=fetch("line.json").then(r=>r.json()).catch(()=>null);
+let on=new Set(Object.keys(N)),IMG,LN;
+const adj={};Object.keys(N).forEach(k=>adj[k]=[]);E.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
+function reach(s){const seen=new Set(["S"]),q=["S"];while(q.length){const v=q.pop();adj[v].forEach(w=>{if(s.has(w)&&!seen.has(w)){seen.add(w);q.push(w)}})}return seen}
+const TOTAL=Object.keys(N).length-1,cnt=document.getElementById("cnt");
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(-X0,-Y0);
+ 
+ E.forEach(([a,b])=>{const A=N[a],B=N[b],s=on.has(a)&&on.has(b)?"Active":(on.has(a)||on.has(b))?"Intermediate":"Normal";
+  const f=LN&&LN.frames["line:LineConnector"+s].frame,len=Math.hypot(B[0]-A[0],B[1]-A[1]);
+  ctx.save();ctx.translate(A[0],A[1]);ctx.rotate(Math.atan2(B[1]-A[1],B[0]-A[0]));
+  if(IMG.line&&f)ctx.drawImage(IMG.line,f.x,f.y,f.w,f.h,0,-5,len,10);else{ctx.fillStyle=s==="Active"?"#e8a860":"#3a2c1c";ctx.fillRect(0,-3,len,6)}
+  ctx.restore()});
+ Object.keys(N).forEach(k=>{const n=N[k],R=n[2];ctx.filter=on.has(k)?"none":"grayscale(1) brightness(.4)";ctx.drawImage(IMG.nodes,n[3],n[4],n[5],n[5],n[0]-R,n[1]-R,2*R,2*R)});
+ ctx.filter="none";ctx.restore();cnt.textContent="노드 "+(on.size-1)+" / "+TOTAL}
+Promise.all([load("nodes.webp"),load("line.webp"),fj]).then(([a,b,j])=>{IMG={nodes:a,line:b};LN=j;draw()});
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width+X0,y=(e.clientY-r.top)*H/r.height+Y0;
+ let best=null,bd=1e9;for(const k in N){const n=N[k],d=Math.hypot(n[0]-x,n[1]-y);if(d<n[2]&&d<bd){bd=d;best=k}}
+ if(!best||best==="S")return;
+ if(on.has(best)){const s=new Set(on);s.delete(best);on=reach(s)}else if(adj[best].some(w=>on.has(w)))on.add(best);
+ draw()});
+})();
+</script>
+</body>
+</html>
