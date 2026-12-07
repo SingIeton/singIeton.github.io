@@ -61,6 +61,7 @@ body{background:#161617}
 .blk:hover:not(:has(.tiers:hover)){background:#000}
 .line{display:flex;align-items:center;gap:8px;padding:0 2px;min-height:22px;font-family:var(--mod-font);font-size:16px;cursor:pointer;color:var(--blue)}
 .line .txt{flex:1;min-width:0}
+.line.ml{align-items:flex-start}.line.ml>.b,.line.ml>.badges{margin-top:3px} /* 여러 줄 모드: 배지를 첫 줄 높이에 맞춤 */
 .line.ex{opacity:.38}.line.ex .txt{text-decoration:line-through} /* weight 풀에서 제외된 모드 */
 .b.wt.x{text-decoration:line-through}
 .desrow{margin-top:12px} /* 훼손된 속성: 접두어·접미어 두 열이 같은 줄에서 시작하도록 Total 아래 별도 행 */
@@ -376,7 +377,7 @@ const tagName=id=>{const t=TAGS.find(x=>x[0]===id);return t?T(t[1],t[2]):id};
 const MODER={ulaman_mod:"ULAMAN",amanamu_mod:"AMANAMU",kurgal_mod:"KURGAL"}; /* 울라만·아마나무·쿠르갈 태그는 영문 굵은 이탤릭 */
 const tagsHtml=m=>m.tags.map(t=>`<span class="tag t-${t}">${MODER[t]||tagName(t)}</span>`).join("");
 /* 값 문자열: "~" = 최소~최대 (영어에선 " to "), "|" = 한 모드에 수치가 둘 이상일 때 {v} 순서대로 */
-const text=(m,v)=>{const vs=v.split("|");let i=0;return (en()?m.en:m.ko).replace(/\[(.+?)\]/g,'<span class="kw">$1</span>').replace(/\{v\}/g,()=>{let x=vs[Math.min(i++,vs.length-1)];if(en())x=x.replace(/~/g," to ");return `<span class="v">${x.replace(/—/g,'<span class="nd">—</span>')}</span>`})};
+const text=(m,v)=>{const vs=v.split("|");let i=0;return (en()?m.en:m.ko).replace(/\n/g,"<br>").replace(/\[(.+?)\]/g,'<span class="kw">$1</span>').replace(/\{v\}/g,()=>{let x=vs[Math.min(i++,vs.length-1)];if(en())x=x.replace(/~/g," to ");return `<span class="v">${x.replace(/—/g,'<span class="nd">—</span>')}</span>`})};
 const LORDS=["amanamu_mod","kurgal_mod","ulaman_mod"]; /* 군주 태그는 훼손된 속성 모드에만 적용 (일반 모드는 영향 없음) */
 const activeTags=(st,des)=>Object.keys(S.tags).filter(k=>S.tags[k]===st&&(des||!LORDS.includes(k)));
 const visible=m=>{
@@ -489,7 +490,7 @@ function renderTable(){
       const multi=block.length>1;
       return `<div class="blk${multi?" multi":""}">${multi?badges(block):""}${shown.map(m=>{
         const p=picked(m),ex=isEx(m),open=S.open.has(m.id)&&!ex&&!m.des;
-        return `<div class="line${p.length?" sel":""}${ex?" ex":""}${eligible(m).length?"":" off"}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"${ex?` title="${T("weight 계산에서 제외됨 (Shift+클릭으로 복원)","Excluded from the pool (Shift+click to restore)")}"`:""}><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${chance(des,p)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
+        return `<div class="line${p.length?" sel":""}${(en()?m.en:m.ko).includes("\n")?" ml":""}${ex?" ex":""}${eligible(m).length?"":" off"}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"${ex?` title="${T("weight 계산에서 제외됨 (Shift+클릭으로 복원)","Excluded from the pool (Shift+click to restore)")}"`:""}><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${chance(des,p)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
       }).join("")}</div>`;
     }).join("");
     const rows=mkRows(false),desRows=mkRows(true),desOpen=!S.desClosed[k];

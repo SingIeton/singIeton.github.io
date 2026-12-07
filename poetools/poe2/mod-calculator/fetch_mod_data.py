@@ -315,7 +315,7 @@ class _StrParser(HTMLParser):
 def convert_str(html_str, lang):
     """HTML 한 줄 → (템플릿, 값 리스트).
     - 값 하나 = {v}.  'a to b'(영문) / 'a~b'(한글) 처럼 값 둘이 붙어 있으면 하나의 {v} 로 보고 값은 "a~b"
-    - 줄이 여러 개(<br>)면 템플릿은 ", " 로 잇고, 값은 "|" 로 구분할 수 있게 리스트로 반환"""
+    - 줄이 여러 개(<br>)면 템플릿은 "\\n"(줄바꿈)으로 잇고, 값은 "|" 로 구분할 수 있게 리스트로 반환"""
     joiner = "to" if lang == "us" else "~"
     p = _StrParser()
     p.feed(html_str or "")
@@ -344,7 +344,7 @@ def convert_str(html_str, lang):
         line = " ".join("".join(parts).split())
         if line:
             out_lines.append(line)
-    return ", ".join(out_lines), values
+    return "\n".join(out_lines), values
 
 
 def badge_tags(entry):
