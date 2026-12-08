@@ -54,8 +54,7 @@ body{background:#161617}
 .mc .tags button:hover{background:#333;border-color:#aa9e82}
 .mc .tags button[data-state="1"]{background:#673ab7}
 .mc .tags button[data-state="2"]{background:#673ab7;text-decoration:line-through;border-color:#55617d}
-.mc .tags button.tlock{margin-left:14px;padding:9px 8px;line-height:0;display:inline-grid;place-items:center;color:#dee2e6} /* 필터 풀 잠금 버튼 */
-.mc .tags button.tlock[aria-pressed=true]{background:#673ab7}
+.mc .tags button.tlock{margin-left:14px;padding:7px 6px;border:0;background:none;line-height:0;display:inline-grid;place-items:center;color:#dee2e6} /* 필터 풀 잠금 버튼 */
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,var(--colw,1fr)));gap:12px;align-items:start} /* --colw: fitCols() 가 계산한 접두·접미 공통 폭 */
 .mc.meas{position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;width:max-content;max-width:none;margin:0;padding:0;white-space:nowrap} /* 폭 측정용 숨김 영역 */
 .mc.meas .tiers{width:auto}
@@ -75,15 +74,15 @@ body{background:#161617}
 .line.ml{align-items:flex-start}.line.ml>.b,.line.ml>.badges{margin-top:3px} /* 여러 줄 모드: 배지를 첫 줄 높이에 맞춤 */
 .line.ex{opacity:.38}.line.ex .txt{text-decoration:line-through} /* weight 풀에서 제외된 모드 */
 .b.wt.x{text-decoration:line-through}
-.desrow{margin-top:12px} /* 훼손된 속성: 접두어·접미어 두 열이 같은 줄에서 시작하도록 Total 아래 별도 행 */
-.deshead{display:flex;align-items:center;gap:6px;padding:2px 0;border-top:1px solid var(--line);font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;color:#fff;cursor:default;user-select:none}
+.desrow{margin-top:19px} /* 훼손된 속성: 접두어·접미어 두 열이 같은 줄에서 시작하도록 Total 아래 별도 행 */
+.deshead{display:flex;align-items:center;gap:6px;padding:2px 0;border-top:1px solid var(--line);font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;color:#fff;cursor:pointer;user-select:none}
 .deshead .desic{width:28px;height:28px;object-fit:contain;flex:none}
 .deshead .deslords{display:flex;gap:4px;margin-left:8px;flex:none}
 .mc .deshead .deslords button{font:italic 900 12px/1 "Arial Black","Segoe UI",Verdana,sans-serif;letter-spacing:.3px;background:#00000044;border:1px solid #aa9e82;border-radius:7px;padding:4px 6px;color:#fff;cursor:pointer}
 .mc .deshead .deslords button:hover{background:#333;border-color:#aa9e82}
 .mc .deshead .deslords button[data-state="1"]{background:#673ab7}
 .mc .deshead .deslords button[data-state="2"]{background:#673ab7;text-decoration:line-through;border-color:#55617d}
-.deshead .deschev{margin-left:auto;display:none;place-items:center;width:20px;height:20px;border-radius:50%;background:#dee2e6;color:#212529;flex:none}
+.deshead .deschev{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#dee2e6;color:#212529;flex:none}
 .deshead .deschev svg{transition:transform .15s}
 .deshead[aria-expanded=false] .deschev svg{transform:rotate(180deg)}
 .desbox{position:relative;border:solid #63732e;border-width:0 1px}
@@ -134,6 +133,7 @@ body{background:#161617}
 .badges .b.lv,.badges .b.gr,.badges .b.wt{padding:3px}
 .total .b.gr,.total .b.lv,.total .b.wt{padding:.35em .65em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .off{opacity:.38}
+.xbox .tiers tr.off{opacity:.7} /* 참고용 표(Otherworldly·에센스·완벽한 에센스)의 선택 불가 줄: 너무 흐리지 않게 (일반 모드는 위 .off 값 그대로) */
 /* 펼친 티어 표: poe2db 모달의 table-dark table-striped table-hover table-sm 과 동일한 값 */
 .tiers{width:100%;border-collapse:collapse;background:#212529;color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif}
 .mc .tiers td{padding:0 4px;line-height:25px;border-bottom:1px solid #4d5154;text-align:left;vertical-align:middle} /* 티어 한 줄 = 25px + 테두리 1px = 26px */
@@ -151,6 +151,7 @@ body{background:#161617}
 .mc .tiers td:last-child{text-align:right;width:1%}
 .total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;background:#555;color:#fff;font:700 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;border-top:1px dashed #fff}
 .total .badges{margin-left:auto}
+.total:last-child{margin-bottom:0} /* 표 맨 아래 Total 의 아래 여백 제거: 표 사이 간격은 .desrow 하나로만 결정 */
 .total .sum{order:0}
 .empty{padding:40px 12px;text-align:center;color:#adb5bd;border:1px dashed var(--line)}
 /* 태그 바 글자색 (poe2db .crafting* 색. 행 안 태그 배지 색과 일부 다름) */
@@ -353,8 +354,9 @@ const skillLv=id=>{const m=allMods().find(x=>x.id===id);return !!m&&SKILL_LV(m)}
 function eligible(m){
   const cap=m.tiers.filter(t=>t[0]<=ilvl()); /* 아이템 레벨(iLv) 이하의 티어만 붙을 수 있음 */
   const lo=parseInt(S.minMod,10)||0,hi=parseInt(S.maxMod,10); /* Min Mod / Max Mod 입력값 (커런시를 고르면 Min Mod 가 그 커런시의 최소 모드 레벨로 바뀜) */
-  let ok=cap.filter(t=>t[0]>=lo);
-  if(!ok.length)ok=cap.slice(-1); /* 최소 레벨 이상인 티어가 없으면 최상위 티어는 남음 */
+  const x=parseInt(S.tier,10)||0,n=m.tiers.length; /* Tier 입력값: 이 티어(T번호)보다 낮은 티어는 Min Mod 보다 낮은 레벨처럼 제외 (예: 3 → T3·T2·T1 만 남음) */
+  let ok=cap.filter(t=>t[0]>=lo&&(!x||n-m.tiers.indexOf(t)<=x));
+  if(!ok.length)ok=cap.slice(-1); /* 최소 레벨·Tier 조건을 만족하는 티어가 없으면 최상위 티어는 남음 */
   return isNaN(hi)?ok:ok.filter(t=>t[0]<=hi); /* Max Mod: 이 레벨 이하 티어만 */
 }
 /* 기폭제 퀄리티: 선택한 기폭제의 태그가 붙은 모드는 weight × (1 + min(퀄리티×5, 100)/100), 즉 퀄리티 1%당 +5%, 최대 +100% */
@@ -469,8 +471,9 @@ function renderTags(){
     const st=S.tags[id]||(DEFSUB.includes(id)?S.tags.defences||0:0),hint=["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][st];
     return btn(`class="t-${id}" data-tag="${id}" data-state="${st}" title="${hint}"`,T(ko,e));
   }).join("")+(()=>{
+    if(!activeTags(1,false).length&&!activeTags(2,false).length&&!lordsOn("prefix").length&&!lordsOn("suffix").length){S.tagLock=false;return ""} /* 선택·제외한 필터가 있을 때만 잠금 버튼 표시, 필터가 모두 꺼지면 잠금도 해제 */
     const on=S.tagLock,tip=on?T("잠금: 필터된 모드만 weight 풀로 계산","Locked: only filtered mods form the weight pool"):T("잠금 해제: 필터와 관계없이 전체 weight 풀로 계산","Unlocked: full weight pool regardless of filters");
-    return btn(`class="tlock" data-taglock="1" aria-pressed="${on}" title="${tip}" aria-label="${tip}"`,on?`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`);
+    return btn(`class="tlock" data-taglock="1" aria-pressed="${on}" title="${tip}" aria-label="${tip}"`,on?`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`);
   })();
 }
 /* ▼ 참고용 표: Otherworldly(breach_otherworldly) · 에센스 · 완벽한 에센스. mod-data.js 의 그룹 안 breach_otherworldly / essence / perfect_essence 에 있을 때만 표시.
@@ -489,7 +492,8 @@ function refSection(data,id,k){
     const key="x:"+id+":"+k+":"+m.id,open=S.open.has(key),last=m.tiers[m.tiers.length-1];
     return `<div class="blk"><div class="line${(en()?m.en:m.ko).includes("\n")?" ml":""}" data-ref="${id}:${k}:${m.id}" role="button" tabindex="0" aria-expanded="${open}"><span class="txt">${text(m,last[2])} ${tagsHtml(m)}</span><span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${last[0]}</span></span></div>${open?refTable(m):""}</div>`;
   }).join("");
-  return `<div class="deshead">${ic?`<img class="desic" src="${ICON}${ic}.webp" alt="" onerror="this.style.display='none'">`:""}<span>${T(`${ko} ${pre?"접두어":"접미어"}`,`${e} ${pre?"Prefix":"Suffix"}`)}</span></div><div class="xbox">${rows}</div>`;
+  const tk="x:"+id+":"+k,xopen=!S.desClosed[tk];
+  return `<div class="deshead" data-destoggle="${tk}" role="button" tabindex="0" aria-expanded="${xopen}">${ic?`<img class="desic" src="${ICON}${ic}.webp" alt="" onerror="this.style.display='none'">`:""}<span>${T(`${ko} ${pre?"접두어":"접미어"}`,`${e} ${pre?"Prefix":"Suffix"}`)}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${xopen?`<div class="xbox">${rows}</div>`:""}`;
 }
 function tierTable(m){
   const ok=new Set(eligible(m)),on=new Set(picked(m)),n=m.tiers.length;
@@ -598,10 +602,9 @@ function keep(el,fn){
 }
 /* Ctrl+태그 클릭: 지금 보이는(선택 가능한) 해당 태그 모드를 전부 선택, 이미 전부 선택돼 있으면 전부 해제.
    스킬 레벨 모드는 동시에 하나만 선택할 수 있으므로 대상에서 뺌 */
-/* Tier 입력값이 1 이상이면 그 티어(T번호) 이하만 대상으로 함 (예: 1 → T1만, 3 → T3·T2·T1). 비우거나 0 이면 선택 가능한 티어 전부 */
+/* Tier 입력값은 eligible() 에서 이미 반영됨 (Min Mod 와 같은 방식) → 선택 가능한 티어 전부가 대상 */
 function bulkTiers(m){
-  const x=parseInt(S.tier,10)||0,n=m.tiers.length,el=eligible(m);
-  return x>0?el.filter(t=>n-m.tiers.indexOf(t)<=x):el;
+  return eligible(m);
 }
 /* Tier 입력값이 바뀌면 이미 선택된 모드의 최저 티어를 그 티어 범위로 올림 (예: T3~T1 선택 중 Tier 2 입력 → T2~T1) */
 function clampSelToTier(){
@@ -657,7 +660,7 @@ function act(el,ev){
       else mods.forEach(m=>S.open.delete(m.id));
     }
   }
-  else if(d.destoggle){} /* 훼손된 속성 접기 비활성화 (항상 펼침) */
+  else if(d.destoggle){S.desClosed[d.destoggle]=!S.desClosed[d.destoggle]} /* 훼손된 속성·Otherworldly·에센스·완벽한 에센스 표 접기/펼치기 (키: prefix/suffix 또는 x:<id>:<열>) */
   else if(d.omen){S.quality=""} /* 징조 아이콘 클릭: 퀄리티 초기화(빈 값 = 0) */
   else if(d.catopen){S.catOpen=!S.catOpen}
   else if(d.cat){S.catalyst=d.cat;S.catOpen=false}

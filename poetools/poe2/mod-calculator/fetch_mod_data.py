@@ -24,7 +24,7 @@ PoE2DB 모드 데이터 다운로드 + mod-data.js 자동 변환
     ※ 방어구·보조 장비는 능력치별 페이지마다 그룹 하나씩 저장합니다 (Helmet_str, Quiver, Shield_str_dex ...). 합친 그룹은 만들지 않음.
     ※ 전체(인자 없음 또는 0)를 받을 때는 mod-data.js 를 새로 씁니다.
       NAME 을 주거나 1(장비만)로 받을 때는 기존 mod-data.js 와 합칩니다: 이번에 받은 그룹만 교체/추가하고
-      나머지 그룹은 그대로 유지 (기존 파일은 mod-data.js.bak 로 백업). 이때도 새로 쓰려면 --overwrite
+      나머지 그룹은 그대로 유지 (기존 파일은 poe2db_cache/mod-data.js.bak 로 백업). 이때도 새로 쓰려면 --overwrite
 
 옵션
     --use-cache      캐시(poe2db_cache/<us|kr>/<페이지>.html)가 있으면 그걸 쓰고, 없는 페이지만 다운로드
@@ -872,7 +872,8 @@ def main():
         new_chunks = merged
     body = HEADER % datetime.date.today().isoformat() + "\n".join(new_chunks.values()) + "\n"
     if out_path.exists():
-        bak = out_path.with_name(out_path.name + ".bak")
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        bak = cache_dir / (out_path.name + ".bak")
         bak.write_text(out_path.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
     out_path.write_text(body, encoding="utf-8")
 
