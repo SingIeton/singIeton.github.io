@@ -254,6 +254,10 @@ def load_stats():
 STATS = {}
 
 
+class StatNotFound(Exception):
+    """trade2 옵션 목록에서 옵션 문구를 찾지 못했을 때 (패치로 문구가 바뀐 경우 등). 해당 조합만 건너뛰기 위해 사용."""
+
+
 def stat_id(text, group="explicit"):
     if not STATS:                      # 옵션 목록은 실제로 필요할 때만 로드
         STATS.update(load_stats())
@@ -266,8 +270,8 @@ def stat_id(text, group="explicit"):
         return ids[0]
     words = [w for w in norm_stat(text).split() if w != "#"]
     near = [k for k in pool if words and all(w in k for w in words)][:8]
-    sys.exit(f"옵션 문구를 찾지 못했습니다: '{text}' (그룹 {group}).\n비슷한 문구: {near or '없음'}\n"
-             f"정확한 문구로 고치거나 M(id='implicit.stat_...') 로 id 를 직접 지정하세요.")
+    raise StatNotFound(f"옵션 문구를 찾지 못했습니다: '{text}' (그룹 {group}). 비슷한 문구: {near or '없음'}. "
+                       f"정확한 문구로 고치거나 M(id='implicit.stat_...') 로 id 를 직접 지정하세요.")
 
 
 # ================================================================ 검색
@@ -347,6 +351,9 @@ def cheapest(league, skill, lv, mode="plain"):
     return total, [], s.get("id")     # 가격 조회(fetch) 비활성화: 검색 1회로 매물 수와 링크만 얻는다
 
 
+STAT_ERRORS = []      # 옵션 문구를 찾지 못해 건너뛴 조합 (analyze 가 채움)
+
+
 def analyze(league, skill, lv):
     tag = f"{lv['en']} x {skill['en']}"
     item = {"g": lv["key"], "s": skill["key"]}
@@ -354,9 +361,17 @@ def analyze(league, skill, lv):
         print(f"  [{tag}] 검색 조건 미설정 -> 건너뜀")
         item.update({"unset": True, "n": None})
         return item
-    n_plain, _, sid_plain = cheapest(league, skill, lv, "plain")     # (a) 분열 없음
-    n_level, _, sid_level = cheapest(league, skill, lv, "level")     # (b) 스킬 레벨 옵션이 분열
-    n_spirit, _, sid_spirit = cheapest(league, skill, lv, "spirit")  # (c) Spirit 43+ 가 분열
+    try:
+        n_plain, _, sid_plain = cheapest(league, skill, lv, "plain")     # (a) 분열 없음
+        n_level, _, sid_level = cheapest(league, skill, lv, "level")     # (b) 스킬 레벨 옵션이 분열
+        n_spirit, _, sid_spirit = cheapest(league, skill, lv, "spirit")  # (c) Spirit 43+ 가 분열
+    except StatNotFound as e:      # 옵션 문구를 못 찾으면 이 조합만 '미설정' 으로 두고 나머지는 계속 수집
+        print(f"  [{tag}] ⚠ {e} -> 이 조합은 건너뜀")
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::warning title=부재 목걸이 옵션 문구 오류::[{tag}] {e}")
+        STAT_ERRORS.append(tag)
+        item.update({"unset": True, "n": None})
+        return item
     link = lambda sid: f"{BASE}/trade2/search/poe2/{quote(league)}/{sid}" if sid else None
     item["n"] = n_plain + n_level + n_spirit
     item["u"], item["u2"] = link(sid_plain), link(sid_level)
@@ -392,7 +407,10 @@ def main():
         for s, g in combos:
             if combo_ready(s, g):
                 for m, label in zip(MODES, ("분열 없음", "레벨 분열", "Spirit 분열")):
-                    print(f"{g['en']} x {s['en']} [{label}]: {search_url(league, s, g, m)}")
+                    try:
+                        print(f"{g['en']} x {s['en']} [{label}]: {search_url(league, s, g, m)}")
+                    except StatNotFound as e:
+                        print(f"{g['en']} x {s['en']} [{label}]: ⚠ {e}")
             else:
                 print(f"{g['en']} x {s['en']}: (검색 조건 미설정)")
         return
@@ -404,6 +422,9 @@ def main():
         print("⚠ 검색 조건이 채워진 조합이 없습니다. 파일 상단 '검색 설정' 의 TODO 항목을 채우세요 (모든 조합이 '미설정' 으로 저장됩니다).")
     started = time.monotonic()
     items = [analyze(league, s, g) for g in LEVEL_GROUPS for s in SKILLS]
+    if STAT_ERRORS and not any(it.get("n") is not None for it in items):
+        # 모든 조합이 실패했으면(옵션 목록 자체가 비정상 등) 기존 정상 데이터를 '전부 미설정' 으로 덮어쓰지 않고 실패 처리
+        sys.exit(f"옵션 문구 오류로 수집된 조합이 하나도 없어 저장하지 않습니다 (오류 {len(STAT_ERRORS)}건). 기존 파일을 유지합니다.")
     data = {
         "groups": [{"key": g["key"], "en": g["en"], "ko": g["ko"]} for g in LEVEL_GROUPS],
         "skills": [{"key": s["key"], "en": s["en"], "ko": s["ko"]} for s in SKILLS],
@@ -411,6 +432,8 @@ def main():
     }
     path = save(data, league, args.out)
     print(f"\n완료: 요청 {limiter.count}회, 소요 {(time.monotonic() - started) / 60:.1f}분\n  -> {path} 저장")
+    if STAT_ERRORS:
+        print(f"⚠ 옵션 문구를 찾지 못해 '미설정' 으로 저장된 조합 {len(STAT_ERRORS)}개: {', '.join(STAT_ERRORS)}")
 
 
 if __name__ == "__main__":
