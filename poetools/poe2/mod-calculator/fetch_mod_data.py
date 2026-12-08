@@ -38,9 +38,12 @@ PoE2DB 모드 데이터 다운로드 + mod-data.js 자동 변환
     1. 각 페이지의 영문(us) / 한글(kr) 버전을 받아 HTML 안의 ModsView JSON 에서 기본(normal) 접두어/접미어를 읽음
     2. 기존 mod-data.js 의 Amulet / Ring / Belt 와 같은 형식으로 변환해서 mod-data.js 로 저장
     3. 다운로드에 실패한 페이지가 있으면 mod-data.js 를 덮어쓰지 않음 (--use-cache 로 다시 실행하면 실패한 것만 재시도)
+    4. 기본·훼손 외에 페이지에 있으면 Otherworldly(breach_otherworldly) / 에센스(essence) / 완벽한 에센스(perfect_essence) 목록도
+       그룹 안에 \"breach_otherworldly\" / \"essence\" / \"perfect_essence\" 키로 함께 저장 (없는 그룹은 그 키를 만들지 않음)
 """
 import argparse
 import datetime
+import html as htmllib
 import json
 import re
 import sys
@@ -208,6 +211,9 @@ BLOCK_OVERRIDES = [
 NEVER_BLOCK = {"des_Strength_Intelligence", "des_Dexterity_Intelligence", "des_Strength_Dexterity"}
 
 GEN_NAMES = (("1", "prefix"), ("2", "suffix"))  # ModGenerationTypeID
+# 기본·훼손 외에 따로 저장하는 목록: (mod-data.js 에 쓰는 키, PoE2DB ModsView 의 목록 이름).  페이지에 없거나 비어 있으면 키를 만들지 않음.
+# 화면 표시 순서는 mod-calculator.html 에서 정함 (Otherworldly → 훼손 → 에센스 → 완벽한 에센스)
+EXTRA_SECTIONS = (("breach_otherworldly", "breach_otherworldly"), ("essence", "essence"), ("perfect_essence", "perfect_essence"))
 DES_WEIGHT = 3500  # 훼손된 속성 모드의 weight (비공식 추정값, mod-calculator.html 의 DES_WEIGHT 와 같음)
 
 
@@ -433,6 +439,56 @@ def page_records(us_mv, kr_mv, page_idx, warn, label, kind="normal"):
     return records
 
 
+def plain_text(s):
+    """HTML 조각 → 글자만 (에센스 이름의 <a><img>…</a> 등)."""
+    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", "", s or "")).split())
+
+
+def extra_key(e):
+    """영문/한글 짝 맞추기용 키. 에센스는 Code 가 항목마다 달라서 같이 씀 (힘/민첩/지능 에센스 등 문구가 같은 항목 구분)."""
+    return (str(e.get("ModGenerationTypeID")), str(e.get("Code") or ""), tuple(e.get("ModFamilyList") or []), str(e.get("Level")))
+
+
+def extra_records(us_mv, kr_mv, src_key, page_idx, warn, label):
+    """ModsView 의 src_key 목록(breach_otherworldly / essence / perfect_essence) → 레코드 리스트 (영문/한글 맞춤)."""
+    us_list = [e for e in ((us_mv or {}).get(src_key) or []) if isinstance(e, dict)]
+    kr_list = [e for e in ((kr_mv or {}).get(src_key) or []) if isinstance(e, dict)]
+    kr_by_key = {}
+    for e in kr_list:
+        kr_by_key.setdefault(extra_key(e), deque()).append(e)
+    records = []
+    for e in us_list:
+        gen = str(e.get("ModGenerationTypeID"))
+        if gen not in ("1", "2"):
+            warn("%s: 접두/접미가 아닌 항목 건너뜀 (ModGenerationTypeID=%s, %s)" % (label, gen, plain_text(e.get("Name"))))
+            continue
+        q = kr_by_key.get(extra_key(e))
+        k = q.popleft() if q else None
+        us_tpl, us_vals = convert_str(e.get("str"), "us")
+        if k is None:
+            warn("%s: 한글 페이지에서 짝을 못 찾음 -> 영문 문구로 대체 (%s Lv%s)" % (
+                label, e.get("Code") or "/".join(e.get("ModFamilyList") or []), e.get("Level")))
+            kr_tpl, kr_vals = us_tpl, us_vals
+        else:
+            kr_tpl, kr_vals = convert_str(k.get("str"), "kr")
+            if kr_vals != us_vals:
+                warn("%s: 영문/한글 수치가 다름 %s Lv%s: %s / %s" % (
+                    label, e.get("Code") or "/".join(e.get("ModFamilyList") or []), e.get("Level"), us_vals, kr_vals))
+        try:
+            weight = int(e.get("DropChance"))
+        except (TypeError, ValueError):
+            weight = 0
+        name = plain_text(e.get("Name"))
+        records.append({
+            "gen": gen, "level": int(e.get("Level") or 0), "weight": weight,
+            "name": name, "name_ko": plain_text(k.get("Name")) if k else name,
+            "fam": tuple(e.get("ModFamilyList") or []) or ((e.get("Code"),) if e.get("Code") else ()),
+            "code": e.get("Code") or "", "us": (us_tpl, us_vals), "kr": (kr_tpl, kr_vals),
+            "tags": badge_tags(e), "page": page_idx,
+        })
+    return records
+
+
 def merge_page_records(per_page, warn, label):
     """여러 페이지(능력치별 투구 등)의 레코드를 하나로. 서로 다른 페이지에 같은 (종류, 패밀리, 레벨)이 있으면 처음 것만 사용."""
     seen = {}
@@ -520,6 +576,41 @@ def build_group(records, warn, label):
     return group
 
 
+def build_extra(records, warn, label):
+    """Otherworldly / 에센스 / 완벽한 에센스 레코드 → {\"prefix\": [모드...], \"suffix\": [모드...]}  (블록으로 묶지 않은 평평한 목록)
+    같은 접두/접미 + 같은 문구(영문)인 항목은 한 모드로 묶고 티어로 나열함 (예: 하위/일반/상위 육신의 에센스, 힘·민첩·지능 에센스).
+    티어 = [모드 iLvl, DropChance, 값, 영문 이름, 한글 이름]  (에센스는 이름이 에센스 이름, Otherworldly 는 접두/접미 이름)"""
+    by_tpl = OrderedDict()
+    for r in records:
+        by_tpl.setdefault((r["gen"], r["us"][0]), []).append(r)
+    items = {"1": [], "2": []}
+    used = {"1": set(), "2": set()}
+    for (gen, tpl), rs in by_tpl.items():
+        rs = sorted(rs, key=lambda r: r["level"])  # iLvl 오름차순 (안정 정렬)
+        last = rs[-1]
+        tiers = OrderedDict()
+        for r in rs:
+            val = "|".join(r["us"][1])
+            tiers.setdefault((r["level"], r["name"], val), [r["level"], r["weight"], val, r["name"], r["name_ko"]])
+        fams = list(OrderedDict((f, 1) for r in rs for f in r["fam"]))
+        mid = "_".join(fams) if fams else re.sub(r"\\W+", "_", tpl).strip("_")[:40]
+        base, n = mid, 1
+        while mid in used[gen]:
+            n += 1
+            mid = "%s_%d" % (base, n)
+        if n > 1:
+            warn("%s: id 중복 %s -> %s" % (label, base, mid))
+        used[gen].add(mid)
+        mod = OrderedDict()
+        mod["id"] = mid
+        mod["ko"] = last["kr"][0]
+        mod["en"] = last["us"][0]
+        mod["tags"] = list(last["tags"])
+        mod["tiers"] = list(tiers.values())
+        items[gen].append(mod)
+    return OrderedDict((name, items[gen]) for gen, name in GEN_NAMES)
+
+
 def make_blocks(items):
     """ModFamilyList[0] 이 같은 모드(PoE2DB 와 동일) + BLOCK_OVERRIDES 에 있는 모드를 한 블록으로 묶음."""
     n = len(items)
@@ -562,6 +653,8 @@ HEADER = """/* 모드 데이터 (fetch_mod_data.py 로 자동 생성, %s). 출�
  * tiers = [[모드 iLvl, weight, 값, 티어 이름], ...]  iLvl 오름차순 (마지막이 T1)
  * ko/en 의 {v} = 값, [..] = 밑줄 용어.
  * 값이 둘인 모드(공격 시 ~ 피해 추가)는 "최소~최대" 로, 한 줄에 두 수치가 있는 모드는 "|" 로 구분
+ * 그룹에 otherworldly / essence / perfect_essence 가 있으면 {prefix:[모드], suffix:[모드]} (블록 없이 평평한 목록, 참고용 표).
+ *   그 안의 tiers = [모드 iLvl, DropChance, 값, 영문 이름, 한글 이름]  (에센스는 에센스 이름)
  * 이 파일은 스크립트가 덮어쓰므로 직접 고치지 말고 fetch_mod_data.py 의 설정(HIDDEN_WEIGHT_FIX, BLOCK_OVERRIDES 등)을 수정하세요. */
 window.MODDATA=window.MODDATA||{};
 """
@@ -588,6 +681,7 @@ def read_existing_groups(path):
 
 
 def render_group(key, group, comment):
+    extras = [name for name, _ in EXTRA_SECTIONS if group.get(name) and any(group[name].get(g) for _, g in GEN_NAMES)]
     lines = ["/* %s */" % comment, "window.MODDATA.%s={" % key]
     for gi, (_, name) in enumerate(GEN_NAMES):
         blk_lines = []
@@ -598,7 +692,14 @@ def render_group(key, group, comment):
             blk_lines.append(text)
         lines.append('"%s":[' % name)
         lines.append(",\n".join(blk_lines))
-        lines.append("]" + ("," if gi == 0 else ""))
+        lines.append("]" + ("," if gi == 0 or extras else ""))
+    for ei, ename in enumerate(extras):  # breach_otherworldly / essence / perfect_essence: {"prefix":[모드...],"suffix":[모드...]}
+        lines.append('"%s":{' % ename)
+        for gi, (_, name) in enumerate(GEN_NAMES):
+            lines.append('"%s":[' % name)
+            lines.append(",\n".join(json.dumps(m, ensure_ascii=False, separators=(",", ":")) for m in group[ename][name]))
+            lines.append("]" + ("," if gi == 0 else ""))
+        lines.append("}" + ("," if ei < len(extras) - 1 else ""))
     lines.append("};")
     return "\n".join(lines)
 
@@ -718,6 +819,8 @@ def main():
     for key, pages in targets:
         label = key
         per_page = []
+        extra_recs = OrderedDict((ek, []) for ek, _ in EXTRA_SECTIONS)  # breach_otherworldly / essence / perfect_essence
+        extra_seen = set()
         for idx, slug in enumerate(pages):
             lbl = "%s(%s)" % (key, slug)
             recs = page_records(mv[("us", slug)], mv[("kr", slug)], idx, warn, lbl)
@@ -725,6 +828,15 @@ def main():
             if not drecs:
                 no_des.append(slug)
             per_page.append(recs + drecs)
+            page_sigs = set()
+            for ek, src in EXTRA_SECTIONS:
+                for r in extra_records(mv[("us", slug)], mv[("kr", slug)], src, idx, warn, "%s:%s" % (lbl, ek)):
+                    sig = (ek, r["gen"], r["code"], r["fam"], r["level"], r["name"], r["us"][0], tuple(r["us"][1]))
+                    if idx > 0 and sig in extra_seen:
+                        continue  # 다른 페이지에 이미 있는 항목
+                    page_sigs.add(sig)
+                    extra_recs[ek].append(r)
+            extra_seen |= page_sigs
         records = merge_page_records(per_page, warn, label)
         if not records:
             msg = "%s: 기본 모드(normal)가 없어 건너뜀 (%s)" % (key, ", ".join(pages))
@@ -735,7 +847,11 @@ def main():
             skipped.append(msg)
             continue
         urls = ", ".join(page_url("us", s) for s in pages)
-        groups.append((key, build_group(records, warn, label), "%s  (PoE2DB: %s)" % (key, urls)))
+        group = build_group(records, warn, label)
+        for ek, _ in EXTRA_SECTIONS:
+            if extra_recs[ek]:
+                group[ek] = build_extra(extra_recs[ek], warn, "%s:%s" % (label, ek))
+        groups.append((key, group, "%s  (PoE2DB: %s)" % (key, urls)))
 
     # 저장
     new_chunks = OrderedDict((k, render_group(k, g, c)) for k, g, c in groups)
@@ -769,6 +885,9 @@ def main():
         cnt = {name: sum(1 for b in g[name] for m in b if not m.get("des")) for name in ("prefix", "suffix")}
         dcnt = sum(1 for gname in ("prefix", "suffix") for b in g[gname] for m in b if m.get("des"))
         line = "  %-18s 접두 %2d / 접미 %2d / 훼손 %2d" % (key, cnt["prefix"], cnt["suffix"], dcnt)
+        ex = [(ek, sum(len(g[ek][n]) for n in ("prefix", "suffix"))) for ek, _ in EXTRA_SECTIONS if ek in g]
+        if ex:
+            line += " | " + " / ".join("%s %d" % (ek, c) for ek, c in ex)
         if multi:
             line += " | 묶음 블록: " + " ; ".join("+".join(b) for b in multi)
         print(line)

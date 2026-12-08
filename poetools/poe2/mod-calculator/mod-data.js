@@ -1,8 +1,10 @@
-/* 모드 데이터 (fetch_mod_data.py 로 자동 생성, 2026-12-07). 출처: PoE2DB 영문(us)·한글(kr) 페이지의 기본 접두어/접미어.
+/* 모드 데이터 (fetch_mod_data.py 로 자동 생성, 2026-12-08). 출처: PoE2DB 영문(us)·한글(kr) 페이지의 기본 접두어/접미어.
  * MODDATA[그룹id] = {prefix:[블록], suffix:[블록]},  블록 = [모드, ...] (한 칸에 묶여 표시되는 모드)
  * tiers = [[모드 iLvl, weight, 값, 티어 이름], ...]  iLvl 오름차순 (마지막이 T1)
  * ko/en 의 {v} = 값, [..] = 밑줄 용어.
  * 값이 둘인 모드(공격 시 ~ 피해 추가)는 "최소~최대" 로, 한 줄에 두 수치가 있는 모드는 "|" 로 구분
+ * 그룹에 otherworldly / essence / perfect_essence 가 있으면 {prefix:[모드], suffix:[모드]} (블록 없이 평평한 목록, 참고용 표).
+ *   그 안의 tiers = [모드 iLvl, DropChance, 값, 영문 이름, 한글 이름]  (에센스는 에센스 이름)
  * 이 파일은 스크립트가 덮어쓰므로 직접 고치지 말고 fetch_mod_data.py 의 설정(HIDDEN_WEIGHT_FIX, BLOCK_OVERRIDES 등)을 수정하세요. */
 window.MODDATA=window.MODDATA||{};
 /* Claw  (PoE2DB: https://poe2db.tw/us/Claws) */
@@ -74,7 +76,40 @@ window.MODDATA.Dagger={
 [{"id":"des_SpiritReservationEfficiency","est":1,"des":1,"ko":"스킬의 [정신력] 점유 효율 {v}% 증가","en":"{v}% increased [Spirit] [Reservation] [Efficiency] of Skills","tags":["amanamu_mod"],"tiers":[[65,3500,"(5—10)","of Amanamu"]]}],
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(4—6)~(7—11)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(10—15)~(18—26)","Essence of Abrasion","마모의 에센스"],[60,0,"(16—24)~(28—42)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(4—6)~(7—10)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(20—24)~(32—37)","Essence of Flames","화염의 에센스"],[60,0,"(35—44)~(56—71)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(3—5)~(6—9)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(17—20)~(26—32)","Essence of Ice","얼음의 에센스"],[60,0,"(31—38)~(47—59)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"1~(13—19)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—3)~(55—60)","Essence of Electricity","전기의 에센스"],[60,0,"(1—6)~(85—107)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(15—20)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(15—20)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(15—20)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(15—20)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+2","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]}
+]
+}
 };
 /* Wand  (PoE2DB: https://poe2db.tw/us/Wands) */
 window.MODDATA.Wand={
@@ -111,7 +146,35 @@ window.MODDATA.Wand={
 [{"id":"des_SpellAreaOfEffect","est":1,"des":1,"ko":"[주문] 스킬의 효과 범위 {v}% 증가","en":"[Spell] Skills have {v}% increased Area of Effect","tags":["amanamu_mod","caster"],"tiers":[[65,3500,"(8—16)","of Amanamu"]]}],
 [{"id":"des_IncreasedCastSpeed","est":1,"des":1,"ko":"[최근 4초 이내] 시전한 각기 다른 비-즉시 시전 [주문] 하나당 시전 속도 {v}% 증가","en":"{v}% increased Cast Speed for each different Non-Instant [Spell] you've Cast [Recently]","tags":["kurgal_mod"],"tiers":[[65,3500,"(3—5)","of Kurgal"]]},{"id":"des_IncreasedCastSpeed","est":1,"des":1,"ko":"마나가 최대일 때 시전 속도 {v}% 증가","en":"{v}% increased Cast Speed while on Full Mana","tags":["kurgal_mod","mana","caster","speed"],"tiers":[[65,3500,"(26—36)","of Kurgal"]]}],
 [{"id":"des_ArmourBreak","est":1,"des":1,"ko":"[주문] [치명타 명중] 시 준 [물리] 피해의 {v}%와 동일한 [방어구] [파괴]","en":"[Break] [Armour] on [Critical Hit] with [Spells] equal to {v}% of [Physical] Damage dealt","tags":["ulaman_mod","caster","critical"],"tiers":[[65,3500,"(11—18)","of Ulaman"]]},{"id":"des_ArmourBreak","est":1,"des":1,"ko":"[파괴]되는 [방어구] {v}% 증가","en":"[Break] {v}% increased [Armour]","tags":["ulaman_mod"],"tiers":[[65,3500,"(31—39)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"WeaponCasterDamagePrefix","ko":"[주문] 피해 {v}% 증가","en":"{v}% increased [Spell] Damage","tags":["damage","caster"],"tiers":[[8,0,"(35—44)","Lesser Essence of Sorcery","하위 마술의 에센스"],[33,0,"(55—64)","Essence of Sorcery","마술의 에센스"],[60,0,"(75—89)","Greater Essence of Sorcery","상위 마술의 에센스"]]}
+],
+"suffix":[
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"SpellCriticalStrikeChanceIncrease","ko":"[주문] [치명타 명중 확률] {v}% 증가","en":"{v}% increased [Critical Hit Chance] for [Spells]","tags":["caster","critical"],"tiers":[[21,0,"(34—39)","Lesser Essence of Seeking","하위 추구의 에센스"],[28,0,"(40—46)","Essence of Seeking","추구의 에센스"],[41,0,"(47—53)","Greater Essence of Seeking","상위 추구의 에센스"]]},
+{"id":"IncreasedCastSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[15,0,"(13—16)","Lesser Essence of Alacrity","하위 기민성의 에센스"],[30,0,"(17—20)","Essence of Alacrity","기민성의 에센스"],[60,0,"(25—28)","Greater Essence of Alacrity","상위 기민성의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"FireDamage","ko":"[룬 수호]가 없을 때 피해의 {v}%를 추가 [화염] 피해로 획득","en":"Gain {v}% of Damage as Extra [Fire] Damage while you are missing [Runic Ward]","tags":["damage","elemental","fire"],"tiers":[[25,0,"(21—26)","Adaptive Alloy","적응형 합금"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}\n모든 [주문] 스킬 레벨 {v}","en":"{v} to maximum Mana\n{v} to Level of all [Spell] Skills","tags":["mana"],"tiers":[[65,0,"+(142—188)|+1","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [주문] 스킬 레벨 {v}","en":"{v} to Level of all [Spell] Skills","tags":["caster","gem"],"tiers":[[72,0,"+3","Perfect Essence of Sorcery","완벽한 마술의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[72,0,"(18—20)","Perfect Essence of Alacrity","완벽한 기민성의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"ExposureEffect","ko":"[노출] 효과 {v}% 증가","en":"{v}% increased [Exposure] Effect","tags":["elemental","fire","cold","lightning"],"tiers":[[45,0,"(40—50)","Prismatic Alloy","분광 합금"]]},
+{"id":"ElementalInfusion","ko":"[원소 주입] 수치 최대치 {v}","en":"{v} to maximum number of [Elemental Infusions]","tags":["elemental"],"tiers":[[45,0,"+1","Mystic Alloy","신비한 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"IncreasedCastSpeed","ko":"시전 속도 {v}% 증가\n[원소 피해]의 {v}%를 추가 [냉기] 피해로 [획득]","en":"{v}% increased Cast Speed\n[Gain] {v}% of [Elemental Damage] as Extra [Cold] Damage","tags":[],"tiers":[[65,0,"(26—31)|(7—11)","Transcendent Alloy","초월의 합금"]]},
+{"id":"ElementalSkillLimit","ko":"[원소] 스킬 [제한] {v}","en":"{v} to [Limit] for [Elemental] Skills","tags":["elemental"],"tiers":[[65,0,"+1","The Runebinder's Alloy","룬 결속사의 합금"]]}
+]
+}
 };
 /* OneHandSword  (PoE2DB: https://poe2db.tw/us/One_Hand_Swords) */
 window.MODDATA.OneHandSword={
@@ -147,7 +210,40 @@ window.MODDATA.OneHandSword={
 [{"id":"des_SpiritReservationEfficiency","est":1,"des":1,"ko":"스킬의 [정신력] 점유 효율 {v}% 증가","en":"{v}% increased [Spirit] [Reservation] [Efficiency] of Skills","tags":["amanamu_mod"],"tiers":[[65,3500,"(5—10)","of Amanamu"]]}],
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(4—6)~(7—11)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(10—15)~(18—26)","Essence of Abrasion","마모의 에센스"],[60,0,"(16—24)~(28—42)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(4—6)~(7—10)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(20—24)~(32—37)","Essence of Flames","화염의 에센스"],[60,0,"(35—44)~(56—71)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(3—5)~(6—9)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(17—20)~(26—32)","Essence of Ice","얼음의 에센스"],[60,0,"(31—38)~(47—59)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"1~(13—19)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—3)~(55—60)","Essence of Electricity","전기의 에센스"],[60,0,"(1—6)~(85—107)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(15—20)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(15—20)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(15—20)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(15—20)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+2","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]}
+]
+}
 };
 /* OneHandAxe  (PoE2DB: https://poe2db.tw/us/One_Hand_Axes) */
 window.MODDATA.OneHandAxe={
@@ -182,7 +278,40 @@ window.MODDATA.OneHandAxe={
 [{"id":"des_SpiritReservationEfficiency","est":1,"des":1,"ko":"스킬의 [정신력] 점유 효율 {v}% 증가","en":"{v}% increased [Spirit] [Reservation] [Efficiency] of Skills","tags":["amanamu_mod"],"tiers":[[65,3500,"(5—10)","of Amanamu"]]}],
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(4—6)~(7—11)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(10—15)~(18—26)","Essence of Abrasion","마모의 에센스"],[60,0,"(16—24)~(28—42)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(4—6)~(7—10)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(20—24)~(32—37)","Essence of Flames","화염의 에센스"],[60,0,"(35—44)~(56—71)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(3—5)~(6—9)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(17—20)~(26—32)","Essence of Ice","얼음의 에센스"],[60,0,"(31—38)~(47—59)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"1~(13—19)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—3)~(55—60)","Essence of Electricity","전기의 에센스"],[60,0,"(1—6)~(85—107)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(15—20)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(15—20)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(15—20)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(15—20)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+2","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]}
+]
+}
 };
 /* OneHandMace  (PoE2DB: https://poe2db.tw/us/One_Hand_Maces) */
 window.MODDATA.OneHandMace={
@@ -227,7 +356,41 @@ window.MODDATA.OneHandMace={
 [{"id":"des_WarcryCooldownSpeed","est":1,"des":1,"ko":"[함성] 재사용 대기시간 회복 속도 {v}% 증가","en":"{v}% increased [Warcry] Cooldown Recovery Rate","tags":["kurgal_mod"],"tiers":[[65,3500,"(17—25)","of Kurgal"]]}],
 [{"id":"des_SummonTotemCastSpeed","est":1,"des":1,"ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["ulaman_mod","speed"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(4—6)~(7—11)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(10—15)~(18—26)","Essence of Abrasion","마모의 에센스"],[60,0,"(16—24)~(28—42)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(4—6)~(7—10)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(20—24)~(32—37)","Essence of Flames","화염의 에센스"],[60,0,"(35—44)~(56—71)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(3—5)~(6—9)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(17—20)~(26—32)","Essence of Ice","얼음의 에센스"],[60,0,"(31—38)~(47—59)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"1~(13—19)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—3)~(55—60)","Essence of Electricity","전기의 에센스"],[60,0,"(1—6)~(85—107)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(15—20)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(15—20)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(15—20)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(15—20)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+2","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]},
+{"id":"GloryChanceToNotConsume","ko":"스킬 사용 시 {v}% 확률로 [영광]의 40%를 유지","en":"{v}% chance for Skills to retain 40% of [Glory] on use","tags":[],"tiers":[[65,0,"(60—75)","The Runefather's Alloy","룬 아버지의 합금"]]}
+]
+}
 };
 /* Sceptre  (PoE2DB: https://poe2db.tw/us/Sceptres) */
 window.MODDATA.Sceptre={
@@ -256,7 +419,30 @@ window.MODDATA.Sceptre={
 [{"id":"LightRadiusAndManaRegeneration","ko":"마나 재생 속도 {v}% 증가\n[시야 반경] {v}% 증가","en":"{v}% increased Mana Regeneration Rate\n{v}% increased [Light Radius]","tags":["mana"],"tiers":[[8,1000,"(8—12)|5","of Warmth"],[15,1000,"(13—17)|10","of Kindling"],[30,1000,"(18—22)|15","of the Hearth"]]}],
 [{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[23,500,"(36—45)","of Direction"],[40,500,"(46—55)","of Outreach"],[56,500,"(56—65)","of Guidance"],[72,500,"(66—80)","of Influence"]]}],
 [{"id":"MinionLife","ko":"[소환수] 최대 생명력 {v}% 증가","en":"[Minions] have {v}% increased maximum Life","tags":["life","minion"],"tiers":[[2,1000,"(21—25)","of the Mentor"],[16,1000,"(26—30)","of the Tutor"],[32,1000,"(31—35)","of the Director"],[48,1000,"(36—40)","of the Headmaster"],[64,1000,"(41—45)","of the Administrator"],[80,1000,"(46—50)","of the Rector"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"AllDamage","ko":"[접근]해 있는 [동료]가 주는 피해 {v}% 증가","en":"[Allies] in your [Presence] deal {v}% increased Damage","tags":["damage"],"tiers":[[8,0,"(35—44)","Lesser Essence of Command","하위 지휘의 에센스"],[33,0,"(55—64)","Essence of Command","지휘의 에센스"],[60,0,"(75—89)","Greater Essence of Command","상위 지휘의 에센스"]]}
+],
+"suffix":[
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"MinionGainPuppetMasterOnCommand","ko":"[명령] 스킬을 사용할 때마다 {v}%의 [초과 확률]로 [인형사] 중첩 획득","en":"{v}% [Surpassing Chance] to gain a [Puppet Master] stack whenever you use a [Command] Skill","tags":["minion"],"tiers":[[25,0,"(30—50)","Adaptive Alloy","적응형 합금"]]}
+],
+"suffix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"AuraEffect","ko":"[오라] 스킬의 [강도] {v}% 증가","en":"[Aura] Skills have {v}% increased [Magnitudes]","tags":[],"tiers":[[72,0,"(15—20)","Perfect Essence of Command","완벽한 지휘의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"MinionDamagingAilments","ko":"[소환수]의 [피해를 주는 상태 이상]의 [강도] {v}% 증가","en":"[Minions] have {v}% increased [Magnitude] of [Damaging Ailments]","tags":["minion"],"tiers":[[45,0,"(40—49)","Prismatic Alloy","분광 합금"]]},
+{"id":"ElementalInfusion","ko":"[원소 주입] 수치 최대치 {v}","en":"{v} to maximum number of [Elemental Infusions]","tags":["elemental"],"tiers":[[45,0,"+1","Mystic Alloy","신비한 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"MaximumPuppeteerStacks","ko":"[인형사] 최대 중첩 +{v}","en":"+{v} maximum stacks of [Puppet Master]","tags":["minion"],"tiers":[[65,0,"(4—5)","The Runebinder's Alloy","룬 결속사의 합금"]]}
+]
+}
 };
 /* Spear  (PoE2DB: https://poe2db.tw/us/Spears) */
 window.MODDATA.Spear={
@@ -303,7 +489,41 @@ window.MODDATA.Spear={
 [{"id":"des_CompanionDamage_IncreasedAttackSpeed","est":1,"des":1,"ko":"[공격] 속도 {v}% 증가\n[접근]해 있는 [반려수]의 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed\n{v}% increased [Attack] Speed while your [Companion] is in your [Presence]","tags":["ulaman_mod"],"tiers":[[65,3500,"(8—13)|(8—13)","of Ulaman"]]}],
 [{"id":"des_AdditionalProjectiles","est":1,"des":1,"ko":"이동 중 [투사체] [공격] 시 {v}% 확률로 [투사체] 2개 추가 발사","en":"[Projectile] [Attacks] have a {v}% chance to fire two additional [Projectiles] while moving","tags":["ulaman_mod"],"tiers":[[65,3500,"(10—18)","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(4—6)~(7—11)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(10—15)~(18—26)","Essence of Abrasion","마모의 에센스"],[60,0,"(16—24)~(28—42)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(4—6)~(7—10)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(20—24)~(32—37)","Essence of Flames","화염의 에센스"],[60,0,"(35—44)~(56—71)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(3—5)~(6—9)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(17—20)~(26—32)","Essence of Ice","얼음의 에센스"],[60,0,"(31—38)~(47—59)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"1~(13—19)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—3)~(55—60)","Essence of Electricity","전기의 에센스"],[60,0,"(1—6)~(85—107)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(15—20)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(15—20)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(15—20)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(15—20)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+2","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]},
+{"id":"MeleeWeaponAndUnarmedRange","ko":"무기 공격 범위 {v}","en":"{v} to Weapon Range","tags":["attack"],"tiers":[[65,0,"+(8—10)","The Runefather's Alloy","룬 아버지의 합금"]]}
+]
+}
 };
 /* Flail  (PoE2DB: https://poe2db.tw/us/Flails) */
 window.MODDATA.Flail={
@@ -339,7 +559,40 @@ window.MODDATA.Flail={
 [{"id":"des_SpiritReservationEfficiency","est":1,"des":1,"ko":"스킬의 [정신력] 점유 효율 {v}% 증가","en":"{v}% increased [Spirit] [Reservation] [Efficiency] of Skills","tags":["amanamu_mod"],"tiers":[[65,3500,"(5—10)","of Amanamu"]]}],
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(4—6)~(7—11)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(10—15)~(18—26)","Essence of Abrasion","마모의 에센스"],[60,0,"(16—24)~(28—42)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(4—6)~(7—10)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(20—24)~(32—37)","Essence of Flames","화염의 에센스"],[60,0,"(35—44)~(56—71)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(3—5)~(6—9)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(17—20)~(26—32)","Essence of Ice","얼음의 에센스"],[60,0,"(31—38)~(47—59)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"1~(13—19)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—3)~(55—60)","Essence of Electricity","전기의 에센스"],[60,0,"(1—6)~(85—107)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(15—20)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(15—20)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(15—20)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(15—20)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+2","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]}
+]
+}
 };
 /* Bow  (PoE2DB: https://poe2db.tw/us/Bows) */
 window.MODDATA.Bow={
@@ -384,7 +637,41 @@ window.MODDATA.Bow={
 [{"id":"des_CompanionDamage_IncreasedAttackSpeed","est":1,"des":1,"ko":"[공격] 속도 {v}% 증가\n[접근]해 있는 [반려수]의 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed\n{v}% increased [Attack] Speed while your [Companion] is in your [Presence]","tags":["ulaman_mod"],"tiers":[[65,3500,"(8—13)|(8—13)","of Ulaman"]]}],
 [{"id":"des_AdditionalProjectiles","est":1,"des":1,"ko":"이동 중 [투사체] [공격] 시 {v}% 확률로 [투사체] 2개 추가 발사","en":"[Projectile] [Attacks] have a {v}% chance to fire two additional [Projectiles] while moving","tags":["ulaman_mod"],"tiers":[[65,3500,"(10—18)","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(4—6)~(7—11)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(10—15)~(18—26)","Essence of Abrasion","마모의 에센스"],[60,0,"(16—24)~(28—42)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(4—6)~(7—10)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(20—24)~(32—37)","Essence of Flames","화염의 에센스"],[60,0,"(35—44)~(56—71)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(3—5)~(6—9)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(17—20)~(26—32)","Essence of Ice","얼음의 에센스"],[60,0,"(31—38)~(47—59)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"1~(13—19)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—3)~(55—60)","Essence of Electricity","전기의 에센스"],[60,0,"(1—6)~(85—107)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[11,0,"(8—10)","Lesser Essence of Haste","하위 가속의 에센스"],[22,0,"(11—13)","Essence of Haste","가속의 에센스"],[30,0,"(14—16)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(15—20)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(15—20)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(15—20)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(15—20)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+2","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]},
+{"id":"CurseEffectiveness","ko":"플레이어의 [징표] 스킬의 효과 {v}% 증가","en":"{v}% increased Effect of your [Mark] Skills","tags":[],"tiers":[[65,0,"(40—50)","The Runebinder's Alloy","룬 결속사의 합금"]]}
+]
+}
 };
 /* Staff  (PoE2DB: https://poe2db.tw/us/Staves) */
 window.MODDATA.Staff={
@@ -423,7 +710,35 @@ window.MODDATA.Staff={
 [{"id":"des_MaximumPuppeteerStacks","est":1,"des":1,"ko":"[인형사] 최대 중첩 +{v}","en":"+{v} maximum stacks of [Puppet Master]","tags":["kurgal_mod","minion"],"tiers":[[65,3500,"(3—4)","of Kurgal"]]}],
 [{"id":"des_SpellsFire2AdditionalProjectileChance","est":1,"des":1,"ko":"[주문] 스킬이 {v}%의 확률로 [투사체] 2개 추가 발사","en":"{v}% chance for [Spell] Skills to fire 2 additional [Projectiles]","tags":["ulaman_mod","caster"],"tiers":[[65,3500,"(25—35)","of Ulaman"]]}],
 [{"id":"des_CastSpeedOnLowLife","est":1,"des":1,"ko":"[낮은 생명력] 상태일 때 시전 속도 {v}% 증가","en":"{v}% increased Cast Speed when on [Low Life]","tags":["ulaman_mod","caster","speed"],"tiers":[[65,3500,"(30—40)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"WeaponCasterDamagePrefix","ko":"[주문] 피해 {v}% 증가","en":"{v}% increased [Spell] Damage","tags":["damage","caster"],"tiers":[[8,0,"(69—88)","Lesser Essence of Sorcery","하위 마술의 에센스"],[33,0,"(109—128)","Essence of Sorcery","마술의 에센스"],[60,0,"(149—188)","Greater Essence of Sorcery","상위 마술의 에센스"]]}
+],
+"suffix":[
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"SpellCriticalStrikeChanceIncrease","ko":"[주문] [치명타 명중 확률] {v}% 증가","en":"{v}% increased [Critical Hit Chance] for [Spells]","tags":["caster","critical"],"tiers":[[21,0,"(50—59)","Lesser Essence of Seeking","하위 추구의 에센스"],[28,0,"(60—69)","Essence of Seeking","추구의 에센스"],[41,0,"(70—79)","Greater Essence of Seeking","상위 추구의 에센스"]]},
+{"id":"IncreasedCastSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[15,0,"(20—25)","Lesser Essence of Alacrity","하위 기민성의 에센스"],[30,0,"(26—31)","Essence of Alacrity","기민성의 에센스"],[60,0,"(38—43)","Greater Essence of Alacrity","상위 기민성의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"FireDamage","ko":"[룬 수호]가 없을 때 피해의 {v}%를 추가 [화염] 피해로 획득","en":"Gain {v}% of Damage as Extra [Fire] Damage while you are missing [Runic Ward]","tags":["damage","elemental","fire"],"tiers":[[25,0,"(42—52)","Adaptive Alloy","적응형 합금"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}\n모든 [주문] 스킬 레벨 {v}","en":"{v} to maximum Mana\n{v} to Level of all [Spell] Skills","tags":["mana"],"tiers":[[65,0,"+(142—188)|+1","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [주문] 스킬 레벨 {v}","en":"{v} to Level of all [Spell] Skills","tags":["caster","gem"],"tiers":[[72,0,"+5","Perfect Essence of Sorcery","완벽한 마술의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[72,0,"(28—32)","Perfect Essence of Alacrity","완벽한 기민성의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"ExposureEffect","ko":"[노출] 효과 {v}% 증가","en":"{v}% increased [Exposure] Effect","tags":["elemental","fire","cold","lightning"],"tiers":[[45,0,"(40—50)","Prismatic Alloy","분광 합금"]]},
+{"id":"ElementalInfusion","ko":"[원소 주입] 수치 최대치 {v}","en":"{v} to maximum number of [Elemental Infusions]","tags":["elemental"],"tiers":[[45,0,"+1","Mystic Alloy","신비한 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"IncreasedCastSpeed","ko":"시전 속도 {v}% 증가\n[원소 피해]의 {v}%를 추가 [냉기] 피해로 [획득]","en":"{v}% increased Cast Speed\n[Gain] {v}% of [Elemental Damage] as Extra [Cold] Damage","tags":[],"tiers":[[65,0,"(39—47)|(11—16)","Transcendent Alloy","초월의 합금"]]},
+{"id":"ChanceToGainNaturesArchon","ko":"[식물]이 과성장하면 {v}% 확률로 [자연의 집정관] 획득","en":"{v}% chance to gain [Nature's Archon] when your [Plants] Overgrow","tags":[],"tiers":[[65,0,"(25—50)","The Runebinder's Alloy","룬 결속사의 합금"]]}
+]
+}
 };
 /* TwoHandSword  (PoE2DB: https://poe2db.tw/us/Two_Hand_Swords) */
 window.MODDATA.TwoHandSword={
@@ -459,7 +774,40 @@ window.MODDATA.TwoHandSword={
 [{"id":"des_SpiritReservationEfficiency","est":1,"des":1,"ko":"스킬의 [정신력] 점유 효율 {v}% 증가","en":"{v}% increased [Spirit] [Reservation] [Efficiency] of Skills","tags":["amanamu_mod"],"tiers":[[65,3500,"(5—10)","of Amanamu"]]}],
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(5—8)~(10—15)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(14—21)~(25—37)","Essence of Abrasion","마모의 에센스"],[60,0,"(23—35)~(39—59)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(6—9)~(10—16)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(30—37)~(45—56)","Essence of Flames","화염의 에센스"],[60,0,"(56—70)~(84—107)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(5—8)~(9—14)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(25—30)~(38—46)","Essence of Ice","얼음의 에센스"],[60,0,"(46—57)~(70—88)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"(1—2)~(19—27)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—4)~(80—88)","Essence of Electricity","전기의 에센스"],[60,0,"(1—8)~(128—162)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(25—33)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(25—33)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(25—33)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(25—33)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+3","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]}
+]
+}
 };
 /* TwoHandAxe  (PoE2DB: https://poe2db.tw/us/Two_Hand_Axes) */
 window.MODDATA.TwoHandAxe={
@@ -494,7 +842,40 @@ window.MODDATA.TwoHandAxe={
 [{"id":"des_SpiritReservationEfficiency","est":1,"des":1,"ko":"스킬의 [정신력] 점유 효율 {v}% 증가","en":"{v}% increased [Spirit] [Reservation] [Efficiency] of Skills","tags":["amanamu_mod"],"tiers":[[65,3500,"(5—10)","of Amanamu"]]}],
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(5—8)~(10—15)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(14—21)~(25—37)","Essence of Abrasion","마모의 에센스"],[60,0,"(23—35)~(39—59)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(6—9)~(10—16)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(30—37)~(45—56)","Essence of Flames","화염의 에센스"],[60,0,"(56—70)~(84—107)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(5—8)~(9—14)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(25—30)~(38—46)","Essence of Ice","얼음의 에센스"],[60,0,"(46—57)~(70—88)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"(1—2)~(19—27)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—4)~(80—88)","Essence of Electricity","전기의 에센스"],[60,0,"(1—8)~(128—162)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(25—33)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(25—33)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(25—33)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(25—33)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+3","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]}
+]
+}
 };
 /* TwoHandMace  (PoE2DB: https://poe2db.tw/us/Two_Hand_Maces) */
 window.MODDATA.TwoHandMace={
@@ -539,7 +920,41 @@ window.MODDATA.TwoHandMace={
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"],[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_SummonTotemCastSpeed","est":1,"des":1,"ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["ulaman_mod","speed"],"tiers":[[65,3500,"(25—31)","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(5—8)~(10—15)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(14—21)~(25—37)","Essence of Abrasion","마모의 에센스"],[60,0,"(23—35)~(39—59)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(6—9)~(10—16)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(30—37)~(45—56)","Essence of Flames","화염의 에센스"],[60,0,"(56—70)~(84—107)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(5—8)~(9—14)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(25—30)~(38—46)","Essence of Ice","얼음의 에센스"],[60,0,"(46—57)~(70—88)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"(1—2)~(19—27)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—4)~(80—88)","Essence of Electricity","전기의 에센스"],[60,0,"(1—8)~(128—162)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(25—33)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(25—33)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(25—33)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(25—33)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+3","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]},
+{"id":"GloryChanceToNotConsume","ko":"스킬 사용 시 {v}% 확률로 [영광]의 40%를 유지","en":"{v}% chance for Skills to retain 40% of [Glory] on use","tags":[],"tiers":[[65,0,"(60—75)","The Runefather's Alloy","룬 아버지의 합금"]]}
+]
+}
 };
 /* Quarterstaff  (PoE2DB: https://poe2db.tw/us/Quarterstaves) */
 window.MODDATA.Quarterstaff={
@@ -580,7 +995,41 @@ window.MODDATA.Quarterstaff={
 [{"id":"des_ManaCostEfficiency","est":1,"des":1,"ko":"[공격]의 소모 [효율] {v}% 증가","en":"{v}% increased Cost [Efficiency] of [Attacks]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(8—15)","of Kurgal"]]}],
 [{"id":"des_RecoverResourceOnExpendingCombo","est":1,"des":1,"ko":"[연계] 10 이상 소진 시 마나 최대치의 {v}% 회복","en":"Recover {v}% of Maximum Mana when you expend at least 10 [Combo]","tags":["kurgal_mod","mana"],"tiers":[[65,3500,"(4—6)","of Kurgal"]]},{"id":"des_RecoverResourceOnExpendingCombo","est":1,"des":1,"ko":"[연계] 10 이상 소진 시 생명력 최대치의 {v}% 회복","en":"Recover {v}% of Maximum Life when you expend at least 10 [Combo]","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(6—12)","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(5—8)~(10—15)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(14—21)~(25—37)","Essence of Abrasion","마모의 에센스"],[60,0,"(23—35)~(39—59)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(6—9)~(10—16)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(30—37)~(45—56)","Essence of Flames","화염의 에센스"],[60,0,"(56—70)~(84—107)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(5—8)~(9—14)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(25—30)~(38—46)","Essence of Ice","얼음의 에센스"],[60,0,"(46—57)~(70—88)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"(1—2)~(19—27)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—4)~(80—88)","Essence of Electricity","전기의 에센스"],[60,0,"(1—8)~(128—162)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(25—33)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(25—33)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(25—33)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(25—33)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+3","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]},
+{"id":"BellHitLimit","ko":"폭풍의 종이 추가 {v}회 [명중] 후 파괴됨","en":"Tempest Bells are destroyed after an additional {v} [Hits]","tags":["attack"],"tiers":[[65,0,"(4—5)","The Runefather's Alloy","룬 아버지의 합금"]]}
+]
+}
 };
 /* Crossbow  (PoE2DB: https://poe2db.tw/us/Crossbows) */
 window.MODDATA.Crossbow={
@@ -623,7 +1072,41 @@ window.MODDATA.Crossbow={
 [{"id":"des_CriticalStrikeMultiplier","est":1,"des":1,"ko":"2미터 내의 적들에 대한 [투사체]의 [치명타 피해 보너스] {v}% 증가","en":"[Projectiles] have {v}% increased [Critical Damage Bonus] against Enemies within 2m","tags":["ulaman_mod"],"tiers":[[65,3500,"(27—38)","of Ulaman"]]}],
 [{"id":"des_Chain","est":1,"des":1,"ko":"[연쇄] [공격] {v}회 추가","en":"[Attacks] [Chain] {v} additional times","tags":["ulaman_mod"],"tiers":[[65,3500,"1","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(5—8)~(10—15)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(14—21)~(25—37)","Essence of Abrasion","마모의 에센스"],[60,0,"(23—35)~(39—59)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(6—9)~(10—16)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(30—37)~(45—56)","Essence of Flames","화염의 에센스"],[60,0,"(56—70)~(84—107)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(5—8)~(9—14)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(25—30)~(38—46)","Essence of Ice","얼음의 에센스"],[60,0,"(46—57)~(70—88)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"(1—2)~(19—27)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—4)~(80—88)","Essence of Electricity","전기의 에센스"],[60,0,"(1—8)~(128—162)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[11,0,"(8—10)","Lesser Essence of Haste","하위 가속의 에센스"],[22,0,"(11—13)","Essence of Haste","가속의 에센스"],[30,0,"(14—16)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(25—33)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(25—33)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(25—33)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(25—33)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+3","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]},
+{"id":"AdditionalBallistaTotem","ko":"소환 가능한 쇠뇌 토템 최대 개수 {v}","en":"{v} to maximum number of Summoned Ballista Totems","tags":[],"tiers":[[65,0,"+2","The Runebinder's Alloy","룬 결속사의 합금"]]}
+]
+}
 };
 /* Trap  (PoE2DB: https://poe2db.tw/us/Traps) */
 window.MODDATA.Trap={
@@ -694,7 +1177,41 @@ window.MODDATA.Talisman={
 [{"id":"des_RageOnHit","est":1,"des":1,"ko":"근접 [명중] 시 [격노] {v} 획득","en":"Gain {v} [Rage] on [Melee] [Hit]","tags":["kurgal_mod","attack"],"tiers":[[65,3500,"(3—6)","of Ulaman"]]}],
 [{"id":"des_SummonTotemCastSpeed","est":1,"des":1,"ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["ulaman_mod","speed"],"tiers":[[65,3500,"(25—31)","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(15—20)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"PhysicalDamage","ko":"[물리] 피해 {v} 추가","en":"Adds {v} [Physical] Damage","tags":["damage","physical","attack"],"tiers":[[8,0,"(5—8)~(10—15)","Lesser Essence of Abrasion","하위 마모의 에센스"],[46,0,"(14—21)~(25—37)","Essence of Abrasion","마모의 에센스"],[60,0,"(23—35)~(39—59)","Greater Essence of Abrasion","상위 마모의 에센스"]]},
+{"id":"FireDamage","ko":"[화염] 피해 {v} 추가","en":"Adds {v} [Fire] Damage","tags":["damage","elemental","fire","attack"],"tiers":[[8,0,"(6—9)~(10—16)","Lesser Essence of Flames","하위 화염의 에센스"],[46,0,"(30—37)~(45—56)","Essence of Flames","화염의 에센스"],[60,0,"(56—70)~(84—107)","Greater Essence of Flames","상위 화염의 에센스"]]},
+{"id":"ColdDamage","ko":"[냉기] 피해 {v} 추가","en":"Adds {v} [Cold] Damage","tags":["damage","elemental","cold","attack"],"tiers":[[8,0,"(5—8)~(9—14)","Lesser Essence of Ice","하위 얼음의 에센스"],[46,0,"(25—30)~(38—46)","Essence of Ice","얼음의 에센스"],[60,0,"(46—57)~(70—88)","Greater Essence of Ice","상위 얼음의 에센스"]]},
+{"id":"LightningDamage","ko":"[번개] 피해 {v} 추가","en":"Adds {v} [Lightning] Damage","tags":["damage","elemental","lightning","attack"],"tiers":[[8,0,"(1—2)~(19—27)","Lesser Essence of Electricity","하위 전기의 에센스"],[46,0,"(1—4)~(80—88)","Essence of Electricity","전기의 에센스"],[60,0,"(1—8)~(128—162)","Greater Essence of Electricity","상위 전기의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[18,0,"+(61—84)","Lesser Essence of Battle","하위 전투의 에센스"],[36,0,"+(124—167)","Essence of Battle","전투의 에센스"],[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[22,0,"(11—13)","Lesser Essence of Haste","하위 가속의 에센스"],[37,0,"(17—19)","Essence of Haste","가속의 에센스"],[60,0,"(23—25)","Greater Essence of Haste","상위 가속의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"CriticalStrikeChanceIncrease","ko":"[치명타] 확률 {v}%","en":"{v}% to [Critical Hit] Chance","tags":["attack","critical"],"tiers":[[20,0,"+(1.51—2.1)","Lesser Essence of Seeking","하위 추구의 에센스"],[30,0,"+(2.11—2.7)","Essence of Seeking","추구의 에센스"],[44,0,"+(3.11—3.8)","Greater Essence of Seeking","상위 추구의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MartialWeaponGainedDamage","ko":"피해의 {v}%를 추가 [물리] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Physical] Damage","tags":["damage","physical"],"tiers":[[72,0,"(25—33)","Perfect Essence of Abrasion","완벽한 마모의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_2","ko":"피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage","tags":["damage","elemental","fire"],"tiers":[[72,0,"(25—33)","Perfect Essence of Flames","완벽한 화염의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_3","ko":"피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage","tags":["damage","elemental","cold"],"tiers":[[72,0,"(25—33)","Perfect Essence of Ice","완벽한 얼음의 에센스"]]},
+{"id":"MartialWeaponGainedDamage_4","ko":"피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage","tags":["damage","elemental","lightning"],"tiers":[[72,0,"(25—33)","Perfect Essence of Electricity","완벽한 전기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}\n[공격] 속도 {v}% 증가","en":"{v} to [Accuracy] Rating\n{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[65,0,"+(327—427)|(5—8)","Celestial Alloy","천공의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [공격] 스킬 레벨 {v}","en":"{v} to Level of all [Attack] Skills","tags":["attack"],"tiers":[[72,0,"+3","Perfect Essence of Battle","완벽한 전투의 에센스"]]},
+{"id":"Onslaught","ko":"이 무기로 [명중]시켜 처치 시 {v}%의 확률로 [맹공] 획득","en":"{v}% chance to gain [Onslaught] on Killing [Hits] with this Weapon","tags":["speed"],"tiers":[[72,0,"(20—25)","Perfect Essence of Haste","완벽한 가속의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[25,0,"+(51—74)","Protective Alloy","보호의 합금"]]},
+{"id":"AilmentEffect","ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["damage","ailment"],"tiers":[[45,0,"(20—30)","Prismatic Alloy","분광 합금"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[물리] 피해 {v}% 증가\n모든 [능력치] {v}","en":"{v}% increased [Physical] Damage\n{v} to all [Attributes]","tags":[],"tiers":[[65,0,"(15—20)|+(7—10)","Transcendent Alloy","초월의 합금"]]},
+{"id":"LightningDamageCanIgnite","ko":"[명중]의 [번개] 피해가 [인화성] 및 [점화] [강도]에도 [반영]","en":"[Lightning] Damage from [Hits] also [Contributes] to [Flammability] and [Ignite] [Magnitudes]","tags":["elemental","fire","ailment"],"tiers":[[65,0,"","The Runefather's Alloy","룬 아버지의 합금"]]}
+]
+}
 };
 /* Amulet  (PoE2DB: https://poe2db.tw/us/Amulets) */
 window.MODDATA.Amulet={
@@ -763,7 +1280,45 @@ window.MODDATA.Amulet={
 [{"id":"des_HeraldReservationEfficiency","est":1,"des":1,"ko":"[전령] 스킬의 [점유] 효율 {v}% 증가","en":"{v}% increased [Reservation] [Efficiency] of [Herald] Skills","tags":["ulaman_mod"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_IncreasedSpeed","est":1,"des":1,"ko":"[스킬 속도] {v}% 증가","en":"{v}% increased [Skill Speed]","tags":["ulaman_mod","speed"],"tiers":[[65,3500,"(3—6)","of Ulaman"]]}],
 [{"id":"des_RecoverPercentMaxLifeOnKill","est":1,"des":1,"ko":"처치 시 생명력의 {v}% 회복","en":"Recover {v}% of maximum Life on Kill","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(2—3)","of Ulaman"]]}]
+],
+"breach_otherworldly":{
+"prefix":[
+{"id":"ColdDamageAsPortionOfDamage","ko":"[물리] 피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of [Physical] Damage as Extra [Cold] Damage","tags":["damage","physical","elemental","cold"],"tiers":[[1,1,"(10—20)","Tul's","툴의"]]},
+{"id":"AnaemiaOnHit","ko":"[명중] 시 [빈혈] 유발\n[빈혈]은 적들에게 [타락한 피] 디버프를 {v}회 추가로 유발할 수 있게 해줌","en":"Inflict [Anaemia] on [Hit]\n[Anaemia] allows {v} [Corrupted Blood] debuffs to be inflicted on enemies","tags":["physical"],"tiers":[[1,1,"+(2—3)","Uul-Netol's","울네톨의"]]}
+],
+"suffix":[
+{"id":"FireSpellBaseCriticalChance","ko":"화염 주문 [치명타 명중] 확률 {v}%","en":"{v}% to Fire Spell [Critical Hit] Chance","tags":["elemental","fire","caster","critical"],"tiers":[[1,1,"+(4—5)","of Xoph","- 조프"]]},
+{"id":"AdditionalMaximumSeals","ko":"[봉인]된 스킬의 [봉인] 최대치 {v}","en":"[Sealed] Skills have {v} to maximum [Seals]","tags":[],"tiers":[[1,1,"+1","of Esh","- 에쉬"]]}
 ]
+},
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[6,0,"+(20—29)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[46,0,"+(80—89)","Essence of the Mind","정신의 에센스"],[54,0,"+(90—104)","Greater Essence of the Mind","상위 정신의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
+]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"AllDefences","ko":"일반 [방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased Global [Armour], [Evasion] and [Energy Shield]","tags":[],"tiers":[[72,0,"(20—30)","Perfect Essence of Enhancement","완벽한 강화의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalMaximumQuality","ko":"최대 [퀄리티] {v}%","en":"{v}% to Maximum [Quality]","tags":[],"tiers":[[1,0,"+20","Essence of the Breach","균열의 에센스"]]},
+{"id":"RunicWardPercent","ko":"최대 [룬 수호] {v}% 증가","en":"{v}% increased maximum [Runic Ward]","tags":[],"tiers":[[13,0,"(6—10)","Runic Alloy","룬 합금"]]},
+{"id":"EnchantmentHeistArmour","ko":"비고정 저항 속성 부여 규모 {v}% 증가","en":"{v}% increased Explicit Resistance Modifier magnitudes","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"PercentageStrength_PercentageDexterity_PercentageIntelligence","ko":"[힘], [민첩] 또는 [지능] {v}% 증가","en":"{v}% increased [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[72,0,"(7—10)","Perfect Essence of the Infinite","완벽한 무한의 에센스"]]},
+{"id":"DamageTakenGainedAsLife","ko":"받은 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of Damage taken [Recouped] as Life","tags":["life"],"tiers":[[68,0,"(19—21)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]}
+]
+}
 };
 /* Ring  (PoE2DB: https://poe2db.tw/us/Rings) */
 window.MODDATA.Ring={
@@ -822,7 +1377,57 @@ window.MODDATA.Ring={
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}],
 [{"id":"des_IncreasedSpeed","est":1,"des":1,"ko":"[스킬 속도] {v}% 증가","en":"{v}% increased [Skill Speed]","tags":["ulaman_mod","speed"],"tiers":[[65,3500,"(3—6)","of Ulaman"]]}],
 [{"id":"des_RecoverPercentMaxLifeOnKill","est":1,"des":1,"ko":"처치 시 생명력의 {v}% 회복","en":"Recover {v}% of maximum Life on Kill","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(2—3)","of Ulaman"]]}]
+],
+"breach_otherworldly":{
+"prefix":[
+{"id":"OfferingEffect","ko":"[공물] 스킬의 [버프] 효과 {v}% 증가","en":"[Offering] Skills have {v}% increased [Buff] effect","tags":[],"tiers":[[1,1,"(23—30)","Dedicated","전념하는"]]},
+{"id":"MinionArmourBreak","ko":"준 [물리] 피해의 {v}%와 동일하게 [소환수]의 [방어구 파괴]","en":"[Minions] [Break Armour] equal to {v}% of [Physical] damage dealt","tags":["physical","minion"],"tiers":[[1,1,"(2—4)","Scratching","긁는"]]},
+{"id":"MinionDamagingAilments","ko":"[소환수]의 [피해를 주는 상태 이상]의 [강도] {v}% 증가","en":"[Minions] have {v}% increased [Magnitude] of [Damaging Ailments]","tags":["minion"],"tiers":[[1,1,"(35—45)","Contaminating","오염시키는"]]},
+{"id":"LightningDamage","ko":"[주문] 피해의 {v}%를 추가 [번개] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Lightning] Damage with [Spells]","tags":["damage","elemental","lightning"],"tiers":[[1,1,"(8—12)","Storm Chaser's","태풍 추격자의"]]},
+{"id":"FireDamage","ko":"[주문] 피해의 {v}%를 추가 [화염] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Fire] Damage with [Spells]","tags":["damage","elemental","fire"],"tiers":[[1,1,"(8—12)","Fire Breather's","불 뿜는 자의"]]},
+{"id":"ColdDamage","ko":"[주문] 피해의 {v}%를 추가 [냉기] 피해로 [획득]","en":"[Gain] {v}% of Damage as Extra [Cold] Damage with [Spells]","tags":["damage","elemental","cold"],"tiers":[[1,1,"(8—12)","Tempest Rider's","폭풍 기수의"]]},
+{"id":"ChaosDamage","ko":"[주문]이 피해의 {v}%를 [카오스] 피해로 [획득]","en":"[Spells] [Gain] {v}% of Damage as extra [Chaos] Damage","tags":["damage"],"tiers":[[1,1,"(8—12)","Soul Stealer's","영혼 강탈자의"]]},
+{"id":"DamageRemovedFromManaBeforeLife","ko":"받는 피해의 {v}%를 생명력 대신 마나로 소모","en":"{v}% of Damage is taken from Mana before Life","tags":["life","mana"],"tiers":[[1,1,"(8—12)","Burdensome","과중한"]]}
+],
+"suffix":[
+{"id":"ElementalInfusion","ko":"[원소 주입] 수치 최대치 {v}","en":"{v} to maximum number of [Elemental Infusions]","tags":["elemental"],"tiers":[[1,1,"+1","of Amplification","- 증폭"]]},
+{"id":"TemporaryMinionLimit","ko":"소환한 [소환수]의 [일시적 소환수] 스킬 [제한] {v}","en":"[Temporary Minion] Skills have {v} to [Limit] of [Minions] summoned","tags":["minion"],"tiers":[[1,1,"+1","of Multitudes","- 군중"]]},
+{"id":"MinionCommandSkillSpeed","ko":"[소환수]의 [명령] 스킬의 [스킬 속도] {v}% 증가","en":"[Minions] have {v}% increased [Skill Speed] with [Command] Skills","tags":["speed","minion"],"tiers":[[1,1,"(20—30)","of Punctuality","- 시간 엄수"]]},
+{"id":"MinionCooldown","ko":"소환수의 재사용 대기시간 회복 속도 {v}% 증가","en":"Minions have {v}% increased Cooldown Recovery Rate","tags":["minion"],"tiers":[[1,1,"(21—29)","of Invigoration","- 고무"]]},
+{"id":"MinionGainPuppetMasterOnCommand","ko":"[명령] 스킬을 사용할 때마다 {v}%의 [초과 확률]로 [인형사] 중첩 획득","en":"{v}% [Surpassing Chance] to gain a [Puppet Master] stack whenever you use a [Command] Skill","tags":["minion"],"tiers":[[1,1,"(40—50)","of the Cabal","- 도당"]]},
+{"id":"ExposureEffect","ko":"[노출] 효과 {v}% 증가","en":"{v}% increased [Exposure] Effect","tags":["elemental","fire","cold","lightning"],"tiers":[[1,1,"(25—35)","of Drenching","- 젖음"]]},
+{"id":"InvocationMaximumEnergy","ko":"[기원] 스킬의 [에너지] 최대치 {v}% 증가","en":"[Invocated] skills have {v}% increased Maximum [Energy]","tags":[],"tiers":[[1,1,"(25—35)","of Vastness","- 광활함"]]},
+{"id":"ImpaleEffect","ko":"주문으로 유발되는 [꿰뚫기]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Impale]s inflicted with Spells","tags":["physical","caster"],"tiers":[[1,1,"(20—30)","of Lancing","- 찌름"]]}
 ]
+},
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[6,0,"+(20—29)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[46,0,"+(80—89)","Essence of the Mind","정신의 에센스"],[54,0,"+(90—104)","Greater Essence of the Mind","상위 정신의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
+]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumManaIncreasePercent","ko":"최대 마나 {v}% 증가","en":"{v}% increased maximum Mana","tags":["mana"],"tiers":[[72,0,"(4—6)","Perfect Essence of the Mind","완벽한 정신의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalMaximumQuality","ko":"최대 [퀄리티] {v}%","en":"{v}% to Maximum [Quality]","tags":[],"tiers":[[1,0,"+20","Essence of the Breach","균열의 에센스"]]},
+{"id":"BaseRunicWard","ko":"최대 [룬 수호] {v}","en":"{v} to maximum [Runic Ward]","tags":[],"tiers":[[13,0,"+(37—49)","Runic Alloy","룬 합금"]]},
+{"id":"EnchantmentHeistArmour","ko":"비고정 저항 속성 부여 규모 {v}% 증가","en":"{v}% increased Explicit Resistance Modifier magnitudes","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ManaRegeneration","ko":"마나 재생 속도 {v}% 증가","en":"{v}% increased Mana Regeneration Rate","tags":["mana"],"tiers":[[55,0,"(50—59)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"IncreasedCastSpeed_IncreasedAttackSpeed","ko":"[공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed","tags":["attack","speed"],"tiers":[[45,0,"(7—9)","Swift Alloy","재빠른 합금"]]}
+]
+}
 };
 /* Belt  (PoE2DB: https://poe2db.tw/us/Belts) */
 window.MODDATA.Belt={
@@ -863,7 +1468,57 @@ window.MODDATA.Belt={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_SlowEffect","est":1,"des":1,"ko":"[최근 4초 이내] [호신부]를 사용한 경우 [디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You if you've used a [Charm] [Recently]","tags":["charm","ulaman_mod"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"breach_otherworldly":{
+"prefix":[
+{"id":"FireDamageIfFireInfusionCollectedLast8Seconds","ko":"지난 8초 이내 [화염 주입]을 획득한 경우 [화염] 피해 {v}% 증가","en":"{v}% increased [Fire] Damage if you've collected a [Fire Infusion] in the last 8 seconds","tags":["elemental","fire"],"tiers":[[1,1,"(41—59)","Erupting","분화하는"]]},
+{"id":"LightningDamageIfLightningInfusionCollectedLast8Seconds","ko":"지난 8초 이내 [번개 주입]을 획득한 경우 [번개] 피해 {v}% 증가","en":"{v}% increased [Lightning] Damage if you've collected a [Lightning Infusion] in the last 8 seconds","tags":["elemental","lightning"],"tiers":[[1,1,"(41—59)","Energising","활력의"]]},
+{"id":"ColdDamageIfColdInfusionCollectedLast8Seconds","ko":"지난 8초 이내 [냉기 주입]을 획득한 경우 [냉기] 피해 {v}% 증가","en":"{v}% increased [Cold] Damage if you've collected a [Cold Infusion] in the last 8 seconds","tags":["elemental","cold"],"tiers":[[1,1,"(41—59)","Glacial","빙하기의"]]},
+{"id":"ArchonEffect","ko":"플레이어에게 적용되는 [집정관] [버프]의 효과 {v}% 증가","en":"{v}% increased effect of [Archon] [Buffs] on you","tags":[],"tiers":[[1,1,"(20—39)","Unshackling","해방의"]]},
+{"id":"MinionDamagePerDifferentCommandSkillUsedLast15Seconds","ko":"최근 15초 이내 사용한 서로 다른 [명령] 스킬 하나당 소환수 피해 {v}% 증가","en":"{v}% increased Minion Damage per different [Command] Skill used in the past 15 seconds","tags":["damage","minion"],"tiers":[[1,1,"(7—12)","Instructor's","지시자의"]]},
+{"id":"MinionsGiganticRevivedRecently","ko":"소환수가 [최근 4초 이내] [부활]한 경우 [방대함]","en":"Your Minions are [Gigantic] if they have [Revived] [Recently]","tags":["minion"],"tiers":[[1,1,"","Monstrous","기괴한"]]},
+{"id":"DamageRemovedFromMinion","ko":"피격 시 받는 피해의 {v}%를 자신보다 자신의 망령이 먼저 받음","en":"{v}% of Damage from Hits is taken from your Spectres' Life before you","tags":["minion"],"tiers":[[1,1,"5","Underling's","졸개의"]]}
+],
+"suffix":[
+{"id":"MinionAdditionalProjectileChance","ko":"소환수가 {v}%의 [초과] 확률로 추가 [투사체] 발사","en":"Minions have {v}% [Surpassing] chance to fire an additional [Projectile]","tags":["minion"],"tiers":[[1,1,"+(50—100)","of Scattering","- 산발"]]},
+{"id":"SealGainFrequency","ko":"[봉인]된 스킬의 [봉인] 획득 빈도 {v}% 증가","en":"[Sealed] Skills have {v}% increased [Seal] gain frequency","tags":[],"tiers":[[1,1,"(21—35)","of Expectation","- 예상"]]},
+{"id":"ChanceToNotConsumeInfusionIfLostArchonPast6Seconds","ko":"지난 6초 이내 [집정관] [버프]를 상실한 경우 스킬이 {v}% 확률로 [원소 주입]을 제거하지 않고도 소모한 것으로 간주","en":"Skills have {v}% chance to not remove [Elemental Infusions] but still count as consuming them if you've lost an [Archon] [Buff] in the past 6 seconds","tags":["elemental","fire","cold","lightning"],"tiers":[[1,1,"(40—50)","of Reverberation","- 울림"]]},
+{"id":"SpellElementalAilmentMagnitude","ko":"플레이어가 [주문]으로 유발하는 [원소 상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Elemental Ailments] you inflict with [Spells]","tags":["elemental","fire","cold","lightning","caster"],"tiers":[[1,1,"(30—40)","of Imbuing","- 부여"]]},
+{"id":"ArchonDuration","ko":"[집정관] 버프 지속시간 {v}% 증가","en":"{v}% increased [Archon] Buff duration","tags":[],"tiers":[[1,1,"(40—50)","of Exertion","- 전력 공격"]]},
+{"id":"ArchonUndeathOnOfferingUse","ko":"[공물] 생성 시 {v}% 확률로 [불사의 집정관] 획득","en":"{v}% to gain [Archon of Undeath] when you create an [Offering]","tags":["minion"],"tiers":[[1,1,"(35—50)","of Unending","- 무진"]]},
+{"id":"MinionReservationEfficiency","ko":"[소환수] 스킬의 [점유] [효율] {v}% 증가","en":"{v}% increased [Reservation] [Efficiency] of [Minion] Skills","tags":[],"tiers":[[1,1,"(7—10)","of Coherence","- 일관성"]]},
+{"id":"MinionMeleeSplash","ko":"[소환수]의 [타격]이 [근접 방사]","en":"[Minions]' [Strikes] have [Melee Splash]","tags":[],"tiers":[[1,1,"","of Ravaging","- 유린"]]},
+{"id":"MinionDuration","ko":"소환수 지속시간 {v}% 증가","en":"{v}% increased Minion Duration","tags":["minion"],"tiers":[[1,1,"(35—49)","of Binding","- 속박"]]}
 ]
+},
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
+]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"WardRegenerationRate","ko":"[룬 수호] 재생 속도 {v}% 증가","en":"{v}% increased [Runic Ward] Regeneration Rate","tags":[],"tiers":[[13,0,"(15—20)","Runic Alloy","룬 합금"]]},
+{"id":"RecoverRunicWardOnCharmUse","ko":"[호신부] 사용 시 [룬 수호] {v}% 회복","en":"Recover {v} [Runic Ward] when a [Charm] is used","tags":[],"tiers":[[25,0,"(32—45)","Protective Alloy","보호의 합금"]]},
+{"id":"EnchantmentHeistArmour","ko":"비고정 저항 속성 부여 규모 {v}% 증가","en":"{v}% increased Explicit Resistance Modifier magnitudes","tags":[],"tiers":[[65,0,"(20—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"StunThreshold","ko":"[기절 한계치] {v}","en":"{v} to [Stun Threshold]","tags":[],"tiers":[[72,0,"+(254—304)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"CorruptionIntertactions","ko":"타락 시 아이템이 인챈트 2개 획득","en":"On Corruption, Item gains two Enchantments","tags":[],"tiers":[[1,0,"","Essence of Insanity","광기의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"FireDamageTakenRecoupedAsLife","ko":"받은 화염 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Fire] Damage taken [Recouped] as Life","tags":["life","elemental","fire"],"tiers":[[72,0,"(26—30)","Perfect Essence of Insulation","완벽한 절연의 에센스"]]},
+{"id":"FlaskChargeGeneration","ko":"[플라스크]가 1초마다 충전 {v} 획득","en":"[Flasks] gain {v} charges per Second","tags":[],"tiers":[[45,0,"(0.75—1)","Swift Alloy","재빠른 합금"]]}
+]
+}
 };
 /* Gloves_str  (PoE2DB: https://poe2db.tw/us/Gloves_str) */
 window.MODDATA.Gloves_str={
@@ -908,7 +1563,42 @@ window.MODDATA.Gloves_str={
 [{"id":"des_PoisonChanceIncrease","est":1,"des":1,"ko":"중독 확률 {v}% 증가","en":"{v}% increased chance to Poison","tags":["ulaman_mod"],"tiers":[[65,3500,"(20—30)","of Ulaman"]]}],
 [{"id":"des_AilmentEffect","est":1,"des":1,"ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["ulaman_mod","damage","ailment"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ElementalPenetration","ko":"피해가 {v}%의 [원소] [저항] [관통]","en":"Damage [Penetrates] {v}% [Elemental] [Resistances]","tags":["damage","elemental"],"tiers":[[45,0,"(9—15)","Prismatic Alloy","분광 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"CriticalStrikeMultiplier","ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["damage","critical"],"tiers":[[45,0,"(25—29)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LightningDamageTakenRecoupedAsLife","ko":"받은 번개 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Lightning] Damage taken [Recouped] as Life","tags":["life","elemental","lightning"],"tiers":[[72,0,"(26—30)","Perfect Essence of Grounding","완벽한 접지의 에센스"]]},
+{"id":"EssenceGoldDropped","ko":"처치한 적이 떨어뜨리는 골드 수량 {v}% 증가","en":"{v}% increased Quantity of Gold Dropped by Slain Enemies","tags":[],"tiers":[[72,0,"(10—15)","Perfect Essence of Opulence","완벽한 풍요의 에센스"]]},
+{"id":"IncreasedAttackSpeed","ko":"[룬 수호]가 없는 동안 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed while missing [Runic Ward]","tags":[],"tiers":[[25,0,"(10—15)","Adaptive Alloy","적응형 합금"]]},
+{"id":"RemnantPickupRadius","ko":"[잔류물]을 {v}% 더 먼 곳에서 획득 가능","en":"[Remnants] can be collected from {v}% further away","tags":[],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"IncreasedCastSpeed_IncreasedAttackSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[45,0,"(9—12)","Swift Alloy","재빠른 합금"]]},
+{"id":"DamagingAilmentDuration","ko":"적에게 적용되는 [피해를 주는 상태 이상]의 지속시간 {v}% 증가","en":"{v}% increased Duration of [Damaging Ailments] on Enemies","tags":["ailment"],"tiers":[[45,0,"(20—25)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"IncreasedAttackAreaOfEffect","ko":"[공격] 효과 범위 {v}% 증가","en":"{v}% increased Area of Effect for [Attacks]","tags":["attack"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Gloves_dex  (PoE2DB: https://poe2db.tw/us/Gloves_dex) */
 window.MODDATA.Gloves_dex={
@@ -954,7 +1644,42 @@ window.MODDATA.Gloves_dex={
 [{"id":"des_PoisonChanceIncrease","est":1,"des":1,"ko":"중독 확률 {v}% 증가","en":"{v}% increased chance to Poison","tags":["ulaman_mod"],"tiers":[[65,3500,"(20—30)","of Ulaman"]]}],
 [{"id":"des_AilmentEffect","est":1,"des":1,"ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["ulaman_mod","damage","ailment"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ElementalPenetration","ko":"피해가 {v}%의 [원소] [저항] [관통]","en":"Damage [Penetrates] {v}% [Elemental] [Resistances]","tags":["damage","elemental"],"tiers":[[45,0,"(9—15)","Prismatic Alloy","분광 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"CriticalStrikeMultiplier","ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["damage","critical"],"tiers":[[45,0,"(25—29)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LightningDamageTakenRecoupedAsLife","ko":"받은 번개 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Lightning] Damage taken [Recouped] as Life","tags":["life","elemental","lightning"],"tiers":[[72,0,"(26—30)","Perfect Essence of Grounding","완벽한 접지의 에센스"]]},
+{"id":"EssenceGoldDropped","ko":"처치한 적이 떨어뜨리는 골드 수량 {v}% 증가","en":"{v}% increased Quantity of Gold Dropped by Slain Enemies","tags":[],"tiers":[[72,0,"(10—15)","Perfect Essence of Opulence","완벽한 풍요의 에센스"]]},
+{"id":"IncreasedAttackSpeed","ko":"[룬 수호]가 없는 동안 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed while missing [Runic Ward]","tags":[],"tiers":[[25,0,"(10—15)","Adaptive Alloy","적응형 합금"]]},
+{"id":"RemnantPickupRadius","ko":"[잔류물]을 {v}% 더 먼 곳에서 획득 가능","en":"[Remnants] can be collected from {v}% further away","tags":[],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"IncreasedCastSpeed_IncreasedAttackSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[45,0,"(9—12)","Swift Alloy","재빠른 합금"]]},
+{"id":"DamagingAilmentDuration","ko":"적에게 적용되는 [피해를 주는 상태 이상]의 지속시간 {v}% 증가","en":"{v}% increased Duration of [Damaging Ailments] on Enemies","tags":["ailment"],"tiers":[[45,0,"(20—25)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"IncreasedAttackAreaOfEffect","ko":"[공격] 효과 범위 {v}% 증가","en":"{v}% increased Area of Effect for [Attacks]","tags":["attack"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Gloves_int  (PoE2DB: https://poe2db.tw/us/Gloves_int) */
 window.MODDATA.Gloves_int={
@@ -1003,7 +1728,42 @@ window.MODDATA.Gloves_int={
 [{"id":"des_PoisonChanceIncrease","est":1,"des":1,"ko":"중독 확률 {v}% 증가","en":"{v}% increased chance to Poison","tags":["ulaman_mod"],"tiers":[[65,3500,"(20—30)","of Ulaman"]]}],
 [{"id":"des_AilmentEffect","est":1,"des":1,"ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["ulaman_mod","damage","ailment"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ElementalPenetration","ko":"피해가 {v}%의 [원소] [저항] [관통]","en":"Damage [Penetrates] {v}% [Elemental] [Resistances]","tags":["damage","elemental"],"tiers":[[45,0,"(9—15)","Prismatic Alloy","분광 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"CriticalStrikeMultiplier","ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["damage","critical"],"tiers":[[45,0,"(25—29)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LightningDamageTakenRecoupedAsLife","ko":"받은 번개 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Lightning] Damage taken [Recouped] as Life","tags":["life","elemental","lightning"],"tiers":[[72,0,"(26—30)","Perfect Essence of Grounding","완벽한 접지의 에센스"]]},
+{"id":"EssenceGoldDropped","ko":"처치한 적이 떨어뜨리는 골드 수량 {v}% 증가","en":"{v}% increased Quantity of Gold Dropped by Slain Enemies","tags":[],"tiers":[[72,0,"(10—15)","Perfect Essence of Opulence","완벽한 풍요의 에센스"]]},
+{"id":"IncreasedAttackSpeed","ko":"[룬 수호]가 없는 동안 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed while missing [Runic Ward]","tags":[],"tiers":[[25,0,"(10—15)","Adaptive Alloy","적응형 합금"]]},
+{"id":"RemnantPickupRadius","ko":"[잔류물]을 {v}% 더 먼 곳에서 획득 가능","en":"[Remnants] can be collected from {v}% further away","tags":[],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"IncreasedCastSpeed_IncreasedAttackSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[45,0,"(9—12)","Swift Alloy","재빠른 합금"]]},
+{"id":"DamagingAilmentDuration","ko":"적에게 적용되는 [피해를 주는 상태 이상]의 지속시간 {v}% 증가","en":"{v}% increased Duration of [Damaging Ailments] on Enemies","tags":["ailment"],"tiers":[[45,0,"(20—25)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"IncreasedAttackAreaOfEffect","ko":"[공격] 효과 범위 {v}% 증가","en":"{v}% increased Area of Effect for [Attacks]","tags":["attack"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Gloves_str_dex  (PoE2DB: https://poe2db.tw/us/Gloves_str_dex) */
 window.MODDATA.Gloves_str_dex={
@@ -1051,7 +1811,42 @@ window.MODDATA.Gloves_str_dex={
 [{"id":"des_PoisonChanceIncrease","est":1,"des":1,"ko":"중독 확률 {v}% 증가","en":"{v}% increased chance to Poison","tags":["ulaman_mod"],"tiers":[[65,3500,"(20—30)","of Ulaman"]]}],
 [{"id":"des_AilmentEffect","est":1,"des":1,"ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["ulaman_mod","damage","ailment"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ElementalPenetration","ko":"피해가 {v}%의 [원소] [저항] [관통]","en":"Damage [Penetrates] {v}% [Elemental] [Resistances]","tags":["damage","elemental"],"tiers":[[45,0,"(9—15)","Prismatic Alloy","분광 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"CriticalStrikeMultiplier","ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["damage","critical"],"tiers":[[45,0,"(25—29)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LightningDamageTakenRecoupedAsLife","ko":"받은 번개 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Lightning] Damage taken [Recouped] as Life","tags":["life","elemental","lightning"],"tiers":[[72,0,"(26—30)","Perfect Essence of Grounding","완벽한 접지의 에센스"]]},
+{"id":"EssenceGoldDropped","ko":"처치한 적이 떨어뜨리는 골드 수량 {v}% 증가","en":"{v}% increased Quantity of Gold Dropped by Slain Enemies","tags":[],"tiers":[[72,0,"(10—15)","Perfect Essence of Opulence","완벽한 풍요의 에센스"]]},
+{"id":"IncreasedAttackSpeed","ko":"[룬 수호]가 없는 동안 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed while missing [Runic Ward]","tags":[],"tiers":[[25,0,"(10—15)","Adaptive Alloy","적응형 합금"]]},
+{"id":"RemnantPickupRadius","ko":"[잔류물]을 {v}% 더 먼 곳에서 획득 가능","en":"[Remnants] can be collected from {v}% further away","tags":[],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"IncreasedCastSpeed_IncreasedAttackSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[45,0,"(9—12)","Swift Alloy","재빠른 합금"]]},
+{"id":"DamagingAilmentDuration","ko":"적에게 적용되는 [피해를 주는 상태 이상]의 지속시간 {v}% 증가","en":"{v}% increased Duration of [Damaging Ailments] on Enemies","tags":["ailment"],"tiers":[[45,0,"(20—25)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"IncreasedAttackAreaOfEffect","ko":"[공격] 효과 범위 {v}% 증가","en":"{v}% increased Area of Effect for [Attacks]","tags":["attack"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Gloves_str_int  (PoE2DB: https://poe2db.tw/us/Gloves_str_int) */
 window.MODDATA.Gloves_str_int={
@@ -1102,7 +1897,42 @@ window.MODDATA.Gloves_str_int={
 [{"id":"des_PoisonChanceIncrease","est":1,"des":1,"ko":"중독 확률 {v}% 증가","en":"{v}% increased chance to Poison","tags":["ulaman_mod"],"tiers":[[65,3500,"(20—30)","of Ulaman"]]}],
 [{"id":"des_AilmentEffect","est":1,"des":1,"ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["ulaman_mod","damage","ailment"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ElementalPenetration","ko":"피해가 {v}%의 [원소] [저항] [관통]","en":"Damage [Penetrates] {v}% [Elemental] [Resistances]","tags":["damage","elemental"],"tiers":[[45,0,"(9—15)","Prismatic Alloy","분광 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"CriticalStrikeMultiplier","ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["damage","critical"],"tiers":[[45,0,"(25—29)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LightningDamageTakenRecoupedAsLife","ko":"받은 번개 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Lightning] Damage taken [Recouped] as Life","tags":["life","elemental","lightning"],"tiers":[[72,0,"(26—30)","Perfect Essence of Grounding","완벽한 접지의 에센스"]]},
+{"id":"EssenceGoldDropped","ko":"처치한 적이 떨어뜨리는 골드 수량 {v}% 증가","en":"{v}% increased Quantity of Gold Dropped by Slain Enemies","tags":[],"tiers":[[72,0,"(10—15)","Perfect Essence of Opulence","완벽한 풍요의 에센스"]]},
+{"id":"IncreasedAttackSpeed","ko":"[룬 수호]가 없는 동안 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed while missing [Runic Ward]","tags":[],"tiers":[[25,0,"(10—15)","Adaptive Alloy","적응형 합금"]]},
+{"id":"RemnantPickupRadius","ko":"[잔류물]을 {v}% 더 먼 곳에서 획득 가능","en":"[Remnants] can be collected from {v}% further away","tags":[],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"IncreasedCastSpeed_IncreasedAttackSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[45,0,"(9—12)","Swift Alloy","재빠른 합금"]]},
+{"id":"DamagingAilmentDuration","ko":"적에게 적용되는 [피해를 주는 상태 이상]의 지속시간 {v}% 증가","en":"{v}% increased Duration of [Damaging Ailments] on Enemies","tags":["ailment"],"tiers":[[45,0,"(20—25)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"IncreasedAttackAreaOfEffect","ko":"[공격] 효과 범위 {v}% 증가","en":"{v}% increased Area of Effect for [Attacks]","tags":["attack"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Gloves_dex_int  (PoE2DB: https://poe2db.tw/us/Gloves_dex_int) */
 window.MODDATA.Gloves_dex_int={
@@ -1154,7 +1984,42 @@ window.MODDATA.Gloves_dex_int={
 [{"id":"des_PoisonChanceIncrease","est":1,"des":1,"ko":"중독 확률 {v}% 증가","en":"{v}% increased chance to Poison","tags":["ulaman_mod"],"tiers":[[65,3500,"(20—30)","of Ulaman"]]}],
 [{"id":"des_AilmentEffect","est":1,"des":1,"ko":"플레이어가 유발하는 [상태 이상]의 [강도] {v}% 증가","en":"{v}% increased [Magnitude] of [Ailments] you inflict","tags":["ulaman_mod","damage","ailment"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]},
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ElementalPenetration","ko":"피해가 {v}%의 [원소] [저항] [관통]","en":"Damage [Penetrates] {v}% [Elemental] [Resistances]","tags":["damage","elemental"],"tiers":[[45,0,"(9—15)","Prismatic Alloy","분광 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"CriticalStrikeMultiplier","ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["damage","critical"],"tiers":[[45,0,"(25—29)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LightningDamageTakenRecoupedAsLife","ko":"받은 번개 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Lightning] Damage taken [Recouped] as Life","tags":["life","elemental","lightning"],"tiers":[[72,0,"(26—30)","Perfect Essence of Grounding","완벽한 접지의 에센스"]]},
+{"id":"EssenceGoldDropped","ko":"처치한 적이 떨어뜨리는 골드 수량 {v}% 증가","en":"{v}% increased Quantity of Gold Dropped by Slain Enemies","tags":[],"tiers":[[72,0,"(10—15)","Perfect Essence of Opulence","완벽한 풍요의 에센스"]]},
+{"id":"IncreasedAttackSpeed","ko":"[룬 수호]가 없는 동안 [공격] 속도 {v}% 증가","en":"{v}% increased [Attack] Speed while missing [Runic Ward]","tags":[],"tiers":[[25,0,"(10—15)","Adaptive Alloy","적응형 합금"]]},
+{"id":"RemnantPickupRadius","ko":"[잔류물]을 {v}% 더 먼 곳에서 획득 가능","en":"[Remnants] can be collected from {v}% further away","tags":[],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"IncreasedCastSpeed_IncreasedAttackSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[45,0,"(9—12)","Swift Alloy","재빠른 합금"]]},
+{"id":"DamagingAilmentDuration","ko":"적에게 적용되는 [피해를 주는 상태 이상]의 지속시간 {v}% 증가","en":"{v}% increased Duration of [Damaging Ailments] on Enemies","tags":["ailment"],"tiers":[[45,0,"(20—25)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"IncreasedAttackAreaOfEffect","ko":"[공격] 효과 범위 {v}% 증가","en":"{v}% increased Area of Effect for [Attacks]","tags":["attack"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Boots_str  (PoE2DB: https://poe2db.tw/us/Boots_str) */
 window.MODDATA.Boots_str={
@@ -1192,7 +2057,36 @@ window.MODDATA.Boots_str={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_CorruptedBlood","est":1,"des":1,"ko":"[타락한 피]가 플레이어에게 유발될 수 없음","en":"[Corrupted Blood] cannot be inflicted on you","tags":["ulaman_mod","physical","ailment"],"tiers":[[65,3500,"","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MovementVelocity","ko":"이동 속도 {v}% 증가","en":"{v}% increased Movement Speed","tags":["speed"],"tiers":[[65,0,"30","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"TemporaryMinionLimit","ko":"소환한 [소환수]의 [일시적 소환수] 스킬 [제한] {v}","en":"[Temporary Minion] Skills have {v} to [Limit] of [Minions] summoned","tags":["minion"],"tiers":[[25,0,"+(1—2)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SkillEffectDuration","ko":"스킬 효과 지속시간 {v}% 증가","en":"{v}% increased Skill Effect Duration","tags":[],"tiers":[[45,0,"(15—19)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"BaseSpirit","ko":"[정신력] {v}","en":"{v} to [Spirit]","tags":[],"tiers":[[45,0,"+(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Boots_dex  (PoE2DB: https://poe2db.tw/us/Boots_dex) */
 window.MODDATA.Boots_dex={
@@ -1230,7 +2124,36 @@ window.MODDATA.Boots_dex={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_CorruptedBlood","est":1,"des":1,"ko":"[타락한 피]가 플레이어에게 유발될 수 없음","en":"[Corrupted Blood] cannot be inflicted on you","tags":["ulaman_mod","physical","ailment"],"tiers":[[65,3500,"","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MovementVelocity","ko":"이동 속도 {v}% 증가","en":"{v}% increased Movement Speed","tags":["speed"],"tiers":[[65,0,"30","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"TemporaryMinionLimit","ko":"소환한 [소환수]의 [일시적 소환수] 스킬 [제한] {v}","en":"[Temporary Minion] Skills have {v} to [Limit] of [Minions] summoned","tags":["minion"],"tiers":[[25,0,"+(1—2)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SkillEffectDuration","ko":"스킬 효과 지속시간 {v}% 증가","en":"{v}% increased Skill Effect Duration","tags":[],"tiers":[[45,0,"(15—19)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"BaseSpirit","ko":"[정신력] {v}","en":"{v} to [Spirit]","tags":[],"tiers":[[45,0,"+(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Boots_int  (PoE2DB: https://poe2db.tw/us/Boots_int) */
 window.MODDATA.Boots_int={
@@ -1268,7 +2191,36 @@ window.MODDATA.Boots_int={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_CorruptedBlood","est":1,"des":1,"ko":"[타락한 피]가 플레이어에게 유발될 수 없음","en":"[Corrupted Blood] cannot be inflicted on you","tags":["ulaman_mod","physical","ailment"],"tiers":[[65,3500,"","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MovementVelocity","ko":"이동 속도 {v}% 증가","en":"{v}% increased Movement Speed","tags":["speed"],"tiers":[[65,0,"30","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"TemporaryMinionLimit","ko":"소환한 [소환수]의 [일시적 소환수] 스킬 [제한] {v}","en":"[Temporary Minion] Skills have {v} to [Limit] of [Minions] summoned","tags":["minion"],"tiers":[[25,0,"+(1—2)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SkillEffectDuration","ko":"스킬 효과 지속시간 {v}% 증가","en":"{v}% increased Skill Effect Duration","tags":[],"tiers":[[45,0,"(15—19)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"BaseSpirit","ko":"[정신력] {v}","en":"{v} to [Spirit]","tags":[],"tiers":[[45,0,"+(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Boots_str_dex  (PoE2DB: https://poe2db.tw/us/Boots_str_dex) */
 window.MODDATA.Boots_str_dex={
@@ -1308,7 +2260,36 @@ window.MODDATA.Boots_str_dex={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_CorruptedBlood","est":1,"des":1,"ko":"[타락한 피]가 플레이어에게 유발될 수 없음","en":"[Corrupted Blood] cannot be inflicted on you","tags":["ulaman_mod","physical","ailment"],"tiers":[[65,3500,"","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MovementVelocity","ko":"이동 속도 {v}% 증가","en":"{v}% increased Movement Speed","tags":["speed"],"tiers":[[65,0,"30","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"TemporaryMinionLimit","ko":"소환한 [소환수]의 [일시적 소환수] 스킬 [제한] {v}","en":"[Temporary Minion] Skills have {v} to [Limit] of [Minions] summoned","tags":["minion"],"tiers":[[25,0,"+(1—2)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SkillEffectDuration","ko":"스킬 효과 지속시간 {v}% 증가","en":"{v}% increased Skill Effect Duration","tags":[],"tiers":[[45,0,"(15—19)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"BaseSpirit","ko":"[정신력] {v}","en":"{v} to [Spirit]","tags":[],"tiers":[[45,0,"+(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Boots_str_int  (PoE2DB: https://poe2db.tw/us/Boots_str_int) */
 window.MODDATA.Boots_str_int={
@@ -1348,7 +2329,36 @@ window.MODDATA.Boots_str_int={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_CorruptedBlood","est":1,"des":1,"ko":"[타락한 피]가 플레이어에게 유발될 수 없음","en":"[Corrupted Blood] cannot be inflicted on you","tags":["ulaman_mod","physical","ailment"],"tiers":[[65,3500,"","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MovementVelocity","ko":"이동 속도 {v}% 증가","en":"{v}% increased Movement Speed","tags":["speed"],"tiers":[[65,0,"30","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"TemporaryMinionLimit","ko":"소환한 [소환수]의 [일시적 소환수] 스킬 [제한] {v}","en":"[Temporary Minion] Skills have {v} to [Limit] of [Minions] summoned","tags":["minion"],"tiers":[[25,0,"+(1—2)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SkillEffectDuration","ko":"스킬 효과 지속시간 {v}% 증가","en":"{v}% increased Skill Effect Duration","tags":[],"tiers":[[45,0,"(15—19)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"BaseSpirit","ko":"[정신력] {v}","en":"{v} to [Spirit]","tags":[],"tiers":[[45,0,"+(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Boots_dex_int  (PoE2DB: https://poe2db.tw/us/Boots_dex_int) */
 window.MODDATA.Boots_dex_int={
@@ -1388,7 +2398,36 @@ window.MODDATA.Boots_dex_int={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_CorruptedBlood","est":1,"des":1,"ko":"[타락한 피]가 플레이어에게 유발될 수 없음","en":"[Corrupted Blood] cannot be inflicted on you","tags":["ulaman_mod","physical","ailment"],"tiers":[[65,3500,"","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[38,0,"+(70—84)","Essence of the Body","육신의 에센스"],[46,0,"+(85—99)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MovementVelocity","ko":"이동 속도 {v}% 증가","en":"{v}% increased Movement Speed","tags":["speed"],"tiers":[[65,0,"30","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"SoulCore","ko":"장착된 아이템의 효과 {v}% 증가","en":"{v}% increased effect of Socketed [Augment] Items","tags":[],"tiers":[[1,0,"60","Essence of Horror","경악의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"TemporaryMinionLimit","ko":"소환한 [소환수]의 [일시적 소환수] 스킬 [제한] {v}","en":"[Temporary Minion] Skills have {v} to [Limit] of [Minions] summoned","tags":["minion"],"tiers":[[25,0,"+(1—2)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SkillEffectDuration","ko":"스킬 효과 지속시간 {v}% 증가","en":"{v}% increased Skill Effect Duration","tags":[],"tiers":[[45,0,"(15—19)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"BaseSpirit","ko":"[정신력] {v}","en":"{v} to [Spirit]","tags":[],"tiers":[[45,0,"+(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* BodyArmour_str  (PoE2DB: https://poe2db.tw/us/Body_Armours_str) */
 window.MODDATA.BodyArmour_str={
@@ -1422,7 +2461,36 @@ window.MODDATA.BodyArmour_str={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumLifeIncreasePercent","ko":"최대 생명력 {v}% 증가","en":"{v}% increased maximum Life","tags":["life"],"tiers":[[72,0,"(8—10)","Perfect Essence of the Body","완벽한 육신의 에센스"]]},
+{"id":"PhysicalDamageTakenAsChaos","ko":"피격 시 물리 피해의 {v}%를 카오스 피해로 받음","en":"{v}% of Physical Damage from Hits taken as Chaos Damage","tags":["physical","chaos"],"tiers":[[72,0,"(10—15)","Perfect Essence of Ruin","완벽한 폐허의 에센스"]]},
+{"id":"Thorns","ko":"{v} [물리] [가시] 피해","en":"{v} [Physical] [Thorns] damage","tags":["damage","physical"],"tiers":[[63,0,"(64—97)~(98—145)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceGrantedPassive","ko":"무작위 주요 패시브 스킬 할당","en":"Allocates a random Notable Passive Skill","tags":[],"tiers":[[1,0,"","Essence of Delirium","섬망의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ReducedCriticalStrikeDamageTaken","ko":"플레이어에 대한 명중의 [치명타 피해 보너스] {v}% 감소","en":"[Hits] against you have {v}% reduced [Critical Damage Bonus]","tags":[],"tiers":[[72,0,"(40—50)","Perfect Essence of Seeking","완벽한 추구의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SlowPotency","ko":"[디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You","tags":[],"tiers":[[45,0,"(15—30)","Cyclonic Alloy","회오리바람 합금"]]}
+]
+}
 };
 /* BodyArmour_dex  (PoE2DB: https://poe2db.tw/us/Body_Armours_dex) */
 window.MODDATA.BodyArmour_dex={
@@ -1458,7 +2526,36 @@ window.MODDATA.BodyArmour_dex={
 [{"id":"des_DeflectDamageTaken","est":1,"des":1,"ko":"[튕겨낸] [명중]의 피해 중 방지하는 피해 {v}%","en":"Prevent {v}% of Damage from [Deflected] [Hits]","tags":["ulaman_mod"],"tiers":[[65,3500,"+(3—5)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumLifeIncreasePercent","ko":"최대 생명력 {v}% 증가","en":"{v}% increased maximum Life","tags":["life"],"tiers":[[72,0,"(8—10)","Perfect Essence of the Body","완벽한 육신의 에센스"]]},
+{"id":"PhysicalDamageTakenAsChaos","ko":"피격 시 물리 피해의 {v}%를 카오스 피해로 받음","en":"{v}% of Physical Damage from Hits taken as Chaos Damage","tags":["physical","chaos"],"tiers":[[72,0,"(10—15)","Perfect Essence of Ruin","완벽한 폐허의 에센스"]]},
+{"id":"Thorns","ko":"{v} [물리] [가시] 피해","en":"{v} [Physical] [Thorns] damage","tags":["damage","physical"],"tiers":[[63,0,"(64—97)~(98—145)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceGrantedPassive","ko":"무작위 주요 패시브 스킬 할당","en":"Allocates a random Notable Passive Skill","tags":[],"tiers":[[1,0,"","Essence of Delirium","섬망의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ReducedCriticalStrikeDamageTaken","ko":"플레이어에 대한 명중의 [치명타 피해 보너스] {v}% 감소","en":"[Hits] against you have {v}% reduced [Critical Damage Bonus]","tags":[],"tiers":[[72,0,"(40—50)","Perfect Essence of Seeking","완벽한 추구의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SlowPotency","ko":"[디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You","tags":[],"tiers":[[45,0,"(15—30)","Cyclonic Alloy","회오리바람 합금"]]}
+]
+}
 };
 /* BodyArmour_int  (PoE2DB: https://poe2db.tw/us/Body_Armours_int) */
 window.MODDATA.BodyArmour_int={
@@ -1493,7 +2590,36 @@ window.MODDATA.BodyArmour_int={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumLifeIncreasePercent","ko":"최대 생명력 {v}% 증가","en":"{v}% increased maximum Life","tags":["life"],"tiers":[[72,0,"(8—10)","Perfect Essence of the Body","완벽한 육신의 에센스"]]},
+{"id":"PhysicalDamageTakenAsChaos","ko":"피격 시 물리 피해의 {v}%를 카오스 피해로 받음","en":"{v}% of Physical Damage from Hits taken as Chaos Damage","tags":["physical","chaos"],"tiers":[[72,0,"(10—15)","Perfect Essence of Ruin","완벽한 폐허의 에센스"]]},
+{"id":"Thorns","ko":"{v} [물리] [가시] 피해","en":"{v} [Physical] [Thorns] damage","tags":["damage","physical"],"tiers":[[63,0,"(64—97)~(98—145)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceGrantedPassive","ko":"무작위 주요 패시브 스킬 할당","en":"Allocates a random Notable Passive Skill","tags":[],"tiers":[[1,0,"","Essence of Delirium","섬망의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ReducedCriticalStrikeDamageTaken","ko":"플레이어에 대한 명중의 [치명타 피해 보너스] {v}% 감소","en":"[Hits] against you have {v}% reduced [Critical Damage Bonus]","tags":[],"tiers":[[72,0,"(40—50)","Perfect Essence of Seeking","완벽한 추구의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SlowPotency","ko":"[디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You","tags":[],"tiers":[[45,0,"(15—30)","Cyclonic Alloy","회오리바람 합금"]]}
+]
+}
 };
 /* BodyArmour_str_dex  (PoE2DB: https://poe2db.tw/us/Body_Armours_str_dex) */
 window.MODDATA.BodyArmour_str_dex={
@@ -1531,7 +2657,36 @@ window.MODDATA.BodyArmour_str_dex={
 [{"id":"des_DeflectDamageTaken","est":1,"des":1,"ko":"[튕겨낸] [명중]의 피해 중 방지하는 피해 {v}%","en":"Prevent {v}% of Damage from [Deflected] [Hits]","tags":["ulaman_mod"],"tiers":[[65,3500,"+(3—5)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumLifeIncreasePercent","ko":"최대 생명력 {v}% 증가","en":"{v}% increased maximum Life","tags":["life"],"tiers":[[72,0,"(8—10)","Perfect Essence of the Body","완벽한 육신의 에센스"]]},
+{"id":"PhysicalDamageTakenAsChaos","ko":"피격 시 물리 피해의 {v}%를 카오스 피해로 받음","en":"{v}% of Physical Damage from Hits taken as Chaos Damage","tags":["physical","chaos"],"tiers":[[72,0,"(10—15)","Perfect Essence of Ruin","완벽한 폐허의 에센스"]]},
+{"id":"Thorns","ko":"{v} [물리] [가시] 피해","en":"{v} [Physical] [Thorns] damage","tags":["damage","physical"],"tiers":[[63,0,"(64—97)~(98—145)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceGrantedPassive","ko":"무작위 주요 패시브 스킬 할당","en":"Allocates a random Notable Passive Skill","tags":[],"tiers":[[1,0,"","Essence of Delirium","섬망의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ReducedCriticalStrikeDamageTaken","ko":"플레이어에 대한 명중의 [치명타 피해 보너스] {v}% 감소","en":"[Hits] against you have {v}% reduced [Critical Damage Bonus]","tags":[],"tiers":[[72,0,"(40—50)","Perfect Essence of Seeking","완벽한 추구의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SlowPotency","ko":"[디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You","tags":[],"tiers":[[45,0,"(15—30)","Cyclonic Alloy","회오리바람 합금"]]}
+]
+}
 };
 /* BodyArmour_str_int  (PoE2DB: https://poe2db.tw/us/Body_Armours_str_int) */
 window.MODDATA.BodyArmour_str_int={
@@ -1568,7 +2723,36 @@ window.MODDATA.BodyArmour_str_int={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumLifeIncreasePercent","ko":"최대 생명력 {v}% 증가","en":"{v}% increased maximum Life","tags":["life"],"tiers":[[72,0,"(8—10)","Perfect Essence of the Body","완벽한 육신의 에센스"]]},
+{"id":"PhysicalDamageTakenAsChaos","ko":"피격 시 물리 피해의 {v}%를 카오스 피해로 받음","en":"{v}% of Physical Damage from Hits taken as Chaos Damage","tags":["physical","chaos"],"tiers":[[72,0,"(10—15)","Perfect Essence of Ruin","완벽한 폐허의 에센스"]]},
+{"id":"Thorns","ko":"{v} [물리] [가시] 피해","en":"{v} [Physical] [Thorns] damage","tags":["damage","physical"],"tiers":[[63,0,"(64—97)~(98—145)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceGrantedPassive","ko":"무작위 주요 패시브 스킬 할당","en":"Allocates a random Notable Passive Skill","tags":[],"tiers":[[1,0,"","Essence of Delirium","섬망의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ReducedCriticalStrikeDamageTaken","ko":"플레이어에 대한 명중의 [치명타 피해 보너스] {v}% 감소","en":"[Hits] against you have {v}% reduced [Critical Damage Bonus]","tags":[],"tiers":[[72,0,"(40—50)","Perfect Essence of Seeking","완벽한 추구의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SlowPotency","ko":"[디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You","tags":[],"tiers":[[45,0,"(15—30)","Cyclonic Alloy","회오리바람 합금"]]}
+]
+}
 };
 /* BodyArmour_dex_int  (PoE2DB: https://poe2db.tw/us/Body_Armours_dex_int) */
 window.MODDATA.BodyArmour_dex_int={
@@ -1607,7 +2791,36 @@ window.MODDATA.BodyArmour_dex_int={
 [{"id":"des_DeflectDamageTaken","est":1,"des":1,"ko":"[튕겨낸] [명중]의 피해 중 방지하는 피해 {v}%","en":"Prevent {v}% of Damage from [Deflected] [Hits]","tags":["ulaman_mod"],"tiers":[[65,3500,"+(3—5)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumLifeIncreasePercent","ko":"최대 생명력 {v}% 증가","en":"{v}% increased maximum Life","tags":["life"],"tiers":[[72,0,"(8—10)","Perfect Essence of the Body","완벽한 육신의 에센스"]]},
+{"id":"PhysicalDamageTakenAsChaos","ko":"피격 시 물리 피해의 {v}%를 카오스 피해로 받음","en":"{v}% of Physical Damage from Hits taken as Chaos Damage","tags":["physical","chaos"],"tiers":[[72,0,"(10—15)","Perfect Essence of Ruin","완벽한 폐허의 에센스"]]},
+{"id":"Thorns","ko":"{v} [물리] [가시] 피해","en":"{v} [Physical] [Thorns] damage","tags":["damage","physical"],"tiers":[[63,0,"(64—97)~(98—145)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceGrantedPassive","ko":"무작위 주요 패시브 스킬 할당","en":"Allocates a random Notable Passive Skill","tags":[],"tiers":[[1,0,"","Essence of Delirium","섬망의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ReducedCriticalStrikeDamageTaken","ko":"플레이어에 대한 명중의 [치명타 피해 보너스] {v}% 감소","en":"[Hits] against you have {v}% reduced [Critical Damage Bonus]","tags":[],"tiers":[[72,0,"(40—50)","Perfect Essence of Seeking","완벽한 추구의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SlowPotency","ko":"[디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You","tags":[],"tiers":[[45,0,"(15—30)","Cyclonic Alloy","회오리바람 합금"]]}
+]
+}
 };
 /* BodyArmour_str_dex_int  (PoE2DB: https://poe2db.tw/us/Body_Armours_str_dex_int) */
 window.MODDATA.BodyArmour_str_dex_int={
@@ -1646,7 +2859,36 @@ window.MODDATA.BodyArmour_str_dex_int={
 [{"id":"des_DeflectDamageTaken","est":1,"des":1,"ko":"[튕겨낸] [명중]의 피해 중 방지하는 피해 {v}%","en":"Prevent {v}% of Damage from [Deflected] [Hits]","tags":["ulaman_mod"],"tiers":[[65,3500,"+(3—5)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"MaximumLifeIncreasePercent","ko":"최대 생명력 {v}% 증가","en":"{v}% increased maximum Life","tags":["life"],"tiers":[[72,0,"(8—10)","Perfect Essence of the Body","완벽한 육신의 에센스"]]},
+{"id":"PhysicalDamageTakenAsChaos","ko":"피격 시 물리 피해의 {v}%를 카오스 피해로 받음","en":"{v}% of Physical Damage from Hits taken as Chaos Damage","tags":["physical","chaos"],"tiers":[[72,0,"(10—15)","Perfect Essence of Ruin","완벽한 폐허의 에센스"]]},
+{"id":"Thorns","ko":"{v} [물리] [가시] 피해","en":"{v} [Physical] [Thorns] damage","tags":["damage","physical"],"tiers":[[63,0,"(64—97)~(98—145)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceGrantedPassive","ko":"무작위 주요 패시브 스킬 할당","en":"Allocates a random Notable Passive Skill","tags":[],"tiers":[[1,0,"","Essence of Delirium","섬망의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"ReducedCriticalStrikeDamageTaken","ko":"플레이어에 대한 명중의 [치명타 피해 보너스] {v}% 감소","en":"[Hits] against you have {v}% reduced [Critical Damage Bonus]","tags":[],"tiers":[[72,0,"(40—50)","Perfect Essence of Seeking","완벽한 추구의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"PresenceRadius","ko":"[접근] 효과 범위 {v}% 증가","en":"{v}% increased [Presence] Area of Effect","tags":["aura"],"tiers":[[25,0,"(35—50)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"SlowPotency","ko":"[디버프]의 [감속] 효력 {v}% 감소","en":"{v}% reduced [Slowing] Potency of [Debuffs] on You","tags":[],"tiers":[[45,0,"(15—30)","Cyclonic Alloy","회오리바람 합금"]]}
+]
+}
 };
 /* Helmet_str  (PoE2DB: https://poe2db.tw/us/Helmets_str) */
 window.MODDATA.Helmet_str={
@@ -1688,7 +2930,36 @@ window.MODDATA.Helmet_str={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_LifeCostEfficiency","est":1,"des":1,"ko":"생명력 소모 [효율] {v}% 증가","en":"{v}% increased Life Cost [Efficiency]","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(8—12)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[25,0,"(18—29)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [소환수] 스킬 레벨 {v}","en":"{v} to Level of all [Minion] Skills","tags":["minion","gem"],"tiers":[[5,0,"+1","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ColdDamageTakenRecoupedAsLife","ko":"냉기 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Cold] Damage taken [Recouped] as Life","tags":["life","elemental","cold"],"tiers":[[72,0,"(26—30)","Perfect Essence of Thawing","완벽한 해동의 에센스"]]},
+{"id":"ArchonDuration","ko":"[집정관] 버프 지속시간 {v}% 증가","en":"{v}% increased [Archon] Buff duration","tags":[],"tiers":[[45,0,"(35—42)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"SpellAreaOfEffect","ko":"[주문] 스킬의 효과 범위 {v}% 증가","en":"[Spell] Skills have {v}% increased Area of Effect","tags":["caster"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Helmet_dex  (PoE2DB: https://poe2db.tw/us/Helmets_dex) */
 window.MODDATA.Helmet_dex={
@@ -1729,7 +3000,36 @@ window.MODDATA.Helmet_dex={
 [{"id":"des_CriticalStrikeMultiplier","est":1,"des":1,"ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["ulaman_mod","damage","critical"],"tiers":[[65,3500,"(13—20)","of Ulaman"]]}],
 [{"id":"des_MarkDamage","est":1,"des":1,"ko":"플레이어가 [징표]를 찍는 적이 받는 피해 {v}% 증가","en":"Enemies you [Mark] take {v}% increased Damage","tags":["ulaman_mod"],"tiers":[[65,3500,"(4—8)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[25,0,"(18—29)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [소환수] 스킬 레벨 {v}","en":"{v} to Level of all [Minion] Skills","tags":["minion","gem"],"tiers":[[5,0,"+1","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ColdDamageTakenRecoupedAsLife","ko":"냉기 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Cold] Damage taken [Recouped] as Life","tags":["life","elemental","cold"],"tiers":[[72,0,"(26—30)","Perfect Essence of Thawing","완벽한 해동의 에센스"]]},
+{"id":"ArchonDuration","ko":"[집정관] 버프 지속시간 {v}% 증가","en":"{v}% increased [Archon] Buff duration","tags":[],"tiers":[[45,0,"(35—42)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"SpellAreaOfEffect","ko":"[주문] 스킬의 효과 범위 {v}% 증가","en":"[Spell] Skills have {v}% increased Area of Effect","tags":["caster"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Helmet_int  (PoE2DB: https://poe2db.tw/us/Helmets_int) */
 window.MODDATA.Helmet_int={
@@ -1768,7 +3068,36 @@ window.MODDATA.Helmet_int={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_LifeCostEfficiency","est":1,"des":1,"ko":"생명력 소모 [효율] {v}% 증가","en":"{v}% increased Life Cost [Efficiency]","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(8—12)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[25,0,"(18—29)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [소환수] 스킬 레벨 {v}","en":"{v} to Level of all [Minion] Skills","tags":["minion","gem"],"tiers":[[5,0,"+1","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ColdDamageTakenRecoupedAsLife","ko":"냉기 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Cold] Damage taken [Recouped] as Life","tags":["life","elemental","cold"],"tiers":[[72,0,"(26—30)","Perfect Essence of Thawing","완벽한 해동의 에센스"]]},
+{"id":"ArchonDuration","ko":"[집정관] 버프 지속시간 {v}% 증가","en":"{v}% increased [Archon] Buff duration","tags":[],"tiers":[[45,0,"(35—42)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"SpellAreaOfEffect","ko":"[주문] 스킬의 효과 범위 {v}% 증가","en":"[Spell] Skills have {v}% increased Area of Effect","tags":["caster"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Helmet_str_dex  (PoE2DB: https://poe2db.tw/us/Helmets_str_dex) */
 window.MODDATA.Helmet_str_dex={
@@ -1814,7 +3143,36 @@ window.MODDATA.Helmet_str_dex={
 [{"id":"des_CriticalStrikeMultiplier","est":1,"des":1,"ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["ulaman_mod","damage","critical"],"tiers":[[65,3500,"(13—20)","of Ulaman"]]}],
 [{"id":"des_MarkDamage","est":1,"des":1,"ko":"플레이어가 [징표]를 찍는 적이 받는 피해 {v}% 증가","en":"Enemies you [Mark] take {v}% increased Damage","tags":["ulaman_mod"],"tiers":[[65,3500,"(4—8)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[25,0,"(18—29)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [소환수] 스킬 레벨 {v}","en":"{v} to Level of all [Minion] Skills","tags":["minion","gem"],"tiers":[[5,0,"+1","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ColdDamageTakenRecoupedAsLife","ko":"냉기 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Cold] Damage taken [Recouped] as Life","tags":["life","elemental","cold"],"tiers":[[72,0,"(26—30)","Perfect Essence of Thawing","완벽한 해동의 에센스"]]},
+{"id":"ArchonDuration","ko":"[집정관] 버프 지속시간 {v}% 증가","en":"{v}% increased [Archon] Buff duration","tags":[],"tiers":[[45,0,"(35—42)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"SpellAreaOfEffect","ko":"[주문] 스킬의 효과 범위 {v}% 증가","en":"[Spell] Skills have {v}% increased Area of Effect","tags":["caster"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Helmet_str_int  (PoE2DB: https://poe2db.tw/us/Helmets_str_int) */
 window.MODDATA.Helmet_str_int={
@@ -1858,7 +3216,36 @@ window.MODDATA.Helmet_str_int={
 [{"id":"des_Strength_Dexterity","est":1,"des":1,"ko":"[힘] 및 [민첩] {v}","en":"{v} to [Strength] and [Dexterity]","tags":["ulaman_mod","attribute"],"tiers":[[65,3500,"+(9—15)","of Ulaman"]]}],
 [{"id":"des_LifeCostEfficiency","est":1,"des":1,"ko":"생명력 소모 [효율] {v}% 증가","en":"{v}% increased Life Cost [Efficiency]","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(8—12)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[25,0,"(18—29)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [소환수] 스킬 레벨 {v}","en":"{v} to Level of all [Minion] Skills","tags":["minion","gem"],"tiers":[[5,0,"+1","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ColdDamageTakenRecoupedAsLife","ko":"냉기 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Cold] Damage taken [Recouped] as Life","tags":["life","elemental","cold"],"tiers":[[72,0,"(26—30)","Perfect Essence of Thawing","완벽한 해동의 에센스"]]},
+{"id":"ArchonDuration","ko":"[집정관] 버프 지속시간 {v}% 증가","en":"{v}% increased [Archon] Buff duration","tags":[],"tiers":[[45,0,"(35—42)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"SpellAreaOfEffect","ko":"[주문] 스킬의 효과 범위 {v}% 증가","en":"[Spell] Skills have {v}% increased Area of Effect","tags":["caster"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Helmet_dex_int  (PoE2DB: https://poe2db.tw/us/Helmets_dex_int) */
 window.MODDATA.Helmet_dex_int={
@@ -1901,7 +3288,36 @@ window.MODDATA.Helmet_dex_int={
 [{"id":"des_CriticalStrikeMultiplier","est":1,"des":1,"ko":"[치명타 피해 보너스] {v}% 증가","en":"{v}% increased [Critical Damage Bonus]","tags":["ulaman_mod","damage","critical"],"tiers":[[65,3500,"(13—20)","of Ulaman"]]}],
 [{"id":"des_MarkDamage","est":1,"des":1,"ko":"플레이어가 [징표]를 찍는 적이 받는 피해 {v}% 증가","en":"Enemies you [Mark] take {v}% increased Damage","tags":["ulaman_mod"],"tiers":[[65,3500,"(4—8)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"IncreasedMana","ko":"마나 최대치 {v}","en":"{v} to maximum Mana","tags":["mana"],"tiers":[[16,0,"+(25—34)","Lesser Essence of the Mind","하위 정신의 에센스"],[38,0,"+(65—79)","Essence of the Mind","정신의 에센스"],[46,0,"+(80—89)","Greater Essence of the Mind","상위 정신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"ItemFoundRarityIncrease","ko":"발견하는 [아이템 희귀도] {v}% 증가","en":"{v}% increased [Rarity of Items] found","tags":[],"tiers":[[3,0,"(6—10)","Lesser Essence of Opulence","하위 풍요의 에센스"],[24,0,"(11—14)","Essence of Opulence","풍요의 에센스"],[40,0,"(15—18)","Greater Essence of Opulence","상위 풍요의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[25,0,"(18—29)","Expansive Alloy","팽창하는 합금"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"IncreaseSocketedGemLevel","ko":"모든 [소환수] 스킬 레벨 {v}","en":"{v} to Level of all [Minion] Skills","tags":["minion","gem"],"tiers":[[5,0,"+1","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ColdDamageTakenRecoupedAsLife","ko":"냉기 피해의 {v}%를 생명력으로 [회생]","en":"{v}% of [Cold] Damage taken [Recouped] as Life","tags":["life","elemental","cold"],"tiers":[[72,0,"(26—30)","Perfect Essence of Thawing","완벽한 해동의 에센스"]]},
+{"id":"ArchonDuration","ko":"[집정관] 버프 지속시간 {v}% 증가","en":"{v}% increased [Archon] Buff duration","tags":[],"tiers":[[45,0,"(35—42)","Cyclonic Alloy","회오리바람 합금"]]},
+{"id":"SpellAreaOfEffect","ko":"[주문] 스킬의 효과 범위 {v}% 증가","en":"[Spell] Skills have {v}% increased Area of Effect","tags":["caster"],"tiers":[[45,0,"(10—15)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Quiver  (PoE2DB: https://poe2db.tw/us/Quivers) */
 window.MODDATA.Quiver={
@@ -1930,7 +3346,25 @@ window.MODDATA.Quiver={
 [{"id":"des_CriticalStrikeChanceIncrease","est":1,"des":1,"ko":"6미터보다 멀리 있는 적에 대한 [투사체]의 [치명타] 명중 확률 {v}% 증가","en":"[Projectiles] have {v}% increased [Critical] Hit Chance against Enemies further than 6m","tags":["kurgal_mod"],"tiers":[[65,3500,"(18—26)","of Kurgal"]]}],
 [{"id":"des_AdditionalProjectiles","est":1,"des":1,"ko":"이동 중 [투사체] [공격] 시 {v}% 확률로 [투사체] 2개 추가 발사","en":"[Projectile] [Attacks] have a {v}% chance to fire two additional [Projectiles] while moving","tags":["ulaman_mod"],"tiers":[[65,3500,"(8—12)","of Ulaman"]]}],
 [{"id":"des_LifeCost","est":1,"des":1,"ko":"스킬의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of Skill Mana Costs [Converted] to Life Costs","tags":["ulaman_mod","life"],"tiers":[[65,3500,"(10—14)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedAccuracy","ko":"[정확도] {v}","en":"{v} to [Accuracy] Rating","tags":["attack"],"tiers":[[58,0,"+(237—346)","Greater Essence of Battle","상위 전투의 에센스"]]}
+],
+"suffix":[
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"DamageWithWeaponTypeSkill","ko":"활 스킬로 주는 피해 {v}% 증가","en":"{v}% increased Damage with Bow Skills","tags":["damage"],"tiers":[[60,0,"(43—50)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]}
+],
+"suffix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"Chain","ko":"{v}%의 확률로 1회 추가 [연쇄]","en":"{v}% chance to [Chain] an additional time","tags":[],"tiers":[[45,0,"(25—35)","Mystic Alloy","신비한 합금"]]}
+]
+}
 };
 /* Shield_str  (PoE2DB: https://poe2db.tw/us/Shields_str) */
 window.MODDATA.Shield_str={
@@ -1974,7 +3408,32 @@ window.MODDATA.Shield_str={
 [{"id":"des_MaximumBlockChance","est":1,"des":1,"ko":"최대 [막기] 확률 {v}%","en":"{v}% to maximum [Block] chance","tags":["ulaman_mod"],"tiers":[[65,3500,"+(1—2)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"IncreasedShieldBlockPercentage","ko":"[막기] 확률 {v}% 증가","en":"{v}% increased [Block] chance","tags":[],"tiers":[[33,0,"(20—24)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"GainFlatLifeOnBlock","ko":"[막아낼] 시 [룬 수호] {v} 회복","en":"Recover {v} [Runic Ward] when you [Block]","tags":[],"tiers":[[13,0,"(10—15)","Protective Alloy","보호의 합금"]]},
+{"id":"SummonTotemCastSpeed","ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["speed"],"tiers":[[45,0,"(30—49)","Swift Alloy","재빠른 합금"]]}
+]
+}
 };
 /* Shield_str_dex  (PoE2DB: https://poe2db.tw/us/Shields_str_dex) */
 window.MODDATA.Shield_str_dex={
@@ -2021,7 +3480,32 @@ window.MODDATA.Shield_str_dex={
 [{"id":"des_MaximumBlockChance","est":1,"des":1,"ko":"최대 [막기] 확률 {v}%","en":"{v}% to maximum [Block] chance","tags":["ulaman_mod"],"tiers":[[65,3500,"+(1—2)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"IncreasedShieldBlockPercentage","ko":"[막기] 확률 {v}% 증가","en":"{v}% increased [Block] chance","tags":[],"tiers":[[33,0,"(20—24)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"GainFlatLifeOnBlock","ko":"[막아낼] 시 [룬 수호] {v} 회복","en":"Recover {v} [Runic Ward] when you [Block]","tags":[],"tiers":[[13,0,"(10—15)","Protective Alloy","보호의 합금"]]},
+{"id":"SummonTotemCastSpeed","ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["speed"],"tiers":[[45,0,"(30—49)","Swift Alloy","재빠른 합금"]]}
+]
+}
 };
 /* Shield_str_int  (PoE2DB: https://poe2db.tw/us/Shields_str_int) */
 window.MODDATA.Shield_str_int={
@@ -2069,7 +3553,32 @@ window.MODDATA.Shield_str_int={
 [{"id":"des_MaximumBlockChance","est":1,"des":1,"ko":"최대 [막기] 확률 {v}%","en":"{v}% to maximum [Block] chance","tags":["ulaman_mod"],"tiers":[[65,3500,"+(1—2)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"IncreasedShieldBlockPercentage","ko":"[막기] 확률 {v}% 증가","en":"{v}% increased [Block] chance","tags":[],"tiers":[[33,0,"(20—24)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"GainFlatLifeOnBlock","ko":"[막아낼] 시 [룬 수호] {v} 회복","en":"Recover {v} [Runic Ward] when you [Block]","tags":[],"tiers":[[13,0,"(10—15)","Protective Alloy","보호의 합금"]]},
+{"id":"SummonTotemCastSpeed","ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["speed"],"tiers":[[45,0,"(30—49)","Swift Alloy","재빠른 합금"]]}
+]
+}
 };
 /* Buckler  (PoE2DB: https://poe2db.tw/us/Bucklers) */
 window.MODDATA.Buckler={
@@ -2108,7 +3617,32 @@ window.MODDATA.Buckler={
 [{"id":"des_MaximumBlockChance","est":1,"des":1,"ko":"최대 [막기] 확률 {v}%","en":"{v}% to maximum [Block] chance","tags":["ulaman_mod"],"tiers":[[65,3500,"+(1—2)","of Ulaman"]]}],
 [{"id":"des_ChanceToTakeCriticalStrike","est":1,"des":1,"ko":"플레이어에 대한 [명중]의 [치명타 명중] 확률 {v}% 감소","en":"[Hits] have {v}% reduced [Critical Hit] Chance against you","tags":["ulaman_mod","critical"],"tiers":[[65,3500,"(17—25)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"],[46,0,"+(85—99)","Essence of the Body","육신의 에센스"],[54,0,"+(100—119)","Greater Essence of the Body","상위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"IncreasedShieldBlockPercentage","ko":"[막기] 확률 {v}% 증가","en":"{v}% increased [Block] chance","tags":[],"tiers":[[33,0,"(20—24)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"GainFlatLifeOnBlock","ko":"[막아낼] 시 [룬 수호] {v} 회복","en":"Recover {v} [Runic Ward] when you [Block]","tags":[],"tiers":[[13,0,"(10—15)","Protective Alloy","보호의 합금"]]},
+{"id":"SummonTotemCastSpeed","ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["speed"],"tiers":[[45,0,"(30—49)","Swift Alloy","재빠른 합금"]]}
+]
+}
 };
 /* Focus  (PoE2DB: https://poe2db.tw/us/Foci) */
 window.MODDATA.Focus={
@@ -2151,7 +3685,37 @@ window.MODDATA.Focus={
 [{"id":"des_SpellsFire2AdditionalProjectileChance","est":1,"des":1,"ko":"[주문] 스킬이 {v}%의 확률로 [투사체] 2개 추가 발사","en":"{v}% chance for [Spell] Skills to fire 2 additional [Projectiles]","tags":["ulaman_mod","caster"],"tiers":[[65,3500,"(10—16)","of Ulaman"]]}],
 [{"id":"des_SkillLifeCost","est":1,"des":1,"ko":"주문의 마나 소모의 {v}%가 생명력 소모로 [전환]","en":"{v}% of [Spell] Mana Cost [Converted] to Life Cost","tags":["ulaman_mod","life","caster"],"tiers":[[65,3500,"(10—20)","of Ulaman"]]}],
 [{"id":"des_LightningAndChaosDamageResistance","est":1,"des":1,"ko":"번개 및 카오스 저항 {v}%","en":"{v}% to Lightning and Chaos Resistances","tags":["ulaman_mod","elemental","lightning","chaos","resistance"],"tiers":[[65,3500,"+(13—17)","of Ulaman"]]}]
+],
+"essence":{
+"prefix":[
+{"id":"IncreasedLife","ko":"생명력 최대치 {v}","en":"{v} to maximum Life","tags":["life"],"tiers":[[16,0,"+(30—39)","Lesser Essence of the Body","하위 육신의 에센스"]]},
+{"id":"DefencesPercent","ko":"[방어도], [회피], [에너지 보호막] {v}% 증가","en":"{v}% increased [Armour], [Evasion] and [Energy Shield]","tags":["evasion","energy_shield"],"tiers":[[16,0,"(27—42)","Lesser Essence of Enhancement","하위 강화의 에센스"],[46,0,"(56—67)","Essence of Enhancement","강화의 에센스"],[54,0,"(68—79)","Greater Essence of Enhancement","상위 강화의 에센스"]]},
+{"id":"WeaponCasterDamagePrefix","ko":"[주문] 피해 {v}% 증가","en":"{v}% increased [Spell] Damage","tags":["damage","caster"],"tiers":[[8,0,"(35—44)","Lesser Essence of Sorcery","하위 마술의 에센스"],[33,0,"(55—64)","Essence of Sorcery","마술의 에센스"],[60,0,"(75—89)","Greater Essence of Sorcery","상위 마술의 에센스"]]}
+],
+"suffix":[
+{"id":"ChaosResistance","ko":"[카오스] 저항 {v}%","en":"{v}% to [Chaos Resistance]","tags":["chaos","resistance"],"tiers":[[16,0,"+(4—7)","Lesser Essence of Ruin","하위 폐허의 에센스"],[30,0,"+(8—11)","Essence of Ruin","폐허의 에센스"],[56,0,"+(16—19)","Greater Essence of Ruin","상위 폐허의 에센스"]]},
+{"id":"Strength_Dexterity_Intelligence","ko":"[힘], [민첩] 또는 [지능] {v}","en":"{v} to [Strength], [Dexterity] or [Intelligence]","tags":["attribute"],"tiers":[[11,0,"+(9—12)","Lesser Essence of the Infinite","하위 무한의 에센스"],[33,0,"+(17—20)","Essence of the Infinite","무한의 에센스"],[55,0,"+(25—27)","Greater Essence of the Infinite","상위 무한의 에센스"]]},
+{"id":"SpellCriticalStrikeChanceIncrease","ko":"[주문] [치명타 명중 확률] {v}% 증가","en":"{v}% increased [Critical Hit Chance] for [Spells]","tags":["caster","critical"],"tiers":[[21,0,"(34—39)","Lesser Essence of Seeking","하위 추구의 에센스"],[28,0,"(40—46)","Essence of Seeking","추구의 에센스"],[41,0,"(47—53)","Greater Essence of Seeking","상위 추구의 에센스"]]},
+{"id":"FireResistance","ko":"[화염] 저항 {v}%","en":"{v}% to [Fire Resistance]","tags":["elemental","fire","resistance"],"tiers":[[12,0,"+(11—15)","Lesser Essence of Insulation","하위 절연의 에센스"],[36,0,"+(21—25)","Essence of Insulation","절연의 에센스"],[60,0,"+(31—35)","Greater Essence of Insulation","상위 절연의 에센스"]]},
+{"id":"ColdResistance","ko":"[냉기] 저항 {v}%","en":"{v}% to [Cold Resistance]","tags":["elemental","cold","resistance"],"tiers":[[14,0,"+(11—15)","Lesser Essence of Thawing","하위 해동의 에센스"],[38,0,"+(21—25)","Essence of Thawing","해동의 에센스"],[60,0,"+(31—35)","Greater Essence of Thawing","상위 해동의 에센스"]]},
+{"id":"LightningResistance","ko":"[번개] 저항 {v}%","en":"{v}% to [Lightning Resistance]","tags":["elemental","lightning","resistance"],"tiers":[[13,0,"+(11—15)","Lesser Essence of Grounding","하위 접지의 에센스"],[37,0,"+(21—25)","Essence of Grounding","접지의 에센스"],[60,0,"+(31—35)","Greater Essence of Grounding","상위 접지의 에센스"]]},
+{"id":"IncreasedCastSpeed","ko":"시전 속도 {v}% 증가","en":"{v}% increased Cast Speed","tags":["caster","speed"],"tiers":[[15,0,"(13—16)","Lesser Essence of Alacrity","하위 기민성의 에센스"],[30,0,"(17—20)","Essence of Alacrity","기민성의 에센스"],[60,0,"(25—28)","Greater Essence of Alacrity","상위 기민성의 에센스"]]}
 ]
+},
+"perfect_essence":{
+"prefix":[
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"LocalRunicWardPercent","ko":"[룬 수호] {v}% 증가","en":"{v}% increased [Runic Ward]","tags":[],"tiers":[[25,0,"(24—30)","Sovereign Alloy","군왕의 합금"]]}
+],
+"suffix":[
+{"id":"EnergyShieldRegeneration","ko":"[에너지 보호막 재충전 속도] {v}% 증가","en":"{v}% increased [Energy Shield Recharge Rate]","tags":["energy_shield"],"tiers":[[66,0,"(20—23)","Essence of Hysteria","발작의 에센스"]]},
+{"id":"EssenceAbyss","ko":"[심연의 군주의 징표]","en":"[Mark of the Abyssal Lord]","tags":[],"tiers":[[1,0,"","Essence of the Abyss","심연의 에센스"]]},
+{"id":"ManaCostEfficiency","ko":"마나 소모 [효율] {v}% 증가","en":"{v}% increased Mana Cost [Efficiency]","tags":["mana"],"tiers":[[72,0,"(18—20)","Perfect Essence of Alacrity","완벽한 기민성의 에센스"]]},
+{"id":"SummonTotemCastSpeed","ko":"[토템] 설치 속도 {v}% 증가","en":"{v}% increased [Totem] Placement speed","tags":["speed"],"tiers":[[45,0,"(30—49)","Swift Alloy","재빠른 합금"]]},
+{"id":"ExposureEffect","ko":"[노출] 효과 {v}% 증가","en":"{v}% increased [Exposure] Effect","tags":["elemental","fire","cold","lightning"],"tiers":[[45,0,"(40—50)","Prismatic Alloy","분광 합금"]]},
+{"id":"IncreasedCastSpeed","ko":"시전 속도 {v}% 증가\n[원소 피해]의 {v}%를 추가 [냉기] 피해로 [획득]","en":"{v}% increased Cast Speed\n[Gain] {v}% of [Elemental Damage] as Extra [Cold] Damage","tags":[],"tiers":[[65,0,"(26—31)|(7—11)","Transcendent Alloy","초월의 합금"]]}
+]
+}
 };
 /* Ruby  (PoE2DB: https://poe2db.tw/us/Ruby) */
 window.MODDATA.Ruby={

@@ -88,6 +88,10 @@ body{background:#161617}
 .deshead[aria-expanded=false] .deschev svg{transform:rotate(180deg)}
 .desbox{position:relative;border:solid #63732e;border-width:0 1px}
 .bothtotal{margin-top:16px} /* 기본+훼손 합산 Total: 훼손 박스와 띄워서 별개 영역처럼 */
+.xbox{position:relative;border:solid var(--line);border-width:0 1px 1px} /* Otherworldly · 에센스 · 완벽한 에센스 참고용 표 */
+.xbox .line{align-items:flex-start;min-height:0;padding-top:2px;padding-bottom:2px}
+.xbox .line .badges{margin-top:3px}
+.xbox .v{white-space:nowrap}
 /* 훼손된 속성 모드 줄 배경 (poe2db 캡처의 색을 측정해 맞춤): 모드 줄마다 ① 좌우 가장자리에서 안쪽으로 약 120px 번지는 올리브 ② 위·아래 가장자리 선(옆에서 안쪽으로 사라짐) ③ 옅은 이끼 질감 */
 .desbox .blk{border-bottom:0;isolation:isolate;background-repeat:no-repeat;
  background-image:
@@ -469,6 +473,24 @@ function renderTags(){
     return btn(`class="tlock" data-taglock="1" aria-pressed="${on}" title="${tip}" aria-label="${tip}"`,on?`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`);
   })();
 }
+/* ▼ 참고용 표: Otherworldly(breach_otherworldly) · 에센스 · 완벽한 에센스. mod-data.js 의 그룹 안 breach_otherworldly / essence / perfect_essence 에 있을 때만 표시.
+   표시 순서: 기본 접두어/접미어 → Otherworldly → 훼손된 속성 → 에센스 → 완벽한 에센스. 선택·weight·확률 계산 없음 (줄을 누르면 티어 표만 펼침).
+   tiers = [모드 iLvl, DropChance, 값, 영문 이름, 한글 이름] (에센스는 에센스 이름) */
+const XSEC=[["breach_otherworldly","Otherworldly","Otherworldly","altered-collarbone"],["essence","에센스","Essence","essence-symbol"],["perfect_essence","완벽한 에센스","Perfect Essence","essence-symbol"]]; /* 4번째 = 헤더 아이콘 파일명(../icon/<이름>.webp), 훼손 아이콘과 같은 위치 */
+function refTable(m){
+  const n=m.tiers.length;
+  return `<table class="tiers"><tbody>${m.tiers.map((t,i)=>`<tr class="off"><td>T${n-i}</td><td>${T(t[4]||t[3],t[3])}</td><td>${t[0]}</td><td>${text(m,t[2])} ${tagsHtml(m)}</td><td></td></tr>`).join("")}</tbody></table>`;
+}
+function refSection(data,id,k){
+  const list=((data[id]||{})[k]||[]).filter(visible); /* 상단 태그 필터는 같이 적용 */
+  if(!list.length)return "";
+  const [,ko,e,ic]=XSEC.find(x=>x[0]===id),pre=k==="prefix";
+  const rows=list.map(m=>{
+    const key="x:"+id+":"+k+":"+m.id,open=S.open.has(key),last=m.tiers[m.tiers.length-1];
+    return `<div class="blk"><div class="line${(en()?m.en:m.ko).includes("\n")?" ml":""}" data-ref="${id}:${k}:${m.id}" role="button" tabindex="0" aria-expanded="${open}"><span class="txt">${text(m,last[2])} ${tagsHtml(m)}</span><span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${last[0]}</span></span></div>${open?refTable(m):""}</div>`;
+  }).join("");
+  return `<div class="deshead">${ic?`<img class="desic" src="${ICON}${ic}.webp" alt="" onerror="this.style.display='none'">`:""}<span>${T(`${ko} ${pre?"접두어":"접미어"}`,`${e} ${pre?"Prefix":"Suffix"}`)}</span></div><div class="xbox">${rows}</div>`;
+}
 function tierTable(m){
   const ok=new Set(eligible(m)),on=new Set(picked(m)),n=m.tiers.length;
   return `<table class="tiers"><tbody>${m.tiers.map((t,i)=>
@@ -511,7 +533,7 @@ function renderTable(){
   applyCat();
   const tagOnFor=(des,sec)=>activeTags(1,false).length>0||(des&&lordsOn(sec).length>0); /* 상단 태그 바에서 "이 태그만 보기"를 고른 경우에만 (군주 태그는 훼손 쪽만) */
   const cnt=(list,des=false,sec)=>tagOnFor(des,sec)?`<span class="b gr" title="${T("선택한 태그에 해당하는 모드 수","Mods matching the selected tags")}">${list.filter(visible).length}</span>`:""; /* Total 의 모드 레벨 왼쪽에 녹색으로 표시 */
-  const desParts=[];
+  const desParts=[],refParts={breach_otherworldly:[],essence:[],perfect_essence:[]};
   const colsHtml=[["prefix",T("기본 접두어","Base Prefix")],["suffix",T("기본 접미어","Base Suffix")]].map(([k,title])=>{
     const flat=data[k].flat().filter(m=>!m.des), chosen=flat.flatMap(picked), anySel=flat.some(m=>sel()[m.id]!=null); /* Total 은 기본 모드만 */
     const poolSum=des=>sum(data[k].flat().filter(m=>!!m.des===des).flatMap(pool)),baseAll=poolSum(false),desAll=poolSum(true); /* 확률 분모: 표마다 따로 (접두/접미, 기본/훼손) */
@@ -535,9 +557,11 @@ function renderTable(){
       return `<div class="total bothtotal"><span>Total</span><span class="badges">${any?`<span class="b pr" title="${T("선택한 모드가 나올 확률 (기본 + 훼손)","Chance of selected (base + desecrated)")}">${pct(twice(revealChance(all,both,true)),1)}</span><span class="b wt est" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(both))}</span>`:""}<span class="b wt est" title="${T("전체 weight","Total weight")}">${fw(vis(all).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`;
     })():"";
     desParts.push(hasDes?`<div class="deshead" data-destoggle="${k}" role="button" tabindex="0" aria-expanded="${desOpen}"><img class="desic" src="${ICON}desecrated-symbol.webp" alt="" onerror="this.style.display='none'"><span>${k==="prefix"?T(`<span class="kw">훼손된 속성</span> 접두어`,"Desecrated Prefix"):T(`<span class="kw">훼손된 속성</span> 접미어`,"Desecrated Suffix")}</span><span class="deslords">${[["amanamu_mod","Amanamu"],["kurgal_mod","Kurgal"],["ulaman_mod","Ulaman"]].map(([t,n])=>btn(`class="t-${t}" data-tag="${t}" data-sec="${k}" data-state="${S.lords[k][t]||0}" title="${["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][S.lords[k][t]||0]}"`,n)).join("")}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${desOpen?`<div class="desbox">${desRows}${desTotal}</div>`:""}${bothTotal}`:"");
+    XSEC.forEach(([id])=>refParts[id].push(refSection(data,id,k)));
     return `<section><h2><span>${title}</span><span class="h2tools">${S.cur==="chaos"?`<button type="button" data-lock="${k}" aria-pressed="${!!S.lock[k]}" title="${S.lock[k]?T("잠금: 이 열이 정해졌다고 보고 열 안에서만 계산","Locked: chance within this column only"):T("잠금 해제: 접두/접미 50% 선택 후 열 안 weight 로 계산","Unlocked: 50% prefix/suffix, then weight within the column")}" aria-label="${T("확률 계산 범위 잠금","Lock chance scope")}">${S.lock[k]?`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`}</button>`:""}<input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}">${(()=>{const ex=flat.some(m=>picked(m).length)&&!flat.some(m=>S.open.has(m.id)),tip=ex?T("선택한 모드 티어 표 펼치기","Expand tiers of selected mods"):T("펼친 티어 표 모두 접기","Collapse all expanded tiers");return `<button type="button" data-collapse="${k}" title="${tip}" aria-label="${tip}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ex?'<path d="M7 6l5 5 5-5"/><path d="M7 13l5 5 5-5"/>':'<path d="M7 11l5-5 5 5"/><path d="M7 18l5-5 5 5"/>'}</svg></button>`})()}<button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(vis(flat).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(vis(flat).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
   }).join("");
-  $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+(desParts.some(Boolean)?`<div class="cols desrow">${desParts.map(h=>`<section>${h}</section>`).join("")}</div>`:"");
+  const rowOf=parts=>parts.some(Boolean)?`<div class="cols desrow">${parts.map(h=>`<section>${h}</section>`).join("")}</div>`:"";
+  $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+rowOf(refParts.breach_otherworldly)+rowOf(desParts)+rowOf(refParts.essence)+rowOf(refParts.perfect_essence); /* 기본 아래: Otherworldly(있을 때) → 훼손 → 에센스 → 완벽한 에센스 */
   updateChaos();
 }
 /* ▼ 접두·접미 열 공통 가로 폭(--colw): 전체 모드(티어 표 펼친 상태 포함) 중 가장 긴 것이 한 줄에 들어가는 최소 폭.
@@ -643,6 +667,7 @@ function act(el,ev){
   }
   else if(d.tag){if(ev&&(ev.ctrlKey||ev.metaKey))bulkTag(d.tag,d.sec);else if(ev&&ev.shiftKey)bulkExclude(d.tag,d.sec);else if(LORDS.includes(d.tag))S.lords[d.sec][d.tag]=S.lords[d.sec][d.tag]?0:1;else if(DEFSUB.includes(d.tag)&&S.tags.defences){const base=S.tags.defences;DEFSUB.forEach(t=>{S.tags[t]=S.tags[t]||base});S.tags.defences=0;S.tags[d.tag]=(S.tags[d.tag]+1)%3} /* 방어가 켜진(선택/제외) 상태에서 하위 태그 클릭: 방어를 세 하위 태그의 개별 상태로 풀고, 누른 태그를 평소처럼 선택→제외→없음 순으로 */
     else{S.tags[d.tag]=((S.tags[d.tag]||0)+1)%3;if(d.tag==="defences")DEFSUB.forEach(t=>{S.tags[t]=0});else normDef()}} /* 군주 태그(훼손 필터)는 제외 상태 없이 켬/끔만 */
+  else if(d.ref){const k="x:"+d.ref;S.open.has(k)?S.open.delete(k):S.open.add(k)} /* 참고용 표(Otherworldly·에센스·완벽한 에센스): 줄을 누르면 티어 표 펼침/접음 */
   else if(d.line){
     if(ev&&ev.shiftKey){ /* Shift+클릭: 풀에서 제외 / 복원 */
       const x=excl(),cm=allMods().find(m=>m.id===d.line);
@@ -689,13 +714,13 @@ function act(el,ev){
   if(!bones().some(b=>b.id===S.cur))S.echo=false; /* 뼈 선택이 풀리면 징조도 해제 */
   keep(el,render);
 }
-const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],button[data-taglock],button[data-collapse],tr[data-mod]";
+const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],button[data-taglock],button[data-collapse],tr[data-mod],[data-ref]";
 $("app").addEventListener("mousedown",e=>{if(e.shiftKey&&e.target.closest("[data-line]"))e.preventDefault()}); /* Shift+클릭 시 글자 선택 방지 */
 $("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el)act(el,e)});
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
 $("app").addEventListener("keydown",e=>{
   if(e.target.id==="minlv"&&/^[-+.eE]$/.test(e.key)){e.preventDefault();return} /* 음수·소수·지수 입력 차단 */
-  if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-line],[data-destoggle],tr[data-mod]")){e.preventDefault();act(e.target)}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-line],[data-destoggle],tr[data-mod],[data-ref]")){e.preventDefault();act(e.target)}
 });
 $("app").addEventListener("input",e=>{
   if(e.target.dataset.color){S.colors[e.target.dataset.color]=e.target.value;dispatchEvent(new Event("selcolor"));return} /* 선택 배경색: 다시 그리지 않고 색만 갱신 */
@@ -720,7 +745,7 @@ render();
 (function(){
   const q=[...Object.values(BONE_KIND).flatMap(([k])=>[{en:"Preserved "+k},{en:"Ancient "+k}]),...CUR,OMEN,ECHO,...CAT];
   q.forEach(c=>preload(c,()=>{}));
-  const d=new Image();d.onload=()=>KEEP.push(d);d.src=ICON+"desecrated-symbol.webp";
+  ["desecrated-symbol","altered-collarbone","essence-symbol"].forEach(n=>{const d=new Image();d.onload=()=>KEEP.push(d);d.src=ICON+n+".webp"});
 })();
 })();
 </script>
