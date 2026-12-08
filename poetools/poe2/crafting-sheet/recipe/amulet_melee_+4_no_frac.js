@@ -1,6 +1,6 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "근접 +4 생% (생% 분열 실패)",
+  "name": "Melee +4 생% (생% 분열 실패)",
   "category": "Amulet",
   "steps": [
     {
