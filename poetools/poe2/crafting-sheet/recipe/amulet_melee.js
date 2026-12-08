@@ -1,21 +1,20 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "Melee 저가",
+  "name": "Melee",
   "category": "Amulet",
   "steps": [
     {
       "title": "베이스",
-      "note": "방%/회%/체% + 레벨 3",
+      "note": "생%/방%/회% + 근접 레벨 3",
       "items": [
         {
           "c": "Base",
           "n": 1
         }
-      ],
-      "locked": true
+      ]
     },
     {
-      "title": "접두 2 (에센스)",
+      "title": "에센스",
       "note": "",
       "items": [
         {
@@ -124,6 +123,29 @@ window.CRAFT_RECIPE = {
         }
       ],
       "locked": true
+    },
+    {
+      "title": "기폭제",
+      "note": "",
+      "items": [
+        {
+          "c": "육체 기폭제",
+          "n": 16.7
+        }
+      ],
+      "locked": true
+    },
+    {
+      "title": "기폭제",
+      "note": "",
+      "items": [
+        {
+          "c": "갑각 기폭제",
+          "n": 16.7
+        }
+      ],
+      "locked": true,
+      "collapsed": true
     }
   ],
   "prices": {
