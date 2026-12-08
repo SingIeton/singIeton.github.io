@@ -90,7 +90,7 @@ Greater Chaos Orb
 Chaos Orb
 Fracturing Orb
 Orb of Annulment
-Perfect Jewellers Orb
+Perfect Jeweller's Orb
 
 
 [심연 Abyss]
