@@ -53,7 +53,7 @@ html[data-game]:not([data-game=home]) :is(main,.foot)>.wrap{box-sizing:border-bo
 .art{display:grid;place-items:center;padding:18px 0 4px;color:var(--pg)}
 .item.soon .art svg{filter:grayscale(1);opacity:.5}
 .ibody{padding:4px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
-.ibody p{margin:auto 0;font-size:14px;min-height:2lh} /* 설명 글: 위쪽 그림 아래~구분선 위 남는 공간의 세로 중앙 (카드 높이가 같아도 글 길이와 상관없이) */
+.ibody p{margin:auto 0;font-size:14px;min-height:2lh;display:flex;align-items:center;justify-content:center} /* 설명 글: 위쪽 그림 아래~구분선 위 남는 공간의 세로 중앙 (카드 높이가 같아도 글 길이와 상관없이) */
 .sep{width:100%;height:9px;border:0;margin:4px 0;position:relative;background:linear-gradient(90deg,transparent,var(--ln2) 20%,var(--ln2) 80%,transparent) center/100% 1px no-repeat}
 .sep::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border:1px solid var(--ln2);background:var(--sf);transform:translate(-50%,-50%) rotate(45deg)}
 .mods{list-style:none;margin:0;padding:0;color:var(--mod);font-size:14px}.mods li{margin:2px 0}
@@ -83,9 +83,9 @@ const SERVICES=[
 {dir:"mod-calculator",games:["poe2"],live:true,icon:"modtable",name:{ko:"속성 표",en:"Modifier Table"},
  desc:{ko:"아이템 그룹별 접두어·접미어\n티어와 가중치 확인",en:"Prefix and suffix tiers and weights by item group"}},
 {dir:"passive-tree",games:["poe2"],live:false,icon:"passive",name:{ko:"패시브 트리",en:"Passive Tree"},
- desc:{ko:"패시브 스킬 트리 노드 배치 확인",en:"Passive skill tree node layout"}},
+ desc:{ko:"패시브 스킬 트리 시뮬레이션",en:"Passive skill tree node"}},
 {dir:"atlas-tree",games:["poe2"],live:true,icon:"atlas",name:{ko:"아틀라스 트리",en:"Atlas Tree"},
- desc:{ko:"아틀라스 패시브 트리 노드 배치 확인",en:"Atlas passive tree node layout"}},
+ desc:{ko:"아틀라스 패시브 트리 시뮬레이션",en:"Atlas passive tree node"}},
 {dir:"overquality-flip",games:["poe2"],live:true,icon:"quality",name:{ko:"오버퀄리티 플리핑",en:"Overquality Flipping"},
  desc:{ko:"오버퀄리티 플리핑 수익 예상",en:"Projected profit from overquality flipping"}},
 {dir:"unique-corrupt",games:["poe2"],live:true,icon:"corrupt",name:{ko:"고유 타락 플리핑",en:"Unique Corruption Flipping"},
@@ -127,7 +127,7 @@ function renderHome(){
 function item(g,s){
   const head=`<div class="ihead"><h3>${esc(L(s.name))}</h3>${LANG==="en"?"":`<p>${esc(s.name.en)}</p>`}</div>`;
   const art=s.icon?`<div class="art">${ART[s.icon]}</div>`:"";
-  const body=`${art}<div class="ibody">${s.live?`${s.desc?`<p>${esc(L(s.desc)).replace(/\n/g,"<br>")}</p>`:""}${s.desc||s.mods?`<hr class="sep">`:""}${s.mods?`<ul class="mods">${L(s.mods).map(m=>`<li>${esc(m)}</li>`).join("")}</ul>`:""}<span class="go">${T("열기","Open")}</span>`:`<p>${T("곧 열립니다.","Opens soon.")}</p>${stat(false)}`}</div>`;
+  const body=`${art}<div class="ibody">${s.live?`${s.desc?`<p><span>${esc(L(s.desc)).replace(/\n/g,"<br>")}</span></p>`:""}${s.desc||s.mods?`<hr class="sep">`:""}${s.mods?`<ul class="mods">${L(s.mods).map(m=>`<li>${esc(m)}</li>`).join("")}</ul>`:""}<span class="go">${T("열기","Open")}</span>`:`<p>${T("곧 열립니다.","Opens soon.")}</p>${stat(false)}`}</div>`;
   return s.live?`<a class="item live" href="${svcHref(g,s)}">${head}${body}</a>`:`<div class="item soon" aria-disabled="true">${head}${body}</div>`;
 }
 function renderGame(g){
