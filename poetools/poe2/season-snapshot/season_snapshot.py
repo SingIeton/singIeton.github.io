@@ -163,6 +163,12 @@ Crackling Flux
 Void Flux
 
 
+[1.0]
+Bloodvial of Komaki
+Bloodvial of Eldra
+Bloodvial of Rithva
+
+
 [키 Key]
 # Ancient Crisis Fragment
 # Weathered Crisis Fragment
