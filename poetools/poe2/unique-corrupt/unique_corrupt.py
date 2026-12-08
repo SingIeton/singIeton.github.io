@@ -440,9 +440,9 @@ UNIQUES = [
         #   벨트는 퀄리티가 없으므로 quality_min 을 None 으로 두어 퀄리티 조건을 끈다 (전역 QUALITY_MIN 무시).
         "default_search": {"corrupted": True, "quality_min": None,
             "mods": [
-                M("# to maximum Life"),
-                M("# to Strength"),
-                M("# to Dexterity"),
+                M("# to maximum Life", min=50),
+                M("# to Strength", min=30),
+                M("# to Dexterity", min=30),
                 {**M("Has # Charm Slot", min=2), "group": ("implicit", "explicit")},      # 벨트 호신부 슬롯은 보통 implicit (실행 시 거래소 옵션 목록에서 있는 그룹을 자동 선택)
             ]},
         "base_search": {"corrupted": False},
@@ -832,6 +832,14 @@ def load_stats():
 STATS = {}
 
 
+class StatNotFound(Exception):
+    """trade2 옵션 목록에서 옵션 문구를 찾지 못했을 때 (패치로 문구가 바뀐 경우 등). 해당 장비만 건너뛰기 위해 사용."""
+
+
+class UniqueSkip(Exception):
+    """이 장비는 이번 실행에서 수집할 수 없음 (베이스 종류를 판별할 매물이 없는 경우 등). 다른 장비는 계속 수집."""
+
+
 def stat_id(text, group="explicit"):
     if not STATS:                      # 옵션 목록은 실제로 필요할 때(검색/링크 생성)만 로드
         STATS.update(load_stats())
@@ -847,8 +855,8 @@ def stat_id(text, group="explicit"):
         return ids[0]
     words = [w for w in norm_stat(text).split() if w != "#"]
     near = [k for k in pool if words and all(w in k for w in words)][:8]
-    sys.exit(f"옵션 문구를 찾지 못했습니다: '{text}' (그룹 {group}).\n비슷한 문구: {near or '없음'}\n"
-             f"정확한 문구로 고치거나 M(..., id='explicit.stat_...') 로 id 를 직접 지정하세요.")
+    raise StatNotFound(f"옵션 문구를 찾지 못했습니다: '{text}' (그룹 {group}). 비슷한 문구: {near or '없음'}. "
+                       f"정확한 문구로 고치거나 M(..., id='explicit.stat_...') 로 id 를 직접 지정하세요.")
 
 
 # ================================================================ 검색
@@ -1312,6 +1320,46 @@ def load_old(name, league, out_dir):
         return None
 
 
+SKIPPED = []      # 오류로 이번 실행에서 건너뛴 장비 이름
+
+
+def report_error(u, e):
+    """장비 하나의 수집 실패를 기록하고 경고를 출력한다 (실행은 계속)."""
+    msg = f"{fname(u)}: {e}"
+    print(f"  ⚠ {msg} -> 이 장비는 건너뜀")
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning title=고유 타락 수집 건너뜀::{msg}")
+    SKIPPED.append(fname(u))
+
+
+def write_index(out_dir):
+    """html 이 읽을 목록 파일: 폴더 안의 데이터 js 전체 (index.js 제외)"""
+    files = sorted(x for x in os.listdir(out_dir) if x.lower().endswith(".js") and x.lower() != "index.js")
+    with open(os.path.join(out_dir, "index.js"), "w", encoding="utf-8") as f:
+        f.write("window.UC_FILES = " + json.dumps(files, ensure_ascii=False) + ";\n")
+
+
+def prune_other_leagues(out_dir, league):
+    """헤더의 리그가 현재 리그와 다른 uniques/*.js 를 삭제 (항상 최신 리그 하나의 데이터만 유지). 헤더를 읽지 못한 파일은 건드리지 않는다."""
+    removed = []
+    for x in sorted(os.listdir(out_dir)):
+        if not x.lower().endswith(".js") or x.lower() == "index.js":
+            continue
+        path = os.path.join(out_dir, x)
+        try:
+            with open(path, encoding="utf-8") as f:
+                head = f.readline()
+        except OSError:
+            continue
+        m = re.match(r"/\* .*? / 리그: (.*) / 수집: (\S+) \*/", head)
+        if m and m.group(1) != league:
+            os.remove(path)
+            removed.append(f"{x} ({m.group(1)})")
+    if removed:
+        write_index(out_dir)
+        print(f"다른 리그의 데이터 {len(removed)}개 삭제 (현재 리그: {league}): {', '.join(removed)}")
+
+
 def save(data, league, out_dir, name, stamp=None):
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f"{name}.js")
@@ -1320,10 +1368,7 @@ def save(data, league, out_dir, name, stamp=None):
     with open(path, "w", encoding="utf-8") as f:
         f.write(f"/* {name} / 리그: {league} / 수집: {stamp} */\n")
         f.write("window.UC_DATA.push(" + json.dumps(data, ensure_ascii=False, indent=1) + ");\n")
-    # html 이 읽을 목록 파일: 폴더 안의 데이터 js 전체 (index.js 제외)
-    files = sorted(x for x in os.listdir(out_dir) if x.lower().endswith(".js") and x.lower() != "index.js")
-    with open(os.path.join(out_dir, "index.js"), "w", encoding="utf-8") as f:
-        f.write("window.UC_FILES = " + json.dumps(files, ensure_ascii=False) + ";\n")
+    write_index(out_dir)
     return path
 
 
@@ -1343,7 +1388,7 @@ def detect_def_type(u, league):
     s = call("POST", f"{BASE}/api/trade2/search/poe2/{league}", json=build_query(u, {"corrupted": False, "mods": []}))
     ids = (s.get("result") or [])[:1]
     if not ids:
-        sys.exit(f"{u['name']}: def_type 을 판별할 매물이 없습니다. 장비 설정에 \"def_type\" 을 직접 지정하세요.")
+        raise UniqueSkip(f"{u['name']}: def_type 을 판별할 매물이 없습니다. 장비 설정에 \"def_type\" 을 직접 지정하세요.")
     f = call("GET", f"{BASE}/api/trade2/fetch/{ids[0]}", params={"query": s["id"]})
     item = ((f.get("result") or [{}])[0].get("item")) or {}
     ext = item.get("extended") or {}
@@ -1353,20 +1398,28 @@ def detect_def_type(u, league):
            "int": bool(ext.get("es")) or "Energy Shield" in names}
     t = "_".join(k for k in ("str", "dex", "int") if has[k])
     if t not in DEFENCE_TYPES:
-        sys.exit(f"{u['name']}: def_type 을 판별하지 못했습니다 (감지: {t or '없음'}). 장비 설정에 \"def_type\" 을 직접 지정하세요.")
+        raise UniqueSkip(f"{u['name']}: def_type 을 판별하지 못했습니다 (감지: {t or '없음'}). 장비 설정에 \"def_type\" 을 직접 지정하세요.")
     return t
 
 
 def resolve_def_types(targets, league, out_dir):
     """def_type 이 필요한 장비(헬멧/방패)는 설정값 > 저장된 js > 거래소 판별 순으로 정한다. 판별은 값이 없을 때 한 번만."""
+    ok = []
     for u in targets:
         if not any(e.get("defence") for e in ENCHANTS.get(u.get("slot"), [])) or u.get("def_type"):
+            ok.append(u)
             continue
         t = saved_def_type(fname(u), out_dir)
         if not t:
-            t = detect_def_type(u, league)
+            try:
+                t = detect_def_type(u, league)
+            except (UniqueSkip, StatNotFound) as e:
+                report_error(u, e)
+                continue
             print(f"  [{fname(u)}] 베이스 종류 판별: {t}")
         u["def_type"] = t
+        ok.append(u)
+    return ok
 
 
 def main():
@@ -1393,7 +1446,7 @@ def main():
             sys.exit(f"UNIQUES 에 없는 장비: {args.target} (사용 가능: {', '.join(fname(u) for u in UNIQUES)})")
 
     league = resolve_league(args.league)
-    resolve_def_types(targets, league, args.out)
+    targets = resolve_def_types(targets, league, args.out)
     olds = {fname(u): load_old(fname(u), league, args.out) if args.use_cache else None for u in targets}
     n_search = sum(count_requests(u, olds[fname(u)]) for u in targets)
     est = estimate_seconds(n_search, n_search)
@@ -1404,7 +1457,11 @@ def main():
     started = time.monotonic()
     saved = []
     for u in targets:
-        data = analyze(u, league, olds[fname(u)])
+        try:
+            data = analyze(u, league, olds[fname(u)])
+        except (StatNotFound, UniqueSkip) as e:      # 옵션 문구 오류 등: 이 장비만 건너뛰고 나머지는 계속 수집
+            report_error(u, e)
+            continue
         if data:
             old = olds[fname(u)]
             keep = old and count_requests(u, old) == 0      # 거래소 검색 없이 캐시만 쓴 경우 기존 시세 시점 유지
@@ -1414,6 +1471,12 @@ def main():
     print(f"\n완료: 요청 {limiter.count}회, 소요 {(time.monotonic() - started) / 60:.1f}분")
     if saved:
         print("저장 완료 (uniques/index.js 목록 갱신됨):", ", ".join(saved))
+        if args.target.lower() == "all":      # 전체 수집일 때만: 이전 리그의 파일을 지워 최신 리그 하나만 남김
+            prune_other_leagues(args.out, league)
+    if SKIPPED:
+        print(f"⚠ 오류로 건너뛴 장비 {len(SKIPPED)}개: {', '.join(SKIPPED)}")
+        if not saved:
+            sys.exit("저장된 장비가 하나도 없어 실패로 종료합니다. 기존 파일은 그대로 둡니다.")
 
 
 if __name__ == "__main__":
