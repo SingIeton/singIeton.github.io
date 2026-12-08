@@ -88,20 +88,30 @@ Armourer's Scrap                방어구 장인의 고철
 
 
 [Essences]
-Essence of the Breach           균열의 에센스
-Essence of the Abyss            심연의 에센스
 Greater Essence of the Body     상위 육신의 에센스
-Perfect Essence of the Body     완벽한 육신의 에센스
 Greater Essence of the Mind     상위 정신의 에센스
-Perfect Essence of the Mind     완벽한 정신의 에센스
 Greater Essence of Insulation   상위 절연의 에센스
 Greater Essence of Thawing      상위 해동의 에센스
 Greater Essence of Grounding    상위 접지의 에센스
 Greater Essence of Ruin         상위 폐허의 에센스
-Perfect Essence of Ruin         완벽한 폐허의 에센스
 Greater Essence of Opulence     상위 풍요의 에센스
-Perfect Essence of Opulence     완벽한 풍요의 에센스
+Perfect Essence of the Body     완벽한 육신의 에센스
+Perfect Essence of the Mind     완벽한 정신의 에센스
 Perfect Essence of Enhancement  완벽한 강화의 에센스
+Perfect Essence of Opulence     완벽한 풍요의 에센스
+Perfect Essence of Ruin         완벽한 폐허의 에센스
+Perfect Essence of Haste        완벽한 가속의 에센스
+Perfect Essence of Abrasion     완벽한 마모의 에센스
+Perfect Essence of Seeking      완벽한 추구의 에센스
+Perfect Essence of Sorcery      완벽한 마술의 에센스
+Perfect Essence of Alacrity     완벽한 기민성의 에센스
+Perfect Essence of Command      완벽한 지휘의 에센스
+Essence of the Breach           균열의 에센스
+Essence of the Abyss            심연의 에센스
+Essence of Delirium             섬망의 에센스
+Essence of Insanity             광기의 에센스
+Essence of Horror               경악의 에센스
+Essence of Hysteria             발작의 에센스
 
 
 [Abyss]
@@ -192,8 +202,10 @@ Crackling Flux          치직대는 유동체
 Void Flux               공허 유동체
 
 
-[Bloodmark]
-
+[Bloodvial]
+Bloodvial of Komaki
+Bloodvial of Eldra
+Bloodvial of Rithva
 
 
 """
