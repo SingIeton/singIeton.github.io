@@ -58,6 +58,9 @@ jobs:
           for path in out.splitlines():
               if not path.endswith(".js"):
                   continue
+              if not os.path.exists(path):      # 이전 리그 파일 삭제분(git ls-files -m 에 포함됨)은 검사 대상이 아님
+                  print("DEL ", path)
+                  continue
               try:
                   text = open(path, encoding="utf-8").read()
                   if path.endswith("/index.js"):
