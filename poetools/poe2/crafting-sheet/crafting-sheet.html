@@ -221,7 +221,7 @@ const fmt=n=>{n=+n;const a=Math.abs(n);return n.toLocaleString(LANG==="en"?"en-U
 /* 재화 목록(자동완성용, 직접 입력도 가능). 시세 파일을 읽으면 그 안의 재화도 목록에 추가됩니다. 한글 이름은 아래 KO_LOCAL 에 적거나, 시세 파일(names_ko)로 받아옵니다. */
 const CUR=["Divine Orb","Exalted Orb","Chaos Orb","Orb of Annulment","Regal Orb","Orb of Alchemy","Orb of Augmentation","Orb of Transmutation","Vaal Orb","Orb of Chance"];
 /* 이름 정규화: 대소문자·공백·하이픈·아포스트로피 차이를 무시 ("Greater Exalted Orb" = "greater-exalted-orb") */
-const nk=n=>String(n).trim().toLowerCase().replace(/['’]/g,"").replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
+const nk=n=>String(n).trim().toLowerCase().replace(/['’]/g,"").replace(/[^\p{L}\p{N}()\[\]{}<>]+/gu,"-").replace(/^-+|-+$/g,""); /* 괄호는 이름의 일부로 취급: "(분열의 오브)" 는 "분열의 오브" 와 다른 이름 (단가·아이콘 매칭 안 됨) */
 const SPECIAL={"hinekoras-lock":"Hinekora's Lock","uul-netols-catalyst":"Uul-Netol's Catalyst","xophs-catalyst":"Xoph's Catalyst","tuls-catalyst":"Tul's Catalyst","eshs-catalyst":"Esh's Catalyst","chayulas-catalyst":"Chayula's Catalyst"};
 /* 시세 파일의 슬러그 키(greater-exalted-orb)를 표시 이름(Greater Exalted Orb)으로 */
 const pretty=k=>/[A-Z\s]/.test(k)?k:SPECIAL[k]||k.split("-").map((w,i)=>i&&(w==="of"||w==="the")?w:w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
