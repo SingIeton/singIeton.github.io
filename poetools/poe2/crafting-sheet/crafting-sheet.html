@@ -393,7 +393,7 @@ const msg=()=>{}; /* 안내 문구는 표시하지 않음 */
 
 function renderAll(){
   document.title=T("제작 시트","Crafting Sheet")+" | PoE Tools";
-  $("app").innerHTML=`<div class="ghead sm"><span class="mini" aria-hidden="true">2</span><div><div class="toprow"><a class="game" href="../poe2.html">Path of Exile 2</a><span class="exts"><select id="modsel" aria-label="${T("아이템 타입","Item type")}">${modOpts()}</select><a class="ext" id="poe2db" href="${modUrl(MODSEL)}" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a><a class="ext" href="https://www.craftofexile.com/?game=poe2" target="_blank" rel="noopener noreferrer">Craft of Exile ↗</a></span></div><h1>${T("제작 시트","Crafting Sheet")}</h1><div class="subrow"><p class="sub">${T("레시피를 단계별로 기록하고, 단계별·전체 소모 재화와 총 비용을 확인합니다.","Record a recipe step by step and see per-step and total currency used and total cost.")}</p><select id="psrc" class="psrc${PRDY?" ready":""}" aria-label="${T("시세","Prices")}">${psrcOpts()}</select></div></div></div>
+  $("app").innerHTML=`<div class="ghead sm"><span class="mini" aria-hidden="true">2</span><div><div class="toprow"><a class="game" href="../poe2.html">Path of Exile 2</a><span class="exts"><a class="ext" id="poe2db" href="https://poe2db.tw/kr/Modifiers" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a><a class="ext" href="../mod-calculator/mod-calculator.html">PoE2Tools ↗</a><a class="ext" href="https://www.craftofexile.com/?game=poe2" target="_blank" rel="noopener noreferrer">Craft of Exile ↗</a></span></div><h1>${T("제작 시트","Crafting Sheet")}</h1><div class="subrow"><p class="sub">${T("레시피를 단계별로 기록하고, 단계별·전체 소모 재화와 총 비용을 확인합니다.","Record a recipe step by step and see per-step and total currency used and total cost.")}</p><select id="psrc" class="psrc${PRDY?" ready":""}" aria-label="${T("시세","Prices")}">${psrcOpts()}</select></div></div></div>
 <div class="bar"><input type="text" class="rn" id="rname" value="${esc(R.name)}" placeholder="${T("레시피 이름","Recipe name")}" aria-label="${T("레시피 이름","Recipe name")}"></div>
 <div class="acts-bar"><div class="acts"><div class="l"><div class="grp"><button type="button" data-a="new">${ICO.reset}${T("초기화","Reset")}</button></div></div>
 <div class="c"><div class="grp" role="group" aria-label="${T("목록","List")}"><select id="list" aria-label="${T("저장된 레시피","Saved recipes")}"></select><button type="button" data-a="loadidx">${ICO.up}${T("불러오기","Load")}</button><button type="button" data-a="savelist">${ICO.dl}${T("저장","Save")}</button></div></div>
@@ -766,7 +766,6 @@ $("app").addEventListener("input",e=>{
   if(f==="c"){if(isKnown(t.value))commitName(t);clearTimeout(t._t);t._t=setTimeout(()=>setIcon(t.closest(".it").querySelector(".ci"),t.value),250)}
   f==="c"||f==="n"?upd():sums();
 });
-$("app").addEventListener("change",e=>{if(e.target.id!=="modsel")return;MODSEL=e.target.value;$("poe2db").href=modUrl(MODSEL)}); /* 아이템 타입 선택 → PoE2DB 링크 갱신 */
 /* ── 재화 자동완성 ──
    검색어를 공백으로 나눠 각 조각이 (영어 이름 + 한글 이름) 어디에든 부분 일치하면 표시합니다. 순서 무관: "res cold" → Cold Resistance.
    화면 언어와 상관없이 영어·한글 어느 쪽으로 입력해도 같은 재화가 나오며, 다른 언어 이름은 옆에 작게 함께 보여 줍니다. */
