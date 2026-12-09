@@ -395,15 +395,16 @@ const twice=p=>S.echo&&boneOn()?1-(1-p)*(1-p):p;
 function revealChance(mods,want,all){
   const T2=new Set(want);
   const units=mods.map(m=>{const a=pool(m);return{des:!!m.des,w:sum(a),s:sum(a.filter(t=>T2.has(t)))}}).filter(u=>u.w>0);
-  const two=list=>{ /* 비복원 2회 추첨에서 하나 이상 성공할 확률 */
-    const P=list.reduce((n,u)=>n+u.w,0),hit=list.reduce((n,u)=>n+u.s,0);
-    if(!P)return 0;
-    let miss=0;
-    list.forEach(u=>{const rest=P-u.w;miss+=(u.w-u.s)/P*(rest>1e-9?(rest-(hit-u.s))/rest:1)});
-    return 1-miss;
-  };
+  const draw=(list,k)=>{ /* 비복원 k회 추첨에서 하나 이상 성공할 확률 */
+    const noHit=(l,n)=>{
+      const P=l.reduce((a,u)=>a+u.w,0);
+      if(n<=0||P<=1e-9)return 1;
+      return l.reduce((a,u)=>a+(u.w-u.s)/P*noHit(l.filter(x=>x!==u),n-1),0);
+    };
+    return 1-noHit(list,k);
+  },two=list=>draw(list,2);
   const des=units.filter(u=>u.des),D=des.reduce((n,u)=>n+u.w,0);
-  if(!D)return two(units); /* 훼손 모드 데이터가 없는 그룹: 기본 풀만으로 계산 */
+  if(!D)return draw(units,3); /* 훼손 모드 데이터가 없는 그룹: 선택지 3개 모두 기본 풀에서 */
   return des.reduce((n,g)=>n+g.w/D*(all&&g.s>0?1:two(units.filter(u=>u!==g))),0); /* all: 고정 훼손 슬롯이 선택한 모드면 성공 */
 }
 const tagName=id=>{const t=TAGS.find(x=>x[0]===id);return t?T(t[1],t[2]):id};
