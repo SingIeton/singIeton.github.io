@@ -738,6 +738,8 @@ function act(el,ev){
 const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],button[data-taglock],button[data-collapse],tr[data-mod],[data-ref]";
 $("app").addEventListener("mousedown",e=>{if(e.shiftKey&&e.target.closest("[data-line]"))e.preventDefault()}); /* Shift+클릭 시 글자 선택 방지 */
 $("pdbLink").addEventListener("click",syncPdb); /* 클릭 시점에 한 번 더 현재 카테고리 주소로 맞춤 */
+$("app").addEventListener("mousedown",e=>{if(e.button===1&&e.target.closest("[data-sub]"))e.preventDefault()}); /* 휠 클릭 시 자동 스크롤 방지 */
+$("app").addEventListener("auxclick",e=>{if(e.button!==1)return;const el=e.target.closest("[data-sub]");if(!el)return;e.preventDefault();window.open(location.href.split("#")[0]+"#sub="+el.dataset.sub,"_blank")}); /* 하위 카테고리 휠 클릭: 새 탭에서 해당 카테고리로 열기 */
 $("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el&&!(el.matches("h2")&&e.target.closest(".h2tools")))act(el,e)}); /* 제목줄 안의 도구(색상·잠금 등) 클릭은 접기로 처리하지 않음 */
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
 $("app").addEventListener("keydown",e=>{
@@ -772,6 +774,10 @@ addEventListener("sitebar:lang",render);
 try{ /* 마지막으로 선택한 카테고리 복원 (하위 카테고리면 상위 그룹도 펼침) */
   const last=localStorage.getItem("mc-type"),top=TYPES.find(t=>t[0]===last),par=TYPES.find(t=>t[3]&&t[3].some(x=>x[0]===last));
   if(top&&!top[3])S.type=last; else if(par){S.type=last;S.openType=par[0]}
+}catch(e){}
+try{ /* 휠 클릭으로 새 탭에서 열린 경우(#sub=ID): 해당 하위 카테고리를 선택하고 상위 그룹도 펼침 */
+  const hs=(location.hash.match(/^#sub=([\w]+)$/)||[])[1],hp=hs&&TYPES.find(t=>t[3]&&t[3].some(x=>x[0]===hs));
+  if(hp){S.type=hs;S.openType=hp[0]}
 }catch(e){}
 render();
 /* 페이지가 열리자마자 모든 아이콘(심연의 뼈 3종 · 커런시 · 징조 · 기폭제 · 훼손 기호)을 한꺼번에 미리 불러옴. 장비 종류를 바꿔도 로딩이 보이지 않음 */
