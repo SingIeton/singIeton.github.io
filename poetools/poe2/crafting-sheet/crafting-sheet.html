@@ -686,10 +686,12 @@ function saveList(){ /* 현재 목록을 index.js 로 저장 (파일 이름만 �
   a.href=URL.createObjectURL(new Blob([indexJs(LIST.map(x=>x.file))],{type:"text/javascript"}));a.download="index.js";a.click();URL.revokeObjectURL(a.href);
 }
 /* 단계 i 에 재화 줄을 추가하고, 새로 생긴 재화 칸으로 바로 포커스 ("+ 추가" 버튼과 Ctrl+Enter 가 함께 사용) */
-function addItem(i){
+function addItem(i,after){
   const s=R.steps[i];if(!s||s.locked)return;
-  const it={c:"",n:1};s.items.push(it);UNDO.push(()=>{const k=s.items.indexOf(it);if(k>=0)s.items.splice(k,1)});refresh();
-  const f=[...document.querySelectorAll(`.step[data-i="${i}"] .it [data-f=c]`)].pop();if(f)f.focus();
+  const it={c:"",n:1};
+  const pos=(after!=null&&after>=0&&after<s.items.length)?after+1:s.items.length; /* after: 이 줄 바로 아래에 삽입, 없으면 맨 아래 */
+  s.items.splice(pos,0,it);UNDO.push(()=>{const k=s.items.indexOf(it);if(k>=0)s.items.splice(k,1)});refresh();
+  const fs=[...document.querySelectorAll(`.step[data-i="${i}"] .it [data-f=c]`)];const f=fs[pos]||fs.pop();if(f)f.focus();
 }
 /* 단계를 맨 끝에 추가하고 첫 재화 칸으로 포커스 ("+ 단계 추가" 버튼과 Ctrl+Shift+Enter 가 함께 사용) */
 /* 분기 전환: 분기점 아래의 메인 단계들과 왼쪽 분기 단계들의 자리를 서로 바꿈 (같은 높이에서는 메인만 계산되므로 계산 대상이 바뀜) */
@@ -1034,7 +1036,8 @@ $("app").addEventListener("keydown",e=>{
   if(e.key!=="Enter"||!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||e.isComposing||e.keyCode===229)return;
   const st=e.target.closest&&e.target.closest(".step");if(!st)return;
   e.preventDefault();acHide();
-  addItem(+st.dataset.i);
+  const row=e.target.closest(".it");
+  addItem(+st.dataset.i,row?+row.dataset.j:null);
 });
 /* Ctrl+Shift+Enter (Mac은 ⌘+Shift+Enter): 단계 추가 ("+ 단계 추가" 버튼과 같음) */
 $("app").addEventListener("keydown",e=>{
