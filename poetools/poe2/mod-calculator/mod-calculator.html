@@ -55,13 +55,17 @@ body{background:#161617}
 .mc .tags button[data-state="1"]{background:#673ab7}
 .mc .tags button[data-state="2"]{background:#673ab7;text-decoration:line-through;border-color:#55617d}
 .mc .tags button.tlock{margin-left:14px;padding:7px 6px;border:0;background:none;line-height:0;display:inline-grid;place-items:center;color:#dee2e6} /* 필터 풀 잠금 버튼 */
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,var(--colw,1fr)));gap:12px;align-items:start} /* --colw: fitCols() 가 계산한 접두·접미 공통 폭 */
+.cols{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,var(--colw,1fr)));gap:12px;align-items:start} /* --colw: fitCols() 가 계산한 접두·접미 공통 폭 */
 .mc.meas{position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;width:max-content;max-width:none;margin:0;padding:0;white-space:nowrap} /* 폭 측정용 숨김 영역 */
 .mc.meas .tiers{width:auto}
 .mc.meas .tiers td:last-child{width:auto} /* 마지막 칸 width:1% 가 측정 영역에서 폭을 100배로 키우는 것을 막음 */
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-.mc h2{font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;margin:0;padding:2px 0;border-top:1px solid var(--line)}
+.mc h2{font:400 20px/1.2 Verdana,"Malgun Gothic",sans-serif;margin:0;padding:0;box-sizing:border-box;height:40px} /* 높이 40px = poe2db .card-header (패딩 8px×2 + h5 20px×1.2) */
 .mc h2{display:flex;align-items:center;gap:6px}
+.mc h2[data-destoggle]{cursor:pointer;user-select:none} /* 기본 접두어·접미어 제목줄: 눌러서 표 접기/펼치기 */
+.mc h2,.deshead{position:relative}
+.wtip{position:fixed;z-index:1000;display:none;pointer-events:none;transform:translate(-50%,-100%);margin-top:-6px;padding:4px 8px;border-radius:6px;background:#222;color:#fff;opacity:.9;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;text-align:center;white-space:nowrap} /* weight 위에 마우스를 올렸을 때 나오는 확률 말풍선 (PoE2DB 와 같은 모양) */
+.wtip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#222;border-bottom:0}
 .h2tools{margin-left:auto;display:flex;align-items:center;gap:4px}
 .mc .h2tools button{display:grid;place-items:center;padding:3px 5px;line-height:0;background:none;border:0} /* 초기화·자물쇠 버튼: 배경·테두리 없음 */
 .mc .h2tools button[data-lock]{background:none;border:0;outline:0}
@@ -74,8 +78,9 @@ body{background:#161617}
 .line.ml{align-items:flex-start}.line.ml>.b,.line.ml>.badges{margin-top:3px} /* 여러 줄 모드: 배지를 첫 줄 높이에 맞춤 */
 .line.ex{opacity:.38}.line.ex .txt{text-decoration:line-through} /* weight 풀에서 제외된 모드 */
 .b.wt.x{text-decoration:line-through}
-.desrow{margin-top:19px} /* 훼손된 속성: 접두어·접미어 두 열이 같은 줄에서 시작하도록 Total 아래 별도 행 */
-.deshead{display:flex;align-items:center;gap:6px;padding:2px 0;border-top:1px solid var(--line);font:400 20px/1.5 Verdana,"Malgun Gothic",sans-serif;color:#fff;cursor:pointer;user-select:none}
+.desrow{margin-top:16px} /* 훼손된 속성: 접두어·접미어 두 열이 같은 줄에서 시작하도록 Total 아래 별도 행 */
+.cols:not(:has(.blk,.total))+.desrow{margin-top:0} /* 위 행이 전부 접혀 있으면(모드 줄·Total 없음) 아래 행과의 간격도 함께 접음 */
+.deshead{display:flex;align-items:center;gap:6px;padding:0;box-sizing:border-box;height:40px;font:400 20px/1.2 Verdana,"Malgun Gothic",sans-serif;color:#fff;cursor:pointer;user-select:none}
 .deshead .desic{width:28px;height:28px;object-fit:contain;flex:none}
 .deshead .deslords{display:flex;gap:4px;margin-left:8px;flex:none}
 .mc .deshead .deslords button{font:italic 900 12px/1 "Arial Black","Segoe UI",Verdana,sans-serif;letter-spacing:.3px;background:#00000044;border:1px solid #aa9e82;border-radius:7px;padding:4px 6px;color:#fff;cursor:pointer}
@@ -292,7 +297,7 @@ const DES=[
 const TYPES=[
  ["OneHand","한손 무기","One Handed Weapons",[["Claw","클로","Claw"],["Dagger","단검","Dagger"],["Wand","마법봉","Wand"],["OneHandSword","한손 검","One Hand Sword"],["OneHandAxe","한손 도끼","One Hand Axe"],["OneHandMace","한손 철퇴","One Hand Mace"],["Sceptre","셉터","Sceptre"],["Spear","창","Spear"],["Flail","도리깨","Flail"]]],
  ["TwoHand","양손 무기","Two Handed Weapons",[["TwoHandSword","양손 검","Two Hand Sword"],["TwoHandAxe","양손 도끼","Two Hand Axe"],["TwoHandMace","양손 철퇴","Two Hand Mace"],["Quarterstaff","육척봉","Quarterstaff"],["Staff","지팡이","Staff"],["Bow","활","Bow"],["Crossbow","쇠뇌","Crossbow"],["Talisman","부적","Talisman"]]],
- ["Offhand","보조 장비","Offhands",[["Quiver","화살통","Quiver"],["Shield_str","방패(str)","Shield (str)"],["Shield_str_dex","방패(str_dex)","Shield (str_dex)"],["Shield_str_int","방패(str_int)","Shield (str_int)"],["Buckler","버클러","Buckler"],["Focus","집중구","Focus"]]],["Helmet","투구","Helmets",[["Helmet_str","투구(str)","Helmet (str)"],["Helmet_dex","투구(dex)","Helmet (dex)"],["Helmet_int","투구(int)","Helmet (int)"],["Helmet_str_dex","투구(str_dex)","Helmet (str_dex)"],["Helmet_str_int","투구(str_int)","Helmet (str_int)"],["Helmet_dex_int","투구(dex_int)","Helmet (dex_int)"]]],["BodyArmour","갑옷","Body Armours",[["BodyArmour_str","갑옷(str)","Body Armour (str)"],["BodyArmour_dex","갑옷(dex)","Body Armour (dex)"],["BodyArmour_int","갑옷(int)","Body Armour (int)"],["BodyArmour_str_dex","갑옷(str_dex)","Body Armour (str_dex)"],["BodyArmour_str_int","갑옷(str_int)","Body Armour (str_int)"],["BodyArmour_dex_int","갑옷(dex_int)","Body Armour (dex_int)"],["BodyArmour_str_dex_int","갑옷(str_dex_int)","Body Armour (str_dex_int)"]]],["Gloves","장갑","Gloves",[["Gloves_str","장갑(str)","Gloves (str)"],["Gloves_dex","장갑(dex)","Gloves (dex)"],["Gloves_int","장갑(int)","Gloves (int)"],["Gloves_str_dex","장갑(str_dex)","Gloves (str_dex)"],["Gloves_str_int","장갑(str_int)","Gloves (str_int)"],["Gloves_dex_int","장갑(dex_int)","Gloves (dex_int)"]]],["Boots","장화","Boots",[["Boots_str","장화(str)","Boots (str)"],["Boots_dex","장화(dex)","Boots (dex)"],["Boots_int","장화(int)","Boots (int)"],["Boots_str_dex","장화(str_dex)","Boots (str_dex)"],["Boots_str_int","장화(str_int)","Boots (str_int)"],["Boots_dex_int","장화(dex_int)","Boots (dex_int)"]]],["Belt","허리띠","Belts"],["Amulet","목걸이","Amulets"],["Ring","반지","Rings"]];
+ ["Offhand","보조 장비","Offhands",[["Shield_str","방패(str)","Shield (str)"],["Shield_str_dex","방패(str_dex)","Shield (str_dex)"],["Shield_str_int","방패(str_int)","Shield (str_int)"],["Buckler","버클러","Buckler"],["Quiver","화살통","Quiver"],["Focus","집중구","Focus"]]],["Helmet","투구","Helmets",[["Helmet_str","투구(str)","Helmet (str)"],["Helmet_dex","투구(dex)","Helmet (dex)"],["Helmet_int","투구(int)","Helmet (int)"],["Helmet_str_dex","투구(str_dex)","Helmet (str_dex)"],["Helmet_str_int","투구(str_int)","Helmet (str_int)"],["Helmet_dex_int","투구(dex_int)","Helmet (dex_int)"]]],["BodyArmour","갑옷","Body Armours",[["BodyArmour_str","갑옷(str)","Body Armour (str)"],["BodyArmour_dex","갑옷(dex)","Body Armour (dex)"],["BodyArmour_int","갑옷(int)","Body Armour (int)"],["BodyArmour_str_dex","갑옷(str_dex)","Body Armour (str_dex)"],["BodyArmour_str_int","갑옷(str_int)","Body Armour (str_int)"],["BodyArmour_dex_int","갑옷(dex_int)","Body Armour (dex_int)"],["BodyArmour_str_dex_int","갑옷(str_dex_int)","Body Armour (str_dex_int)"]]],["Gloves","장갑","Gloves",[["Gloves_str","장갑(str)","Gloves (str)"],["Gloves_dex","장갑(dex)","Gloves (dex)"],["Gloves_int","장갑(int)","Gloves (int)"],["Gloves_str_dex","장갑(str_dex)","Gloves (str_dex)"],["Gloves_str_int","장갑(str_int)","Gloves (str_int)"],["Gloves_dex_int","장갑(dex_int)","Gloves (dex_int)"]]],["Boots","장화","Boots",[["Boots_str","장화(str)","Boots (str)"],["Boots_dex","장화(dex)","Boots (dex)"],["Boots_int","장화(int)","Boots (int)"],["Boots_str_dex","장화(str_dex)","Boots (str_dex)"],["Boots_str_int","장화(str_int)","Boots (str_int)"],["Boots_dex_int","장화(dex_int)","Boots (dex_int)"]]],["Belt","허리띠","Belts"],["Amulet","목걸이","Amulets"],["Ring","반지","Rings"]];
 const TAGS=[["attribute","능력치","Attribute"],["life","생명력","Life"],["mana","마나","Mana"],["defences","방어","Defences"],["armour","방어도","Armour"],["evasion","회피","Evasion"],["energy_shield","에너지 보호막","Energy Shield"],["elemental","원소","Elemental"],["fire","화염","Fire"],["cold","냉기","Cold"],["lightning","번개","Lightning"],["chaos","카오스","Chaos"],["resistance","저항","Resistance"],["physical","물리","Physical"],["attack","공격","Attack"],["damage","피해","Damage"],["critical","치명타","Critical"],["speed","속도","Speed"],["caster","시전","Caster"],["minion","소환수","Minion"],["gem","젬","Gem"],["aura","오라","Aura"],["ailment","상태 이상","Ailment"],["curse","저주","Curse"],["charm","호신부","Charm"],["none","속성 없음","No Tags"]]; /* none: 태그가 하나도 없는 모드 */
 const hasTag=(m,t)=>t==="none"?!m.tags.length:t==="defences"?m.tags.some(x=>["defences","armour","evasion","energy_shield"].includes(x)):m.tags.includes(t); /* 방어 = 방어도·회피·에너지 보호막 모두 포함 */
 /* 커런시: min = [normal, greater, perfect] 의 최소 모드 레벨 */
@@ -495,15 +500,16 @@ function refSection(data,id,k){
   const tk="x:"+id+":"+k,xopen=!S.desClosed[tk];
   return `<div class="deshead" data-destoggle="${tk}" role="button" tabindex="0" aria-expanded="${xopen}">${ic?`<img class="desic" src="${ICON}${ic}.webp" alt="" onerror="this.style.display='none'">`:""}<span>${T(`${ko} ${pre?"접두어":"접미어"}`,`${e} ${pre?"Prefix":"Suffix"}`)}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${xopen?`<div class="xbox">${rows}</div>`:""}`;
 }
-function tierTable(m){
+const ptip=(w,den)=>den>0&&w>0?` data-pct="${(w/den*100).toFixed(3)}%"`:""; /* weight 에 마우스를 올리면 보이는 확률: 그 weight ÷ 같은 표의 전체 weight */
+function tierTable(m,den){
   const ok=new Set(eligible(m)),on=new Set(picked(m)),n=m.tiers.length;
   return `<table class="tiers"><tbody>${m.tiers.map((t,i)=>
-    `<tr class="${ok.has(t)?(on.has(t)?"sel":""):"off"}" data-mod="${m.id}" data-lv="${t[0]}"${ok.has(t)?' tabindex="0"':""} aria-selected="${on.has(t)}"><td>T${n-i}</td><td>${t[3]}</td><td>${t[0]}</td><td>${text(m,t[2])} ${tagsHtml(m)}</td><td><span class="b wt${wcls([t])}${m.est?" est":""}">${fw(wt(t))}</span></td></tr>`).join("")}</tbody></table>`;
+    `<tr class="${ok.has(t)?(on.has(t)?"sel":""):"off"}" data-mod="${m.id}" data-lv="${t[0]}"${ok.has(t)?' tabindex="0"':""} aria-selected="${on.has(t)}"><td>T${n-i}</td><td>${t[3]}</td><td>${t[0]}</td><td>${text(m,t[2])} ${tagsHtml(m)}</td><td><span class="b wt${wcls([t])}${m.est?" est":""}"${ok.has(t)?ptip(wt(t),den):""}>${fw(wt(t))}</span></td></tr>`).join("")}</tbody></table>`;
 }
-function badges(mods){
+function badges(mods,den){
   const live=mods.filter(m=>!isEx(m)),src=live.length?live:mods,x=!live.length; /* 전부 제외된 경우: 원래 weight 를 취소선으로 표시 */
-  if(mods.every(m=>m.des))return `<span class="badges"><span class="b lv">${mods[0].tiers[mods[0].tiers.length-1][0]}</span><span class="b wt est">${DES_WEIGHT}</span></span>`; /* 훼손된 속성: 레벨 / 추정 weight */
-  return `<span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${Math.max(...mods.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(src.flatMap(eligible))}${mods.some(m=>m.est)?" est":""}${x?" x":""}" title="Weight">${fw(src.reduce((n,m)=>n+sum(eligible(m)),0))}</span></span>`;
+  if(mods.every(m=>m.des))return `<span class="badges"><span class="b lv">${mods[0].tiers[mods[0].tiers.length-1][0]}</span><span class="b wt est"${mods.some(isEx)?"":ptip(DES_WEIGHT,den)}>${DES_WEIGHT}</span></span>`; /* 훼손된 속성: 레벨 / 추정 weight */
+  return `<span class="badges"><span class="b lv" title="${T("최고 모드 iLvl","Highest mod level")}">${Math.max(...mods.map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(src.flatMap(eligible))}${mods.some(m=>m.est)?" est":""}${x?" x":""}"${x?"":ptip(src.reduce((n,m)=>n+sum(eligible(m)),0),den)}>${fw(src.reduce((n,m)=>n+sum(eligible(m)),0))}</span></span>`;
 }
 const CHAOS_SPLIT_50=false; /* 카오스 오브: true = 접두/접미를 50% 로 먼저 고른 뒤 열 안 weight 로 계산, false = 접두+접미 전체 풀 기준 weight 로 계산 */
 /* 카오스 오브 선택 중 + 선택한 모드가 있을 때: 한 번 돌릴 때 선택한 모드가 나올 확률 p = (접두 선택 weight + 접미 선택 weight) / (접두 풀 + 접미 풀)
@@ -544,13 +550,14 @@ function renderTable(){
     const poolSum=des=>sum(data[k].flat().filter(m=>!!m.des===des).flatMap(pool)),baseAll=poolSum(false),desAll=poolSum(true); /* 확률 분모: 표마다 따로 (접두/접미, 기본/훼손) */
     const both=S.cur==="chaos"&&!S.lock[k]&&["prefix","suffix"].every(x=>sum(data[x].flat().filter(m=>!m.des).flatMap(pool))>0),half=both&&CHAOS_SPLIT_50?.5:1,baseDen=both&&!CHAOS_SPLIT_50?sum(["prefix","suffix"].flatMap(x=>data[x].flat().filter(m=>!m.des).flatMap(pool))):baseAll; /* 카오스 오브: 기본은 접두+접미 전체 풀이 분모. CHAOS_SPLIT_50=true 면 50% 로 고른 뒤 열 안 weight → 열 확률 × 0.5. 잠금 시 그 열이 이미 정해진 것으로 보고 100% */
     const chance=(des,want)=>boneOn()?pct(twice(revealChance(data[k].flat(),want,true)),1):pct(twice(desAll||baseAll?sum(want)/(des?desAll:baseDen)*(des?1:half):0),1); /* 뼈 선택 시 기본 모드만 드러내기 확률 */
+    const denOf=des=>vis(data[k].flat().filter(m=>!!m.des===des)).reduce((n,m)=>n+sum(pool(m)),0),dBase=denOf(false),dDes=denOf(true); /* 표마다 따로: 기본 / 훼손 */
     const mkRows=des=>data[k].map(block=>{
       if(!!block[0].des!==des)return "";
       const shown=block.filter(visible); if(!shown.length)return "";
       const multi=block.length>1;
-      return `<div class="blk${multi?" multi":""}">${multi?badges(block):""}${shown.map(m=>{
+      return `<div class="blk${multi?" multi":""}">${multi?badges(block,des?dDes:dBase):""}${shown.map(m=>{
         const p=picked(m),ex=isEx(m),open=S.open.has(m.id)&&!ex&&!m.des;
-        return `<div class="line${p.length?" sel":""}${(en()?m.en:m.ko).includes("\n")?" ml":""}${ex?" ex":""}${eligible(m).length?"":" off"}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"${ex?` title="${T("weight 계산에서 제외됨 (Shift+클릭으로 복원)","Excluded from the pool (Shift+click to restore)")}"`:""}><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${chance(des,p)}</span>`:""}${multi?"":badges([m])}</div>${open?tierTable(m):""}`;
+        return `<div class="line${p.length?" sel":""}${(en()?m.en:m.ko).includes("\n")?" ml":""}${ex?" ex":""}${eligible(m).length?"":" off"}" data-line="${m.id}" role="button" tabindex="0" aria-expanded="${open}"${ex?` title="${T("weight 계산에서 제외됨 (Shift+클릭으로 복원)","Excluded from the pool (Shift+click to restore)")}"`:""}><span class="txt">${text(m,m.tiers[m.tiers.length-1][2])} ${tagsHtml(m)}</span>${p.length?`<span class="b pr" title="${T("나올 확률","Chance")}">${chance(des,p)}</span>`:""}${multi?"":badges([m],des?dDes:dBase)}</div>${open?tierTable(m,des?dDes:dBase):""}`;
       }).join("")}</div>`;
     }).join("");
     const rows=mkRows(false),desRows=mkRows(true),desOpen=!S.desClosed[k];
@@ -563,7 +570,8 @@ function renderTable(){
     })():"";
     desParts.push(hasDes?`<div class="deshead" data-destoggle="${k}" role="button" tabindex="0" aria-expanded="${desOpen}"><img class="desic" src="${ICON}desecrated-symbol.webp" alt="" onerror="this.style.display='none'"><span>${k==="prefix"?T(`<span class="kw">훼손된 속성</span> 접두어`,"Desecrated Prefix"):T(`<span class="kw">훼손된 속성</span> 접미어`,"Desecrated Suffix")}</span><span class="deslords">${[["amanamu_mod","Amanamu"],["kurgal_mod","Kurgal"],["ulaman_mod","Ulaman"]].map(([t,n])=>btn(`class="t-${t}" data-tag="${t}" data-sec="${k}" data-state="${S.lords[k][t]||0}" title="${["",T("이 태그만 보기","Showing only"),T("이 태그 제외","Excluded")][S.lords[k][t]||0]}"`,n)).join("")}</span><span class="deschev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></div>${desOpen?`<div class="desbox">${desRows}${desTotal}</div>`:""}${bothTotal}`:"");
     XSEC.forEach(([id])=>refParts[id].push(refSection(data,id,k)));
-    return `<section><h2><span>${title}</span><span class="h2tools">${S.cur==="chaos"?`<button type="button" data-lock="${k}" aria-pressed="${!!S.lock[k]}" title="${S.lock[k]?T("잠금: 이 열이 정해졌다고 보고 열 안에서만 계산","Locked: chance within this column only"):CHAOS_SPLIT_50?T("잠금 해제: 접두/접미 50% 선택 후 열 안 weight 로 계산","Unlocked: 50% prefix/suffix, then weight within the column"):T("잠금 해제: 접두+접미 전체 풀 기준 weight 로 계산","Unlocked: weight across the whole prefix + suffix pool")}" aria-label="${T("확률 계산 범위 잠금","Lock chance scope")}">${S.lock[k]?`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`}</button>`:""}<input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}">${(()=>{const ex=flat.some(m=>picked(m).length)&&!flat.some(m=>S.open.has(m.id)),tip=ex?T("선택한 모드 티어 표 펼치기","Expand tiers of selected mods"):T("펼친 티어 표 모두 접기","Collapse all expanded tiers");return `<button type="button" data-collapse="${k}" title="${tip}" aria-label="${tip}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ex?'<path d="M7 6l5 5 5-5"/><path d="M7 13l5 5 5-5"/>':'<path d="M7 11l5-5 5 5"/><path d="M7 18l5-5 5 5"/>'}</svg></button>`})()}<button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2><div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(vis(flat).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(vis(flat).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div></section>`;
+    const bopen=!S.desClosed["base:"+k];
+    return `<section><h2 data-destoggle="base:${k}" role="button" tabindex="0" aria-expanded="${bopen}"><span>${title}</span><span class="h2tools">${S.cur==="chaos"?`<button type="button" data-lock="${k}" aria-pressed="${!!S.lock[k]}" title="${S.lock[k]?T("잠금: 이 열이 정해졌다고 보고 열 안에서만 계산","Locked: chance within this column only"):CHAOS_SPLIT_50?T("잠금 해제: 접두/접미 50% 선택 후 열 안 weight 로 계산","Unlocked: 50% prefix/suffix, then weight within the column"):T("잠금 해제: 접두+접미 전체 풀 기준 weight 로 계산","Unlocked: weight across the whole prefix + suffix pool")}" aria-label="${T("확률 계산 범위 잠금","Lock chance scope")}">${S.lock[k]?`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`:`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>`}</button>`:""}<input type="color" data-color="${k}" value="${S.colors[k]}" title="${T("선택 배경색","Selection color")}" aria-label="${T("선택 배경색","Selection color")}">${(()=>{const ex=flat.some(m=>picked(m).length)&&!flat.some(m=>S.open.has(m.id)),tip=ex?T("선택한 모드 티어 표 펼치기","Expand tiers of selected mods"):T("펼친 티어 표 모두 접기","Collapse all expanded tiers");return `<button type="button" data-collapse="${k}" title="${tip}" aria-label="${tip}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ex?'<path d="M7 6l5 5 5-5"/><path d="M7 13l5 5 5-5"/>':'<path d="M7 11l5-5 5 5"/><path d="M7 18l5-5 5 5"/>'}</svg></button>`})()}<button type="button" data-reset="${k}" title="${T("선택 초기화","Reset selection")}" aria-label="${T("선택 초기화","Reset selection")}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></h2>${bopen?`<div>${rows}</div><div class="total"><span>Total</span><span class="badges">${anySel?`<span class="b pr" title="${T("선택한 모드가 나올 확률","Chance of selected")}">${chance(false,chosen)}</span><span class="b wt${wcls(chosen)}" title="${T("선택한 weight 합","Selected weight")}">${fw(sum(chosen))}</span>`:""}${cnt(flat)}<span class="b lv">${Math.max(0,...flat.filter(visible).map(m=>m.tiers[m.tiers.length-1][0]))}</span><span class="b wt${wcls(vis(flat).flatMap(pool))}" title="${T("전체 weight","Total weight")}">${fw(vis(flat).reduce((n,m)=>n+sum(pool(m)),0))}</span></span></div>`:""}</section>`;
   }).join("");
   const rowOf=parts=>parts.some(Boolean)?`<div class="cols desrow">${parts.map(h=>`<section>${h}</section>`).join("")}</div>`:"";
   $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+rowOf(refParts.breach_otherworldly)+rowOf(desParts)+rowOf(refParts.essence)+rowOf(refParts.perfect_essence); /* 기본 아래: Otherworldly(있을 때) → 훼손 → 에센스 → 완벽한 에센스 */
@@ -592,7 +600,7 @@ function fitCols(){
   if(w)document.documentElement.style.setProperty("--colw",Math.ceil(w)+1+"px");
 }
 if(document.fonts)document.fonts.addEventListener("loadingdone",()=>{colKey="";fitCols()});
-function render(){try{localStorage.setItem("mc-type",S.type)}catch(e){} /* 마지막으로 선택한 카테고리 저장 */
+function render(){hideTip();try{localStorage.setItem("mc-type",S.type)}catch(e){} /* 마지막으로 선택한 카테고리 저장 */
   fitCols();renderTypes();renderCurrency();renderTags();renderTable()}
 
 /* 다시 그린 뒤에도 키보드 위치 유지 */
@@ -661,7 +669,7 @@ function act(el,ev){
       else mods.forEach(m=>S.open.delete(m.id));
     }
   }
-  else if(d.destoggle){S.desClosed[d.destoggle]=!S.desClosed[d.destoggle]} /* 훼손된 속성·Otherworldly·에센스·완벽한 에센스 표 접기/펼치기 (키: prefix/suffix 또는 x:<id>:<열>) */
+  else if(d.destoggle){const k=d.destoggle,v=!S.desClosed[k],g=/^(.*?)(prefix|suffix)$/.exec(k);(g?[g[1]+"prefix",g[1]+"suffix"]:[k]).forEach(x=>{S.desClosed[x]=v})} /* 기본·훼손된 속성·Otherworldly·에센스·완벽한 에센스: 각 표마다 접두어·접미어가 함께 접기/펼치기 (키: [base:|x:<id>:]prefix/suffix) */
   else if(d.omen){S.quality=""} /* 징조 아이콘 클릭: 퀄리티 초기화(빈 값 = 0) */
   else if(d.catopen){S.catOpen=!S.catOpen}
   else if(d.cat){S.catalyst=d.cat;S.catOpen=false}
@@ -720,7 +728,7 @@ function act(el,ev){
 }
 const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],button[data-taglock],button[data-collapse],tr[data-mod],[data-ref]";
 $("app").addEventListener("mousedown",e=>{if(e.shiftKey&&e.target.closest("[data-line]"))e.preventDefault()}); /* Shift+클릭 시 글자 선택 방지 */
-$("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el)act(el,e)});
+$("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el&&!(el.matches("h2")&&e.target.closest(".h2tools")))act(el,e)}); /* 제목줄 안의 도구(색상·잠금 등) 클릭은 접기로 처리하지 않음 */
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
 $("app").addEventListener("keydown",e=>{
   if(e.target.id==="minlv"&&/^[-+.eE]$/.test(e.key)){e.preventDefault();return} /* 음수·소수·지수 입력 차단 */
@@ -739,6 +747,17 @@ $("app").addEventListener("input",e=>{
   S.ilvl=isNaN(n)?"":n; /* 비워두면 내부적으로 100 */
   renderTable(); /* 입력칸은 다시 그리지 않음 */
 });
+/* ▼ weight 확률 말풍선: [data-pct] 위에 마우스를 올리면 표시 */
+let tipEl=null;
+function hideTip(){if(tipEl)tipEl.style.display="none"}
+function showTip(el){
+  if(!tipEl){tipEl=document.createElement("div");tipEl.className="wtip";tipEl.setAttribute("role","tooltip");document.body.appendChild(tipEl)}
+  tipEl.textContent=el.dataset.pct;tipEl.style.display="block";
+  const r=el.getBoundingClientRect();tipEl.style.left=r.left+r.width/2+"px";tipEl.style.top=r.top+"px";
+}
+$("app").addEventListener("mouseover",e=>{const el=e.target.closest("[data-pct]");el?showTip(el):hideTip()});
+$("app").addEventListener("mouseleave",hideTip);
+addEventListener("scroll",hideTip,true);
 addEventListener("sitebar:lang",render);
 try{ /* 마지막으로 선택한 카테고리 복원 (하위 카테고리면 상위 그룹도 펼침) */
   const last=localStorage.getItem("mc-type"),top=TYPES.find(t=>t[0]===last),par=TYPES.find(t=>t[3]&&t[3].some(x=>x[0]===last));
