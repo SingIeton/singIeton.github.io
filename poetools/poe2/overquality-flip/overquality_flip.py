@@ -35,7 +35,7 @@
     기록하고, 이후 실행에서는 그 항목만 건너뛴다 (예: Siege Crossbow ilvl 82 만 중지, 81 은 계속 조회).
     index.html 은 해당 ilvl 행을 '수집 중지'로 표시한다. 마지막 확인(checkedAt) 후 재조회 간격이 지나면
     다음 실행에서 자동으로 다시 조회한다 (그 리그가 수집되는 실행에서). 재조회 간격은 --stopped-retry 로 리그별 지정
-    (예: latest:1,previous:3,standard:10 = 최신 1일 / 직전 3일 / Standard 10일), 지정하지 않은 리그는 STOPPED_RETRY_DAYS(1일).
+    (예: latest:1,previous:3 = 최신 1일 / 직전 3일), 지정하지 않은 리그는 STOPPED_RETRY_DAYS(1일).
     즉 중지 항목은 '그 리그의 수집 주기'와 '재조회 간격' 중 덜 자주 조회된다. 그 전에 다시 조회하려면 --retry-stopped 를 쓰거나 베이스 이름을 직접 지정한다.
     조회 결과 최대 오버퀄리티 매물이 생기면 자동으로 해제되고, 여전히 부족하면 중지가 유지되며 마지막 확인 시각만 갱신된다.
 
@@ -67,14 +67,14 @@
   python overquality_flip.py "Warmonger Bow"          # 지정한 베이스 하나 (수집 중지여도 조회)
   python overquality_flip.py all                      # 전체 24종 (요청 최대: 무기 베이스당 10회, 갑옷·고유 장비당 5회)
   python overquality_flip.py all --retry-stopped      # 수집 중지된 항목도 다시 조회
-  python overquality_flip.py all --league "latest,previous:6,standard:24" --stopped-retry "latest:1,previous:3,standard:10"
-      # 수집 중지 항목 재조회: 최신 1일 / 직전 3일 / Standard 10일마다
+  python overquality_flip.py all --league "latest,previous:6" --stopped-retry "latest:1,previous:3"
+      # 수집 중지 항목 재조회: 최신 1일 / 직전 3일마다
   python overquality_flip.py all --league latest      # 최신 리그만 (기본값)
   python overquality_flip.py all --league "이름"       # 리그 이름 직접 지정
-  python overquality_flip.py all --league all         # 거래소에 있는 모든 소프트코어 리그 (시즌 리그 전부 + Standard)
+  python overquality_flip.py all --league all         # 거래소에 있는 모든 소프트코어 시즌 리그 (Standard 제외)
   python overquality_flip.py all --league all:6       # 위와 같되, 리그마다 마지막 수집 후 6시간이 지났을 때만 수집
-  python overquality_flip.py all --league "latest,previous:6,standard:24"
-      # 최신 리그는 매번, 직전(second latest) 리그는 마지막 수집 후 6시간이 지났을 때만, Standard 는 24시간이 지났을 때만 수집.
+  python overquality_flip.py all --league "latest,previous:6"
+      # 최신 리그는 매번, 직전(second latest) 리그는 마지막 수집 후 6시간이 지났을 때만 수집.
       # 리그 뒤의 ":시간" 은 최소 수집 간격이다 (생략하면 매번 수집). 실행 소요 시간·지연을 감안해 1.5시간 일찍 도래한 것으로 본다 (INTERVAL_MARGIN_H).
   python overquality_flip.py all --out other/overquality-flip-prices.js   # 저장 위치 지정 (기본: overquality-flip-prices.js)
   python overquality_flip.py --rates-only             # poe.ninja 환율만 갱신 (GGG 검색 없음)
@@ -108,7 +108,7 @@ def write_prices(f, data):
     f.write(f"window.{PRICES_VAR} = {json.dumps(data, ensure_ascii=False, indent=1)};\n")
 KEEP_LEAGUES = 2               # 수집·표시할 시즌 리그 수 (최신 + 직전)
 INTERVAL_MARGIN_H = 1.5        # '--league 이름:N' 의 N시간 간격을 판단할 때 앞당겨 보는 시간.
-                               # 수집 시각은 그 리그 수집이 끝난 뒤에 찍히고, 직전 리그·Standard 는 최신 리그 뒤에 수집되므로
+                               # 수집 시각은 그 리그 수집이 끝난 뒤에 찍히고, 직전 리그는 최신 리그 뒤에 수집되므로
                                # 한 번의 실행이 이 시간보다 오래 걸리면 다음 주기를 한 번 건너뛰게 된다. 크론 주기(2시간)보다는 작아야 함
 UA = "poe2-price-test/0.1 (contact: augustusminu@hotmail.com)"
 
@@ -147,7 +147,7 @@ ISOLATED_BLEND = 0.5            # 적정 시장가 = 최저가 + 이 비율 × (
 MAX_SKIP = 2                   # 고립된 저가 매물로 보고 제외할 최대 개수 (그 이상 몰려 있으면 실제 시세)
 OUTLIER_MAX_AGE_DAYS = 2            # 이상치로 제외할 수 있는 저가 매물의 최대 경과 일수. 이보다 오래된 저가 매물은 '안 팔리는 가격'이라 제외하지 않는다
 STOPPED_RETRY_DAYS = 1             # 수집 중지 항목을 이 일수마다 자동으로 다시 조회한다 (마지막 확인 시각 기준, 0 이하면 자동 재조회 안 함).
-                                   # 이 값은 기본값이다. --stopped-retry "latest:1,previous:3,standard:10" 처럼 리그별로 지정하면 그 값이 우선한다.
+                                   # 이 값은 기본값이다. --stopped-retry "latest:1,previous:3" 처럼 리그별로 지정하면 그 값이 우선한다.
                                    # 재조회는 그 리그가 수집되는 실행에서만 일어나므로, 리그 수집 주기가 이 일수보다 길면 그 주기를 따른다.
                                    # (중지 목록은 리그별로 관리되고, 그 리그가 수집되는 실행에서 확인한다)
 # 서로 다른 통화의 매물을 비교하기 위한 환율(Exalted 기준). 이상치 판정과 정렬에만 쓰이고, 저장되는 가격은 매물 원래의 (금액, 통화)다.
@@ -787,8 +787,8 @@ def fetch_leagues():
 
 
 def all_leagues(out_path):
-    """--league all: 거래소 목록의 모든 소프트코어 리그. 시즌 리그(API 순서 = 최신 순)를 앞에, Standard 를 뒤에 둔다.
-    Hardcore / SSF / Ruthless 등은 제외 (_EXCLUDE). 목록 조회가 실패하면 저장된 데이터의 리그 순서 + Standard 로 대체."""
+    """--league all: 거래소 목록의 모든 소프트코어 시즌 리그 (API 순서 = 최신 순).
+    Standard / Hardcore / SSF / Ruthless 등은 제외 (_EXCLUDE). 목록 조회가 실패하면 저장된 데이터의 리그 순서로 대체."""
     names = None
     try:
         names = fetch_leagues()
@@ -797,13 +797,11 @@ def all_leagues(out_path):
 
     if names is not None:
         softcore = [n for n in names if not _EXCLUDE.search(n)]
-        seasonal = [n for n in softcore if n.lower() != "standard"]
-        standard = [n for n in softcore if n.lower() == "standard"] or ["Standard"]
-        found = seasonal + standard
+        found = [n for n in softcore if n.lower() != "standard"]
         print(f"  감지된 전체 리그(API 순서): {found}")
         return found
 
-    saved = [x for x in load_order(out_path) if x.lower() != "standard"] + ["Standard"]
+    saved = [x for x in load_order(out_path) if x.lower() != "standard"]
     print(f"  -> 저장된 데이터의 리그 {saved} 사용")
     return saved
 
@@ -836,10 +834,11 @@ def hours_since_collected(path, league):
 
 
 def resolve_league(choice, out_path):
-    """choice: latest | previous(직전 시즌 리그) | standard | 리그 이름 직접 지정. 확인하지 못하면 None."""
+    """choice: latest | previous(직전 시즌 리그) | 리그 이름 직접 지정. 확인하지 못하거나 Standard 면 None (Standard 는 수집하지 않음)."""
     key = choice.strip().lower()
     if key == "standard":
-        return "Standard"
+        print("  Standard 는 수집하지 않습니다")
+        return None
     if key not in ("latest", "previous"):
         return choice.strip()
     idx = 0 if key == "latest" else 1
@@ -1204,8 +1203,8 @@ def retry_due(info, now=None, days=None):
     if last is None:
         return True
     now = now or datetime.now(timezone.utc)
-    # 조회 계획은 실행 '시작'에 세우지만 checkedAt 은 수집 도중(Standard 는 맨 끝)에 찍힌다. 그 차이만큼 매번 조금 모자라
-    # 간격이 실행 주기 단위로 한 칸씩 밀리므로(예: Standard 1일 -> 2일), 리그 수집 간격과 같은 INTERVAL_MARGIN_H 만큼 일찍 도래한 것으로 본다.
+    # 조회 계획은 실행 '시작'에 세우지만 checkedAt 은 수집 도중(직전 리그는 맨 끝)에 찍힌다. 그 차이만큼 매번 조금 모자라
+    # 간격이 실행 주기 단위로 한 칸씩 밀리므로(예: 직전 리그 1일 -> 2일), 리그 수집 간격과 같은 INTERVAL_MARGIN_H 만큼 일찍 도래한 것으로 본다.
     return (now - last).total_seconds() >= days * 86400 - INTERVAL_MARGIN_H * 3600
 
 
@@ -1243,6 +1242,28 @@ def merge_order(path, seasonal, has_latest, keep=KEEP_LEAGUES):
     if old and not has_latest:
         return old[:keep]
     return (seasonal + [x for x in old if x not in seasonal])[:keep]
+
+
+def prune_leagues(path, order):
+    """order(표시할 시즌 리그 목록)에 없는 리그의 데이터(가격·환율·수집 중지)를 overquality-flip-prices.js 에서 삭제한다.
+    시즌이 바뀌어 표시에서 밀려난 옛 리그(Standard 포함)를 정리하는 용도. order 가 비어 있으면 아무것도 지우지 않는다."""
+    if not order or not os.path.exists(path):
+        return
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = read_prices(f)
+        leagues = data["leagues"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    old = [k for k in leagues if k not in order]
+    if not old:
+        return
+    for k in old:
+        del leagues[k]
+    data["order"] = list(order)
+    with open(path, "w", encoding="utf-8") as f:
+        write_prices(f, data)
+    print(f"  표시 대상이 아닌 리그 데이터 삭제: {', '.join(old)}")
 
 
 def save_prices(path, league, entries, stopped=None, order=None):
@@ -1366,7 +1387,7 @@ def collect(league, stopped, active, todo, out, order):
 
 
 def parse_stopped_retry(text):
-    """'--stopped-retry' 값 ('latest:1,previous:3,standard:10') -> {소문자 키: 일수}. 키는 latest / previous / standard / 리그 이름."""
+    """'--stopped-retry' 값 ('latest:1,previous:3') -> {소문자 키: 일수}. 키는 latest / previous / 리그 이름."""
     table = {}
     for token in (text or "").split(","):
         token = token.strip()
@@ -1374,7 +1395,7 @@ def parse_stopped_retry(text):
             continue
         m = re.fullmatch(r"(.+?):(\d+(?:\.\d+)?)", token)
         if not m:
-            sys.exit(f"--stopped-retry 형식 오류: '{token}' (예: latest:1,previous:3,standard:10)")
+            sys.exit(f"--stopped-retry 형식 오류: '{token}' (예: latest:1,previous:3)")
         table[m.group(1).strip().lower()] = float(m.group(2))
     return table
 
@@ -1384,14 +1405,14 @@ def main():
     ap.add_argument("target", nargs="?", default="all",
                     help=f'베이스 이름 또는 "all" = 전체 {len(BASES)}종 (기본: %(default)s)')
     ap.add_argument("--league", default="latest",
-                    help="latest | previous(직전 리그) | standard | all(모든 소프트코어 리그) | 리그 이름 직접 지정. 쉼표로 여러 개. "
-                         "'이름:시간' 으로 최소 수집 간격 지정 (예: latest,previous:6,standard:24 / all:6) (기본: %(default)s)")
+                    help="latest | previous(직전 리그) | all(모든 소프트코어 시즌 리그) | 리그 이름 직접 지정. 쉼표로 여러 개. "
+                         "'이름:시간' 으로 최소 수집 간격 지정 (예: latest,previous:6 / all:6) (기본: %(default)s)")
     ap.add_argument("--out", default=DEFAULT_OUT,
                     help="결과 저장 경로 (기본: 스크립트 옆 overquality-flip-prices.js, 기존 파일이 있으면 병합)")
     ap.add_argument("--retry-stopped", action="store_true",
                     help="all 실행에서도 '수집 중지'된 항목(베이스+ilvl)을 다시 조회")
     ap.add_argument("--stopped-retry", default="",
-                    help="'수집 중지' 항목을 다시 조회하는 간격(일)을 리그별로 지정 (예: latest:1,previous:3,standard:10). "
+                    help="'수집 중지' 항목을 다시 조회하는 간격(일)을 리그별로 지정 (예: latest:1,previous:3). "
                          f"지정하지 않은 리그는 {STOPPED_RETRY_DAYS}일 (STOPPED_RETRY_DAYS). 0 이하면 자동 재조회 안 함")
     ap.add_argument("--no-rates", action="store_true", help="poe.ninja 환율 갱신을 건너뜀")
     ap.add_argument("--rates-only", action="store_true", help="poe.ninja 환율만 갱신하고 끝냄 (GGG 검색 없음)")
@@ -1427,13 +1448,11 @@ def main():
             if lg is None:
                 print(f"리그 '{pick}' 를 확인하지 못해 건너뜁니다")
                 continue
-            if from_all and lg.lower() != "standard" and lg not in seen_seasonal:
+            if from_all and lg not in seen_seasonal:
                 seen_seasonal.append(lg)
             if lg in leagues or lg in waiting:
                 continue
-            if lg.lower() == "standard":                 # 리그 역할(latest / previous / standard) -> 재조회 간격
-                role = "standard"
-            elif pick.lower() in ("latest", "previous"):
+            if pick.lower() in ("latest", "previous"):   # 리그 역할(latest / previous) -> 재조회 간격
                 role = pick.lower()
             elif from_all and lg in seen_seasonal and seen_seasonal.index(lg) < 2:
                 role = ("latest", "previous")[seen_seasonal.index(lg)]
@@ -1459,11 +1478,13 @@ def main():
             return
         sys.exit('수집할 리그를 확인하지 못했습니다. --league "이름" 으로 직접 지정하세요.')
 
-    seasonal = [l for l in leagues if l.lower() != "standard"]
+    seasonal = list(leagues)
     if all_mode:                                        # all: 시즌 리그 전부(수집 간격으로 건너뛴 것 포함)를 표시 순서에 유지
         order = merge_order(args.out, seen_seasonal, True, keep=max(KEEP_LEAGUES, len(seen_seasonal)))
     else:
         order = merge_order(args.out, seasonal, has_latest)
+    if all_mode or has_latest:                          # 최신 리그를 확인한 실행에서만 정리 (previous 단독·리그 이름 직접 지정 실행은 order 가 최신 상태가 아님)
+        prune_leagues(args.out, order)
     if not args.no_rates:
         update_rates(leagues, args.out, order)
         fill_missing_rates(waiting, args.out, order)        # 수집 간격으로 건너뛴 리그도 저장되지 않은 화폐 가격은 조회
