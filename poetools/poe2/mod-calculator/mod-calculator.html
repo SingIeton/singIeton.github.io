@@ -608,8 +608,9 @@ function fitCols(){
   if(w)document.documentElement.style.setProperty("--colw",Math.ceil(w)+1+"px");
 }
 if(document.fonts)document.fonts.addEventListener("loadingdone",()=>{colKey="";fitCols()});
-function render(){hideTip();try{localStorage.setItem("mc-type",S.type)}catch(e){} /* 마지막으로 선택한 카테고리 저장 */
-  fitCols();renderTypes();renderCurrency();renderTags();renderTable();const pl=$("pdbLink");if(pl)pl.href=pdbUrl()}
+function syncPdb(){const pl=$("pdbLink");if(pl)pl.href=pdbUrl()} /* poe2db 링크를 현재 카테고리에 맞춤 (다른 렌더 단계에서 오류가 나도 갱신되도록 render 맨 앞과 클릭 직전에도 호출) */
+function render(){syncPdb();hideTip();try{localStorage.setItem("mc-type",S.type)}catch(e){} /* 마지막으로 선택한 카테고리 저장 */
+  fitCols();renderTypes();renderCurrency();renderTags();renderTable();syncPdb()}
 
 /* 다시 그린 뒤에도 키보드 위치 유지 */
 function keep(el,fn){
@@ -736,6 +737,7 @@ function act(el,ev){
 }
 const HIT="[data-type],[data-sub],[data-cur],[data-bone],[data-echo],[data-grade],button[data-tag],[data-line],button[data-reset],[data-cat],[data-catopen],[data-omen],[data-destoggle],button[data-lock],button[data-taglock],button[data-collapse],tr[data-mod],[data-ref]";
 $("app").addEventListener("mousedown",e=>{if(e.shiftKey&&e.target.closest("[data-line]"))e.preventDefault()}); /* Shift+클릭 시 글자 선택 방지 */
+$("pdbLink").addEventListener("click",syncPdb); /* 클릭 시점에 한 번 더 현재 카테고리 주소로 맞춤 */
 $("app").addEventListener("click",e=>{const el=e.target.closest(HIT);if(el&&!(el.matches("h2")&&e.target.closest(".h2tools")))act(el,e)}); /* 제목줄 안의 도구(색상·잠금 등) 클릭은 접기로 처리하지 않음 */
 document.addEventListener("click",e=>{if(S.catOpen&&!e.target.closest(".omen")){S.catOpen=false;renderCurrency()}}); /* 바깥을 누르면 기폭제 목록 닫기 */
 $("app").addEventListener("keydown",e=>{
