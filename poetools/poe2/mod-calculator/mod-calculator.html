@@ -651,12 +651,18 @@ function bulkTag(tag,sec){
   list.forEach(m=>{if(full)delete s[m.id];else s[m.id]=bulkTiers(m)[0][0]});
 }
 /* Shift+태그 클릭: 지금 보이는 해당 태그 모드를 전부 풀에서 제외, 이미 전부 제외돼 있으면 전부 복원 */
+/* 묶여 있는 모드(같은 블록)의 id 전부 — 하나만 제외해도 그룹 전체가 함께 제외/복원되도록 사용 */
+function grpIds(id){
+  const data=(window.MODDATA||{})[S.type]; if(!data)return [id];
+  const b=[...data.prefix,...data.suffix].find(b=>b.some(m=>m.id===id));
+  return b?b.map(m=>m.id):[id];
+}
 function bulkExclude(tag,sec){
   const data=(window.MODDATA||{})[S.type]; if(!data)return;
   const x=excl(),s=sel(),list=[...data.prefix,...data.suffix].flat().filter(m=>(!sec||m.sec===sec)&&hasTag(m,tag)&&visible(m));
   if(!list.length)return;
-  const full=list.every(isEx);
-  list.forEach(m=>{if(full)delete x[m.id]; else{x[m.id]=1;delete s[m.id];S.open.delete(m.id)}});
+  const full=list.every(isEx),ids=new Set(list.flatMap(m=>grpIds(m.id))); /* 묶인 모드는 그룹 전체 */
+  ids.forEach(id=>{if(full)delete x[id]; else{x[id]=1;delete s[id];S.open.delete(id)}});
 }
 function act(el,ev){
   const d=el.dataset;
@@ -693,6 +699,7 @@ function act(el,ev){
     if(ev&&ev.shiftKey){ /* Shift+클릭: 풀에서 제외 / 복원 */
       const x=excl(),cm=allMods().find(m=>m.id===d.line);
       const ids=cm&&cm.tags.includes("gem")?allMods().filter(m=>m.tags.includes("gem")).map(m=>m.id):[d.line]; /* <젬> 태그 모드는 기본·훼손 전부 함께 제외/복원 */
+      grpIds(d.line).forEach(id=>{if(!ids.includes(id))ids.push(id)}); /* 묶여 있는 모드(방어도/회피/에너지보호막 등 한 블록)는 그룹 전체를 함께 제외/복원 */
       if(x[d.line])ids.forEach(id=>delete x[id]); else ids.forEach(id=>{x[id]=1;delete sel()[id];S.open.delete(id)}) /* 제외 시 선택 해제·접기 */
     }else if(excl()[d.line])return; /* 제외된 모드는 펼치기·선택 불가 */
     else if(lockedOut((allMods().find(x=>x.id===d.line)||{}).sec)&&((ev&&(ev.ctrlKey||ev.metaKey))||(allMods().find(x=>x.id===d.line)||{}).des))return; /* 반대쪽 열이 잠겨 있으면 선택 불가 (Ctrl+클릭 전체 선택·훼손 모드 선택만 차단, 펼치기는 허용) */
