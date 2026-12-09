@@ -199,6 +199,28 @@ HIDDEN_WEIGHT_FIX = {"IncreasedCastSpeed": 500}
 HIDDEN_WEIGHT_COMMENT = ("/* 시전 속도(IncreasedCastSpeed): PoE2DB 에는 weight 가 숨김 값(1)으로 표시되지만, "
                          "실제로는 500일 가능성이 매우 높다는 사용자 개인 정보에 따라 모든 티어를 500으로 지정함 (비공식 값) */")
 
+# 갑옷(힘+민첩+지능) 페이지(BodyArmour_str_dex_int)는 모든 weight 가 숨김 값(1)이라서 아래 순서로 보정함 (build 후 fix_armour_hidden_weights):
+#   1) 다른 갑옷 페이지(힘 / 민첩 / 지능 / 힘+민첩 / 힘+지능 / 민첩+지능)에 같은 모드 id + 같은 iLvl 의 weight(>1)가 있으면 그 값을 그대로 사용
+#   2) 없으면 ARMOUR_GUESS_WEIGHT 의 모드당 추정값 사용
+#   ※ 이 페이지에서 weight 가 1 로 와서 바꾼 모드는 1)·2) 모두 est 표시 (= 추측 weight 색)
+ARMOUR_HIDDEN_GROUP = "BodyArmour_str_dex_int"
+ARMOUR_REF_GROUPS = ["BodyArmour_" + a for a in ATTR6]
+ARMOUR_GUESS_WEIGHT = {  # 모드 id -> weight (티어마다 같은 값, 모드당)
+    "IncreasedLife": 1000, "DefencesPercent": 1000, "Thorns": 1000,
+    "Strength": 1000, "Dexterity": 1000, "Intelligence": 1000,
+    "FireResistance": 1000, "ColdResistance": 1000, "LightningResistance": 1000,
+    "LifeRegeneration": 1000, "ArmourAppliesToElementalDamage": 1000,
+    "EvasionAppliesToDeflection": 1000, "EnergyShieldRegeneration": 1000,
+    "ChaosResistance": 250, "LocalAttributeRequirements": 900, "StunThreshold": 800,
+}
+ARMOUR_GUESS_PREFIX = (  # 모드 id 가 이 접두어로 시작하면 해당 weight (방어도/회피/에너지 보호막 #·% 모든 옵션, 출혈·중독 저항)
+    ("BaseLocalDefences", 1000),
+    ("ReducedAilmentDuration_v_reduced_Duration_of_Bleeding", 500),
+    ("ReducedAilmentDuration_v_reduced_Poison_Duration", 500),
+)
+ARMOUR_WEIGHT_COMMENT = ("/* 갑옷(힘+민첩+지능): PoE2DB 에는 weight 가 숨김 값(1)으로 표시됨. 다른 갑옷 페이지에 같은 모드(같은 iLvl)의 weight 가 있으면 그 값을, "
+                         "없으면 사용자 제공 추정값(모드당 weight)을 사용함 (비공식 값, 1 로 와서 바꾼 모드는 모두 est 표시) */")
+
 # 한 칸에 묶여 표시할 모드 (같은 접두/접미 안에서, 페이지에 있는 것끼리만 묶임).
 # ModFamilyList[0] 이 같은 모드는 자동으로 묶이고, 아래는 기존 mod-data.js 에서 묶여 있던 것을 그대로 유지하기 위한 목록.
 BLOCK_OVERRIDES = [
@@ -557,7 +579,7 @@ def build_group(records, warn, label):
             if mid in HIDDEN_WEIGHT_FIX:
                 weights = [HIDDEN_WEIGHT_FIX[mid]] * len(rs)
                 mod["est"] = 1
-            else:
+            elif label != ARMOUR_HIDDEN_GROUP:  # 갑옷(힘+민첩+지능)은 fix_armour_hidden_weights 에서 따로 보정
                 warn("%s: weight 가 숨김 값(1)인 모드, 보정값 없음: %s (HIDDEN_WEIGHT_FIX 에 추가 가능)" % (label, mid))
         mod["ko"] = ko_tpl
         mod["en"] = en_tpl
@@ -680,6 +702,61 @@ def read_existing_groups(path):
     return out
 
 
+def load_group_from_chunk(chunk):
+    """read_existing_groups 가 돌려준 그룹 원문(주석 + window.MODDATA.<id>={...};) → 그룹 dict (블록 사이 주석은 무시)."""
+    i = chunk.index("window.MODDATA.")
+    i = chunk.index("={", i) + 1
+    body = chunk[i:].rstrip()
+    if body.endswith(";"):
+        body = body[:-1]
+    return json.loads(re.sub(r"/\*.*?\*/", "", body, flags=re.S))
+
+
+def armour_guess_weight(mid):
+    if mid in ARMOUR_GUESS_WEIGHT:
+        return ARMOUR_GUESS_WEIGHT[mid]
+    for prefix, w in ARMOUR_GUESS_PREFIX:
+        if mid.startswith(prefix):
+            return w
+    return None
+
+
+def fix_armour_hidden_weights(group, refs, warn):
+    """갑옷(힘+민첩+지능) 그룹의 weight 가 전부 1 인 모드를 보정 (규칙은 ARMOUR_* 설정 위 주석 참고). refs = 다른 갑옷 페이지 그룹 목록 (우선순위 순)."""
+    ref_w = {}  # (모드 id, iLvl) -> weight (가장 먼저 나온 갑옷 페이지의 1 초과 값)
+    for rg in refs:
+        for gname in ("prefix", "suffix"):
+            for block in rg.get(gname, []):
+                for m in block:
+                    if m.get("des"):
+                        continue
+                    for t in m["tiers"]:
+                        if t[1] > 1:
+                            ref_w.setdefault((m["id"], t[0]), t[1])
+    for gname in ("prefix", "suffix"):
+        for block in group[gname]:
+            for bi, m in enumerate(block):
+                if m.get("des") or any(t[1] != 1 for t in m["tiers"]):
+                    continue
+                changed = False
+                for t in m["tiers"]:
+                    w = ref_w.get((m["id"], t[0]))
+                    if w is None:
+                        w = armour_guess_weight(m["id"])
+                        if w is None:
+                            warn("%s: weight 가 숨김 값(1)인 모드, 다른 갑옷 페이지에도 없고 보정값도 없음: %s Lv%s" % (ARMOUR_HIDDEN_GROUP, m["id"], t[0]))
+                            continue
+                    t[1] = w
+                    changed = True
+                if changed:  # est 는 id 바로 뒤에 오도록 키 순서 유지
+                    new = OrderedDict()
+                    for k, v in m.items():
+                        new[k] = v
+                        if k == "id":
+                            new["est"] = 1
+                    block[bi] = new
+
+
 def render_group(key, group, comment):
     extras = [name for name, _ in EXTRA_SECTIONS if group.get(name) and any(group[name].get(g) for _, g in GEN_NAMES)]
     lines = ["/* %s */" % comment, "window.MODDATA.%s={" % key]
@@ -688,7 +765,7 @@ def render_group(key, group, comment):
         for block in group[name]:
             text = "[" + ",".join(json.dumps(m, ensure_ascii=False, separators=(",", ":")) for m in block) + "]"
             if any(m.get("est") and not m.get("des") for m in block):
-                text = HIDDEN_WEIGHT_COMMENT + "\n" + text
+                text = (ARMOUR_WEIGHT_COMMENT if key == ARMOUR_HIDDEN_GROUP else HIDDEN_WEIGHT_COMMENT) + "\n" + text
             blk_lines.append(text)
         lines.append('"%s":[' % name)
         lines.append(",\n".join(blk_lines))
@@ -852,6 +929,24 @@ def main():
             if extra_recs[ek]:
                 group[ek] = build_extra(extra_recs[ek], warn, "%s:%s" % (label, ek))
         groups.append((key, group, "%s  (PoE2DB: %s)" % (key, urls)))
+
+    # 갑옷(힘+민첩+지능) 숨김 weight 보정: 다른 갑옷 페이지는 이번에 받은 것을 우선, 없으면 기존 mod-data.js 에서 읽음
+    for key, g, _ in groups:
+        if key != ARMOUR_HIDDEN_GROUP:
+            continue
+        refs, existing = [], None
+        for rk in ARMOUR_REF_GROUPS:
+            rg = next((x for k, x, _ in groups if k == rk), None)
+            if rg is None and out_path.exists():
+                if existing is None:
+                    existing = read_existing_groups(out_path)
+                if rk in existing:
+                    rg = load_group_from_chunk(existing[rk])
+            if rg is None:
+                warn("%s: 참조할 갑옷 페이지 %s 가 없음 (이번 실행에도, 기존 mod-data.js 에도 없음)" % (ARMOUR_HIDDEN_GROUP, rk))
+            else:
+                refs.append(rg)
+        fix_armour_hidden_weights(g, refs, warn)
 
     # 저장
     new_chunks = OrderedDict((k, render_group(k, g, c)) for k, g, c in groups)
