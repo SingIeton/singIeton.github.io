@@ -1,11 +1,11 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "Mana Ring (Bloodvial 분열)",
+  "name": "Mana Ring (Bloodvial)",
   "category": "Ring",
   "steps": [
     {
       "title": "분열 베이스",
-      "note": "기억 반지, Bloodvial 분열",
+      "note": "기억 반지(preferrably), Bloodvial 분열 베이스",
       "items": [
         {
           "c": "Base",
@@ -14,31 +14,12 @@ window.CRAFT_RECIPE = {
       ]
     },
     {
-      "title": "",
-      "note": "",
-      "items": [
-        {
-          "c": "엑잘티드 오브",
-          "n": 1
-        },
-        {
-          "c": "균열의 에센스",
-          "n": 1
-        },
-        {
-          "c": "신경 기폭제",
-          "n": 33.3
-        }
-      ],
-      "locked": true
-    },
-    {
       "title": "마나 # (카옵)",
       "note": "",
       "items": [
         {
           "c": "카오스 오브",
-          "n": 162
+          "n": 172
         }
       ],
       "locked": true
@@ -56,45 +37,36 @@ window.CRAFT_RECIPE = {
       "collapsed": true
     },
     {
-      "title": "접미 추가",
+      "title": "접미",
       "note": "",
       "items": [
+        {
+          "c": "툴의 기폭제",
+          "n": 16.7
+        },
+        {
+          "c": "촉진하는 찬미의 징조",
+          "n": 1
+        },
         {
           "c": "우측 찬미의 징조",
           "n": 1
         },
         {
           "c": "상위 엑잘티드 오브",
-          "n": 1
-        },
-        {
-          "c": "- 비유효 -",
-          "n": 1
-        },
-        {
-          "c": "우측 결정화의 징조",
-          "n": 1
-        },
-        {
-          "c": "완벽한 정신의 에센스",
-          "n": 1
-        },
-        {
-          "c": "- 유효 -",
           "n": 1
         },
         {
           "c": "공허 유동체",
           "n": 1
-        },
-        {
-          "c": "우측 찬미의 징조",
-          "n": 1
-        },
-        {
-          "c": "완벽한 엑잘티드 오브",
-          "n": 1
-        },
+        }
+      ],
+      "locked": true
+    },
+    {
+      "title": "완벽 정신",
+      "note": "",
+      "items": [
         {
           "c": "우측 결정화의 징조",
           "n": 1
@@ -107,9 +79,17 @@ window.CRAFT_RECIPE = {
       "locked": true
     },
     {
-      "title": "비유효가 남음",
+      "title": "접미",
       "note": "",
       "items": [
+        {
+          "c": "툴의 기폭제",
+          "n": 16.7
+        },
+        {
+          "c": "촉진하는 찬미의 징조",
+          "n": 1
+        },
         {
           "c": "우측 찬미의 징조",
           "n": 1
@@ -117,24 +97,20 @@ window.CRAFT_RECIPE = {
         {
           "c": "상위 엑잘티드 오브",
           "n": 1
+        },
+        {
+          "c": "(공허 유동체)",
+          "n": 1
         }
       ],
       "locked": true
     },
     {
-      "title": "",
+      "title": "접두 훼손",
       "note": "",
       "items": [
         {
-          "c": "우측 강령술의 징조",
-          "n": 1
-        },
-        {
-          "c": "군주의 징조 (울라만)",
-          "n": 1
-        },
-        {
-          "c": "보존된 빗장뼈",
+          "c": "뒤바뀐 빗장뼈",
           "n": 1
         },
         {
@@ -143,9 +119,20 @@ window.CRAFT_RECIPE = {
         }
       ],
       "locked": true
+    },
+    {
+      "title": "기폭제",
+      "note": "",
+      "items": [
+        {
+          "c": "신경 기폭제",
+          "n": 1.67
+        }
+      ],
+      "locked": true
     }
   ],
   "prices": {
-    "Base": 5
+    "Base": 12
   }
 };

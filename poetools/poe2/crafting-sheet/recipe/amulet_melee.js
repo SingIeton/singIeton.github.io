@@ -1,6 +1,6 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "Melee",
+  "name": "Melee 기본",
   "category": "Amulet",
   "steps": [
     {

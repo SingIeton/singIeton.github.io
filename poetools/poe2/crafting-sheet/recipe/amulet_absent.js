@@ -1,6 +1,6 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "부재 목걸이 +3",
+  "name": "부재",
   "category": "Amulet",
   "steps": [
     {
@@ -102,6 +102,7 @@ window.CRAFT_RECIPE = {
     {
       "title": "접두 (좌측 결정화)",
       "note": "",
+      "b": true,
       "items": [
         {
           "c": "좌측 결정화의 징조",
@@ -124,7 +125,6 @@ window.CRAFT_RECIPE = {
           "n": 1
         }
       ],
-      "b": true,
       "locked": true
     }
   ],

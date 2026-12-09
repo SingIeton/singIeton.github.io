@@ -1,6 +1,6 @@
 window.CRAFT_RECIPE = {
   "v": 1,
-  "name": "Mana Ring",
+  "name": "Mana Ring (unused)",
   "category": "Ring",
   "steps": [
     {
@@ -15,7 +15,7 @@ window.CRAFT_RECIPE = {
     },
     {
       "title": "접미 1 (카옵)",
-      "note": "T2 Cast speed 1000*2 / T2 All Ele  800*2 / T1 Res 1000*3 / T1 Chaos 250\n(1000*2+800*2+1000*3+250)/(161600-12000)=0.046 | 1/0.046=21.7",
+      "note": "",
       "items": [
         {
           "c": "카오스 오브",
@@ -65,7 +65,7 @@ window.CRAFT_RECIPE = {
     },
     {
       "title": "접미 3",
-      "note": "훼손을 드러내고 훼손(65)에 bloodvial",
+      "note": "",
       "items": [
         {
           "c": "우측 강령술의 징조",
