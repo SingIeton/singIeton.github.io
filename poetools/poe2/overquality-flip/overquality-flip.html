@@ -188,15 +188,13 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const LS={get(k,d){try{const v=localStorage.getItem(k);const x=v?JSON.parse(v):d;return x==null?d:x}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const P2=20,MIN_N=1;
 const BASEDEF={div:515,chaos:67,inf:{armourer:60,blacksmith:60,arcanist:0,catalysing:0},q:{scrap:.15,whetstone:.15,etcher:0},cat:{xoph:0,tul:0,esh:0}};  /* armourer·scrap 기본값은 대장장이·숫돌과 같은 임시값 (poe.ninja 값이 있으면 그것을 씀) */
-/* 리그별 기본값: 여기에 없는 리그(시즌 리그)는 BASEDEF. 값은 Ex 기준 (Divine = 200 Ex 처럼) */
-const LGDEF={Standard:{div:200,chaos:80,inf:{blacksmith:500,armourer:500}}};
-/* 기본값 우선순위: overquality-flip-prices.js 의 리그별 rates (수집기가 poe.ninja 에서 읽어 저장, 모두 Exalted 기준) > LGDEF > BASEDEF.
+/* 기본값 우선순위: overquality-flip-prices.js 의 리그별 rates (수집기가 poe.ninja 에서 읽어 저장, 모두 Exalted 기준) > BASEDEF.
    수집기가 못 찾은 항목은 rates 에 없으므로 자동으로 다음 순위 값을 쓴다 */
 /* 가격 값 형식: 숫자(이전 형식 = Exalted) 또는 {v:값, u:"e"|"d"|"c"} — 수집기가 poe.ninja 에서 읽은 값 그대로와 그 화폐 단위 (e = Exalted, d = Divine, c = Chaos).
    디바인·카오스 환율(div, chaos) 자체는 항상 Exalted. 화면에는 1 Divine 이상이면 d, 그보다 작으면 읽은 단위와 무관하게 e 로 환산해 보여준다 (defFor). 계산은 항상 Exalted 환산값 */
 const UNITS={e:["엑잘티드","Exalted"],d:["디바인","Divine"],c:["카오스","Chaos"]};
 const asP=(x,k)=>{const p=x&&typeof x==="object"?{v:+x.v||0,u:UNITS[x.u]?x.u:"e"}:{v:+x||0,u:"e"};if(k==="div"||k==="chaos")p.u="e";return p};
-const defFor=l=>{const o=LGDEF[l]||{},r=((PRICES.leagues||{})[l]||{}).rates||{},d={};KEYS.forEach(k=>d[k]=asP(gq(r,k)??gq(o,k)??gq(BASEDEF,k),k));
+const defFor=l=>{const r=((PRICES.leagues||{})[l]||{}).rates||{},d={};KEYS.forEach(k=>d[k]=asP(gq(r,k)??gq(BASEDEF,k),k));
  const dv=d.div.v;  /* 표시 단위 정리: 1 Divine 이상이면 d, 그보다 작으면 읽은 단위(d / c / e)와 무관하게 전부 e (Exalted)로 보여준다. 계산용 Exalted 값은 변하지 않는다 */
  if(dv>0)KEYS.forEach(k=>{const p=d[k];if(k==="div"||k==="chaos")return;
   if(p.u==="d"){if(p.v<1)d[k]={v:p.v*dv,u:"e"};return}  /* d 로 읽은 값: 1 이상이면 그대로, 미만이면 e 로 환산 */
@@ -216,7 +214,7 @@ const KEYS=FIELDS().flatMap(([,fs])=>fs.map(f=>f[0]));  /* 설정 항목 키 전
 const gp=(o,p)=>p.split(".").reduce((a,k)=>a[k],o);
 const gq=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);  /* gp 와 같지만 없으면 undefined */
 /* poe.ninja 에서 받아온 값의 표시: 10 이상이면 소수점 없이, 10 미만이면 소수점 한 자리까지. 표시만 바꾸고 계산에는 원래 값(S)을 그대로 쓴다.
-   직접 수정한 값과 poe.ninja 가 아닌 기본값(LGDEF/BASEDEF)은 입력한 그대로 보여준다 */
+   직접 수정한 값과 poe.ninja 가 아닌 기본값(BASEDEF)은 입력한 그대로 보여준다 */
 const rnd=v=>v>=10?Math.round(v):v>=0.1?Math.round(v*10)/10:v>0?+v.toPrecision(1):0;  /* 표시용: 10 이상은 정수, 0.1 이상은 소수점 1자리, 0.1 미만은 유효숫자 1자리 (0.0003 d 가 0 으로 보이지 않게) */
 const ninja=k=>gq(((PRICES.leagues||{})[S.league]||{}).rates||{},k)!=null;
 const inShow=k=>{const p=S.R[k];return gq(SAVED.by[S.league]||{},k)===undefined&&ninja(k)?rnd(p.v):p.v};
@@ -244,15 +242,14 @@ const tsOf=s=>/(Z|[+-]\d\d:?\d\d)$/.test(String(s||""))?(Date.parse(s)||0):0;
 const newer=(y,x)=>{const a=tsOf(y),b=tsOf(x);return a!==b?a>b:String(y)>=String(x)};
 const fmT=s=>{const t=tsOf(s);if(!t)return s;const d=new Date(t),p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
 function merge(a,b){const o={leagues:Object.assign({},a.leagues),order:b.order||a.order};for(const k in(b.leagues||{})){const x=o.leagues[k],y=b.leagues[k];if(!x||newer(y.collectedAt,x.collectedAt))o.leagues[k]=y}return o}
-const STD="Standard";
 /* 시즌 리그: 최근 2개(최신, 직전). 수집기가 overquality-flip-prices.js 의 order 에 순서를 기록하며, 없으면 수집 시각이 최근인 순 */
 const hasData=k=>{const l=(PRICES.leagues||{})[k];return!!(l&&(l.entries||[]).length)};  /* 가격 항목이 하나라도 있는 리그 (환율만 있는 리그는 제외) */
-const seasonLeagues=()=>{const L=PRICES.leagues||{},ok=k=>k!==STD&&hasData(k);
+const seasonLeagues=()=>{const L=PRICES.leagues||{},ok=hasData;
  const o=(PRICES.order||[]).filter(ok);
  const rest=Object.keys(L).filter(k=>ok(k)&&!o.includes(k)).sort((a,b)=>(tsOf(L[b].collectedAt)-tsOf(L[a].collectedAt))||String(L[b].collectedAt).localeCompare(String(L[a].collectedAt)));
  return[...o,...rest].slice(0,2)};
 const latestLeague=()=>seasonLeagues()[0]||"";
-const leagueList=()=>[...seasonLeagues(),...(hasData(STD)?[STD]:[])];  /* 드롭다운: overquality-flip-prices.js 에 데이터가 있는 리그만 */
+const leagueList=()=>seasonLeagues();  /* 드롭다운: overquality-flip-prices.js 에 데이터가 있는 리그만 */
 /* 선택된 리그가 목록에 없으면(미설정·리그 교체) 목록의 첫 리그(최신)로, 데이터가 전혀 없으면 빈 리그로 */
 /* 가격 파일을 읽은 뒤에는 항상 다시 계산해 새로 읽은 poe.ninja 환율을 반영 */
 const fixLeague=()=>useLeague(leagueList().includes(S.league)?S.league:(leagueList()[0]||""));
@@ -316,7 +313,7 @@ function render(){
   groups.forEach(g=>{g.list=g.list.filter(r=>r.margin>0&&r.roi>=REC_MIN_ROI&&r.B.conf!=="low"&&r.T.conf!=="low").sort((a,b)=>sc(b)-sc(a)).filter((r,i)=>i<REC_N||r.roi>REC_BONUS_ROI)});
   groups.forEach((g,k)=>{if(!g.list.length)groups.delete(k)})}  /* 추천할 항목이 하나도 없는 카테고리는 머리글까지 숨김 (전부 비면 아래 '추천할 데이터가 없습니다.') */  /* 베이스·시장가 중 하나라도 신뢰 낮음이면 제외 */
  let h="";groups.forEach((g,cls)=>{const isOpen=!COL.has(cls);
-  h+=`<tr class="g${isOpen?"":" col"}" data-cls="${esc(cls)}" tabindex="0" role="button" aria-expanded="${isOpen}" title="${colHint()}"><td colspan="${NC}">${LANG==="en"?`${esc(g.en||cls)} <span class="ge">${esc(g.ko||g.en||cls)}</span>`:`${esc(g.ko||g.en||cls)} <span class="ge">${esc(g.en||cls)}</span>`}${isOpen?"":`<span class="cnt">${tt(g.list.length+"행 접힘",g.list.length+" rows hidden")}</span>`}</td></tr>`;
+  h+=`<tr class="g${isOpen?"":" col"}" data-cls="${esc(cls)}" tabindex="0" role="button" aria-expanded="${isOpen}" title="${colHint()}"><td colspan="${NC}">${LANG==="en"?`${esc(g.en||cls)}`:`${esc(g.ko||g.en||cls)} <span class="ge">${esc(g.en||cls)}</span>`}${isOpen?"":`<span class="cnt">${tt(g.list.length+"행 접힘",g.list.length+" rows hidden")}</span>`}</td></tr>`;
   if(!isOpen)return;
   for(const r of g.list){const b=r.b,e=r.e;
    if(!e){h+=r.ilvl!=null?(()=>{  /* 수집 중지 행: 베이스·시장가 셀에는 거래소 링크만 우측 정렬, 제작비는 '-', 예상 마진+예상 ROI 칸을 합쳐 안내 문구 표시 */

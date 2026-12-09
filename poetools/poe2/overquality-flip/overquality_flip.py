@@ -71,7 +71,7 @@
       # 수집 중지 항목 재조회: 최신 1일 / 직전 3일마다
   python overquality_flip.py all --league latest      # 최신 리그만 (기본값)
   python overquality_flip.py all --league "이름"       # 리그 이름 직접 지정
-  python overquality_flip.py all --league all         # 거래소에 있는 모든 소프트코어 시즌 리그 (Standard 제외)
+  python overquality_flip.py all --league all         # 거래소에 있는 모든 소프트코어 시즌 리그
   python overquality_flip.py all --league all:6       # 위와 같되, 리그마다 마지막 수집 후 6시간이 지났을 때만 수집
   python overquality_flip.py all --league "latest,previous:6"
       # 최신 리그는 매번, 직전(second latest) 리그는 마지막 수집 후 6시간이 지났을 때만 수집.
@@ -763,7 +763,7 @@ def use_cmp_rates(path, league):
 
 
 # ---------------------------------------------------------------- 리그 선택
-_EXCLUDE = re.compile(r"\b(hc|ssf|hardcore|ruthless|solo)\b", re.IGNORECASE)
+_EXCLUDE = re.compile(r"\b(standard|hc|ssf|hardcore|ruthless|solo)\b", re.IGNORECASE)
 
 
 _LEAGUE_NAMES = None
@@ -788,7 +788,7 @@ def fetch_leagues():
 
 def all_leagues(out_path):
     """--league all: 거래소 목록의 모든 소프트코어 시즌 리그 (API 순서 = 최신 순).
-    Standard / Hardcore / SSF / Ruthless 등은 제외 (_EXCLUDE). 목록 조회가 실패하면 저장된 데이터의 리그 순서로 대체."""
+    Hardcore / SSF / Ruthless 등은 제외 (_EXCLUDE). 목록 조회가 실패하면 저장된 데이터의 리그 순서로 대체."""
     names = None
     try:
         names = fetch_leagues()
@@ -797,18 +797,18 @@ def all_leagues(out_path):
 
     if names is not None:
         softcore = [n for n in names if not _EXCLUDE.search(n)]
-        found = [n for n in softcore if n.lower() != "standard"]
+        found = softcore
         print(f"  감지된 전체 리그(API 순서): {found}")
         return found
 
-    saved = [x for x in load_order(out_path) if x.lower() != "standard"]
+    saved = load_order(out_path)
     print(f"  -> 저장된 데이터의 리그 {saved} 사용")
     return saved
 
 
 def known_season(path, idx):
     """리그 목록 조회가 실패했을 때의 대체값: overquality-flip-prices.js 에 기록된 시즌 리그 순서(order)의 idx 번째 (0=최신, 1=직전).
-    order 가 없으면 Standard 아닌 리그를 수집 시각이 최근인 순으로 놓고 idx 번째."""
+    order 가 없으면 리그를 수집 시각이 최근인 순으로 놓고 idx 번째."""
     try:
         with open(path, encoding="utf-8") as f:
             data = read_prices(f)
@@ -816,7 +816,7 @@ def known_season(path, idx):
         order = [x for x in (data.get("order") or []) if isinstance(x, str) and x in leagues]
         if len(order) > idx:
             return order[idx]
-        found = sorted(((str(v.get("collectedAt", "")), k) for k, v in leagues.items() if k.lower() != "standard"), reverse=True)
+        found = sorted(((str(v.get("collectedAt", "")), k) for k, v in leagues.items()), reverse=True)
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
     return found[idx][1] if len(found) > idx else None
@@ -834,11 +834,8 @@ def hours_since_collected(path, league):
 
 
 def resolve_league(choice, out_path):
-    """choice: latest | previous(직전 시즌 리그) | 리그 이름 직접 지정. 확인하지 못하거나 Standard 면 None (Standard 는 수집하지 않음)."""
+    """choice: latest | previous(직전 시즌 리그) | 리그 이름 직접 지정. 확인하지 못하면 None."""
     key = choice.strip().lower()
-    if key == "standard":
-        print("  Standard 는 수집하지 않습니다")
-        return None
     if key not in ("latest", "previous"):
         return choice.strip()
     idx = 0 if key == "latest" else 1
@@ -850,8 +847,8 @@ def resolve_league(choice, out_path):
         print(f"  리그 목록 조회 실패 ({e})")
 
     if names is not None:
-        # 일반 소프트코어 시즌 리그만 (Standard / Hardcore / SSF / Ruthless 제외)
-        current = [n for n in names if n.lower() != "standard" and not _EXCLUDE.search(n)]
+        # 일반 소프트코어 시즌 리그만 (Hardcore / SSF / Ruthless 제외)
+        current = [n for n in names if not _EXCLUDE.search(n)]
         print(f"  감지된 리그(API 순서): {current}  (첫 번째=latest, 두 번째=previous)")
         if len(current) > idx:
             return current[idx]
@@ -1246,7 +1243,7 @@ def merge_order(path, seasonal, has_latest, keep=KEEP_LEAGUES):
 
 def prune_leagues(path, order):
     """order(표시할 시즌 리그 목록)에 없는 리그의 데이터(가격·환율·수집 중지)를 overquality-flip-prices.js 에서 삭제한다.
-    시즌이 바뀌어 표시에서 밀려난 옛 리그(Standard 포함)를 정리하는 용도. order 가 비어 있으면 아무것도 지우지 않는다."""
+    시즌이 바뀌어 표시에서 밀려난 옛 리그를 정리하는 용도. order 가 비어 있으면 아무것도 지우지 않는다."""
     if not order or not os.path.exists(path):
         return
     try:
