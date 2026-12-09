@@ -220,7 +220,7 @@ body{background:#161617}
   <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"><h1>속성 표</h1><p>PoE 2 아이템 그룹별 접두어·접미어 티어와 가중치를 확인합니다.</p></div>
   <div class="toprow">
   <div class="bar" id="types"></div>
-  <span class="exts"><a class="ext" href="https://poe2db.tw/kr/Modifiers" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a><a class="ext" href="https://www.craftofexile.com/?game=poe2" target="_blank" rel="noopener noreferrer">Craft of Exile ↗</a></span>
+  <span class="exts"><a class="ext" id="pdbLink" href="https://poe2db.tw/kr/Modifiers" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a><a class="ext" href="https://www.craftofexile.com/?game=poe2" target="_blank" rel="noopener noreferrer">Craft of Exile ↗</a></span>
   </div>
   <div id="subs"></div>
   <div class="bar" id="currency"></div>
@@ -298,6 +298,13 @@ const TYPES=[
  ["OneHand","한손 무기","One Handed Weapons",[["Claw","클로","Claw"],["Dagger","단검","Dagger"],["Wand","마법봉","Wand"],["OneHandSword","한손 검","One Hand Sword"],["OneHandAxe","한손 도끼","One Hand Axe"],["OneHandMace","한손 철퇴","One Hand Mace"],["Sceptre","셉터","Sceptre"],["Spear","창","Spear"],["Flail","도리깨","Flail"]]],
  ["TwoHand","양손 무기","Two Handed Weapons",[["TwoHandSword","양손 검","Two Hand Sword"],["TwoHandAxe","양손 도끼","Two Hand Axe"],["TwoHandMace","양손 철퇴","Two Hand Mace"],["Quarterstaff","육척봉","Quarterstaff"],["Staff","지팡이","Staff"],["Bow","활","Bow"],["Crossbow","쇠뇌","Crossbow"],["Talisman","부적","Talisman"]]],
  ["Offhand","보조 장비","Offhands",[["Shield_str","방패(str)","Shield (str)"],["Shield_str_dex","방패(str_dex)","Shield (str_dex)"],["Shield_str_int","방패(str_int)","Shield (str_int)"],["Buckler","버클러","Buckler"],["Quiver","화살통","Quiver"],["Focus","집중구","Focus"]]],["Helmet","투구","Helmets",[["Helmet_str","투구(str)","Helmet (str)"],["Helmet_dex","투구(dex)","Helmet (dex)"],["Helmet_int","투구(int)","Helmet (int)"],["Helmet_str_dex","투구(str_dex)","Helmet (str_dex)"],["Helmet_str_int","투구(str_int)","Helmet (str_int)"],["Helmet_dex_int","투구(dex_int)","Helmet (dex_int)"]]],["BodyArmour","갑옷","Body Armours",[["BodyArmour_str","갑옷(str)","Body Armour (str)"],["BodyArmour_dex","갑옷(dex)","Body Armour (dex)"],["BodyArmour_int","갑옷(int)","Body Armour (int)"],["BodyArmour_str_dex","갑옷(str_dex)","Body Armour (str_dex)"],["BodyArmour_str_int","갑옷(str_int)","Body Armour (str_int)"],["BodyArmour_dex_int","갑옷(dex_int)","Body Armour (dex_int)"],["BodyArmour_str_dex_int","갑옷(str_dex_int)","Body Armour (str_dex_int)"]]],["Gloves","장갑","Gloves",[["Gloves_str","장갑(str)","Gloves (str)"],["Gloves_dex","장갑(dex)","Gloves (dex)"],["Gloves_int","장갑(int)","Gloves (int)"],["Gloves_str_dex","장갑(str_dex)","Gloves (str_dex)"],["Gloves_str_int","장갑(str_int)","Gloves (str_int)"],["Gloves_dex_int","장갑(dex_int)","Gloves (dex_int)"]]],["Boots","장화","Boots",[["Boots_str","장화(str)","Boots (str)"],["Boots_dex","장화(dex)","Boots (dex)"],["Boots_int","장화(int)","Boots (int)"],["Boots_str_dex","장화(str_dex)","Boots (str_dex)"],["Boots_str_int","장화(str_int)","Boots (str_int)"],["Boots_dex_int","장화(dex_int)","Boots (dex_int)"]]],["Belt","허리띠","Belts"],["Amulet","목걸이","Amulets"],["Ring","반지","Rings"]];
+/* ▼ poe2db 링크: 현재 선택된 카테고리의 속성 페이지로 이동 (매핑이 없으면 전체 속성 페이지) */
+const PDB_SLUG={Claw:"Claws",Dagger:"Daggers",Wand:"Wands",OneHandSword:"One_Hand_Swords",OneHandAxe:"One_Hand_Axes",OneHandMace:"One_Hand_Maces",Sceptre:"Sceptres",Spear:"Spears",Flail:"Flails",
+ TwoHandSword:"Two_Hand_Swords",TwoHandAxe:"Two_Hand_Axes",TwoHandMace:"Two_Hand_Maces",Quarterstaff:"Quarterstaves",Staff:"Staves",Bow:"Bows",Crossbow:"Crossbows",Talisman:"Talismans",
+ Shield_str:"Shields_str",Shield_str_dex:"Shields_str_dex",Shield_str_int:"Shields_str_int",Buckler:"Bucklers",Quiver:"Quivers",Focus:"Foci",
+ Belt:"Belts",Amulet:"Amulets",Ring:"Rings"};
+[["Helmet","Helmets"],["BodyArmour","Body_Armours"],["Gloves","Gloves"],["Boots","Boots"]].forEach(([k,v])=>["str","dex","int","str_dex","str_int","dex_int","str_dex_int"].forEach(a=>{PDB_SLUG[k+"_"+a]=v+"_"+a}));
+const pdbUrl=()=>{const g=PDB_SLUG[S.type];return g?"https://poe2db.tw/kr/"+g+"#ModifiersCalc":"https://poe2db.tw/kr/Modifiers"};
 const TAGS=[["attribute","능력치","Attribute"],["life","생명력","Life"],["mana","마나","Mana"],["defences","방어","Defences"],["armour","방어도","Armour"],["evasion","회피","Evasion"],["energy_shield","에너지 보호막","Energy Shield"],["elemental","원소","Elemental"],["fire","화염","Fire"],["cold","냉기","Cold"],["lightning","번개","Lightning"],["chaos","카오스","Chaos"],["resistance","저항","Resistance"],["physical","물리","Physical"],["attack","공격","Attack"],["damage","피해","Damage"],["critical","치명타","Critical"],["speed","속도","Speed"],["caster","시전","Caster"],["minion","소환수","Minion"],["gem","젬","Gem"],["aura","오라","Aura"],["ailment","상태 이상","Ailment"],["curse","저주","Curse"],["charm","호신부","Charm"],["none","속성 없음","No Tags"]]; /* none: 태그가 하나도 없는 모드 */
 const hasTag=(m,t)=>t==="none"?!m.tags.length:t==="defences"?m.tags.some(x=>["defences","armour","evasion","energy_shield"].includes(x)):m.tags.includes(t); /* 방어 = 방어도·회피·에너지 보호막 모두 포함 */
 /* 커런시: min = [normal, greater, perfect] 의 최소 모드 레벨 */
@@ -602,7 +609,7 @@ function fitCols(){
 }
 if(document.fonts)document.fonts.addEventListener("loadingdone",()=>{colKey="";fitCols()});
 function render(){hideTip();try{localStorage.setItem("mc-type",S.type)}catch(e){} /* 마지막으로 선택한 카테고리 저장 */
-  fitCols();renderTypes();renderCurrency();renderTags();renderTable()}
+  fitCols();renderTypes();renderCurrency();renderTags();renderTable();const pl=$("pdbLink");if(pl)pl.href=pdbUrl()}
 
 /* 다시 그린 뒤에도 키보드 위치 유지 */
 function keep(el,fn){
