@@ -551,7 +551,8 @@ function renderTable(){
     const both=S.cur==="chaos"&&!S.lock[k]&&["prefix","suffix"].every(x=>sum(data[x].flat().filter(m=>!m.des).flatMap(pool))>0),half=both&&CHAOS_SPLIT_50?.5:1,baseDen=both&&!CHAOS_SPLIT_50?sum(["prefix","suffix"].flatMap(x=>data[x].flat().filter(m=>!m.des).flatMap(pool))):baseAll; /* 카오스 오브: 기본은 접두+접미 전체 풀이 분모. CHAOS_SPLIT_50=true 면 50% 로 고른 뒤 열 안 weight → 열 확률 × 0.5. 잠금 시 그 열이 이미 정해진 것으로 보고 100% */
     const chance=(des,want)=>boneOn()?pct(twice(revealChance(data[k].flat(),want,true)),1):pct(twice(desAll||baseAll?sum(want)/(des?desAll:baseDen)*(des?1:half):0),1); /* 뼈 선택 시 기본 모드만 드러내기 확률 */
     const denOf=des=>vis(data[k].flat().filter(m=>!!m.des===des)).reduce((n,m)=>n+sum(pool(m)),0),dBase=denOf(false),dDes=denOf(true); /* 표마다 따로: 기본 / 훼손 */
-    const mkRows=des=>data[k].map(block=>{
+    const lordIdx=b=>{const i=LORDS.findIndex(t=>(b[0].tags||[]).includes(t));return i<0?99:i}; /* 훼손 모드 표시 순서: amanamu → kurgal → ulaman */
+    const mkRows=des=>(des?data[k].map((b,i)=>[b,i]).sort((a,c)=>lordIdx(a[0])-lordIdx(c[0])||a[1]-c[1]).map(x=>x[0]):data[k]).map(block=>{
       if(!!block[0].des!==des)return "";
       const shown=block.filter(visible); if(!shown.length)return "";
       const multi=block.length>1;
