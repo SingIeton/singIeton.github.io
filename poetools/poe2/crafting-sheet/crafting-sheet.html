@@ -322,7 +322,7 @@ function loadHistory(){
   return HISTORY_FILES.reduce((p,f)=>p.then(()=>one(f)),Promise.resolve()).then(fillPsrc);
 }
 const latestDate=()=>{const t=LATEST&&LATEST.generated_at?new Date(LATEST.generated_at):null;if(!t||isNaN(t))return"";const p=n=>String(n).padStart(2,"0");return` (${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())})`};
-const psrcOpts=()=>`<option value="latest"${PSEL==="latest"?" selected":""}>${T("최신","Latest")+latestDate()}</option>`+[...HIST].sort((a,b)=>(b.start||"").localeCompare(a.start||"")).map(h=>`<optgroup label="${esc(h.league)}">`+Object.keys(h.days).sort((a,b)=>b-a).map(n=>{const v=h.league+"|"+n;return`<option value="${esc(v)}"${v===PSEL?" selected":""}>${esc(h.league)} · ${T(n+"일","Day "+n)}</option>`}).join("")+`</optgroup>`).join("");
+const psrcOpts=()=>`<option value="latest"${PSEL==="latest"?" selected":""}>${(LATEST&&LATEST.league?esc(LATEST.league):T("최신","Latest"))+latestDate()}</option>`+[...HIST].sort((a,b)=>(b.start||"").localeCompare(a.start||"")).map(h=>`<optgroup label="${esc(h.league)}">`+Object.keys(h.days).sort((a,b)=>b-a).map(n=>{const v=h.league+"|"+n;return`<option value="${esc(v)}"${v===PSEL?" selected":""}>${esc(h.league)} · ${T(n+"일","Day "+n)}</option>`}).join("")+`</optgroup>`).join("");
 const fillPsrc=()=>{const el=$("psrc");if(el)el.innerHTML=psrcOpts();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{PRDY=true;const e=$("psrc");if(e)e.classList.add("ready")})};
 function selectPrices(v){
   if(v==="latest"){if(!LATEST){const el=$("psrc");if(el)el.value=PSEL;return}setPrices(LATEST);priceInfo();upd();return}
@@ -502,7 +502,7 @@ function commitName(t){
 }
 
 /* 저장 / 불러오기 */
-const slug=n=>(n||"").trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"")||"recipe";
+const slug=n=>(n||"").trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"")||"recipe";
 /* category 자동 판별: 이미 있으면 그대로, 없으면 고른 아이템 모드 → 레시피 이름·단계 제목에서 찾은 아이템 종류 순(영문 PoE2DB 이름). 못 찾으면 비움(목록의 "기타") */
 const autoCat=()=>{
   const en=s=>s.replace(/(_(str|dex|int))+$/,""),ty=[...new Map(MOD_TYPES.flatMap(([g,l])=>l).map(([n,s])=>{const e=en(s),w=e.replace(/[_-]+/g," ").replace(/s$/,"");return [e,[n.replace(/\(.*\)$/,""),e,new RegExp("\\b"+w+"s?\\b","i")]]})).values()].filter(([n])=>n.length>1);
@@ -541,7 +541,7 @@ let SNAP=""; /* 마지막으로 불러오거나 저장한 시점의 레시피 �
 const isDirty=()=>json()!==SNAP;
 const UNDO=[]; /* 되돌리기 기록: 동작마다 "그 동작을 취소하는 함수"를 쌓아 두고 Ctrl+Z 가 마지막부터 하나씩 실행 */
 let LOADED=null; /* 최근에 불러오거나 저장한 레시피 파일 이름 (초기화하면 해제) */
-const recipeFile=()=>{const f=LOADED?LOADED.replace(/\.[^.]*$/,""):slug(R.name);return (f==="index"?"index-recipe":f)+".js"}; /* 불러온 파일이 있으면 그 이름으로 저장. index.js(목록)를 덮어쓰지 않도록 */
+const recipeFile=()=>{const f=LOADED?LOADED.replace(/\.[^.]*$/,""):slug(R.name);return (f==="index"?"index_recipe":f)+".js"}; /* 불러온 파일이 있으면 그 이름으로 저장. index.js(목록)를 덮어쓰지 않도록 */
 function download(){
   const file=recipeFile(),a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([recipeJs()],{type:"text/javascript"}));a.download=file;a.click();URL.revokeObjectURL(a.href);LOADED=file;SNAP=json();syncCat(file);return true;
@@ -750,7 +750,7 @@ $("app").addEventListener("click",e=>{
   }
   else if(a==="addItem")addItem(i);
   else if(a==="delItem"){const S=R.steps[i],di=S.items[j];UNDO.push(()=>{S.items.splice(Math.min(j,S.items.length),0,di)});S.items.splice(j,1);refresh()}
-  else if(a==="new"){if(confirm(T("현재 내용을 지우고 새로 시작할까요?","Discard the current recipe and start over?"))){R={name:"",prices:{},steps:[newStep()]};LOADED=null;SEL=null;UNDO.length=0;renderAll();SNAP=json()}}
+  else if(a==="new"){if(confirm(T("현재 내용을 지우고 새로 시작할까요?","Discard the current recipe and start over?"))){R={name:"",prices:{},steps:[{...newStep(),title:T("베이스","Base"),items:[{c:"Base",n:1}]}]};LOADED=null;SEL=null;UNDO.length=0;renderAll();SNAP=json()}}
   else if(a==="save")save();
   else if(a==="pick")$("file").click();
   else if(a==="loadidx")$("idxfile").click();
