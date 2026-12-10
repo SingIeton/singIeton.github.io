@@ -780,7 +780,10 @@ function act(el,ev){
     S.colors[d.reset]=DEFAULT_COLORS[d.reset]; /* 선택 배경색도 기본값으로 */
   }else return;
   if(d.cur||d.bone||d.grade)S.minMod=S.cur?String(S.min):""; /* 커런시·뼈·등급을 고르면 Min Mod 가 그 최소 모드 레벨로 바뀜 (선택 해제 시 비움) */
-  if(S.type!==prevType&&S.cur){S.cur=null;S.grade=0;S.min=1;S.gradeOpen=true;S.minMod=""} /* 카테고리를 바꾸면 선택한 커런시·뼈 초기화 */
+  if(S.type!==prevType){ /* 카테고리를 바꾸면 선택 상태 전부 초기화 (선택 배경색은 유지, 표 접기 상태는 처음 상태로) */
+    Object.assign(S,{ilvl:"",cur:null,grade:0,min:1,gradeOpen:true,sel:{},excl:{},tags:{},lords:{prefix:{},suffix:{}},lock:{prefix:false,suffix:false},tagLock:false,minMod:"",maxMod:"",tier:"",quality:"",catalyst:"xoph",catOpen:false,desClosed:{"x:breach_otherworldly:prefix":true,"x:breach_otherworldly:suffix":true}});
+    S.open.clear();
+  }
   if(!bones().some(b=>b.id===S.cur))S.echo=false; /* 뼈 선택이 풀리면 징조도 해제 */
   keep(el,render);
 }
