@@ -706,8 +706,7 @@ function bulkExclude(tag,sec){
 }
 function act(el,ev){
   const d=el.dataset;
-  const topOf=()=>S.openType||(TYPES.find(t=>t[3]&&t[3].some(x=>x[0]===S.type))||[S.type])[0]; /* 지금 선택 표시된 상위 카테고리 */
-  const prevType=S.type,prevTop=topOf();
+  const prevType=S.type;
   if(d.type){
     const t=TYPES.find(x=>x[0]===d.type);
     if(t[3])S.openType=S.openType===d.type?null:d.type; else{S.type=d.type;S.openType=null;S.open.clear()}
@@ -781,7 +780,7 @@ function act(el,ev){
     S.colors[d.reset]=DEFAULT_COLORS[d.reset]; /* 선택 배경색도 기본값으로 */
   }else return;
   if(d.cur||d.bone||d.grade)S.minMod=S.cur?String(S.min):""; /* 커런시·뼈·등급을 고르면 Min Mod 가 그 최소 모드 레벨로 바뀜 (선택 해제 시 비움) */
-  if(S.type!==prevType||topOf()!==prevTop){ /* 카테고리를 바꾸면 선택 상태 전부 초기화 (선택 배경색은 유지, 표 접기 상태는 처음 상태로) */
+  if(S.type!==prevType){ /* 카테고리를 바꾸면 선택 상태 전부 초기화 (선택 배경색은 유지, 표 접기 상태는 처음 상태로) */
     Object.assign(S,{ilvl:"",cur:null,grade:0,min:1,gradeOpen:true,sel:{},excl:{},tags:{},lords:{prefix:{},suffix:{}},lock:{prefix:false,suffix:false},tagLock:false,minMod:"",maxMod:"",tier:"",quality:"",catalyst:"xoph",catOpen:false,desClosed:{"x:breach_otherworldly:prefix":true,"x:breach_otherworldly:suffix":true}});
     S.open.clear();
   }
