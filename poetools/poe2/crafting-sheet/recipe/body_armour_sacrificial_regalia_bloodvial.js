@@ -129,6 +129,6 @@ window.CRAFT_RECIPE = {
     }
   ],
   "prices": {
-    "Base": 0.549451
+    "Base": 1
   }
 };
