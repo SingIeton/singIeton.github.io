@@ -1,5 +1,5 @@
 window.CURRENCY_DATA = {
- "generated_at": "2026-12-09T13:17:51+00:00",
+ "generated_at": "2026-12-10T04:25:56+00:00",
  "source": "api.poe2scout.com",
  "quote_currency": "Exalted Orb",
  "complete": true,
