@@ -471,7 +471,7 @@ function renderCurrency(){
     const n=T(ECHO.ko,ECHO.en),usable=bones().some(b=>b.id===S.cur);
     return btn(`class="cur echo" data-echo="1" aria-pressed="${S.echo}" aria-disabled="${!usable}" title="${n}" aria-label="${n}"`,icon(ECHO,0));
   })()+`<span class="modrange"><input data-mm="minMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Min" value="${S.minMod}" aria-label="Min Mod"><input data-mm="maxMod" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Max" value="${S.maxMod}" aria-label="Max Mod"><input data-mm="tier" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Tier" value="${S.tier}" aria-label="Tier"></span>`+(()=>{
-    const cx=S.cur==="chaos"||boneOn()?`<span class="chaosx" id="chaosx"></span>`:""; /* 값은 updateChaos() 가 채움 */
+    const cx=S.cur==="chaos"||S.cur==="augment"||boneOn()?`<span class="chaosx" id="chaosx"></span>`:""; /* 값은 updateExpected() 가 채움 */
     if(!catOn())return cx||`<span style="margin-left:auto"></span>`; /* iLv 은 계속 맨 오른쪽 */
     const cc=CAT.find(x=>x.id===S.catalyst),tip=catTip(cc),on=T(OMEN.ko,OMEN.en),ql=T("퀄리티","Quality");
     const pick=S.catOpen?`<div class="catpick">${CAT.map(c=>btn(`class="cur" data-cat="${c.id}" aria-pressed="${c.id===S.catalyst}" title="${catTip(c)}" aria-label="${catTip(c)}"`,icon(c,0))).join("")}</div>`:"";
@@ -545,7 +545,7 @@ function badges(mods,den){
 const CHAOS_SPLIT_50=false; /* 카오스 오브: true = 접두/접미를 50% 로 먼저 고른 뒤 열 안 weight 로 계산, false = 접두+접미 전체 풀 기준 weight 로 계산 */
 /* 카오스 오브 선택 중 + 선택한 모드가 있을 때: 한 번 돌릴 때 선택한 모드가 나올 확률 p = (접두 선택 weight + 접미 선택 weight) / (접두 풀 + 접미 풀)
    → 나올 때까지 필요한 카오스 오브의 기대값 = 1/p. (CHAOS_SPLIT_50=true 면 p = 0.5 × 접두 비율 + 0.5 × 접미 비율) 훼손 모드는 카오스로 나오지 않으므로 제외 */
-function updateChaos(){
+function updateExpected(){
   const el=$("chaosx"); if(!el)return;
   const data=(window.MODDATA||{})[S.type];
   let html="";
@@ -556,6 +556,18 @@ function updateChaos(){
     if(hit>0){
       const e=1/hit,num=e>=100?Math.round(e).toLocaleString("en-US"):String(+e.toFixed(1)),c=CUR.find(x=>x.id==="chaos"),tip=T("선택한 모드가 나올 때까지 필요한 기대 카오스 오브 수","Expected Chaos Orbs until a selected mod appears");
       html=`<span class="cx-ic" title="${tip}">${icon(c,0)}<sub>${["I","II","III"][S.grade]||"I"}</sub></span><span title="${tip}">${num} ${T("회","tries")}</span>`;
+    }
+  }
+  if(S.cur==="augment"&&data){ /* 확장의 오브: 접두·접미 모두 선택한 모드가 있을 때, 소멸 → 확장 반복으로 둘 다 맞출 때까지 필요한 기대 확장 오브 수 */
+    const col=["prefix","suffix"].map(k=>{const mods=data[k].flat().filter(m=>!m.des),all=sum(mods.flatMap(pool));return all>0?sum(mods.flatMap(picked))/all:0}),p=col[0],q=col[1]; /* 빈 열이 접두/접미일 때 선택한 모드가 붙을 확률 */
+    if(p>0&&q>0){
+      /* 상태: A=접두 나쁨·접미 좋음, B=접두 좋음·접미 나쁨, C=둘 다 나쁨 (C 에서 시작). 1회 = 소멸 1개(둘 중 하나 1/2 로 제거) + 확장 1개(빈 열에 추가)
+         E_A=1+½(1-p)E_A+½q E_A+½(1-q)E_C, E_B=1+½(1-q)E_B+½p E_B+½(1-p)E_C, E_C=1+½(1-p)E_C+½(1-q)E_C+½p E_B+½q E_A 를 E_C 에 대해 정리 */
+      const a=(1+p-q)/2,b=(1+q-p)/2,e=(1+p/(2*b)+q/(2*a))/((p+q)/2-p*(1-p)/(4*b)-q*(1-q)/(4*a));
+      if(isFinite(e)&&e>0){
+        const num=e>=100?Math.round(e).toLocaleString("en-US"):String(+e.toFixed(1)),c=CUR.find(x=>x.id==="augment"),tip=T("접두·접미 모두 선택한 모드가 나올 때까지 필요한 기대 확장의 오브 수 (소멸의 오브도 같은 수만큼 사용, 둘 다 원치 않는 모드인 상태에서 시작)","Expected Orbs of Augmentation until both selected mods appear (same number of Annulment Orbs used, starting with both mods unwanted)");
+        html=`<span class="cx-ic" title="${tip}">${icon(c,0)}</span><span title="${tip}">${num} ${T("회","tries")}</span>`;
+      }
     }
   }
   if(boneOn()&&data){ /* 훼손(뼈 선택): 열마다 화면에 표시되는 드러내기 확률(메아리 반영)을 구해 (선택한 열이 둘이면 평균) → 기대 뼈 수 = 1/p */
@@ -570,7 +582,7 @@ function updateChaos(){
 }
 function renderTable(){
   const data=(window.MODDATA||{})[S.type];
-  if(!data){$("table").innerHTML=`<div class="empty">${T("이 그룹의 모드 데이터는 아직 없습니다.","No modifier data for this group yet.")}</div>`;updateChaos();return}
+  if(!data){$("table").innerHTML=`<div class="empty">${T("이 그룹의 모드 데이터는 아직 없습니다.","No modifier data for this group yet.")}</div>`;updateExpected();return}
   ["prefix","suffix"].forEach(k=>data[k].flat().forEach(m=>{m.sec=k})); /* 모드가 접두어/접미어 어느 쪽인지 표시 */
   applyCat();
   const tagOnFor=(des,sec)=>activeTags(1,false).length>0||(des&&lordsOn(sec).length>0); /* 상단 태그 바에서 "이 태그만 보기"를 고른 경우에만 (군주 태그는 훼손 쪽만) */
@@ -608,7 +620,7 @@ function renderTable(){
   }).join("");
   const rowOf=parts=>parts.some(Boolean)?`<div class="cols desrow">${parts.map(h=>`<section>${h}</section>`).join("")}</div>`:"";
   $("table").innerHTML=`<div class="cols">${colsHtml}</div>`+rowOf(refParts.breach_otherworldly)+SSEC.map(([id])=>rowOf(soulParts[id])).join("")+rowOf(desParts)+rowOf(refParts.essence)+rowOf(refParts.perfect_essence); /* 기본 아래: Otherworldly(있을 때) → 6종 속성 표(스루드·메드베드·보라나·콜르·카틀라·우트레드, 처음엔 접힘) → 훼손 → 에센스 → 완벽한 에센스 */
-  updateChaos();
+  updateExpected();
 }
 /* ▼ 접두·접미 열 공통 가로 폭(--colw): 전체 모드(티어 표 펼친 상태 포함) 중 가장 긴 것이 한 줄에 들어가는 최소 폭.
    확률 배지(99.99%)까지 포함해서 선택해도 줄바꿈이 생기지 않음. 언어가 바뀌거나 글꼴이 로드되면 다시 계산 */
