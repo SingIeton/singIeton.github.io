@@ -407,7 +407,7 @@
 # [[0000]] Custom
 #===============================================================================================================
 
-# "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+# "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 
 # "Amulets" "Rings" "Belts" 
 
@@ -417,7 +417,7 @@
 
 # "Sceptres" "Staves" "Wands"
 
-# "Bucklers" "Foci" "Shields" "Quivers"
+# "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 
 #===============================================================================================================
 # [[0001]] Equipment Base Tier List
@@ -460,7 +460,7 @@
 
 # [ Crossbow ]
 # 1 "Siege Crossbow" 
-# 2 "Cannonade Crossbow"
+# 2 
 # 3 "Bombard Crossbow" "Trarthan Cannon" "Flexed Crossbow" "Desolate Crossbow" "Gemini Crossbow" "Elegant Crossbow"
 
 # [ Dagger ]
@@ -549,7 +549,7 @@
 # 2 "Polished Bracers" "Barbed Bracers" "Polished Bracers" "Blacksteel Gauntlets"
 
 # INT           "Sirenscale Gloves" "Vaal Gloves" "Opulent Gloves" "Grim Gloves"
-# DEX INT       "Secured Wraps" "Vaal Wraps" "Elegant Wraps" "War Wraps" "Adorned Wraps"
+# DEX INT       "Secured Wraps" "Vaal Wraps" "Elegant Wraps" "War Wraps"
 # DEX           "Polished Bracers" "Barbed Bracers" "Grand Bracers" "Stalking Bracers"
 # STR           "Massive Mitts" "Vaal Mitts" "Ornate Mitts" "Knightly Mitts"
 # STR INT (81)  "Adherent Cuffs" "Gleaming Cuffs" "Ancient Cuffs" "Bound Cuffs"
@@ -668,14 +668,14 @@ Show
     MinimapIcon 0 Red Square
 # [ Crossbow ]
 # 1 "Siege Crossbow" 
-# 2 "Cannonade Crossbow"
+# 2 
 # 3 "Bombard Crossbow" "Trarthan Cannon" "Flexed Crossbow" "Desolate Crossbow" "Gemini Crossbow" "Elegant Crossbow"
 Show
     Corrupted False
     # ItemLevel >= 82
     Sockets >= 3
     Rarity Normal Magic Rare
-    BaseType == "Cannonade Crossbow"
+    BaseType == "Siege Crossbow"
     SetFontSize 45
     SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -688,7 +688,7 @@ Show
     # ItemLevel >= 82
     Sockets >= 3
     Rarity Normal Magic Rare
-    BaseType == "Bombard Crossbow" "Siege Crossbow" "Trarthan Cannon"
+    BaseType == "Bombard Crossbow" "Trarthan Cannon"
     SetFontSize 45
     SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -999,7 +999,7 @@ Show # %D5 $type->uniques $tier->oversockt_2s_all !exotics_artifacthigh
     DropLevel >= 65
     Sockets >= 2
 	Rarity Normal Magic Rare
-	Class == "Helmets" "Gloves" "Boots" "Claws" "Daggers" "Spears" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Sceptres" "Wands" "Bucklers" "Foci" "Shields"
+	Class == "Helmets" "Gloves" "Boots" "Claws" "Daggers" "Spears" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Sceptres" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields"
 	SetFontSize 30
     SetTextColor 0 0 255 255
 	SetBorderColor 0 0 255 255
@@ -1097,13 +1097,13 @@ Show
     MinimapIcon 1 Cyan Square
 # [ Crossbow ]
 # 1 "Siege Crossbow" 
-# 2 "Cannonade Crossbow"
+# 2 
 # 3 "Bombard Crossbow" "Trarthan Cannon" "Flexed Crossbow" "Desolate Crossbow" "Gemini Crossbow" "Elegant Crossbow"
 Show
     ItemLevel >= 81
     Rarity Rare
     UnidentifiedItemTier >= 4
-    BaseType == "Cannonade Crossbow"
+    BaseType == "Siege Crossbow"
 	SetFontSize 42
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -1113,7 +1113,7 @@ Show
     ItemLevel >= 81
     Rarity Rare
     UnidentifiedItemTier >= 5
-    BaseType == "Bombard Crossbow" "Siege Crossbow" "Trarthan Cannon"
+    BaseType == "Bombard Crossbow" "Trarthan Cannon"
 	SetFontSize 42
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -1310,12 +1310,12 @@ Show
     # MinimapIcon 2 Cyan Square
 # [ Crossbow ]
 # 1 "Siege Crossbow" 
-# 2 "Cannonade Crossbow"
+# 2 
 # 3 "Bombard Crossbow" "Trarthan Cannon" "Flexed Crossbow" "Desolate Crossbow" "Gemini Crossbow" "Elegant Crossbow"
 Show
     Rarity Rare Magic
     UnidentifiedItemTier >= 3
-    BaseType == "Cannonade Crossbow"
+    BaseType == "Siege Crossbow"
 	SetFontSize 40
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -1324,7 +1324,7 @@ Show
 Show
     Rarity Rare Magic
     UnidentifiedItemTier >= 3
-    BaseType == "Bombard Crossbow" "Siege Crossbow" "Trarthan Cannon"
+    BaseType == "Bombard Crossbow" "Trarthan Cannon"
 	SetFontSize 40
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -2146,14 +2146,14 @@ Show
 
 # [ Crossbow ]
 # 1 "Siege Crossbow" 
-# 2 "Cannonade Crossbow"
+# 2 
 # 3 "Bombard Crossbow" "Trarthan Cannon" "Flexed Crossbow" "Desolate Crossbow" "Gemini Crossbow" "Elegant Crossbow"
 Show
     Mirrored False
     Corrupted False
     Rarity Normal
     ItemLevel >= 82
-	BaseType == "Cannonade Crossbow"
+	BaseType == "Siege Crossbow"
 	SetFontSize 43
     PlayAlertSound 1 190
     PlayEffect Blue
@@ -2163,11 +2163,12 @@ Show
     # Corrupted False
     # Rarity Normal
     # ItemLevel >= 81
-	# BaseType == "Cannonade Crossbow" "Bombard Crossbow" "Siege Crossbow"
+	# BaseType == "Siege Crossbow" "Bombard Crossbow"
 	# SetFontSize 41
     # PlayAlertSound 2 190
     # PlayEffect Green
 	# MinimapIcon 2 Green Square
+
 # [ Dagger ]
 # 1 
 # 2 
@@ -2502,7 +2503,7 @@ Show # Early Season # %D3 $type->endgame->salvagable $tier->quality2armour_1/2
 # Show # Early Season # %D3 $type->endgame->salvagable $tier->quality2armour_1/4
 	# Quality >= 10
 	# Rarity Normal Magic Rare
-	# Class == "Shields"
+	# Class == "Tower Shields" "Targes" "Crest Shields"
 	# SetFontSize 40
 	# SetBorderColor 127 127 127
 # Show # Early Season # %D3 $type->endgame->salvagable $tier->quality1armour_1/4
@@ -2740,7 +2741,7 @@ Show # $type->artifact $tier->fishingrod !exotics_artifact
     # AreaLevel > 15
     # AreaLevel < 78
     # Rarity Rare
-    # Class == "Shields"
+    # Class == "Tower Shields" "Targes" "Crest Shields"
     # BaseArmour > 0
     # BaseEvasion 0
     # BaseEnergyShield 0
@@ -2832,12 +2833,12 @@ Show
 Hide
     AreaLevel >= 70
     Rarity Rare
-    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	SetFontSize 36
 Hide
     AreaLevel >= 70
     Rarity Normal Magic
-    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	SetFontSize 27
 
 #===============================================================================================================
@@ -3019,7 +3020,7 @@ Show # $type->endgame->normalcraft->decorator $tier->regulargeardecorator !gear_
 	Mirrored False
 	Corrupted False
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 65
 	Continue
 
@@ -3028,7 +3029,7 @@ Show # $type->endgame->normalcraft->decorator $tier->regulargeardecorator !gear_
 #	Corrupted False
 #	ItemLevel >= 80
 #	Rarity Normal Magic
-#	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+#	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 #	AreaLevel >= 65
 #	Continue
 
@@ -3037,7 +3038,7 @@ Show # $type->endgame->normalcraft->decorator $tier->normal82 !itemproperty_topl
 	Corrupted False
 	ItemLevel >= 82
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 65
 	SetBorderColor 122 87 0
 	Continue
@@ -3047,7 +3048,7 @@ Show # $type->endgame->normalcraft->decorator $tier->qualitydecorator1 !itemprop
 	Corrupted False
 	Quality >= 10
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 65
 	SetFontSize 38
 	SetBorderColor 180 180 180
@@ -3058,7 +3059,7 @@ Show # $type->endgame->normalcraft->decorator $tier->qualitydecorator2 !itemprop
 	Corrupted False
 	Quality >= 1
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 65
 	SetFontSize 35
 	SetBorderColor 127 127 127
@@ -3100,7 +3101,7 @@ Show # $type->endgame->normalcraft->decorator $tier->magicdecoratorremover !util
 	Mirrored False
 	Corrupted False
 	Rarity Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 65
 	SetFontSize 32
 	SetTextColor 136 136 255
@@ -3112,7 +3113,7 @@ Show # $type->endgame->normalcraft->decorator $tier->normaldecoratorremover !uti
 	Mirrored False
 	Corrupted False
 	Rarity Normal
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 65
 	SetFontSize 32
 	SetTextColor 200 200 200
@@ -3132,7 +3133,7 @@ Show # $type->endgame->normalcraft->decorator $tier->normaldecoratorremover !uti
 
 Hide # $type->hidelayer $tier->normalmagicendgame
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers" "Charms" "Life Flasks" "Mana Flasks"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers" "Charms" "Life Flasks" "Mana Flasks"
 	AreaLevel >= 65
 	SetFontSize 18
 	SetBorderColor 0 0 0 0
@@ -3161,7 +3162,7 @@ Hide # $type->hidelayer $tier->normalmagicendgame
 
 Hide # $type->hidelayer $tier->raresendgame
 	Rarity Rare
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 65
 	SetFontSize 18
 	SetBorderColor 0 0 0 0
@@ -3694,7 +3695,7 @@ Show # $type->sockets->general $tier->c !currency_c_aldur
 
 Show # $type->sockets->general $tier->d !currency_d_aldur
 	Class == "Augment"
-	BaseType == "Passion of Aldur" "Betrayal of Aldur" "Ire of Aldur" "Breath of Aldur" "Thrud's Might" "Ancient Rune of Animosity" "Ancient Rune of Control" "Ancient Rune of Decay" "Ancient Rune of Detonation" "Ancient Rune of Discovery" "Ancient Rune of Dueling" "Ancient Rune of Prowess" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Ancient Rune of Splinters" "Ancient Rune of the Horde" "Ancient Rune of the Titan" "Ancient Rune of Witchcraft" "Rune of Accumulation" "Rune of Acrobatics" "Rune of Confrontation" "Rune of Consistency" "Rune of Culmination" "Rune of Foundations" "Rune of Reach" "Rune of Renown" "Rune of the Blossom" "Rune of the Hunt" "Rune of the Prism" "Rune of Vital Flame" "Rune of Vitality" "Warding Rune of Annihilation" "Warding Rune of Armature" "Warding Rune of Bodyguards" "Warding Rune of Courage" "Warding Rune of Desperation" "Warding Rune of Disintegration" "Warding Rune of Equinox" "Warding Rune of Glancing" "Warding Rune of Heart" "Warding Rune of Hollowing" "Warding Rune of Nourishment" "Warding Rune of Obsession" "Warding Rune of Protection" "Warding Rune of Reinforcement" "Warding Rune of Salvaging" "Warding Rune of Stability" "Warding Rune of Symbiosis" 
+	BaseType == "Passion of Aldur" "Betrayal of Aldur" "Ire of Aldur" "Breath of Aldur" "Thrud's Might" "Ancient Rune of Animosity" "Ancient Rune of Control" "Ancient Rune of Decay" "Ancient Rune of Detonation" "Ancient Rune of Discovery" "Ancient Rune of Dueling" "Ancient Rune of Prowess" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Ancient Rune of Splinters" "Ancient Rune of the Horde" "Ancient Rune of the Titan" "Ancient Rune of Witchcraft" "Rune of Accumulation" "Rune of Liberation" "Rune of Confrontation" "Rune of Consistency" "Rune of Culmination" "Rune of Foundations" "Rune of Reach" "Rune of Renown" "Rune of the Blossom" "Rune of the Hunt" "Rune of the Prism" "Rune of Vital Flame" "Rune of Vitality" "Warding Rune of Annihilation" "Warding Rune of Armature" "Warding Rune of Bodyguards" "Warding Rune of Courage" "Warding Rune of Desperation" "Warding Rune of Disintegration" "Warding Rune of Equinox" "Warding Rune of Glancing" "Warding Rune of Heart" "Warding Rune of Hollowing" "Warding Rune of Nourishment" "Warding Rune of Obsession" "Warding Rune of Protection" "Warding Rune of Reinforcement" "Warding Rune of Salvaging" "Warding Rune of Stability" "Warding Rune of Symbiosis" 
 	SetFontSize 40
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -5575,7 +5576,7 @@ Show # $type->uniques $tier->sekhemaring !uniques_a
 
 Show # $type->uniques $tier->t1 !apex_s_general
 	Rarity Unique
-	BaseType == "Golden Charm" "Ultimate Life Flask" "Time-Lost Diamond" "Timeless Jewel" "Incense Relic" "Vase Relic" "Unset Ring" "Silver Charm" "Rippled Greatsword" "Iron Flail"
+	BaseType == "Golden Charm" "Ultimate Life Flask" "Time-Lost Diamond" "Timeless Jewel" "Incense Relic" "Vase Relic" "Unset Ring" "Silver Charm" "Iron Flail"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -5586,7 +5587,7 @@ Show # $type->uniques $tier->t1 !apex_s_general
 
 Show # $type->uniques $tier->t1 !apex_s_seasonal
 	Rarity Unique
-	BaseType == "Chain Tiara" "Perching Staff" "Glacial Fortress" "Grand Spear" "Armoured Cap" "Ornate Gauntlets" "Tribal Mask"
+	BaseType == "Chain Tiara" "Perching Staff" "Glacial Fortress" "Grand Spear" "Plumed Cap" "Ornate Gauntlets" "Tribal Mask"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -5653,7 +5654,7 @@ Show # $type->uniques $tier->t2.5 !uniques_b_weapon
 
 Show # $type->uniques $tier->t2.5 !uniques_b_armour
 	Rarity Unique
-	BaseType == "Armoured Vest" "Stocky Mitts" "Fine Bracers" "Conqueror Plate" "Stone Tower Shield" "Blacksteel Tower Shield" "Intricate Crest Shield" "Vermeil Circlet" "Velvet Cap" "Viper Cap" "Spired Greathelm" "Heavy Crown" "Death Mask" "Scalper's Jacket" "Utility Wraps" "Altar Robe" "Decorated Helm" "Lattice Sandals" "Magus Tiara" "Smuggler Coat" "Spiral Wraps"
+	BaseType == "Adorned Coat" "Stocky Mitts" "Fine Bracers" "Conqueror Plate" "Stone Tower Shield" "Blacksteel Tower Shield" "Intricate Crest Shield" "Vermeil Circlet" "Velvet Cap" "Viper Cap" "Spired Greathelm" "Heavy Crown" "Death Mask" "Scalper's Jacket" "Utility Wraps" "Altar Robe" "Decorated Helm" "Lattice Sandals" "Magus Tiara" "Smuggler Coat" "Spiral Wraps"
 	SetFontSize 40
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -5763,7 +5764,7 @@ Show # %D5 $type->uniques $tier->overqualityuniques !uniques_exceptional
 Show # %D5 $type->uniques $tier->oversocketuniques2 !uniques_exceptional
 	Sockets >= 2
 	Rarity Unique
-	Class == "Boots" "Bucklers" "Foci" "Gloves" "Helmets" "One Hand Maces" "Sceptres" "Shields" "Spears" "Wands"
+	Class == "Boots" "Bucklers" "Foci" "Gloves" "Helmets" "One Hand Maces" "Sceptres" "Tower Shields" "Targes" "Crest Shields" "Spears" "Wands"
 	SetFontSize 40
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 240 190 255
@@ -5800,7 +5801,7 @@ Show # $type->uniques $tier->corrupteduniques !uniques_b
 	AnyEnchantment True
 	Corrupted True
 	Rarity Unique
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	SetFontSize 26
 	SetTextColor 188 96 37 255
 	SetBorderColor 188 96 37 255
@@ -5854,7 +5855,7 @@ Show # %H5 $type->uniques $tier->t3boss !uniques_xbossdrop
 
 Show # %H5 $type->uniques $tier->t3 !uniques_b
 	Rarity Unique
-	BaseType == "Rope Cuffs" "Flanged Mace" "Trimmed Greaves" "Iron Buckler" "Hunting Shoes" "Furtive Wraps" "Gilded Vestments" "Wyrm Quarterstaff" "Embroidered Gloves" "Amethyst Charm" "Scale Mail" "Burnished Gauntlets" "Wrapped Sandals" "Gauze Wraps" "Covert Hood" "Warden Bow" "Nettle Talisman" "Iron Crown" "Broadhead Quiver" "Lumbering Talisman" "Amphora Relic" "Assassin Garb" "Barricade Tower Shield" "Bolstered Mitts" "Coffer Relic" "Crescent Quarterstaff" "Double Belt" "Doubled Gauntlets" "Emblem Crest Shield" "Execratus Hammer" "Feathered Tiara" "Fierce Greathelm" "Heavy Crown" "Helix Spear" "Hooded Mask" "Hunter Hood" "Linen Belt" "Long Belt" "Mail Belt" "Marching Mace" "Pauascale Gloves" "Pelage Targe" "Plated Mace" "Pointed Maul" "Ruby Ring" "Sacral Quiver" "Seal Relic" "Secured Leggings" "Solid Mask" "Spined Bracers" "Stone Tower Shield" "Tapestry Relic" "Tense Crossbow" "Torn Gloves" "Toxic Quiver" "Vaal Cuirass" "Voodoo Focus" "Wrapped Greathelm"
+	BaseType == "Rope Cuffs" "Flanged Mace" "Trimmed Greaves" "Iron Buckler" "Hunting Shoes" "Furtive Wraps" "Gilded Vestments" "Aeonic Quarterstaff" "Embroidered Gloves" "Amethyst Charm" "Scale Mail" "Burnished Gauntlets" "Wrapped Sandals" "Gauze Wraps" "Covert Hood" "Warden Bow" "Nettle Talisman" "Iron Crown" "Broadhead Quiver" "Lumbering Talisman" "Amphora Relic" "Assassin Garb" "Barricade Tower Shield" "Bolstered Mitts" "Coffer Relic" "Crescent Quarterstaff" "Double Belt" "Doubled Gauntlets" "Emblem Crest Shield" "Execratus Hammer" "Feathered Tiara" "Fierce Greathelm" "Heavy Crown" "Helix Spear" "Hooded Mask" "Hunter Hood" "Linen Belt" "Long Belt" "Mail Belt" "Pauascale Gloves" "Pelage Targe" "Plated Mace" "Pointed Maul" "Ruby Ring" "Sacral Quiver" "Seal Relic" "Secured Leggings" "Solid Mask" "Spined Bracers" "Stone Tower Shield" "Tapestry Relic" "Tense Crossbow" "Torn Gloves" "Toxic Quiver" "Vaal Cuirass" "Voodoo Focus" "Wrapped Greathelm"
 	SetFontSize 34
 	SetTextColor 188 96 37 255
 	SetBorderColor 188 96 37 255
@@ -5872,7 +5873,7 @@ Show # %H4 $type->uniques $tier->hideable !uniques_c
 
 Show # %H4 $type->uniques $tier->hideable !uniques_c
 	Rarity Unique
-	BaseType == "Crude Bow" "Plated Vestments" "Spiritbone Crown" "Pyrophyte Staff" "Felt Cap" "Plate Belt" "Iron Ring" "Ancient Visor" "Rawhide Belt" "Revered Vestments" "Acrid Wand" "Aged Cuffs" "Artillery Bow" "Ashen Staff" "Attuned Wand" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Brimmed Helm" "Bronze Greaves" "Chain Mail" "Changeling Talisman" "Cleric Vestments" "Cloaked Mail" "Covered Sabatons" "Cowled Helm" "Crescent Targe" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Dyad Crossbow" "Effigial Tower Shield" "Elementalist Robe" "Elite Greathelm" "Embossed Boots" "Engraved Focus" "Familial Talisman" "Feathered Robe" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Forge Maul" "Full Plate" "Gelid Staff" "Goldcast Cuffs" "Gothic Quarterstaff" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Hermit Garb" "Hewn Mask" "Hexer's Robe" "Horned Crown" "Hunting Spear" "Intricate Gloves" "Iron Cuirass" "Ironhead Spear" "Jingling Crest Shield" "Kalguuran Cuffs" "Keth Raiment" "Knight Armour" "Lace Hood" "Laced Boots" "Lamellar Mail" "Leather Buckler" "Leather Vest" "Linen Wraps" "Lizardscale Boots" "Long Quarterstaff" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Maraketh Cuirass" "Oak Greathammer" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Plate Gauntlets" "Plated Buckler" "Plated Raiment" "Quilted Vest" "Raider Plate" "Rattling Sceptre" "Recurve Bow" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Rogue Armour" "Rough Greaves" "Rusted Cuirass" "Rusted Greathelm" "Scout's Vest" "Sectioned Bracers" "Serpentscale Coat" "Shabby Hood" "Shaman Mantle" "Shielded Helm" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Smithing Hammer" "Soldier Greathelm" "Sombre Gloves" "Spiked Buckler" "Splintered Tower Shield" "Stacked Sabatons" "Steel Plate" "Steelpoint Quarterstaff" "Steeltoe Boots" "Stitched Gloves" "Straw Sandals" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tempered Mitts" "Temple Maul" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Twig Circlet" "Twig Focus" "Vagabond Armour" "Veiled Mask" "Velour Shoes" "Vicious Talisman" "Visored Helm" "Volatile Wand" "Voltaic Staff" "Votive Raiment" "War Spear" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Quarterstaff" "Zealot Bow"
+	BaseType == "Crude Bow" "Plated Vestments" "Spiritbone Crown" "Pyrophyte Staff" "Felt Cap" "Plate Belt" "Iron Ring" "Ancient Visor" "Rawhide Belt" "Revered Vestments" "Acrid Wand" "Aged Cuffs" "Artillery Bow" "Ashen Staff" "Attuned Wand" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Brimmed Helm" "Bronze Greaves" "Chain Mail" "Changeling Talisman" "Cleric Vestments" "Cloaked Mail" "Covered Sabatons" "Cowled Helm" "Crescent Targe" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Dyad Crossbow" "Effigial Tower Shield" "Elementalist Robe" "Elite Greathelm" "Embossed Boots" "Engraved Focus" "Familial Talisman" "Feathered Robe" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Forge Maul" "Full Plate" "Gelid Staff" "Goldcast Cuffs" "Gothic Quarterstaff" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Hermit Garb" "Hewn Mask" "Hexer's Robe" "Horned Crown" "Hunting Spear" "Intricate Gloves" "Iron Cuirass" "Ironhead Spear" "Jingling Crest Shield" "Kalguuran Cuffs" "Keth Raiment" "Knight Armour" "Lace Hood" "Laced Boots" "Lamellar Mail" "Leather Buckler" "Leather Vest" "Linen Wraps" "Lizardscale Boots" "Long Quarterstaff" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Maraketh Cuirass" "Oak Greathammer" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Plate Gauntlets" "Plated Buckler" "Scholar's Raiment" "Quilted Vest" "Raider Plate" "Rattling Sceptre" "Recurve Bow" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Rogue Armour" "Rough Greaves" "Rusted Cuirass" "Rusted Greathelm" "Scout's Vest" "Sectioned Bracers" "Serpentscale Coat" "Shabby Hood" "Shaman Mantle" "Shielded Helm" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Smithing Hammer" "Soldier Greathelm" "Sombre Gloves" "Spiked Buckler" "Splintered Tower Shield" "Stacked Sabatons" "Steel Plate" "Steelpoint Quarterstaff" "Studded Boots" "Stitched Gloves" "Straw Sandals" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tempered Mitts" "Temple Maul" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Twig Circlet" "Twig Focus" "Vagabond Armour" "Veiled Mask" "Velour Shoes" "Vicious Talisman" "Visored Helm" "Volatile Wand" "Voltaic Staff" "Votive Raiment" "War Spear" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Quarterstaff" "Zealot Bow"
 	SetFontSize 24
 	SetTextColor 188 96 37 255
 
@@ -6130,7 +6131,7 @@ Show # %D4 $type->leveling->salvagable $tier->quality2martialany !itemproperty_s
 Show # %D5 $type->leveling->salvagable $tier->quality2armorany !itemproperty_salvagelvl1
 	Quality >= 10
 	Rarity Normal Magic
-	Class == "Helmets" "Body Armours" "Gloves" "Boots" "Bucklers" "Foci" "Shields"
+	Class == "Helmets" "Body Armours" "Gloves" "Boots" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBorderColor 180 180 180
@@ -6164,7 +6165,7 @@ Show # %D4 $type->leveling->salvagable $tier->qualitymartialany !itemproperty_sa
 Show # %D4 $type->leveling->salvagable $tier->qualityarmorany !itemproperty_salvagelvl1
 	Quality >= 1
 	Rarity Normal Magic
-	Class == "Helmets" "Body Armours" "Gloves" "Boots" "Bucklers" "Foci" "Shields"
+	Class == "Helmets" "Body Armours" "Gloves" "Boots" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBorderColor 180 180 180
@@ -6184,7 +6185,7 @@ Show # %D3 $type->leveling->salvagable $tier->socketssmall1 !itemproperty_salvag
 	Width <= 2
 	Height <= 2
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBorderColor 180 180 180
@@ -6194,7 +6195,7 @@ Show # %D3 $type->leveling->salvagable $tier->socketssmall2 !itemproperty_salvag
 	Width <= 1
 	Height <= 4
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBorderColor 180 180 180
@@ -6202,7 +6203,7 @@ Show # %D3 $type->leveling->salvagable $tier->socketssmall2 !itemproperty_salvag
 Show # %D3 $type->leveling->salvagable $tier->socketsothers !itemproperty_salvage2
 	Sockets > 0
 	Rarity Normal Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel <= 64
 	SetFontSize 35
 	SetBorderColor 127 127 127
@@ -6478,7 +6479,7 @@ Show # %D6 $type->leveling->rare->universal $tier->jewellery !gear_jewellery1
 Show # %D6 $type->leveling->rare->universal $tier->highertier4 !exotics_btier
 	UnidentifiedItemTier >= 4
 	Rarity Rare
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel <= 64
 	SetFontSize 42
 	SetTextColor 0 240 190 255
@@ -6491,7 +6492,7 @@ Show # %D6 $type->leveling->rare->universal $tier->highertier4 !exotics_btier
 Show # %D4 $type->leveling->rare->universal $tier->highertier3 !exotics_ctier
 	UnidentifiedItemTier >= 3
 	Rarity Rare
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetTextColor 0 240 190 255
@@ -6512,31 +6513,28 @@ Show # %D4 $type->leveling->rare->armours $tier->ar !gear_highlightedsize
 
 Show # %D4 $type->leveling->rare->weapons $tier->all !gear_highlightedsize
 	Rarity Rare
-	Class == "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
 
 Show # %D4 $type->leveling->rare->weapons $tier->shieldsar !gear_highlightedsize
 	Rarity Rare
-	Class == "Shields"
-	BaseType "Tower Shield"
+	Class == "Tower Shields"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
 
 Show # %D4 $type->leveling->rare->weapons $tier->shieldsarev !gear_highlightedsize
 	Rarity Rare
-	Class == "Shields"
-	BaseType "Targe"
+	Class == "Targes"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
 
 Show # %D4 $type->leveling->rare->weapons $tier->shieldsares !gear_highlightedsize
 	Rarity Rare
-	Class == "Shields"
-	BaseType "Crest Shield"
+	Class == "Crest Shields"
 	AreaLevel <= 64
 	SetFontSize 40
 	SetBackgroundColor 20 20 0 255
@@ -6548,21 +6546,21 @@ Show # %D4 $type->leveling->rare->weapons $tier->shieldsares !gear_highlightedsi
 # !! Waypoint c21.leveling.rares.low : "Leveling - Gear - Low Tier" : "Leveling"
 
 Show # %H5 $type->leveling->rare->remaining $tier->anythingact1 !gear_weakrareleveling1
-    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	Rarity Rare
 	AreaLevel <= 16
 	SetFontSize 38
 	SetBackgroundColor 35 35 35 240
 
 Show # %H4 $type->leveling->rare->remaining $tier->anythingact2 !gear_weakrareleveling1
-    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	Rarity Rare
 	AreaLevel <= 24
 	SetFontSize 38
 	SetBackgroundColor 35 35 35 240
 
 Show # %H3 $type->leveling->rare->remaining $tier->any " !gear_weakrare1
-    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+    Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	Rarity Rare
 	AreaLevel <= 64
 	SetFontSize 35
@@ -6652,11 +6650,11 @@ Show # %D3 $type->leveling->normalmagic->armours $tier->ar !leveling_personal
 
 Show # %D3 $type->leveling->normalmagic->weapons $tier->weapons !gear_unstyled
 	Rarity Normal Magic
-    Class == "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+    Class == "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 
 #Show # %D2 $type->leveling->magic->remaining $tier->rest !gear_vendor
 #	Rarity Magic
-#	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+#	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 #	AreaLevel >= 24
 #	AreaLevel <= 64
 #	SetFontSize 30
@@ -6665,7 +6663,7 @@ Show # %D3 $type->leveling->normalmagic->weapons $tier->weapons !gear_unstyled
 
 Show # %D4 $type->leveling->magic->remaining $tier->act2 !gear_vendor
 	Rarity Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 16
 	AreaLevel <= 24
 	SetFontSize 30
@@ -6674,7 +6672,7 @@ Show # %D4 $type->leveling->magic->remaining $tier->act2 !gear_vendor
 
 Show # %D4 $type->leveling->magic->remaining $tier->act1 !gear_vendor
 	Rarity Magic
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 	AreaLevel >= 3
 	AreaLevel <= 16
 	SetFontSize 30
@@ -6691,14 +6689,14 @@ Show # %D5 $type->leveling->firstlevelsnormal $tier->any !gear_unstyled
 #------------------------------------
 
 #Show # %D0 $type->lowstrictnessshowlayer $tier->anyfinal
-#	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers"
+#	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers"
 #	SetFontSize 32
 #	SetBorderColor 0 0 0 0
 #	SetBackgroundColor 20 20 0 180
 #	DisableDropSound True
 
 Hide # $type->hidelayer $tier->final
-	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Shields" "Quivers" "Jewels" "Charms" "Life Flasks" "Mana Flasks"
+	Class == "Amulets" "Rings" "Belts" "Helmets" "Body Armours" "Gloves" "Boots" "Bows" "Claws" "Crossbows" "Daggers" "Flails" "Quarterstaves" "Spears" "Talismans" "Traps" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Sceptres" "Staves" "Wands" "Bucklers" "Foci" "Tower Shields" "Targes" "Crest Shields" "Quivers" "Jewels" "Charms" "Life Flasks" "Mana Flasks"
 	SetFontSize 18
 	SetBorderColor 0 0 0 0
 	SetBackgroundColor 20 20 0 0
