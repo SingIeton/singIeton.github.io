@@ -75,7 +75,7 @@
 #   [1710] Alloys
 #   [1711] Carved
 #   [1712] Flux
-#   [1713] Bloodvial
+#   [1713] Bloodvial (Conquerors of Wraeclast Currencies)
 #   [1798] Template
 #   [1799] Hide Layer
 # [[1800]] Jewels
@@ -548,14 +548,41 @@ Show
     PlayEffect Red
     MinimapIcon 1 Red Square
 
-# [ One Hand Swords ]
-# 1 
+# [ One Hand Sword ]
+# 1 "Imperial Sword" "Machete" "Temporal Blade" "Kalguuran Shortsword"
 # 2 
-# 3 
-# [ Two Hand Swords ]
-# 1 
-# 2 
-# 3 
+# 3 "Vampiric Sword" "Molten Shortsword"
+Show
+    Corrupted False
+    # ItemLevel >= 82
+    Sockets >= 2
+    Rarity Normal Magic Rare
+    Class == "One Hand Swords"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+    PlayAlertSound 6 300
+    PlayEffect Red
+    MinimapIcon 1 Red Square
+
+# [ Two Hand Sword ]
+# 1 "Greatsword" "Holy Longsword"
+# 2 "Tyrant Blade" "Ornate Longsword" "Khanda"
+# 3
+Show
+    Corrupted False
+    # ItemLevel >= 82
+    Sockets >= 3
+    Rarity Normal Magic Rare
+    Class == "Two Hand Swords"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+    PlayAlertSound 6 300
+    PlayEffect Red
+    MinimapIcon 1 Red Square
 
 # [ Bow ]
 # 1 "Obliterator Bow"
@@ -608,7 +635,19 @@ Show
 # 1 
 # 2 
 # 3 
-
+Show
+    Corrupted False
+    # ItemLevel >= 82
+    Sockets >= 2
+    Rarity Normal Magic Rare
+    Class == "Daggers"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+    PlayAlertSound 1 150
+    PlayEffect Red
+    MinimapIcon 0 Red Square
 # [ Quarterstaff ]
 # 1 "Sinister Quarterstaff"
 # 2 "Bolting Quarterstaff" "Striking Quarterstaff" "Soaring Quarterstaff" "Dreaming Quarterstaff"
@@ -648,7 +687,7 @@ Show
     # ItemLevel >= 81
     Sockets >= 2
     Rarity Normal Magic Rare
-    BaseType == "Spiked Spear" "Flying Spear" "Grand Spear"
+    BaseType == "Soaring Spear" "Akoyan Spear" "Flying Spear"
     SetFontSize 45
     SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -666,6 +705,24 @@ Show
     Sockets >= 3
     Rarity Normal Magic Rare
     Class == "Talismans"
+    BaseType == "Spiny Talisman" "Maji Talisman"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+    PlayAlertSound 1 150
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+# [ Trap ]
+# 1 
+# 2 
+# 3 
+Show
+    Corrupted False
+    # ItemLevel >= 81
+    Sockets >= 3
+    Rarity Normal Magic Rare
+    Class == "Traps"
     SetFontSize 45
     SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -988,14 +1045,35 @@ Show
 	# SetBackgroundColor 0 75 30 255
     # MinimapIcon 1 Cyan Square
 
-# [ One Hand Swords ]
-# 1 
+# [ One Hand Sword ]
+# 1 "Imperial Sword" "Machete" "Temporal Blade" "Kalguuran Shortsword"
 # 2 
-# 3 
-# [ Two Hand Swords ]
-# 1 
-# 2 
-# 3 
+# 3 "Vampiric Sword" "Molten Shortsword"
+Show
+    ItemLevel >= 81
+    Rarity Magic Rare
+    UnidentifiedItemTier >= 4
+    Class == "One Hand Swords"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
+
+# [ Two Hand Sword ]
+# 1 "Greatsword" "Holy Longsword"
+# 2 "Tyrant Blade" "Ornate Longsword" "Khanda"
+# 3
+Show
+    ItemLevel >= 82
+    Rarity Magic Rare
+    UnidentifiedItemTier >= 4
+    Class == "Two Hand Swords"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
 
 # [ Bow ]
 # 1 "Obliterator Bow"
@@ -1039,7 +1117,16 @@ Show
 # 1 
 # 2 
 # 3 
-
+Show
+    ItemLevel >= 81
+    Rarity Rare
+    UnidentifiedItemTier >= 4
+    Class == "Daggers"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
 # [ Quarterstaff ]
 # 1 "Sinister Quarterstaff"
 # 2 "Bolting Quarterstaff" "Striking Quarterstaff" "Soaring Quarterstaff" "Dreaming Quarterstaff"
@@ -1082,7 +1169,7 @@ Show
     ItemLevel >= 81
     Rarity Rare
     UnidentifiedItemTier >= 5
-    BaseType == "Spiked Spear" "Flying Spear" "Grand Spear"
+    BaseType == "Soaring Spear" "Akoyan Spear" "Flying Spear"
 	SetFontSize 42
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -1097,6 +1184,20 @@ Show
     Rarity Rare
     UnidentifiedItemTier >= 5
     Class == "Talismans"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
+# [ Trap ]
+# 1 
+# 2 
+# 3 
+Show
+    ItemLevel >= 81
+    Rarity Rare
+    UnidentifiedItemTier >= 4
+    Class == "Traps"
 	SetFontSize 42
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -1254,6 +1355,20 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 2 Cyan Square
+# [ Dagger ]
+# 1 
+# 2 
+# 3 
+Show
+    ItemLevel >= 81
+    Rarity Rare
+    UnidentifiedItemTier >= 3
+    Class == "Daggers"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
 # [ One Hand Mace ]
 # 1 "Flanged Mace"
 # 2 "Marauding Mace" 
@@ -1303,10 +1418,36 @@ Show
 	# SetBorderColor 0 240 190 255
 	# SetBackgroundColor 0 75 30 255
     # MinimapIcon 2 Cyan Square
-# [ Dagger ]
-# 1 
+
+# [ One Hand Sword ]
+# 1 "Imperial Sword" "Machete" "Temporal Blade" "Kalguuran Shortsword"
 # 2 
-# 3 
+# 3 "Vampiric Sword" "Molten Shortsword"
+Show
+    ItemLevel >= 81
+    Rarity Magic Rare
+    UnidentifiedItemTier >= 4
+    Class == "One Hand Swords"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
+
+# [ Two Hand Sword ]
+# 1 "Greatsword" "Holy Longsword"
+# 2 "Tyrant Blade" "Ornate Longsword" "Khanda"
+# 3
+Show
+    ItemLevel >= 82
+    Rarity Magic Rare
+    UnidentifiedItemTier >= 4
+    Class == "Two Hand Swords"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
 
 # [ Quarterstaff ]
 # 1 "Sinister Quarterstaff"
@@ -1339,7 +1480,7 @@ Show
     # ItemLevel >= 81
     # Rarity Magic Rare
     # UnidentifiedItemTier >= 3
-    # BaseType == "Spiked Spear" "Flying Spear" "Grand Spear"
+    # BaseType == "Soaring Spear" "Akoyan Spear" "Flying Spear"
 	# SetFontSize 40
 	# SetTextColor 0 240 190 255
 	# SetBorderColor 0 240 190 255
@@ -1359,6 +1500,21 @@ Show
 	# SetBorderColor 0 240 190 255
 	# SetBackgroundColor 0 75 30 255
     # MinimapIcon 2 Cyan Square
+
+# [ Trap ]
+# 1 
+# 2 
+# 3 
+Show
+    ItemLevel >= 81
+    Rarity Rare
+    UnidentifiedItemTier >= 4
+    Class == "Traps"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
 
 # [ Wand ]
 # 1 "Dueling Wand"
@@ -2045,14 +2201,34 @@ Show # Early League
 	# MinimapIcon 2 White Square
 
 # [ One Hand Sword ]
-# 1 
+# 1 "Imperial Sword" "Machete" "Temporal Blade" "Kalguuran Shortsword"
 # 2 
-# 3
+# 3 "Vampiric Sword" "Molten Shortsword"
+Show
+    Mirrored False
+    Corrupted False
+    Rarity Normal
+    ItemLevel >= 82
+    Class == "One Hand Swords"
+	# BaseType == "Imperial Sword" "Machete" "Temporal Blade" "Kalguuran Shortsword" "Vampiric Sword" "Molten Shortsword"
+	SetFontSize 41
+    PlayEffect White
+	MinimapIcon 2 Green Square
 
 # [ Two Hand Sword ]
-# 1 
-# 2 
+# 1 "Greatsword" "Holy Longsword"
+# 2 "Tyrant Blade" "Ornate Longsword" "Khanda"
 # 3
+Show
+    Mirrored False
+    Corrupted False
+    Rarity Normal
+    ItemLevel >= 81
+    Class == "Two Hand Swords"
+	# BaseType == "Greatsword" "Holy Longsword" "Tyrant Blade" "Ornate Longsword" "Khanda"
+    SetFontSize 42
+    PlayEffect White
+	MinimapIcon 2 Green Square
 
 # [ Bow ]
 # 1 "Obliterator Bow"
@@ -2107,6 +2283,15 @@ Show
 # 1 
 # 2 
 # 3 
+Show
+    Mirrored False
+    Corrupted False
+    Rarity Normal
+    ItemLevel >= 82
+	Class == "Daggers"
+	SetFontSize 41
+    PlayEffect White
+	MinimapIcon 2 Green Square
 
 # [ Quarterstaff ]
 # 1 "Sinister Quarterstaff"
@@ -2158,7 +2343,7 @@ Show
     # Corrupted False
     # Rarity Normal
     # ItemLevel >= 81
-	# BaseType == "Spiked Spear" "Flying Spear" "Grand Spear"
+	# BaseType == "Soaring Spear" "Akoyan Spear" "Flying Spear"
 	# SetFontSize 42
 	# MinimapIcon 2 White Square
 
@@ -2177,6 +2362,20 @@ Show
     # PlayEffect Green
 	# MinimapIcon 1 White Square
 
+# [ Trap ]
+# 1 
+# 2 
+# 3 
+Show
+    Mirrored False
+    Corrupted False
+    Rarity Normal
+    ItemLevel >= 82
+    Class == "Traps"
+	SetFontSize 42
+    PlayEffect Green
+	MinimapIcon 1 White Square
+    
 # [ Wand ]
 # 1 
 # 2 "Withered Wand" "Dueling Wand" "Attuned Wand" "Siphoning Wand"
