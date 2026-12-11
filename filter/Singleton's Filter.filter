@@ -132,60 +132,6 @@
 #  BaseDefencePercentile
 
 
-# Item class: One Hand Swords
-    # Kalguuran Shortsword
-    # Vampiric Sword
-    # Temporal Blade
-    # Gothic Sword
-    # Dark Blade
-    # Imperial Sword
-    # Shortsword
-    # Broadsword
-    # Sanctuary Sword
-    # Scimitar
-    # Charred Shortsword
-    # Sickle Sword
-    # Slaughter Blade
-    # Treasured Blade
-    # Cutlass
-    # Runic Shortsword
-    # Kopis
-    # Commander Sword
-    # Falchion
-    # Mortuary Sword
-    # Sabre
-    # Molten Shortsword
-    # Messer
-    # Machete
-
-# Item class: Two Hand Swords
-    # Montante
-    # Ornate Longsword
-    # Holy Longsword
-    # Tyrant Blade
-    # Covetous Blade
-    # Cursed Blade
-    # Primordial Blade
-    # Greatsword
-    # Ancestral Sword
-    # Corroded Longsword
-    # Bastard Sword
-    # Vampiric Longsword
-    # Rippled Longsword
-    # Ritual Sword
-    # Arced Blade
-    # Flourished Longsword
-    # Saw Blade
-    # Arming Longsword
-    # Claymore
-    # Twilight Longsword
-    # Regalia Longsword
-    # Dread Longsword
-    # Khanda
-    # Flamberge
-    # Hungering Longsword
-    # Lithe Blade
-    # Balanced Longsword
 
 # Item class: One Hand Maces
     # Lumen Mace
@@ -211,54 +157,6 @@
     # Roaring Talisman
     # Wingbeat Talisman
     # Condemned Talisman
-
-# Item class: Daggers
-    # Crescent Dagger
-    # Glass Shank
-    # Crone Knife
-    # Simple Dagger
-    # Skinning Knife
-    # Moon Dagger
-    # Engraved Knife
-    # Obsidian Dagger
-    # Bloodletting Dagger
-    # Mail Breaker
-    # Phantom Kris
-    # Parrying Dagger
-    # Charged Dirk
-    # Cinquedea
-    # Hexed Blade
-    # Honed Dagger
-    # Ornate Knife
-    # Midnight Dirk
-    # Ritual Dagger
-    # Plate Piercer
-    # Spectral Kris
-    # Storm Dagger
-    
-# Item class: Traps
-    # Jaw Trap
-    # Amphora Trap
-    # Arsonist's Trap
-    # Lethal Trap
-    # Voltaic Trap
-    # Hook Trap
-    # Heavy Trap
-    # Mechanised Trap
-    # Masterwork Trap
-    # Clay Trap
-    # Clamping Trap
-    # Urn Trap
-    # Brazier Trap
-    # Bladed Trap
-    # Spike Trap
-    # Conduit Trap
-    # Snare Trap
-    # Lead Trap
-    # Medallion Trap
-    # Clockwork Trap
-    # Refined Trap
-    # Basket Trap
 
 # Item class: Bows
     # Chieftain Bow
@@ -292,7 +190,7 @@
     # Phalanx Tower Shield
     # Defiant Tower Shield
     # Blacksteel Tower Shield
-   
+
 # Item class: Crest Shields
     # Stoic Crest Shield
     # Empyreal Crest Shield
@@ -505,10 +403,20 @@
 # 2 "Shrine Sceptre"
 # 3 "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
 
-# [ Shield ]
+# [ Tower Shield ]
 # 1 "Tawhoan Tower Shield" 
 # 2 "Vaal Tower Shield"
-# 3
+# 3 
+
+# [ Targe ]
+# 1 
+# 2 "Venerable Defender" "Golden Targe"
+# 3 
+
+# [ Crest Shield ]
+# 1 
+# 2 "Blacksteel Crest Shield"
+# 3 
 
 # [ Quiver ]
 # 1 "Visceral Quiver" 
@@ -827,7 +735,7 @@ Show
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 255 255 255 255
     MinimapIcon 0 Red Square
-# [ Shield ]
+# [ Tower Shield ]
 # 1 "Tawhoan Tower Shield" 
 # 2 "Vaal Tower Shield"
 Show
@@ -843,6 +751,14 @@ Show
     PlayAlertSound 1 150
     PlayEffect Red
     MinimapIcon 0 Red Square
+# [ Targe ]
+# 1 
+# 2 
+# 3 
+# [ Crest Shield ]
+# 1 
+# 2 
+# 3 
 # [ Focus ]
 # 1 "Tasalian Focus"
 # 2 "Sacred Focus"
@@ -1249,7 +1165,7 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 2 Cyan Square
-# [ Shield ]
+# [ Tower Shield ]
 # 1 "Tawhoan Tower Shield" 
 # 2 "Vaal Tower Shield"
 Show
@@ -1262,6 +1178,14 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+# [ Targe ]
+# 1 
+# 2 
+# 3 
+# [ Crest Shield ]
+# 1 
+# 2 
+# 3 
 # [ Quiver ]
 # 1 "Visceral Quiver" 
 # 2 "Primed Quiver" "Volant Quiver"
@@ -1493,7 +1417,7 @@ Show
 	# SetBackgroundColor 0 75 30 255
     # MinimapIcon 2 Cyan Square
 
-# [ Shield ]
+# [ Tower Shield ]
 # 1 "Tawhoan Tower Shield"
 # 2 "Vaal Tower Shield"
 # Show
@@ -1506,6 +1430,16 @@ Show
 	# SetBorderColor 0 240 190 255
 	# SetBackgroundColor 0 75 30 255
     # MinimapIcon 2 Cyan Square
+
+# [ Targe ]
+# 1 
+# 2 
+# 3 
+
+# [ Crest Shield ]
+# 1 
+# 2 
+# 3 
 
 # [ Quiver ]
 # 1 "Visceral Quiver" 
@@ -1926,7 +1860,7 @@ Show # Early League
     Rarity Magic # Rare
     UnidentifiedItemTier >= 3
     ItemLevel >= 75
-    BaseType == "Amber Amulet" "Jade Amulet" "Lapis Amulet" "Stellar Amulet" "Bloodstone Amulet" "Lunar Amulet"
+    BaseType == "Scarlet Pendant" "Amber Amulet" "Jade Amulet" "Lapis Amulet" "Stellar Amulet" "Bloodstone Amulet" "Lunar Amulet"
     SetFontSize 40
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -1995,7 +1929,7 @@ Show # Early League
     Rarity Rare
     UnidentifiedItemTier >= 3
     ItemLevel >= 75
-    BaseType == "Amber Amulet" "Jade Amulet" "Lapis Amulet" "Stellar Amulet" "Bloodstone Amulet" "Lunar Amulet"
+    BaseType == "Scarlet Pendant" "Amber Amulet" "Jade Amulet" "Lapis Amulet" "Stellar Amulet" "Bloodstone Amulet" "Lunar Amulet"
     SetFontSize 41
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -2015,7 +1949,7 @@ Show # Early League
     Rarity Magic
     UnidentifiedItemTier >= 3
     ItemLevel >= 75
-    BaseType == "Amber Amulet" "Jade Amulet" "Lapis Amulet" "Stellar Amulet" "Bloodstone Amulet" "Lunar Amulet"
+    BaseType == "Scarlet Pendant" "Amber Amulet" "Jade Amulet" "Lapis Amulet" "Stellar Amulet" "Bloodstone Amulet" "Lunar Amulet"
     SetFontSize 41
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
@@ -2293,7 +2227,7 @@ Show
 	SetFontSize 42
 	MinimapIcon 1 White Square
 
-# [ Shield ]
+# [ Tower Shield ]
 # 1 "Tawhoan Tower Shield"
 # 2 "Vaal Tower Shield"
 # Show
@@ -2304,6 +2238,16 @@ Show
 	# BaseType == "Tawhoan Tower Shield"
 	# SetFontSize 42
 	# MinimapIcon 2 White Square
+
+# [ Targe ]
+# 1 
+# 2 
+# 3 
+
+# [ Crest Shield ]
+# 1 
+# 2 
+# 3 
 
 # [ Quiver ]
 # 1 "Visceral Quiver" 
@@ -4161,6 +4105,14 @@ Show # %H5 $type->jewels->generic $tier->anymagic !gear_jewelmagic
     Rarity Normal Magic
 	Class == "Jewels"
 	BaseType == "Ruby" "Emerald" "Sapphire"
+	SetFontSize 40
+	SetTextColor 0 70 255 255
+	SetBorderColor 0 70 255 255
+	SetBackgroundColor 30 0 70 255
+
+Show # %H5 $type->jewels->generic $tier->anymagic !gear_jewelmagic
+    Rarity Normal Magic Rare
+	BaseType == "Prospero's Coin"
 	SetFontSize 40
 	SetTextColor 0 70 255 255
 	SetBorderColor 0 70 255 255
