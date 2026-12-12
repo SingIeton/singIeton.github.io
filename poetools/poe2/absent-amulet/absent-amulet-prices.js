@@ -1,4 +1,4 @@
-/* Absent Amulet / 리그: Conquerors of Wraeclast / 수집: 2026-12-12T01:50:26Z */
+/* Absent Amulet / 리그: Conquerors of Wraeclast / 수집: 2026-12-12T20:01:30Z */
 window.AA_DATA = {
  "groups": [
   {
@@ -246,5 +246,5 @@ window.AA_DATA = {
   }
  ],
  "league": "Conquerors of Wraeclast",
- "stamp": "2026-12-12T01:50:26Z"
+ "stamp": "2026-12-12T20:01:30Z"
 };
