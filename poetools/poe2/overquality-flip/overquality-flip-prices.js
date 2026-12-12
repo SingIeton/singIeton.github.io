@@ -3310,24 +3310,39 @@ window.OVERQUALITY_DATA = {
     }
    },
    "rates": {
-    "div": 31.94,
-    "chaos": 1.84,
+    "div": 38.97,
+    "chaos": 2.22,
     "q": {
      "whetstone": {
-      "v": 0.2639,
+      "v": 0.3774,
       "u": "e"
      },
      "scrap": {
-      "v": 0.1344,
+      "v": 0.1372,
       "u": "e"
      },
      "etcher": {
-      "v": 0.1957,
+      "v": 0.1567,
       "u": "e"
+     },
+     "catalyst": {
+      "v": 1.0,
+      "u": "e",
+      "from": "xoph"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-12T02:35:56Z"
+    "updatedAt": "2026-12-12T06:46:14Z",
+    "cat": {
+     "xoph": {
+      "v": 1.0,
+      "u": "e"
+     },
+     "esh": {
+      "v": 1.0,
+      "u": "e"
+     }
+    }
    }
   }
  },
