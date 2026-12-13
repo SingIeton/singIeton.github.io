@@ -177,7 +177,7 @@ Bloodvial of Rithva
 # Origin Spark
 # Breachlord Sac
 Raven-Touched Shard
-
+Mark of Silas
 
 [고유 Unique]
 # The Last Flame
@@ -185,6 +185,25 @@ Raven-Touched Shard
 # Voices
 # Mageblood
 # Headhunter
+
+
+[피 약병 Bloodvial]
+Bloodvial of Komaki     코마키의 피 약병
+Bloodvial of Eldra      엘드라의 피 약병
+Bloodvial of Rithva     리트바의 피 약병
+Bloodvial of Sevira     세비라의 피 약병
+
+
+[제련의 징표 Forgemark]
+# Crimson Iron
+Sanguine Iron
+Sovereign Iron
+# Scarlet Hide
+Incurable Hide
+Undying Hide
+# Vermilion Gold
+Auric Gold
+Eternal Gold
 
 
 """
