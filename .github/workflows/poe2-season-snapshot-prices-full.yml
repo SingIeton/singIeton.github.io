@@ -1,0 +1,93 @@
+name: poe2 / season-snapshot prices (full fetch)
+
+on:
+  workflow_dispatch:             # 자동 실행 없음. Actions 탭의 "Run workflow" 버튼으로만 수동 실행
+    inputs:
+      allow_shrink:
+        description: "기존 season-snapshot-prices.js 보다 리그/커런시 수가 줄어도 커밋 (커런시 목록을 일부러 줄였을 때만 체크)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write                # season-snapshot-prices.js 를 커밋·푸시하기 위해 필요
+
+concurrency:
+  group: poe2-season-snapshot-prices     # 기존 정기 실행 워크플로와 같은 그룹이라 동시에 돌지 않음
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90          # 전부 새로 받아도(약 230회 × 7초 ≈ 27분) 여유 있게 끝나는 값
+    env:
+      # 수집 스크립트와 season-snapshot.html 이 있는 폴더 (리포지토리 루트 기준) ← 실제 위치에 맞게 수정하세요.
+      SCRIPT_DIR: poetools/poe2/season-snapshot
+      SCRIPT_NAME: season_snapshot.py
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 캐시를 복원하지 않고, 혹시 남아 있을 raw_data 도 비워서 모든 리그/커런시를 처음부터 새로 받습니다.
+      - name: Clear raw_data (full fetch)
+        working-directory: ${{ env.SCRIPT_DIR }}
+        run: rm -rf raw_data
+
+      - name: Collect prices (full)
+        working-directory: ${{ env.SCRIPT_DIR }}
+        run: python -u "$SCRIPT_NAME" --use-cache     # raw_data 가 비어 있으므로 전부 새로 받음
+
+      - name: Validate season-snapshot-prices.js
+        if: ${{ success() }}
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+
+          path = os.environ["SCRIPT_DIR"] + "/season-snapshot-prices.js"
+
+          def load(text):
+              # "window.CURRENCY_DATA = {...};" -> dict
+              return json.loads(text.split("=", 1)[1].strip().rstrip(";"))
+
+          def counts(d):
+              return {lg: len(v["currencies"]) for lg, v in d["leagues"].items()}
+
+          new = load(open(path, encoding="utf-8").read())
+          if not new.get("complete") or not new.get("leagues"):
+              sys.exit("수집이 끝까지 완료되지 않아(complete != true) 커밋하지 않습니다.")
+
+          old = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True)
+          if old.returncode == 0 and os.environ.get("ALLOW_SHRINK") != "true":
+              before, after = counts(load(old.stdout)), counts(new)
+              lost = {lg: f"{c} -> {after.get(lg, 0)}" for lg, c in before.items() if after.get(lg, 0) < c}
+              if lost:
+                  sys.exit(f"기존보다 커런시 수가 줄어든 리그가 있어 커밋하지 않습니다(API 일시 오류 의심): {lost}\n"
+                           "의도한 변경이면 수동 실행(Run workflow)에서 allow_shrink 를 체크하세요.")
+          print("검증 통과:", counts(new))
+          PY
+
+      # 새로 받은 raw_data 를 캐시로 저장해 두면, 이후 정기 실행(restore-keys 로 가장 최근 캐시를 복원)이 이를 이어받습니다.
+      - name: Save raw_data cache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.SCRIPT_DIR }}/raw_data
+          key: poe2-season-snapshot-raw-${{ github.run_id }}
+
+      - name: Commit season-snapshot-prices.js
+        if: ${{ success() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${SCRIPT_DIR}/season-snapshot-prices.js"
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "chore: full fetch season-snapshot-prices.js ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
