@@ -1,10 +1,10 @@
-/* Svalinn_2-5 / 리그: Conquerors of Wraeclast / 수집: 2026-12-13T20:26:39Z */
+/* Svalinn_2-5 / 리그: Conquerors of Wraeclast / 수집: 2026-12-14T09:15:46Z */
 window.UC_DATA.push({
  "name": "Svalinn (2-5%)",
  "base": "",
  "unit": "d",
- "cost": 2.0,
- "vaalCost": 0.003895,
+ "cost": 1.39,
+ "vaalCost": 0.00563,
  "rootText": [
   "Armour ≥250%",
   "Blocked Hits 2-5%"
@@ -15,7 +15,7 @@ window.UC_DATA.push({
    "label": "No change",
    "ko": "변화 없음",
    "p": 0.25,
-   "price": 1.0,
+   "price": 0.695,
    "n": 1,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VSy27DIBD8lYqzVfEwfuTaT0hvVWRRTJRVbezwaBJF_HuxHaVJa26wM7OzLHNF1gnnLdpc0TA6GDTaIKukN-KzUyhkSItexdr2W3SgNcpmQeR_XJG7jBMkdBvLe-icMgsAbSyr89iBBPc6CRqCC0pxled55MZeXk2WPUQ_ynEI2aqK1phzwhlfUWWoF2e04SHsJvVtGD241WG0PAj9f5Zf30cCK1hNS45rmiAQRniZs4qlCDSvCOOM1FWCkFe4rIuS4QReFrTAuKQ8ZUAoJRUjLBrswu7hycsqmof7w9EIA-7y9NtewzHuNcQ_iJu1MqGUgzF-dKp9Ejvj55T0YMxg_oB70dkZdSeQqlnvcCdZoaWDPaTwo48JXGZfAoDnkdXRw9gr7VIv9lo1dpBfytm7ltzCQ8Lc45adN-MlxNi_vA8nZV62B1Bdi8IPmsLSFiQDAAA",
    "low": true
@@ -24,7 +24,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Increased Armour",
    "p": 0.03571428571428571,
-   "price": 2.2,
+   "price": 1.53,
    "n": 0,
    "ko": "방어도 % 증가",
    "low": true,
@@ -35,7 +35,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Reduced Attribute Requirements",
    "p": 0.03571428571428571,
-   "price": 1.5,
+   "price": 1.04,
    "n": 0,
    "ko": "능력치 요구사항 감소",
    "low": true,
@@ -46,7 +46,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Increased Thorns Damage",
    "p": 0.03571428571428571,
-   "price": 1.5,
+   "price": 1.04,
    "n": 0,
    "ko": "가시 피해 % 증가",
    "low": true,
@@ -57,7 +57,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Increased Block Chance",
    "p": 0.03571428571428571,
-   "price": 4.0,
+   "price": 2.78,
    "n": 0,
    "ko": "막기 확률 % 증가",
    "low": true,
@@ -68,7 +68,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Maximum Block Chance",
    "p": 0.03571428571428571,
-   "price": 20.0,
+   "price": 13.9,
    "n": 0,
    "ko": "최대 막기 확률 +%",
    "low": true,
@@ -79,7 +79,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Life on Block",
    "p": 0.03571428571428571,
-   "price": 2.2,
+   "price": 1.53,
    "n": 0,
    "ko": "막아낼 시 생명력 획득",
    "low": true,
@@ -90,7 +90,7 @@ window.UC_DATA.push({
    "group": "vaal",
    "label": "Mana on Block",
    "p": 0.03571428571428571,
-   "price": 1.5,
+   "price": 1.04,
    "n": 0,
    "ko": "막아낼 시 마나 획득",
    "low": true,
@@ -102,7 +102,7 @@ window.UC_DATA.push({
    "label": "Socket +1",
    "ko": "소켓 +1",
    "p": 0.25,
-   "price": 1.0,
+   "price": 0.695,
    "n": 1,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WRwW6DMAyGX6XKGU2UkWnjukdob1OFsmA0ayEBx1lbobz7Akwbnegt8e_P_m2PwrPi4EU1CtczOisq4UEHUu8GRMyEVR2k2OFLGbRWZDOQ8t9Gwdd-kpRtUrhFw0CLgE0Kw6U3qJEfJqDe509FkT-XZZlyU60AU8sOU79C5jFmm1Txkku5l49yg8pEpy6ikjGe4mnVf_FVr_6rJylCvt5MGywOqW5MHlJlr--Q2hGFnqG5gZnCvKUOiRz9E1tl_KzyGTXU2xV-k7yymrHFe_oQ0gUW78sC8tkyDAH7DizfmzhYqL3Tn8D-j40z-3PAVwoa07l3R3cG2h0-EEwj4jde68MyHAIAAA",
    "est": true
@@ -112,7 +112,7 @@ window.UC_DATA.push({
    "label": "Blocked Dmg 2—5%",
    "p": 0.25,
    "ko": "막기 피해 2—5%",
-   "price": 1.0,
+   "price": 0.695,
    "n": 1,
    "low": true,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VSy27DIBD8lYqzVfEwfuTaT0hvVWRRTJRVbezwaBJF_HuxHaVJa26wM7OzLHNF1gnnLdpc0TA6GDTaIKukN-KzUyhkSItexdr2W3SgNcpmQeR_XJG7jBMkdBvLe-icMgsAbSyr89iBBPc6CRqCC0pxled55MZeXk2WPUQ_ynEI2aqK1phzwhlfUWWoF2e04SHsJvVtGD241WG0PAj9f5Zf30cCK1hNS45rmiAQRniZs4qlCDSvCOOM1FWCkFe4rIuS4QReFrTAuKQ8ZUAoJRUjLBrswu7hycsqmof7w9EIA-7y9NtewzHuNcQ_iJu1MqGUgzF-dKp9Ejvj55T0YMxg_oB70dkZdSeQqlnvcCdZoaWDPaTwo48JXGZfAoDnkdXRw9gr7VIv9lo1dpBfytm7ltzCQ8Lc45adN-MlxNi_vA8nZV62B1Bdi8IPmsLSFiQDAAA"
@@ -120,8 +120,8 @@ window.UC_DATA.push({
  ],
  "searches": {
   "063a331de750": [
-   2.0,
-   29,
+   1.39,
+   56,
    "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VQQW7CMBD8CtpzVIUQI8iVJ9AbQsg4i7qSY6druwVF_ns3gUOQ0ps9szOzOwOEqGMK0Azg-0jeQQMBTWJ9tQi5AKc7FOz4oy05B8UkkPnTAPHRj5R2rcA3shH5SVArMN57S4bixyi4rMttVZW7uq5lVrwSjpEdSV6lypyLRVW1L5Vaq41aUBXQ6Ts0KudzPs_yn3tdZv_ZkzVTfLxdmxx9i2-WHcQ5mH-UxjOnPmL7Jr5pG6aaOmL2vMxO1q-yDpwMSbWrT_-LvDp-EdoW8h8mc5HuiAEAAA"
   ],
   "0254e44dd639": [
@@ -178,5 +178,5 @@ window.UC_DATA.push({
  ],
  "ko": "스발린 (2-5%)",
  "league": "Conquerors of Wraeclast",
- "stamp": "2026-12-13T20:26:39Z"
+ "stamp": "2026-12-14T09:15:46Z"
 });
