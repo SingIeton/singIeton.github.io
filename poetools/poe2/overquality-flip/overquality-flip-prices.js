@@ -3310,58 +3310,58 @@ window.OVERQUALITY_DATA = {
     }
    },
    "rates": {
-    "div": 121.4,
-    "chaos": 5.68,
+    "div": 152.4,
+    "chaos": 6.17,
     "q": {
      "whetstone": {
-      "v": 0.9709,
+      "v": 1.041,
       "u": "e"
      },
      "scrap": {
-      "v": 1.922,
+      "v": 2.042,
       "u": "e"
      },
      "etcher": {
-      "v": 0.3623,
+      "v": 0.4785,
       "u": "e"
      },
      "catalyst": {
-      "v": 9.416,
+      "v": 9.497,
       "u": "e",
-      "from": "tul"
+      "from": "esh"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-14T06:46:31Z",
+    "updatedAt": "2026-12-14T19:18:46Z",
     "cat": {
      "xoph": {
-      "v": 11.0,
+      "v": 11.63,
       "u": "e"
      },
      "esh": {
-      "v": 9.615,
+      "v": 9.497,
       "u": "e"
      },
      "tul": {
-      "v": 9.416,
+      "v": 9.681,
       "u": "e"
      }
     },
     "inf": {
      "blacksmith": {
-      "v": 59.03,
-      "u": "e"
+      "v": 12.28,
+      "u": "c"
      },
      "armourer": {
-      "v": 16.35,
-      "u": "e"
+      "v": 2.81,
+      "u": "c"
      },
      "catalysing": {
-      "v": 10.77,
+      "v": 8.718,
       "u": "c"
      },
      "arcanist": {
-      "v": 0.641,
+      "v": 0.7246,
       "u": "e"
      }
     }
