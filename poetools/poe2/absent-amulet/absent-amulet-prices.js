@@ -1,4 +1,4 @@
-/* Absent Amulet / 리그: Conquerors of Wraeclast / 수집: 2026-12-14T04:02:50Z */
+/* Absent Amulet / 리그: Conquerors of Wraeclast / 수집: 2026-12-14T21:23:43Z */
 window.AA_DATA = {
  "groups": [
   {
@@ -157,7 +157,7 @@ window.AA_DATA = {
   {
    "g": "projectile",
    "s": "archmage",
-   "n": 0,
+   "n": 1,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopCUq2Huz7HFCECZkODgMBMraK8-6DtpnRLpnED-Lc_25iRROSYIjmOxHnUbiBHEkGkwHsDZNoQvHjItlMfYcCnk00GkGyuYTnqZfxy4IPMZqUNQrgJWhbWuzam4kG8Wf5agHc7nL3RQmNVQIw2ddPW9HnXZsYHNwlKQVbnatrpO8ZHSNJVt40NyfYQmFMMrMcL40rpM7NOxl-M5r-MmNYhdJq6grn3Ozhc6vexrwPd77aH5q-mfj7ElrZ039ZLId3UzTIWexRsdp8dhQsheQT5MFjFTbwO1eoQXFhTIx8EaqXXdAn5hwS-Ss-aWhVV4AJTzs00gl3yKesTqM7j7ZgCAAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3WoDIRCFX6V4HULcDc3PXZ6jLGJ0bKW6yjiWhLDvXs2mIUuzpd6oczyfHsYLSyQpJ7a_sBDJhp7tWQKVUR4dsGHB6Byh1A7HBD29HHx2QGxxtRXX2-XngOx1KRvrCHAUrK6sT-vcUqL68PK9Am91g1JRRtDLShK8WTXtir9u2gL5ki5DfZG35TntcDfFBFmH5TiJPvsjoAhGgI90FtIYexI-6PSL0fyXkfI8hA9DVzG3wH2gZ4HhFJ1VlsZcO77drHfNX6GmBt6secu37eqZpRu6hxtrPSnxsH9YqoCYI4GedNZIl65d9RYx4JyaZK_IGjunayhfBOUsvWhmVrx3XlgCPzlDWPIOdXwDncUDNJgCAAA",
    "fs": 0,
@@ -246,5 +246,5 @@ window.AA_DATA = {
   }
  ],
  "league": "Conquerors of Wraeclast",
- "stamp": "2026-12-14T04:02:50Z"
+ "stamp": "2026-12-14T21:23:43Z"
 };
