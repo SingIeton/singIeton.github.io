@@ -158,28 +158,16 @@ Thrud's Might                 스루드의 완력
 Katla's Gloom                 카틀라의 순흑
 Medved's Tending              메드베드의 보살핌
 Perfect Flux                  완벽한 유동체
-# Blazing Flux                맹렬한 유동체
-# Chilling Flux               오싹한 유동체
-# Crackling Flux              치직대는 유동체
-# Void Flux                   공허 유동체
+Blazing Flux                  맹렬한 유동체
+Chilling Flux                 오싹한 유동체
+Crackling Flux                치직대는 유동체
+Void Flux                     공허 유동체
 
 
-[Conqueror of Wraeclast]
-Sanguine Iron                 핏빛철
-Sovereign Iron                군왕철
-Incurable Hide                보존 불가능한 가죽
-Undying Hide                  죽지 않는 가죽
-Auric Gold                    금빛 골드
-Eternal Gold                  영원의 골드
-Bloodvial of Komaki           코마키의 피 약병
-Bloodvial of Eldra            엘드라의 피 약병
-Bloodvial of Rithva           리트바의 피 약병
-Bloodvial of Sevira           세비라의 피 약병
-Bloodstone of Sevira          세비라의 혈석
-Sevira's First Signet         세비라의 첫 번째 인장
-Sevira's Second Signet        세비라의 두 번째 인장
-Sevira's Third Signet         세비라의 세 번째 인장
-Mar of Silas                  사일러스의 인장
+[1.0]
+Bloodvial of Komaki
+Bloodvial of Eldra
+Bloodvial of Rithva
 
 
 [키 Key]
@@ -371,6 +359,9 @@ def get_json(path, params=None, retries=4, label=None):
             raise RuntimeError(f"HTTP {e.code}: {url}") from e
         except urllib.error.URLError as e:
             log(f"  {tag}: 네트워크 오류({e.reason}), 5초 후 재시도 ({attempt + 1}/{retries})")
+            time.sleep(5)
+        except OSError as e:  # 응답을 읽는 중 시간 초과(TimeoutError)·연결 끊김 등은 URLError 로 감싸지지 않아 따로 받음
+            log(f"  {tag}: 네트워크 오류({type(e).__name__}: {e}), 5초 후 재시도 ({attempt + 1}/{retries})")
             time.sleep(5)
     raise RuntimeError(f"요청 실패: {url}")
 
