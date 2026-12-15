@@ -38,17 +38,15 @@ SCRIPT_DIR = Path(__file__).resolve().parent  # 결과 파일의 기본 저장 �
 #   · 한 줄에 이름 하나. 앞에 '#'을 붙이면 그 줄(또는 '#' 뒤)은 무시됩니다.
 #   · 빈 줄은 무시됩니다. [카테고리] 제목 줄은 그 아래 항목들의 카테고리 이름(드롭다운 그룹 제목)으로 그대로 기록됩니다.
 #   · 대소문자는 구분하지 않습니다.
+#   · 한글 이름은 영어 이름 뒤에 공백을 두고 같은 줄에 적습니다. 예) Divine Orb    디바인 오브 (CURRENCIES_INCLUDE, LEAGUES 모두)
+#     처음 나오는 한글부터가 한글 이름이고, 그 앞의 영어 이름은 API 이름과 같아야 합니다(검색·수집에 쓰임). 한글을 생략하면 HTML 에 영어로 표시됩니다.
+#     한글 이름은 결과 season-snapshot-prices.js 의 names_ko 에 기록되고, HTML 은 거기서 읽어 표시합니다.
 # =============================================================================
 
 # ---- 가격 기준 통화 ----------------------------------------------------------
 # 출력 JSON의 quote_currency 에 기록되는 값. API 가격이 이 통화 기준이라는 전제를 적어두는 용도이며,
 # 스크립트가 환산하거나 API에 요청하는 값은 아닙니다.
 QUOTE_CURRENCY = "Exalted Orb"
-
-# ---- 한글 이름표를 갱신할 HTML ------------------------------------------------
-# 수집한 리그·아이템 중 이 HTML의 NAME_KO 에 없는 이름은 실행할 때 `"이름": "",` 로 자동 추가됩니다(번역은 직접 채우세요).
-# 비워 두면 영어로 표시됩니다. 결과 폴더(--out)에서 이 파일을 찾으며, 없으면 건너뜁니다.
-HTML_FILE = "season-snapshot.html"
 
 # ---- 수집할 리그 + 시즌 시작일 ----------------------------------------------
 # 한 줄에 리그 하나. 아래 두 형식 모두 읽습니다(패치 번호는 선택, 구분은 쉼표·탭·공백 모두 가능).
@@ -80,118 +78,133 @@ LEAGUES = """
 CURRENCIES_INCLUDE = """
 
 [화폐 Currency]
-Mirror of Kalandra
-Hinekora's Lock
-Divine Orb
-Perfect Exalted Orb
-# Greater Exalted Orb
-Perfect Chaos Orb
-Greater Chaos Orb
-Chaos Orb
-Fracturing Orb
-Orb of Annulment
-Perfect Jeweller's Orb
+Mirror of Kalandra            칼란드라의 거울
+Hinekora's Lock               히네코라의 머리카락
+Divine Orb                    디바인 오브
+Perfect Exalted Orb           완벽한 엑잘티드 오브
+# Greater Exalted Orb         상위 엑잘티드 오브
+Perfect Chaos Orb             완벽한 카오스 오브
+Greater Chaos Orb             상위 카오스 오브
+Chaos Orb                     카오스 오브
+Fracturing Orb                분열의 오브
+Orb of Annulment              소멸의 오브
+Perfect Jeweller's Orb        완벽한 주얼러의 오브
 
 
 [심연 Abyss]
-Preserved Collarbone
-# Preserved Cranium
-Ancient Jawbone
-Ancient Rib
-Ancient Collarbone
-Altered Collarbone
-Omen of Light
+Preserved Collarbone          보존된 빗장뼈
+# Preserved Cranium           보존된 두개골
+Ancient Jawbone               고대 턱뼈
+Ancient Rib                   고대 갈비뼈
+Ancient Collarbone            고대 빗장뼈
+Altered Collarbone            뒤바뀐 빗장뼈
+Omen of Light                 빛의 징조
 
 
 [의식 Ritual]
-Omen of Whittling
-Omen of Sinistral Annulment
-Omen of Sinistral Erasure
-Omen of Dextral Annulment
-Omen of Dextral Erasure
+Omen of Whittling             절사의 징조
+Omen of Sinistral Annulment   좌측 소멸의 징조
+Omen of Sinistral Erasure     좌측 말소의 징조
+Omen of Dextral Annulment     우측 소멸의 징조
+Omen of Dextral Erasure       우측 말소의 징조
 
 
 [젬 Gem]
-Uncut Skill Gem (Level 20)
-Uncut Spirit Gem (Level 20)
-Uul-Netol's Embrace
-Uhtred's Exodus
-Uhtred's Augury
-Garukhan's Resolve
-Dialla's Desire
-Rakiata's Flow
-# Rigwald's Ferocity
+Uncut Skill Gem (Level 20)    미가공 스킬 젬 (20)
+Uncut Spirit Gem (Level 20)   미가공 정신력 젬 (20)
+Uul-Netol's Embrace           울네톨의 포옹
+Uhtred's Exodus               우트레드의 탈출
+Uhtred's Omen                 우트레드의 징조
+Uhtred's Augury               우트레드의 점술
+Atalui's Bloodletting         아탈루이의 사혈
+Rigwald's Ferocity            리그왈드의 흉포함
+Vorana's Siege                보라나의 공성
+Garukhan's Resolve            가루칸의 투지
+Dialla's Desire               디알라의 갈망
+Rakiata's Flow                라키아타의 흐름
 
 
 [에센스 Essences]
-# Essence of the Breach
+# Essence of the Breach       균열 에센스
 
 
 [균열 Breach]
-Refined Sibilant Catalyst
-Refined Reaver Catalyst
+Refined Sibilant Catalyst     제련된 쇳소리 기폭제
+Refined Reaver Catalyst       제련된 강탈자 기폭제
 
 
 [사원 Temple]
-Vaal Blacksmith's Infuser
-Vaal Arcanist's Infuser 
-Vaal Armourer's Infuser 
-Vaal Catalysing Infuser
-Architect's Orb
-Vaal Cultivation Orb
-Crystallised Corruption
-Jiquani's Thesis
-Quipolatl's Thesis
-Guatelitzi's Thesis
+Vaal Blacksmith's Infuser     바알 대장장이의 주입기
+Vaal Arcanist's Infuser       바알 신비학자의 주입기
+Vaal Armourer's Infuser       바알 방어구 장인의 주입기
+Vaal Catalysing Infuser       바알 촉진시키는 주입기
+Architect's Orb               건축가의 오브
+Vaal Cultivation Orb          바알 함양 오브
+Crystallised Corruption       결정화된 타락
+Jiquani's Thesis              지콰니의 명제
+Quipolatl's Thesis            퀴폴라틀의 명제
+Guatelitzi's Thesis           과텔리치의 명제
 
 
 [탐험 Expedition]
-Aldur's Legacy
-Serle's Triumph
-Cadigan's Epiphany
-Astrid's Creativity
-Uhtred's Sidereus
-Kolr's Hunt
-Vorana's Carnage
-Thrud's Might
-Katla's Gloom
-Medved's Tending
-Perfect Flux
-Blazing Flux
-Chilling Flux
-Crackling Flux
-Void Flux
+Aldur's Legacy                알두르의 유산
+Serle's Triumph               세를의 승릴
+Cadigan's Epiphany            캐디건의 통찰
+Astrid's Creativity           아스트리드의 창의성
+Uhtred's Sidereus             우트레드의 성좌
+Kolr's Hunt                   콜르의 사냥
+Vorana's Carnage              보라나의 학살
+Thrud's Might                 스루드의 완력
+Katla's Gloom                 카틀라의 순흑
+Medved's Tending              메드베드의 보살핌
+Perfect Flux                  완벽한 유동체
+# Blazing Flux                맹렬한 유동체
+# Chilling Flux               오싹한 유동체
+# Crackling Flux              치직대는 유동체
+# Void Flux                   공허 유동체
 
 
-[1.0]
-Bloodvial of Komaki
-Bloodvial of Eldra
-Bloodvial of Rithva
+[Conqueror of Wraeclast]
+Sanguine Iron                 핏빛철
+Sovereign Iron                군왕철
+Incurable Hide                보존 불가능한 가죽
+Undying Hide                  죽지 않는 가죽
+Auric Gold                    금빛 골드
+Eternal Gold                  영원의 골드
+Bloodvial of Komaki           코마키의 피 약병
+Bloodvial of Eldra            엘드라의 피 약병
+Bloodvial of Rithva           리트바의 피 약병
+Bloodvial of Sevira           세비라의 피 약병
+Bloodstone of Sevira          세비라의 혈석
+Sevira's First Signet         세비라의 첫 번째 인장
+Sevira's Second Signet        세비라의 두 번째 인장
+Sevira's Third Signet         세비라의 세 번째 인장
+Mar of Silas                  사일러스의 인장
 
 
 [키 Key]
-# Ancient Crisis Fragment
-# Weathered Crisis Fragment
-# Faded Crisis Fragment
+# Ancient Crisis Fragment     고대 위기 조각
+# Weathered Crisis Fragment   풍화된 위기 조각
+# Faded Crisis Fragment       빛바랜 위기 조각
 # Origin Cradle
 # Origin Spark
-# Breachlord Sac
-Raven-Touched Shard
+# Breachlord Sac              균열 군주 낭
+Raven-Touched Shard           큰까마귀의 손길에 닿은 파편
 Mark of Silas
 
 [고유 Unique]
-# The Last Flame
-# Temporalis
-# Voices
-# Mageblood
-# Headhunter
+# The Last Flame              마지막 불길
+# Temporalis                  템포랄리스
+# Voices                      목소리
+# Mageblood                   마법사의 피
+# Headhunter                  헤드헌터
 
 
 [피 약병 Bloodvial]
-Bloodvial of Komaki     코마키의 피 약병
-Bloodvial of Eldra      엘드라의 피 약병
-Bloodvial of Rithva     리트바의 피 약병
-Bloodvial of Sevira     세비라의 피 약병
+Bloodvial of Komaki           코마키의 피 약병
+Bloodvial of Eldra            엘드라의 피 약병
+Bloodvial of Rithva           리트바의 피 약병
+Bloodvial of Sevira           세비라의 피 약병
 
 
 [제련의 징표 Forgemark]
@@ -244,11 +257,32 @@ def warn(msg):
     print(msg, file=sys.stderr, flush=True)
 
 
+KO_RE = re.compile(r"[가-힣]")
+
+
+def split_ko(line):
+    """'영어 이름   한글 이름' 한 줄 -> (영어 이름, 한글 이름). 처음 나오는 한글부터가 한글 이름이며, 없으면 한글 이름은 ''.
+    '#' 뒤는 주석이고, [카테고리] 제목 줄은 한글이 있어도 나누지 않습니다."""
+    line = line.split("#", 1)[0].strip()
+    m = None if line.startswith("[") else KO_RE.search(line)
+    return (line[:m.start()].strip(), line[m.start():].strip()) if m else (line, "")
+
+
+def parse_ko(text):
+    """설정 블록 -> {소문자 영어 이름: 한글 이름}. 한글 이름이 적힌 줄만 담고, 같은 이름이 여러 번이면 먼저 나온 것을 씁니다."""
+    out = {}
+    for line in text.splitlines():
+        en, ko = split_ko(line)
+        if en and ko and not (en.startswith("[") and en.endswith("]")):
+            out.setdefault(en.lower(), ko)
+    return out
+
+
 def parse_block(text):
-    """설정 블록 -> 이름 목록. '#' 주석, 빈 줄, [카테고리] 줄은 무시하고 중복(대소문자 무시)은 제거."""
+    """설정 블록 -> 이름 목록. '#' 주석, 빈 줄, [카테고리] 줄은 무시하고 중복(대소문자 무시)은 제거. 한글 이름은 떼어 냄."""
     names, seen = [], set()
     for line in text.splitlines():
-        line = line.split("#", 1)[0].strip()
+        line = split_ko(line)[0]
         if not line or (line.startswith("[") and line.endswith("]")):
             continue
         if line.lower() not in seen:
@@ -278,6 +312,17 @@ def parse_leagues(items):
     return out
 
 
+def parse_league_ko(text):
+    """LEAGUES 블록 -> {소문자 리그 이름: 한글 이름}. 줄 끝(시작일 뒤)에 한글 이름이 있는 리그만 담습니다."""
+    out = {}
+    for line in text.splitlines():
+        en, ko = split_ko(line)
+        m = LEAGUE_LINE_RE.match(en) if en and ko else None
+        if m:
+            out.setdefault(m.group(2).strip().lower(), ko)
+    return out
+
+
 def excluded_keys():
     return {n.lower() for n in parse_block(CURRENCIES_EXCLUDE)}
 
@@ -286,7 +331,7 @@ def parse_groups(text):
     """설정 블록 -> {소문자 이름: [카테고리] 제목}. 제목 줄 아래의 이름들이 그 제목에 속합니다(제목 앞 항목은 제외)."""
     groups, cur = {}, None
     for line in text.splitlines():
-        line = line.split("#", 1)[0].strip()
+        line = split_ko(line)[0]
         if not line:
             continue
         if line.startswith("[") and line.endswith("]"):
@@ -596,45 +641,6 @@ def write_output(result, out):
     (out / "season-snapshot-prices.js").write_text(f"window.CURRENCY_DATA = {text};\n", encoding="utf-8")
 
 
-def sync_ko_names(html_path, leagues, items):
-    """HTML 의 NAME_KO 에 없는 리그·아이템 이름을 `"이름": "",` 로 추가한다. leagues: [(이름, 주석)], items: [이름]."""
-    if not html_path.exists():
-        log(f"(참고) {html_path} 을(를) 찾지 못해 한글 이름표 갱신은 건너뜁니다.")
-        return
-    with open(html_path, encoding="utf-8", newline="") as f:
-        text = f.read()
-    eol = "\r" if "\r\n" in text else ""  # 원본 줄바꿈(CRLF)을 유지
-    lines = text.split("\n")
-    base = next((i for i, l in enumerate(lines) if "const NAME_KO" in l), 0)
-
-    def add(section, entries, header=None):
-        start = next((i for i in range(base, len(lines)) if re.match(rf"\s*{section}\s*:\s*\{{\s*$", lines[i])), None)
-        end = next((i for i in range(start + 1, len(lines)) if re.match(r"\s*\},?\s*$", lines[i])), None) if start is not None else None
-        if end is None:
-            warn(f"  경고: {html_path.name} 에서 NAME_KO.{section} 를 찾지 못해 건너뜁니다.")
-            return []
-        have = set()
-        for l in lines[start + 1:end]:
-            m = re.match(r'\s*"((?:[^"\\]|\\.)*)"\s*:', l)
-            if m:
-                have.add(json.loads(f'"{m.group(1)}"'))
-        new = [(n, c) for n, c in dict(entries).items() if n not in have]
-        if new:
-            add_lines = [f'    {(json.dumps(n, ensure_ascii=False) + ":").ljust(30)} "",' + (f"   /* {c} */" if c else "") + eol
-                         for n, c in new]
-            lines[end:end] = ([f"    /* {header} */{eol}"] if header else []) + add_lines
-        return [n for n, _ in new]
-
-    added_l = add("leagues", leagues)
-    added_i = add("items", [(n, None) for n in items], "자동 추가 - 한글 이름을 채워 주세요 (비워 두면 영어로 표시)")
-    if added_l or added_i:
-        with open(html_path, "w", encoding="utf-8", newline="") as f:
-            f.write("\n".join(lines))
-        log(f"{html_path.name} 의 NAME_KO 에 한글 이름이 없는 항목을 추가했습니다: 리그 {len(added_l)}개, 아이템 {len(added_i)}개")
-        for n in added_l + added_i:
-            log(f"  + {n}")
-
-
 class HistoryLoader:
     """(리그, 커런시)별 이력 캐시. itemId는 대개 리그 간 동일하므로 먼저 재사용하고, 비면 해당 리그의 같은 카테고리만 재조회."""
 
@@ -761,8 +767,13 @@ def main():
     if not currencies:
         sys.exit("수집할 수 있는 커런시가 없습니다.")
 
-    sync_ko_names(out / HTML_FILE, [(lg, ", ".join(x for x in (patches.get(lg), starts[lg]) if x)) for lg in starts],
-                  [c["name"] for c in currencies])
+    # 한글 이름은 CURRENCIES_INCLUDE / LEAGUES 의 '영어 이름   한글 이름' 줄에서 읽어 결과의 names_ko 에 기록 (HTML 이 이것을 읽음)
+    ko_items, ko_leagues = parse_ko(CURRENCIES_INCLUDE), parse_league_ko(LEAGUES)
+    names_ko = {"leagues": {lg: ko_leagues[lg.lower()] for lg in starts if lg.lower() in ko_leagues},
+                "items": {c["name"]: ko_items[c["name"].lower()] for c in currencies if c["name"].lower() in ko_items}}
+    no_ko = [c["name"] for c in currencies if c["name"].lower() not in ko_items]
+    if no_ko:
+        log(f"한글 이름이 없어 영어로 표시될 아이템 {len(no_ko)}개 (영어 이름 뒤에 한글 이름을 적어 주세요): " + ", ".join(no_ko))
 
     # 가장 오래된 시작일까지 이력이 닿도록 조회 일수를 확장
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -782,6 +793,7 @@ def main():
         "source": "api.poe2scout.com",
         "quote_currency": QUOTE_CURRENCY,
         "complete": False,  # 수집이 끝까지 끝나면 True
+        "names_ko": names_ko,  # {"leagues": {영어: 한글}, "items": {영어: 한글}} - HTML 이 표시용으로 읽음
         "leagues": {},
     }
     try:
