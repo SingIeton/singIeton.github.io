@@ -20,7 +20,7 @@ PoE2DB 모드 데이터 다운로드 + mod-data.js 자동 변환
       - 카테고리: Weapons, OneHand, TwoHand, Armour, Jewellery, Jewels, TimeLostJewels, Flasks, Relics, Tablets, Waystones,
                   Body Armours, Helmets, Gloves, Boots, Shields, Offhand 등 (CATEGORIES 참고)
       - 그룹 id : Ring, Amulet, Belt, Boots_str_dex, Helmet_int, Shield_str, Quiver, Bow ...
-      - 페이지  : Rings, Boots(str_dex), Boots_str_dex, Shields_str, Quivers ...
+      - 페이지  : Rings, Boots(str_dex), Boots_str_dex, Tower_Shields, Targes, Quivers ...
     ※ 방어구·보조 장비는 능력치별 페이지마다 그룹 하나씩 저장합니다 (Helmet_str, Quiver, Shield_str_dex ...). 합친 그룹은 만들지 않음.
     ※ 전체(인자 없음 또는 0)를 받을 때는 mod-data.js 를 새로 씁니다.
       NAME 을 주거나 1(장비만)로 받을 때는 기존 mod-data.js 와 합칩니다: 이번에 받은 그룹만 교체/추가하고
@@ -38,8 +38,11 @@ PoE2DB 모드 데이터 다운로드 + mod-data.js 자동 변환
     1. 각 페이지의 영문(us) / 한글(kr) 버전을 받아 HTML 안의 ModsView JSON 에서 기본(normal) 접두어/접미어를 읽음
     2. 기존 mod-data.js 의 Amulet / Ring / Belt 와 같은 형식으로 변환해서 mod-data.js 로 저장
     3. 다운로드에 실패한 페이지가 있으면 mod-data.js 를 덮어쓰지 않음 (--use-cache 로 다시 실행하면 실패한 것만 재시도)
-    4. 기본·훼손 외에 페이지에 있으면 Otherworldly(breach_otherworldly) / 에센스(essence) / 완벽한 에센스(perfect_essence) 목록도
-       그룹 안에 \"breach_otherworldly\" / \"essence\" / \"perfect_essence\" 키로 함께 저장 (없는 그룹은 그 키를 만들지 않음)
+    4. 기본·훼손 외에 페이지에 있으면 블러드마크(bloodmark) / Otherworldly(breach_otherworldly) / 에센스(essence) / 완벽한 에센스(perfect_essence) 목록도
+       그룹 안에 \"bloodmark\" / \"breach_otherworldly\" / \"essence\" / \"perfect_essence\" 키로 함께 저장 (없는 그룹은 그 키를 만들지 않음)
+    5. 영혼핵 6종의 속성 목록(스루드의 완력 destruction / 메드베드의 보살핌 soul / 보라나의 학살 berserking / 콜르의 사냥 marksman /
+       카틀라의 순흑 decay / 우트레드의 성좌 chronomancy)도 페이지에 있으면 같은 이름의 키로 저장 (없는 것은 키를 만들지 않음).
+       이 6개는 다른 참고용 목록과 달리 PoE2DB 처럼 ModFamilyList 가 같은 모드끼리 블록으로 묶어서 저장
 """
 import argparse
 import datetime
@@ -106,9 +109,9 @@ EQUIPMENT = [
     *[("Helmet_" + a, ["Helmets_" + a]) for a in ATTR6],
     # 보조 장비 (페이지마다 그룹 하나)
     ("Quiver", ["Quivers"]),
-    ("Shield_str", ["Shields_str"]),
-    ("Shield_str_dex", ["Shields_str_dex"]),
-    ("Shield_str_int", ["Shields_str_int"]),
+    ("Shield_str", ["Tower_Shields"]),      # 거대 방패 (예전 페이지: Shields_str)
+    ("Shield_str_dex", ["Targes"]),          # 타지 (예전 페이지: Shields_str_dex)
+    ("Shield_str_int", ["Crest_Shields"]),    # 문양 방패 (예전 페이지: Shields_str_int)
     ("Buckler", ["Bucklers"]),
     ("Focus", ["Foci"]),
 ]
@@ -234,8 +237,14 @@ NEVER_BLOCK = {"des_Strength_Intelligence", "des_Dexterity_Intelligence", "des_S
 
 GEN_NAMES = (("1", "prefix"), ("2", "suffix"))  # ModGenerationTypeID
 # 기본·훼손 외에 따로 저장하는 목록: (mod-data.js 에 쓰는 키, PoE2DB ModsView 의 목록 이름).  페이지에 없거나 비어 있으면 키를 만들지 않음.
-# 화면 표시 순서는 mod-calculator.html 에서 정함 (Otherworldly → 훼손 → 에센스 → 완벽한 에센스)
-EXTRA_SECTIONS = (("breach_otherworldly", "breach_otherworldly"), ("essence", "essence"), ("perfect_essence", "perfect_essence"))
+# 화면 표시 순서는 mod-calculator.html 에서 정함 (Bloodmark → Otherworldly → 훼손 → 에센스 → 완벽한 에센스)
+EXTRA_SECTIONS = (("bloodmark", "bloodmark"), ("breach_otherworldly", "breach_otherworldly"), ("essence", "essence"), ("perfect_essence", "perfect_essence"))
+# 영혼핵(Soul Core) 속성 목록: (mod-data.js 에 쓰는 키, PoE2DB ModsView 의 목록 이름).  표시 순서는 mod-calculator.html 의 SSEC 에서 정함.
+# 에센스 등과 달리 {"prefix":[블록...],"suffix":[블록...]} (블록 = [모드, ...]) 형식이고, 그 안의 tiers = [모드 iLvl, DropChance, 값, 영문 이름]
+SOUL_SECTIONS = (("destruction", "destruction"), ("soul", "soul"), ("berserking", "berserking"),
+                 ("marksman", "marksman"), ("decay", "decay"), ("chronomancy", "chronomancy"))
+SOUL_KEYS = {k for k, _ in SOUL_SECTIONS}
+ALL_EXTRA = EXTRA_SECTIONS + SOUL_SECTIONS
 DES_WEIGHT = 3500  # 훼손된 속성 모드의 weight (비공식 추정값, mod-calculator.html 의 DES_WEIGHT 와 같음)
 
 
@@ -529,7 +538,7 @@ def merge_page_records(per_page, warn, label):
     return out
 
 
-def build_group(records, warn, label):
+def build_group(records, warn, label, plain=False):
     """레코드 → {"prefix": [블록...], "suffix": [블록...]}  (블록 = [모드 dict, ...])"""
     by_key = OrderedDict()
     for r in records:
@@ -575,7 +584,7 @@ def build_group(records, warn, label):
         if des:
             mod["est"] = 1
             mod["des"] = 1
-        elif all(w == 1 for w in weights):
+        elif not plain and all(w == 1 for w in weights):
             if mid in HIDDEN_WEIGHT_FIX:
                 weights = [HIDDEN_WEIGHT_FIX[mid]] * len(rs)
                 mod["est"] = 1
@@ -584,7 +593,7 @@ def build_group(records, warn, label):
         mod["ko"] = ko_tpl
         mod["en"] = en_tpl
         mod["tags"] = list(last["tags"])
-        if re.search(r"Level of all .*Skills", en_tpl) and "gem" not in mod["tags"]:
+        if not plain and re.search(r"Level of all .*Skills", en_tpl) and "gem" not in mod["tags"]:
             mod["tags"].append("gem")  # PoE2DB 가 근접/투사체 스킬 레벨 모드에는 젬 태그를 빠뜨리므로 스킬 레벨 모드에는 항상 gem 태그를 붙임
         mod["tiers"] = [[r["level"], w, "|".join(r["us"][1]), r["name"]] for r, w in zip(rs, weights)]
         if mid in used_ids:
@@ -633,6 +642,53 @@ def build_extra(records, warn, label):
     return OrderedDict((name, items[gen]) for gen, name in GEN_NAMES)
 
 
+def normalize_fixed_numbers(records):
+    """같은 모드(접두/접미 + 패밀리)의 티어 중 문구에 고정 숫자가 박힌 것(예: "기본 격노 상실이 1초 늦게 시작")을
+    최상위 티어 문구("...{v}초...")에 맞춰 값으로 바꿈 → 티어 표에서 그 숫자가 값으로 표시됨. 같은 iLvl 이 겹치는 패밀리(여러 모드가 한 패밀리)는 건드리지 않음."""
+    by = OrderedDict()
+    for r in records:
+        by.setdefault((r["gen"], r["fam"]), []).append(r)
+    for rs in by.values():
+        if len(rs) < 2 or len({r["level"] for r in rs}) < len(rs):
+            continue
+        top = max(rs, key=lambda r: r["level"])
+        for lang in ("us", "kr"):
+            ref_tpl, ref_vals = top[lang]
+            if "{v}" not in ref_tpl:
+                continue
+            pat = re.compile(re.escape(ref_tpl).replace(re.escape("{v}"), "(.+?)"), re.S)
+            for r in rs:
+                tpl, vals = r[lang]
+                if r is top or tpl == ref_tpl or "{v}" in tpl:
+                    continue
+                m = pat.fullmatch(tpl)
+                if m and len(m.groups()) == len(ref_vals):
+                    r[lang] = (ref_tpl, list(m.groups()))
+
+
+def build_soul(records, warn, label):
+    """영혼핵 레코드 → {"prefix": [블록...], "suffix": [블록...]}  (build_group 과 같은 규칙: 패밀리가 같으면 한 모드의 티어, ModFamilyList[0] 이 같으면 한 블록).
+    weight 가 전부 1 인 것은 PoE2DB 에 표시된 값 그대로 쓰므로 숨김 weight 경고·gem 태그 보정은 하지 않음."""
+    for r in records:
+        r["raw_fam"], r["des"] = r["fam"], False
+    normalize_fixed_numbers(records)
+
+    def w2(msg):  # 같은 문구 앞부분으로 만든 id 중복은 아래에서 번호를 붙여 해결하므로 경고하지 않음
+        if "id 중복" not in msg:
+            warn(msg)
+    group = build_group(records, w2, label, plain=True)
+    for gname in ("prefix", "suffix"):
+        used = set()
+        for block in group[gname]:
+            for m in block:
+                base, n = m["id"], 1
+                while m["id"] in used:
+                    n += 1
+                    m["id"] = "%s_%d" % (base, n)
+                used.add(m["id"])
+    return group
+
+
 def make_blocks(items):
     """ModFamilyList[0] 이 같은 모드(PoE2DB 와 동일) + BLOCK_OVERRIDES 에 있는 모드를 한 블록으로 묶음."""
     n = len(items)
@@ -675,8 +731,10 @@ HEADER = """/* 모드 데이터 (fetch_mod_data.py 로 자동 생성, %s). 출�
  * tiers = [[모드 iLvl, weight, 값, 티어 이름], ...]  iLvl 오름차순 (마지막이 T1)
  * ko/en 의 {v} = 값, [..] = 밑줄 용어.
  * 값이 둘인 모드(공격 시 ~ 피해 추가)는 "최소~최대" 로, 한 줄에 두 수치가 있는 모드는 "|" 로 구분
- * 그룹에 otherworldly / essence / perfect_essence 가 있으면 {prefix:[모드], suffix:[모드]} (블록 없이 평평한 목록, 참고용 표).
+ * 그룹에 bloodmark / otherworldly / essence / perfect_essence 가 있으면 {prefix:[모드], suffix:[모드]} (블록 없이 평평한 목록, 참고용 표).
  *   그 안의 tiers = [모드 iLvl, DropChance, 값, 영문 이름, 한글 이름]  (에센스는 에센스 이름)
+ * 그룹에 destruction / soul / berserking / marksman / decay / chronomancy (영혼핵 6종)가 있으면 {prefix:[블록], suffix:[블록]} (기본 모드와 같은 블록 형식, 참고용 표).
+ *   그 안의 tiers = [모드 iLvl, DropChance, 값, 영문 이름]
  * 이 파일은 스크립트가 덮어쓰므로 직접 고치지 말고 fetch_mod_data.py 의 설정(HIDDEN_WEIGHT_FIX, BLOCK_OVERRIDES 등)을 수정하세요. */
 window.MODDATA=window.MODDATA||{};
 """
@@ -758,7 +816,7 @@ def fix_armour_hidden_weights(group, refs, warn):
 
 
 def render_group(key, group, comment):
-    extras = [name for name, _ in EXTRA_SECTIONS if group.get(name) and any(group[name].get(g) for _, g in GEN_NAMES)]
+    extras = [name for name, _ in ALL_EXTRA if group.get(name) and any(group[name].get(g) for _, g in GEN_NAMES)]
     lines = ["/* %s */" % comment, "window.MODDATA.%s={" % key]
     for gi, (_, name) in enumerate(GEN_NAMES):
         blk_lines = []
@@ -774,7 +832,10 @@ def render_group(key, group, comment):
         lines.append('"%s":{' % ename)
         for gi, (_, name) in enumerate(GEN_NAMES):
             lines.append('"%s":[' % name)
-            lines.append(",\n".join(json.dumps(m, ensure_ascii=False, separators=(",", ":")) for m in group[ename][name]))
+            if ename in SOUL_KEYS:  # 영혼핵: 블록([모드, ...]) 목록
+                lines.append(",\n".join("[" + ",".join(json.dumps(m, ensure_ascii=False, separators=(",", ":")) for m in b) + "]" for b in group[ename][name]))
+            else:
+                lines.append(",\n".join(json.dumps(m, ensure_ascii=False, separators=(",", ":")) for m in group[ename][name]))
             lines.append("]" + ("," if gi == 0 else ""))
         lines.append("}" + ("," if ei < len(extras) - 1 else ""))
     lines.append("};")
@@ -896,7 +957,7 @@ def main():
     for key, pages in targets:
         label = key
         per_page = []
-        extra_recs = OrderedDict((ek, []) for ek, _ in EXTRA_SECTIONS)  # breach_otherworldly / essence / perfect_essence
+        extra_recs = OrderedDict((ek, []) for ek, _ in ALL_EXTRA)  # breach_otherworldly / essence / perfect_essence / 영혼핵 6종
         extra_seen = set()
         for idx, slug in enumerate(pages):
             lbl = "%s(%s)" % (key, slug)
@@ -906,7 +967,7 @@ def main():
                 no_des.append(slug)
             per_page.append(recs + drecs)
             page_sigs = set()
-            for ek, src in EXTRA_SECTIONS:
+            for ek, src in ALL_EXTRA:
                 for r in extra_records(mv[("us", slug)], mv[("kr", slug)], src, idx, warn, "%s:%s" % (lbl, ek)):
                     sig = (ek, r["gen"], r["code"], r["fam"], r["level"], r["name"], r["us"][0], tuple(r["us"][1]))
                     if idx > 0 and sig in extra_seen:
@@ -925,9 +986,10 @@ def main():
             continue
         urls = ", ".join(page_url("us", s) for s in pages)
         group = build_group(records, warn, label)
-        for ek, _ in EXTRA_SECTIONS:
+        for ek, _ in ALL_EXTRA:
             if extra_recs[ek]:
-                group[ek] = build_extra(extra_recs[ek], warn, "%s:%s" % (label, ek))
+                builder = build_soul if ek in SOUL_KEYS else build_extra
+                group[ek] = builder(extra_recs[ek], warn, "%s:%s" % (label, ek))
         groups.append((key, group, "%s  (PoE2DB: %s)" % (key, urls)))
 
     # 갑옷(힘+민첩+지능) 숨김 weight 보정: 다른 갑옷 페이지는 이번에 받은 것을 우선, 없으면 기존 mod-data.js 에서 읽음
@@ -981,7 +1043,7 @@ def main():
         cnt = {name: sum(1 for b in g[name] for m in b if not m.get("des")) for name in ("prefix", "suffix")}
         dcnt = sum(1 for gname in ("prefix", "suffix") for b in g[gname] for m in b if m.get("des"))
         line = "  %-18s 접두 %2d / 접미 %2d / 훼손 %2d" % (key, cnt["prefix"], cnt["suffix"], dcnt)
-        ex = [(ek, sum(len(g[ek][n]) for n in ("prefix", "suffix"))) for ek, _ in EXTRA_SECTIONS if ek in g]
+        ex = [(ek, sum((sum(len(b) for b in g[ek][n]) if ek in SOUL_KEYS else len(g[ek][n])) for n in ("prefix", "suffix"))) for ek, _ in ALL_EXTRA if ek in g]
         if ex:
             line += " | " + " / ".join("%s %d" % (ek, c) for ek, c in ex)
         if multi:
