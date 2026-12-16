@@ -1,10 +1,10 @@
-/* Svalinn_0-1 / 리그: Conquerors of Wraeclast / 수집: 2026-12-16T14:56:53Z */
+/* Svalinn_0-1 / 리그: Conquerors of Wraeclast / 수집: 2026-12-16T22:51:14Z */
 window.UC_DATA.push({
  "name": "Svalinn (0-1%)",
  "base": "",
  "unit": "d",
  "cost": 9.0,
- "vaalCost": 0.01061,
+ "vaalCost": 0.007167,
  "rootText": [
   "Armour ≥250%",
   "Blocked Hits 0-1%"
@@ -16,7 +16,7 @@ window.UC_DATA.push({
    "ko": "변화 없음",
    "p": 0.25,
    "price": 10.0,
-   "n": 4,
+   "n": 3,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VSy27DIBD8lYqzVfEwfuTaT0hvVWRRTJRVbezwaBJF_HuxHaVOG26wM7OzLHNF1gnnLdpc0TA6GDTaIKukN-KzUyhkSItexdr2W3SgNcpmQeR_XJG7jBMkdBvLe-icMgsAbSyr89iBBPc6CRqCC0pxled55MZeXk2WPUQ_ynEI2VMVrTHnhDP-qBJntCEh7CbVbQg9uKdDaHkQ-v8Mv35rAitYTUuOa5ogEEZ4mbOKpQg0rwjjjNRVgpBXuKyLkuEEXha0wLikPGVAKCUVIywa7MJu9eRlFc3qvjoaYcBdHn7ZazjGfYa4-_gPViaUcjDGj061D2Jn_JyOHowZzB9wLzo7o-4EUjXPO9xJVmjpYA8p_Ohj8pbZl7jgeWR19DD2SrvUi71WjR3kl3L2riXZPTxTj1t23oyXEOP-8j6clHnZHkB1LQo_oEHncBwDAAA"
   },
   {
@@ -46,7 +46,7 @@ window.UC_DATA.push({
    "label": "Increased Thorns Damage",
    "p": 0.03571428571428571,
    "price": 6.75,
-   "n": 0,
+   "n": 1,
    "ko": "가시 피해 % 증가",
    "low": true,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VSy26DMBD8lchnVPFym3LtJ6S3KkKuWZRVwQZ73SRC_vcaaBFU4Wbv7OyMZz0wS4KcZcXAdEeoFSuYBemM-GyA-Ygp0UKonb5Fg0qxaCKE_o-B0b0bIaGqUK6xITAzgFUow61rUCI9jYQyiZ_TND7meR56wywHo2SLQS_lsffRQ1b6GnOe8IxvWeLGimTFUfIi1J9QlvCXPDtmKfNnf14Zmw2Xq_vqaIRBum9icAr7IOiDUDBq5Q5TamNcR1BtyGTcFF-LxmjzD6xFYyeUriihfDxhabJCScIa9_DehdXM3uc848ky9A67FhTtvdgpKK2WX0B24SbRku4443fDb8ZJDP_h8K6vYA6nC0JTMf8DXZNT-D0CAAA",
@@ -57,7 +57,7 @@ window.UC_DATA.push({
    "label": "Increased Block Chance",
    "p": 0.03571428571428571,
    "price": 18.0,
-   "n": 1,
+   "n": 0,
    "ko": "막기 확률 % 증가",
    "low": true,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WS3W6DMAyFX6XKNZr4y0R7u0fo7qYKZcGo1kKAxFlbobz7AmwIpnKX-PizT-wMzJIgZ9lpYG1H2Gp2YhakM-JTAfMR06KBEDt_C4Vas2gCQv7HwOjRjZLQVQjXqAjMLGAVwnDvFEqklxEok_g1TeMiz_OQG2o5GFs2GPqlPPY-ekqlx5jzhGd8S4k7OyUrRsur0H9IXiQZz5JjwfzFX1bGZsPl6r46GmGQHpsxOI19aOhDo2DUyh1Stsa4jqDawGTcNL4GjWnNP7EWyk4q3VBC-bzCkmSFloQ17um9C6uZvc_zjCfL0DvsGtC092KnobSt_AKyC5tEy3THGr8bfjNOYvgPh_f2BuZwviKoivkf_hwziD0CAAA",
@@ -112,19 +112,19 @@ window.UC_DATA.push({
    "p": 0.25,
    "ko": "막기 피해 0—1%",
    "price": 10.0,
-   "n": 4,
+   "n": 3,
    "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VSy27DIBD8lYqzVfEwfuTaT0hvVWRRTJRVbezwaBJF_HuxHaVOG26wM7OzLHNF1gnnLdpc0TA6GDTaIKukN-KzUyhkSItexdr2W3SgNcpmQeR_XJG7jBMkdBvLe-icMgsAbSyr89iBBPc6CRqCC0pxled55MZeXk2WPUQ_ynEI2VMVrTHnhDP-qBJntCEh7CbVbQg9uKdDaHkQ-v8Mv35rAitYTUuOa5ogEEZ4mbOKpQg0rwjjjNRVgpBXuKyLkuEEXha0wLikPGVAKCUVIywa7MJu9eRlFc3qvjoaYcBdHn7ZazjGfYa4-_gPViaUcjDGj061D2Jn_JyOHowZzB9wLzo7o-4EUjXPO9xJVmjpYA8p_Ohj8pbZl7jgeWR19DD2SrvUi71WjR3kl3L2riXZPTxTj1t23oyXEOP-8j6clHnZHkB1LQo_oEHncBwDAAA"
   }
  ],
  "searches": {
   "704acc8882e4": [
    9.0,
-   31,
+   41,
    "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VQQW7CMBD8CtpzhJI0RjTXPoHeKoSMs6grOXa6tiko8t-7CRwSid7smZ2Z3RkhRB1TgHYEP0TyDloIaBLrs0XIBTjdo2CHq7bkHBSzQOa_Roj3YaK06wS-kI3ID4I6gfE2WDIUt5PgVJW7ui73TdPIrHglnCJ7krxalTkXL1X1e6lUpd7UWqVv0FY5H_NxkfvY57T4L56smeJ9dWVy9CN-WbJlj2D-URrPnIaI3Up80TbM9fTE7Pk1O1s_S_rgZEgq3Xz6X-TN4ZvQdpD_AG9ZKxOAAQAA"
   ],
   "548ed33f742f": [
    10.0,
-   4,
+   3,
    "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VSy27DIBD8lYqzVfEwfuTaT0hvVWRRTJRVbezwaBJF_HuxHaVOG26wM7OzLHNF1gnnLdpc0TA6GDTaIKukN-KzUyhkSItexdr2W3SgNcpmQeR_XJG7jBMkdBvLe-icMgsAbSyr89iBBPc6CRqCC0pxled55MZeXk2WPUQ_ynEI2VMVrTHnhDP-qBJntCEh7CbVbQg9uKdDaHkQ-v8Mv35rAitYTUuOa5ogEEZ4mbOKpQg0rwjjjNRVgpBXuKyLkuEEXha0wLikPGVAKCUVIywa7MJu9eRlFc3qvjoaYcBdHn7ZazjGfYa4-_gPViaUcjDGj061D2Jn_JyOHowZzB9wLzo7o-4EUjXPO9xJVmjpYA8p_Ohj8pbZl7jgeWR19DD2SrvUi71WjR3kl3L2riXZPTxTj1t23oyXEOP-8j6clHnZHkB1LQo_oEHncBwDAAA"
   ],
   "cc856a5bf7d3": [
@@ -139,12 +139,12 @@ window.UC_DATA.push({
   ],
   "6fe4adf60f29": [
    null,
-   0,
+   1,
    "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VSy26DMBD8lchnVPFym3LtJ6S3KkKuWZRVwQZ73SRC_vcaaBFU4Wbv7OyMZz0wS4KcZcXAdEeoFSuYBemM-GyA-Ygp0UKonb5Fg0qxaCKE_o-B0b0bIaGqUK6xITAzgFUow61rUCI9jYQyiZ_TND7meR56wywHo2SLQS_lsffRQ1b6GnOe8IxvWeLGimTFUfIi1J9QlvCXPDtmKfNnf14Zmw2Xq_vqaIRBum9icAr7IOiDUDBq5Q5TamNcR1BtyGTcFF-LxmjzD6xFYyeUriihfDxhabJCScIa9_DehdXM3uc848ky9A67FhTtvdgpKK2WX0B24SbRku4443fDb8ZJDP_h8K6vYA6nC0JTMf8DXZNT-D0CAAA"
   ],
   "f2169dd28199": [
    null,
-   1,
+   0,
    "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WS3W6DMAyFX6XKNZr4y0R7u0fo7qYKZcGo1kKAxFlbobz7AmwIpnKX-PizT-wMzJIgZ9lpYG1H2Gp2YhakM-JTAfMR06KBEDt_C4Vas2gCQv7HwOjRjZLQVQjXqAjMLGAVwnDvFEqklxEok_g1TeMiz_OQG2o5GFs2GPqlPPY-ekqlx5jzhGd8S4k7OyUrRsur0H9IXiQZz5JjwfzFX1bGZsPl6r46GmGQHpsxOI19aOhDo2DUyh1Stsa4jqDawGTcNL4GjWnNP7EWyk4q3VBC-bzCkmSFloQ17um9C6uZvc_zjCfL0DvsGtC092KnobSt_AKyC5tEy3THGr8bfjNOYvgPh_f2BuZwviKoivkf_hwziD0CAAA"
   ],
   "1b5e8657fb08": [
@@ -176,5 +176,5 @@ window.UC_DATA.push({
  ],
  "ko": "스발린 (0-1%)",
  "league": "Conquerors of Wraeclast",
- "stamp": "2026-12-16T14:56:53Z"
+ "stamp": "2026-12-16T22:51:14Z"
 });
