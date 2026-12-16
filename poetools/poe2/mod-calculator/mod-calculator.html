@@ -427,8 +427,8 @@ const visible=m=>{
   return (!inc.length||inc.some(t=>hasTag(m,t)))&&!exc.some(t=>hasTag(m,t));
 };
 
-/* 헤더 아이콘(.desic) 불러오기 실패 시: EXT 순서(webp → png → svg → jpg)로 다시 시도, 그래도 없으면 last(있을 때) → 숨김 */
-function icFall(i,last){const x=+(i.dataset.x||0)+1;if(x<EXT.length){i.dataset.x=x;i.src=ICON+i.dataset.b+"."+EXT[x];return}if(last&&!i.dataset.l){i.dataset.l=1;i.src=last;return}i.style.display="none"}
+/* 헤더 아이콘(.desic) 불러오기 실패 시 (스크립트가 즉시실행 함수 안이라 HTML 의 onerror 에서 부르려면 window 에 붙여야 함): EXT 순서(webp → png → svg → jpg)로 다시 시도, 그래도 없으면 last(있을 때) → 숨김 */
+window.icFall=function(i,last){const x=+(i.dataset.x||0)+1;if(x<EXT.length){i.dataset.x=x;i.src=ICON+i.dataset.b+"."+EXT[x];return}if(last&&!i.dataset.l){i.dataset.l=1;i.src=last;return}i.style.display="none"};
 /* 아이콘을 못 불러오면 약칭 글자로 표시 */
 document.addEventListener("error",e=>{
   const i=e.target;
