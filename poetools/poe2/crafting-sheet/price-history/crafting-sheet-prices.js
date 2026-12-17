@@ -1,665 +1,665 @@
 window.CRAFT_PRICES = {
- "generated_at": "2026-12-16T23:56:13+00:00",
+ "generated_at": "2026-12-17T02:40:21+00:00",
  "source": "poe.ninja",
  "league": "Conquerors of Wraeclast",
  "league_id": "Conquerors of Wraeclast",
  "quote_currency": "Divine Orb",
  "prices": {
   "Divine Orb": 1.0,
-  "Exalted Orb": 0.004453,
-  "greater-exalted-orb": 0.0608,
-  "perfect-exalted-orb": 1.3,
-  "Chaos Orb": 0.03189,
-  "greater-chaos-orb": 0.09023,
-  "perfect-chaos-orb": 1.15,
-  "Regal Orb": 0.003163,
-  "greater-regal-orb": 0.007759,
-  "perfect-regal-orb": 0.1303,
-  "Orb of Transmutation": 0.0005449,
-  "greater-orb-of-transmutation": 0.005991,
-  "perfect-orb-of-transmutation": 0.08827,
-  "Orb of Augmentation": 0.0006729,
-  "greater-orb-of-augmentation": 0.002621,
-  "perfect-orb-of-augmentation": 0.1689,
-  "Orb of Annulment": 0.2132,
-  "Orb of Alchemy": 0.004184,
-  "Vaal Orb": 0.006929,
-  "fracturing-orb": 2.0,
-  "hinekoras-lock": 241.3,
-  "Blacksmith's Whetstone": 0.00649,
-  "Arcanist's Etcher": 0.00324,
-  "Armourer's Scrap": 0.009677,
-  "greater-essence-of-the-body": 0.003569,
-  "greater-essence-of-the-mind": 0.001019,
-  "greater-essence-of-insulation": 0.0198,
-  "greater-essence-of-thawing": 0.01914,
-  "greater-essence-of-grounding": 0.01902,
-  "greater-essence-of-ruin": 0.0385,
-  "greater-essence-of-opulence": 0.1945,
-  "perfect-essence-of-the-body": 0.003831,
-  "perfect-essence-of-the-mind": 0.01832,
-  "perfect-essence-of-enhancement": 0.02872,
-  "perfect-essence-of-opulence": 0.007222,
-  "perfect-essence-of-ruin": 0.01443,
-  "perfect-essence-of-haste": 0.01877,
-  "perfect-essence-of-abrasion": 0.01778,
-  "perfect-essence-of-seeking": 0.01943,
-  "perfect-essence-of-sorcery": 0.01358,
-  "perfect-essence-of-alacrity": 0.005402,
-  "perfect-essence-of-command": 0.01449,
-  "essence-of-the-breach": 0.121,
-  "essence-of-the-abyss": 0.02301,
-  "essence-of-delirium": 0.0266,
-  "essence-of-insanity": 0.04722,
-  "essence-of-horror": 0.1949,
-  "essence-of-hysteria": 0.8755,
-  "preserved-jawbone": 0.01779,
-  "preserved-rib": 0.05821,
-  "preserved-collarbone": 0.2577,
-  "preserved-cranium": 0.09723,
+  "Exalted Orb": 0.004429,
+  "greater-exalted-orb": 0.06108,
+  "perfect-exalted-orb": 1.31,
+  "Chaos Orb": 0.031,
+  "greater-chaos-orb": 0.08734,
+  "perfect-chaos-orb": 1.1,
+  "Regal Orb": 0.003604,
+  "greater-regal-orb": 0.008202,
+  "perfect-regal-orb": 0.1328,
+  "Orb of Transmutation": 0.0004937,
+  "greater-orb-of-transmutation": 0.005324,
+  "perfect-orb-of-transmutation": 0.09149,
+  "Orb of Augmentation": 0.0005832,
+  "greater-orb-of-augmentation": 0.002657,
+  "perfect-orb-of-augmentation": 0.1668,
+  "Orb of Annulment": 0.2012,
+  "Orb of Alchemy": 0.003972,
+  "Vaal Orb": 0.006483,
+  "fracturing-orb": 2.17,
+  "hinekoras-lock": 257.1,
+  "Blacksmith's Whetstone": 0.006654,
+  "Arcanist's Etcher": 0.003309,
+  "Armourer's Scrap": 0.009227,
+  "greater-essence-of-the-body": 0.00352,
+  "greater-essence-of-the-mind": 0.001016,
+  "greater-essence-of-insulation": 0.01837,
+  "greater-essence-of-thawing": 0.01802,
+  "greater-essence-of-grounding": 0.01773,
+  "greater-essence-of-ruin": 0.04627,
+  "greater-essence-of-opulence": 0.1864,
+  "perfect-essence-of-the-body": 0.005416,
+  "perfect-essence-of-the-mind": 0.01735,
+  "perfect-essence-of-enhancement": 0.03005,
+  "perfect-essence-of-opulence": 0.009259,
+  "perfect-essence-of-ruin": 0.01056,
+  "perfect-essence-of-haste": 0.01949,
+  "perfect-essence-of-abrasion": 0.0175,
+  "perfect-essence-of-seeking": 0.02261,
+  "perfect-essence-of-sorcery": 0.01316,
+  "perfect-essence-of-alacrity": 0.004019,
+  "perfect-essence-of-command": 0.01477,
+  "essence-of-the-breach": 0.1287,
+  "essence-of-the-abyss": 0.02136,
+  "essence-of-delirium": 0.02496,
+  "essence-of-insanity": 0.04862,
+  "essence-of-horror": 0.1691,
+  "essence-of-hysteria": 0.8787,
+  "preserved-jawbone": 0.01947,
+  "preserved-rib": 0.06214,
+  "preserved-collarbone": 0.2736,
+  "preserved-cranium": 0.09429,
   "ancient-jawbone": 2.67,
-  "ancient-rib": 1.19,
-  "ancient-collarbone": 1.27,
-  "altered-collarbone": 0.462,
-  "omen-of-light": 8.77,
-  "omen-of-abyssal-echoes": 2.59,
-  "omen-of-the-liege": 0.008698,
-  "omen-of-the-sovereign": 0.005122,
-  "omen-of-the-blackblooded": 0.03413,
-  "omen-of-sanctification": 0.2795,
-  "omen-of-the-blessed": 0.1539,
+  "ancient-rib": 1.21,
+  "ancient-collarbone": 1.43,
+  "altered-collarbone": 0.4763,
+  "omen-of-light": 8.7,
+  "omen-of-abyssal-echoes": 2.58,
+  "omen-of-the-liege": 0.008019,
+  "omen-of-the-sovereign": 0.004354,
+  "omen-of-the-blackblooded": 0.03397,
+  "omen-of-sanctification": 0.3314,
+  "omen-of-the-blessed": 0.1426,
   "omen-of-whittling": 2.27,
-  "omen-of-sinistral-annulment": 2.14,
-  "omen-of-sinistral-erasure": 2.24,
-  "omen-of-dextral-annulment": 2.34,
-  "omen-of-dextral-erasure": 2.35,
-  "omen-of-sinistral-crystallisation": 0.1628,
-  "omen-of-dextral-crystallisation": 0.283,
-  "omen-of-greater-exaltation": 0.03083,
-  "omen-of-sinistral-exaltation": 0.02913,
-  "omen-of-dextral-exaltation": 0.06732,
-  "omen-of-catalysing-exaltation": 0.07297,
-  "omen-of-sinistral-necromancy": 0.3439,
-  "omen-of-dextral-necromancy": 0.08613,
-  "flesh-catalyst": 0.01853,
-  "neural-catalyst": 0.009061,
-  "carapace-catalyst": 0.008855,
-  "uul-netols-catalyst": 0.02005,
-  "xophs-catalyst": 0.07471,
-  "tuls-catalyst": 0.05814,
-  "eshs-catalyst": 0.05972,
-  "chayulas-catalyst": 0.04445,
-  "reaver-catalyst": 0.1849,
-  "sibilant-catalyst": 0.1102,
-  "vaal-blacksmiths-infuser": 0.3774,
-  "vaal-arcanists-infuser": 0.003658,
-  "vaal-armourers-infuser": 0.1209,
-  "vaal-catalysing-infuser": 0.6705,
-  "architects-orb": 0.2449,
-  "vaal-cultivation-orb": 0.5552,
-  "crystallised-corruption": 0.6272,
-  "runic-alloy": 0.01115,
-  "swift-alloy": 0.01278,
-  "sovereign-alloy": 0.1551,
-  "serles-triumph": 0.241,
-  "cadigans-epiphany": 0.2048,
-  "astrids-creativity": 0.6652,
-  "uhtreds-sidereus": 0.06722,
-  "kolrs-hunt": 0.3178,
-  "voranas-carnage": 0.09568,
-  "thruds-might": 0.01396,
-  "katlas-gloom": 0.2202,
-  "medveds-tending": 0.098,
-  "blazing-flux": 0.07723,
-  "chilling-flux": 0.07888,
-  "crackling-flux": 0.06604,
-  "void-flux": 0.1129
+  "omen-of-sinistral-annulment": 2.43,
+  "omen-of-sinistral-erasure": 2.63,
+  "omen-of-dextral-annulment": 2.72,
+  "omen-of-dextral-erasure": 2.33,
+  "omen-of-sinistral-crystallisation": 0.1649,
+  "omen-of-dextral-crystallisation": 0.2876,
+  "omen-of-greater-exaltation": 0.03468,
+  "omen-of-sinistral-exaltation": 0.03377,
+  "omen-of-dextral-exaltation": 0.06867,
+  "omen-of-catalysing-exaltation": 0.07955,
+  "omen-of-sinistral-necromancy": 0.3344,
+  "omen-of-dextral-necromancy": 0.07813,
+  "flesh-catalyst": 0.01644,
+  "neural-catalyst": 0.008933,
+  "carapace-catalyst": 0.00968,
+  "uul-netols-catalyst": 0.02055,
+  "xophs-catalyst": 0.07558,
+  "tuls-catalyst": 0.05795,
+  "eshs-catalyst": 0.06165,
+  "chayulas-catalyst": 0.04128,
+  "reaver-catalyst": 0.1921,
+  "sibilant-catalyst": 0.1084,
+  "vaal-blacksmiths-infuser": 0.3902,
+  "vaal-arcanists-infuser": 0.001616,
+  "vaal-armourers-infuser": 0.1382,
+  "vaal-catalysing-infuser": 0.6619,
+  "architects-orb": 0.2383,
+  "vaal-cultivation-orb": 0.5631,
+  "crystallised-corruption": 0.6343,
+  "runic-alloy": 0.01154,
+  "swift-alloy": 0.01238,
+  "sovereign-alloy": 0.1432,
+  "serles-triumph": 0.2286,
+  "cadigans-epiphany": 0.1997,
+  "astrids-creativity": 0.7559,
+  "uhtreds-sidereus": 0.08547,
+  "kolrs-hunt": 0.2544,
+  "voranas-carnage": 0.04836,
+  "thruds-might": 0.01114,
+  "katlas-gloom": 0.195,
+  "medveds-tending": 0.06903,
+  "blazing-flux": 0.07209,
+  "chilling-flux": 0.07923,
+  "crackling-flux": 0.06382,
+  "void-flux": 0.1158
  },
  "details": {
   "Divine Orb": {
    "category": "Currency",
    "id": "divine",
-   "volume": 97300.0
+   "volume": 76820.0
   },
   "Exalted Orb": {
    "category": "Currency",
    "id": "exalted",
-   "volume": 17120.0
+   "volume": 13390.0
   },
   "greater-exalted-orb": {
    "category": "Currency",
    "id": "greater-exalted-orb",
-   "volume": 981.0
+   "volume": 752.7
   },
   "perfect-exalted-orb": {
    "category": "Currency",
    "id": "perfect-exalted-orb",
-   "volume": 4056.0
+   "volume": 3191.0
   },
   "Chaos Orb": {
    "category": "Currency",
    "id": "chaos",
-   "volume": 97300.0
+   "volume": 76820.0
   },
   "greater-chaos-orb": {
    "category": "Currency",
    "id": "greater-chaos-orb",
-   "volume": 1485.0
+   "volume": 1185.0
   },
   "perfect-chaos-orb": {
    "category": "Currency",
    "id": "perfect-chaos-orb",
-   "volume": 2320.0
+   "volume": 2052.0
   },
   "Regal Orb": {
    "category": "Currency",
    "id": "regal",
-   "volume": 73.62
+   "volume": 69.37
   },
   "greater-regal-orb": {
    "category": "Currency",
    "id": "greater-regal-orb",
-   "volume": 36.37
+   "volume": 32.15
   },
   "perfect-regal-orb": {
    "category": "Currency",
    "id": "perfect-regal-orb",
-   "volume": 296.9
+   "volume": 269.7
   },
   "Orb of Transmutation": {
    "category": "Currency",
    "id": "transmute",
-   "volume": 13.23
+   "volume": 9.84
   },
   "greater-orb-of-transmutation": {
    "category": "Currency",
    "id": "greater-orb-of-transmutation",
-   "volume": 95.78
+   "volume": 67.65
   },
   "perfect-orb-of-transmutation": {
    "category": "Currency",
    "id": "perfect-orb-of-transmutation",
-   "volume": 590.9
+   "volume": 505.0
   },
   "Orb of Augmentation": {
    "category": "Currency",
    "id": "aug",
-   "volume": 26.95
+   "volume": 19.62
   },
   "greater-orb-of-augmentation": {
    "category": "Currency",
    "id": "greater-orb-of-augmentation",
-   "volume": 59.89
+   "volume": 50.22
   },
   "perfect-orb-of-augmentation": {
    "category": "Currency",
    "id": "perfect-orb-of-augmentation",
-   "volume": 2063.0
+   "volume": 1699.0
   },
   "Orb of Annulment": {
    "category": "Currency",
    "id": "annul",
-   "volume": 3318.0
+   "volume": 2675.0
   },
   "Orb of Alchemy": {
    "category": "Currency",
    "id": "alch",
-   "volume": 223.5
+   "volume": 173.9
   },
   "Vaal Orb": {
    "category": "Currency",
    "id": "vaal",
-   "volume": 229.5
+   "volume": 174.6
   },
   "fracturing-orb": {
    "category": "Currency",
    "id": "fracturing-orb",
-   "volume": 2459.0
+   "volume": 2102.0
   },
   "hinekoras-lock": {
    "category": "Currency",
    "id": "hinekoras-lock",
-   "volume": 8726.0
+   "volume": 8141.0
   },
   "Blacksmith's Whetstone": {
    "category": "Currency",
    "id": "whetstone",
-   "volume": 231.1
+   "volume": 192.0
   },
   "Arcanist's Etcher": {
    "category": "Currency",
    "id": "etcher",
-   "volume": 27.48
+   "volume": 24.23
   },
   "Armourer's Scrap": {
    "category": "Currency",
    "id": "scrap",
-   "volume": 708.1
+   "volume": 538.3
   },
   "greater-essence-of-the-body": {
    "category": "Essences",
    "id": "greater-essence-of-the-body",
-   "volume": 2.68
+   "volume": 2.22
   },
   "greater-essence-of-the-mind": {
    "category": "Essences",
    "id": "greater-essence-of-the-mind",
-   "volume": 0.2464
+   "volume": 0.2524
   },
   "greater-essence-of-insulation": {
    "category": "Essences",
    "id": "greater-essence-of-insulation",
-   "volume": 28.31
+   "volume": 19.93
   },
   "greater-essence-of-thawing": {
    "category": "Essences",
    "id": "greater-essence-of-thawing",
-   "volume": 26.86
+   "volume": 19.71
   },
   "greater-essence-of-grounding": {
    "category": "Essences",
    "id": "greater-essence-of-grounding",
-   "volume": 27.99
+   "volume": 19.25
   },
   "greater-essence-of-ruin": {
    "category": "Essences",
    "id": "greater-essence-of-ruin",
-   "volume": 28.52
+   "volume": 27.68
   },
   "greater-essence-of-opulence": {
    "category": "Essences",
    "id": "greater-essence-of-opulence",
-   "volume": 253.4
+   "volume": 183.0
   },
   "perfect-essence-of-the-body": {
    "category": "Essences",
    "id": "perfect-essence-of-the-body",
-   "volume": 0.3429
+   "volume": 0.4739
   },
   "perfect-essence-of-the-mind": {
    "category": "Essences",
    "id": "perfect-essence-of-the-mind",
-   "volume": 9.3
+   "volume": 6.72
   },
   "perfect-essence-of-enhancement": {
    "category": "Essences",
    "id": "perfect-essence-of-enhancement",
-   "volume": 21.0
+   "volume": 18.73
   },
   "perfect-essence-of-opulence": {
    "category": "Essences",
    "id": "perfect-essence-of-opulence",
-   "volume": 0.7102
+   "volume": 0.5448
   },
   "perfect-essence-of-ruin": {
    "category": "Essences",
    "id": "perfect-essence-of-ruin",
-   "volume": 0.2189
+   "volume": 0.09153
   },
   "perfect-essence-of-haste": {
    "category": "Essences",
    "id": "perfect-essence-of-haste",
-   "volume": 4.41
+   "volume": 3.71
   },
   "perfect-essence-of-abrasion": {
    "category": "Essences",
    "id": "perfect-essence-of-abrasion",
-   "volume": 7.42
+   "volume": 6.19
   },
   "perfect-essence-of-seeking": {
    "category": "Essences",
    "id": "perfect-essence-of-seeking",
-   "volume": 0.6412
+   "volume": 0.7234
   },
   "perfect-essence-of-sorcery": {
    "category": "Essences",
    "id": "perfect-essence-of-sorcery",
-   "volume": 3.58
+   "volume": 2.74
   },
   "perfect-essence-of-alacrity": {
    "category": "Essences",
    "id": "perfect-essence-of-alacrity",
-   "volume": 0.2197
+   "volume": 0.07972
   },
   "perfect-essence-of-command": {
    "category": "Essences",
    "id": "perfect-essence-of-command",
-   "volume": 1.78
+   "volume": 1.12
   },
   "essence-of-the-breach": {
    "category": "Essences",
    "id": "essence-of-the-breach",
-   "volume": 34.89
+   "volume": 34.22
   },
   "essence-of-the-abyss": {
    "category": "Essences",
    "id": "essence-of-the-abyss",
-   "volume": 14.47
+   "volume": 10.15
   },
   "essence-of-delirium": {
    "category": "Essences",
    "id": "essence-of-delirium",
-   "volume": 2.02
+   "volume": 1.41
   },
   "essence-of-insanity": {
    "category": "Essences",
    "id": "essence-of-insanity",
-   "volume": 3.21
+   "volume": 2.63
   },
   "essence-of-horror": {
    "category": "Essences",
    "id": "essence-of-horror",
-   "volume": 23.03
+   "volume": 14.48
   },
   "essence-of-hysteria": {
    "category": "Essences",
    "id": "essence-of-hysteria",
-   "volume": 184.7
+   "volume": 150.8
   },
   "preserved-jawbone": {
    "category": "Abyss",
    "id": "preserved-jawbone",
-   "volume": 110.7
+   "volume": 92.5
   },
   "preserved-rib": {
    "category": "Abyss",
    "id": "preserved-rib",
-   "volume": 402.4
+   "volume": 338.1
   },
   "preserved-collarbone": {
    "category": "Abyss",
    "id": "preserved-collarbone",
-   "volume": 1177.0
+   "volume": 959.8
   },
   "preserved-cranium": {
    "category": "Abyss",
    "id": "preserved-cranium",
-   "volume": 88.88
+   "volume": 65.29
   },
   "ancient-jawbone": {
    "category": "Abyss",
    "id": "ancient-jawbone",
-   "volume": 2798.0
+   "volume": 2149.0
   },
   "ancient-rib": {
    "category": "Abyss",
    "id": "ancient-rib",
-   "volume": 1381.0
+   "volume": 1133.0
   },
   "ancient-collarbone": {
    "category": "Abyss",
    "id": "ancient-collarbone",
-   "volume": 1097.0
+   "volume": 899.7
   },
   "altered-collarbone": {
    "category": "Abyss",
    "id": "altered-collarbone",
-   "volume": 73.07
+   "volume": 62.39
   },
   "omen-of-light": {
    "category": "Ritual",
    "id": "omen-of-light",
-   "volume": 11550.0
+   "volume": 9555.0
   },
   "omen-of-abyssal-echoes": {
    "category": "Ritual",
    "id": "omen-of-abyssal-echoes",
-   "volume": 8443.0
+   "volume": 6498.0
   },
   "omen-of-the-liege": {
    "category": "Ritual",
    "id": "omen-of-the-liege",
-   "volume": 7.92
+   "volume": 5.48
   },
   "omen-of-the-sovereign": {
    "category": "Ritual",
    "id": "omen-of-the-sovereign",
-   "volume": 3.5
+   "volume": 2.32
   },
   "omen-of-the-blackblooded": {
    "category": "Ritual",
    "id": "omen-of-the-blackblooded",
-   "volume": 14.63
+   "volume": 11.62
   },
   "omen-of-sanctification": {
    "category": "Ritual",
    "id": "omen-of-sanctification",
-   "volume": 33.54
+   "volume": 34.69
   },
   "omen-of-the-blessed": {
    "category": "Ritual",
    "id": "omen-of-the-blessed",
-   "volume": 83.26
+   "volume": 54.03
   },
   "omen-of-whittling": {
    "category": "Ritual",
    "id": "omen-of-whittling",
-   "volume": 6943.0
+   "volume": 5811.0
   },
   "omen-of-sinistral-annulment": {
    "category": "Ritual",
    "id": "omen-of-sinistral-annulment",
-   "volume": 1031.0
+   "volume": 918.7
   },
   "omen-of-sinistral-erasure": {
    "category": "Ritual",
    "id": "omen-of-sinistral-erasure",
-   "volume": 1066.0
+   "volume": 1121.0
   },
   "omen-of-dextral-annulment": {
    "category": "Ritual",
    "id": "omen-of-dextral-annulment",
-   "volume": 1147.0
+   "volume": 1017.0
   },
   "omen-of-dextral-erasure": {
    "category": "Ritual",
    "id": "omen-of-dextral-erasure",
-   "volume": 1162.0
+   "volume": 868.5
   },
   "omen-of-sinistral-crystallisation": {
    "category": "Ritual",
    "id": "omen-of-sinistral-crystallisation",
-   "volume": 162.2
+   "volume": 132.4
   },
   "omen-of-dextral-crystallisation": {
    "category": "Ritual",
    "id": "omen-of-dextral-crystallisation",
-   "volume": 358.0
+   "volume": 275.8
   },
   "omen-of-greater-exaltation": {
    "category": "Ritual",
    "id": "omen-of-greater-exaltation",
-   "volume": 252.2
+   "volume": 222.5
   },
   "omen-of-sinistral-exaltation": {
    "category": "Ritual",
    "id": "omen-of-sinistral-exaltation",
-   "volume": 63.01
+   "volume": 57.97
   },
   "omen-of-dextral-exaltation": {
    "category": "Ritual",
    "id": "omen-of-dextral-exaltation",
-   "volume": 206.8
+   "volume": 167.5
   },
   "omen-of-catalysing-exaltation": {
    "category": "Ritual",
    "id": "omen-of-catalysing-exaltation",
-   "volume": 72.76
+   "volume": 61.84
   },
   "omen-of-sinistral-necromancy": {
    "category": "Ritual",
    "id": "omen-of-sinistral-necromancy",
-   "volume": 1177.0
+   "volume": 836.2
   },
   "omen-of-dextral-necromancy": {
    "category": "Ritual",
    "id": "omen-of-dextral-necromancy",
-   "volume": 184.1
+   "volume": 120.5
   },
   "flesh-catalyst": {
    "category": "Breach",
    "id": "flesh-catalyst",
-   "volume": 97.26
+   "volume": 72.37
   },
   "neural-catalyst": {
    "category": "Breach",
    "id": "neural-catalyst",
-   "volume": 42.63
+   "volume": 34.04
   },
   "carapace-catalyst": {
    "category": "Breach",
    "id": "carapace-catalyst",
-   "volume": 35.67
+   "volume": 30.5
   },
   "uul-netols-catalyst": {
    "category": "Breach",
    "id": "uul-netols-catalyst",
-   "volume": 52.52
+   "volume": 46.37
   },
   "xophs-catalyst": {
    "category": "Breach",
    "id": "xophs-catalyst",
-   "volume": 351.1
+   "volume": 282.1
   },
   "tuls-catalyst": {
    "category": "Breach",
    "id": "tuls-catalyst",
-   "volume": 253.8
+   "volume": 214.4
   },
   "eshs-catalyst": {
    "category": "Breach",
    "id": "eshs-catalyst",
-   "volume": 269.7
+   "volume": 226.2
   },
   "chayulas-catalyst": {
    "category": "Breach",
    "id": "chayulas-catalyst",
-   "volume": 92.58
+   "volume": 69.02
   },
   "reaver-catalyst": {
    "category": "Breach",
    "id": "reaver-catalyst",
-   "volume": 607.4
+   "volume": 493.0
   },
   "sibilant-catalyst": {
    "category": "Breach",
    "id": "sibilant-catalyst",
-   "volume": 306.8
+   "volume": 248.5
   },
   "vaal-blacksmiths-infuser": {
    "category": "Currency",
    "id": "vaal-blacksmiths-infuser",
-   "volume": 240.2
+   "volume": 189.6
   },
   "vaal-arcanists-infuser": {
    "category": "Currency",
    "id": "vaal-arcanists-infuser",
-   "volume": 0.6286
+   "volume": 0.1683
   },
   "vaal-armourers-infuser": {
    "category": "Currency",
    "id": "vaal-armourers-infuser",
-   "volume": 141.6
+   "volume": 114.4
   },
   "vaal-catalysing-infuser": {
    "category": "Currency",
    "id": "vaal-catalysing-infuser",
-   "volume": 140.1
+   "volume": 104.8
   },
   "architects-orb": {
    "category": "Currency",
    "id": "architects-orb",
-   "volume": 171.7
+   "volume": 133.8
   },
   "vaal-cultivation-orb": {
    "category": "Currency",
    "id": "vaal-cultivation-orb",
-   "volume": 401.3
+   "volume": 298.6
   },
   "crystallised-corruption": {
    "category": "Currency",
    "id": "crystallised-corruption",
-   "volume": 343.5
+   "volume": 276.0
   },
   "runic-alloy": {
    "category": "Verisium",
    "id": "runic-alloy",
-   "volume": 0.9833
+   "volume": 0.8312
   },
   "swift-alloy": {
    "category": "Verisium",
    "id": "swift-alloy",
-   "volume": 3.22
+   "volume": 2.36
   },
   "sovereign-alloy": {
    "category": "Verisium",
    "id": "sovereign-alloy",
-   "volume": 50.1
+   "volume": 37.33
   },
   "serles-triumph": {
    "category": "Runes",
    "id": "serles-triumph",
-   "volume": 9.08
+   "volume": 5.6
   },
   "cadigans-epiphany": {
    "category": "Runes",
    "id": "cadigans-epiphany",
-   "volume": 27.99
+   "volume": 20.97
   },
   "astrids-creativity": {
    "category": "Runes",
    "id": "astrids-creativity",
-   "volume": 333.8
+   "volume": 288.6
   },
   "uhtreds-sidereus": {
    "category": "Runes",
    "id": "uhtreds-sidereus",
-   "volume": 2.32
+   "volume": 2.05
   },
   "kolrs-hunt": {
    "category": "Runes",
    "id": "kolrs-hunt",
-   "volume": 82.83
+   "volume": 49.35
   },
   "voranas-carnage": {
    "category": "Runes",
    "id": "voranas-carnage",
-   "volume": 2.25
+   "volume": 0.7012
   },
   "thruds-might": {
    "category": "Runes",
    "id": "thruds-might",
-   "volume": 0.2234
+   "volume": 0.1152
   },
   "katlas-gloom": {
    "category": "Runes",
    "id": "katlas-gloom",
-   "volume": 18.17
+   "volume": 11.11
   },
   "medveds-tending": {
    "category": "Runes",
    "id": "medveds-tending",
-   "volume": 2.47
+   "volume": 1.47
   },
   "blazing-flux": {
    "category": "Expedition",
    "id": "blazing-flux",
-   "volume": 50.08
+   "volume": 37.81
   },
   "chilling-flux": {
    "category": "Expedition",
    "id": "chilling-flux",
-   "volume": 53.49
+   "volume": 42.45
   },
   "crackling-flux": {
    "category": "Expedition",
    "id": "crackling-flux",
-   "volume": 50.68
+   "volume": 37.68
   },
   "void-flux": {
    "category": "Expedition",
    "id": "void-flux",
-   "volume": 37.83
+   "volume": 30.43
   }
  },
  "missing": [
