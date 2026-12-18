@@ -542,7 +542,7 @@ function drawPlot(){
   const hide=()=>{hl.setAttribute("visibility","hidden");hd.innerHTML="";htip.style.display="none";showLegend(null)};
   /* 클릭하고 드래그: 시작~현재 위치 구간을 음영으로 표시하고, 리그별 가격 변화(%)를 툴팁에 보여줌 (구글 파이낸스 방식). 놓으면 사라짐 */
   const sel=$("sel");let dr=null;
-  const pct=v=>{const a=Math.abs(v);return (v<0?"−":"+")+(a>=1000?Math.round(a).toLocaleString("en-US"):a>=100?a.toFixed(0):a.toFixed(1))+"%"};
+  const pct=v=>{const a=Math.abs(v);return (a>=1000?Math.round(a).toLocaleString("en-US"):a>=100?a.toFixed(0):a.toFixed(1))+"%"}; /* 부호 없이, 시작가를 100%로 본 현재가(구간 끝 가격) 비율 */
   const endDrag=()=>{if(!dr)return;const id=dr.id;dr=null;sel.innerHTML="";htip.style.display="none";try{svg.releasePointerCapture(id)}catch(_){}};
   const dragMove=(sx,ey)=>{
     sx=Math.min(W-M.r,Math.max(M.l,sx));
@@ -558,8 +558,8 @@ function drawPlot(){
     const nd=Math.round((hi-lo)/LAY.unit);
     const th=day?T(`${lo}→${hi}일차 (${nd}일)`,`Day ${lo}→${hi} (${nd} days)`):`${fmtDate(lo)} → ${fmtDate(hi)} (${T(`${nd}일`,`${nd} days`)})`;
     htip.innerHTML=`<div class="th">${th}</div>`+(rows.length
-      ?`<div class="tg">`+rows.map(({s,a,b})=>{const ch=(b.y/a.y-1)*100;
-        return `<div class="tr">${swatch(s.color,18,s.gm&&!s.dual)}<span class="tn">${sname(s)}</span><b class="tv" style="color:${ch<0?"var(--bad)":"var(--pos)"}">${pct(ch)}</b><span class="u">${fmt(a.y)} → ${fmt(b.y)} ${UNITS[UEFF].n}</span><span class="m"></span></div>`}).join("")+`</div>`
+      ?`<div class="tg">`+rows.map(({s,a,b})=>{const ch=(b.y/a.y-1)*100,rel=b.y/a.y*100; /* ch: 색상 판단용(상승/하락), rel: 시작가를 100%로 본 현재가 비율 */
+        return `<div class="tr">${swatch(s.color,18,s.gm&&!s.dual)}<span class="tn">${sname(s)}</span><b class="tv" style="color:${ch<0?"var(--bad)":"var(--pos)"}">${pct(rel)}</b><span class="u">${fmt(a.y)} → ${fmt(b.y)} ${UNITS[UEFF].n}</span><span class="m"></span></div>`}).join("")+`</div>`
       :`<div class="m">${T("이 구간에 비교할 데이터가 없습니다","No data to compare in this range")}</div>`);
     showLegend(xc);
     placeTip(px(xc),ey);

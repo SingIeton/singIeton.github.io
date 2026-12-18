@@ -112,16 +112,22 @@ Omen of Dextral Erasure       우측 말소의 징조
 [젬 Gem]
 Uncut Skill Gem (Level 20)    미가공 스킬 젬 (20)
 Uncut Spirit Gem (Level 20)   미가공 정신력 젬 (20)
-Uul-Netol's Embrace           울네톨의 포옹
 Uhtred's Exodus               우트레드의 탈출
 Uhtred's Omen                 우트레드의 징조
 Uhtred's Augury               우트레드의 점술
+Uul-Netol's Embrace           울네톨의 포옹
+Tul's Stillness               툴의 고요함
 Atalui's Bloodletting         아탈루이의 사혈
 Rigwald's Ferocity            리그왈드의 흉포함
 Vorana's Siege                보라나의 공성
 Garukhan's Resolve            가루칸의 투지
 Dialla's Desire               디알라의 갈망
 Rakiata's Flow                라키아타의 흐름
+Her Declaration               그녀의 선언
+Atziri's communion            앗지리의 성찬식
+Seraph's Heart                고위 천사의 심장
+Silas' Hunger                 실라스의 굶주림
+
 
 
 [에센스 Essences]
@@ -205,7 +211,7 @@ Undying Hide
 # Vermilion Gold
 Auric Gold
 Eternal Gold
-
+Raw Bloodstone
 
 """
 
