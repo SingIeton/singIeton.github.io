@@ -1,5 +1,5 @@
 window.CRAFT_PRICES = {
- "generated_at": "2026-12-19T22:26:37+00:00",
+ "generated_at": "2026-12-19T22:55:14+00:00",
  "source": "poe.ninja",
  "league": "Conquerors of Wraeclast",
  "league_id": "Conquerors of Wraeclast",
