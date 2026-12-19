@@ -202,10 +202,24 @@ Crackling Flux          치직대는 유동체
 Void Flux               공허 유동체
 
 
-[Bloodvial]
-Bloodvial of Komaki
-Bloodvial of Eldra
-Bloodvial of Rithva
+[Conquerors of Wraeclast]
+Mark of Silas
+
+[Bloodmark]
+Bloodvial of Komaki     코마키의 피 약병
+Bloodvial of Eldra      엘드라의 피 약병
+Bloodvial of Rithva     리트바의 피 약병
+Bloodvial of Sevira     세비라의 피 약병
+# Crimson Iron         진홍철
+Sanguine Iron          핏빛철
+Sovereign Iron         군왕철
+# Scarlet Hide         다홍색 가죽
+Incurable Hide         보존 불가능한 가죽
+Undying Hide           죽지 않는 가죽
+# Vermilion Gold       주홍빛 골드
+Auric Gold             금빛 골드
+Eternal Gold           영원의 골드
+# Raw Bloodstone       미가공 혈석
 
 
 """
@@ -258,7 +272,7 @@ QUOTE_CURRENCY = "Divine Orb"
 # Currency 는 항상 먼저 받습니다(디바인 환산 기준).
 EXCHANGE_TYPES = [
     "Currency", "Ritual", "Abyss", "Breach", "Essences", "Fragments", "Expedition", "Delirium",
-    "UncutGems", "LineageSupportGems", "SoulCores", "Runes", "Idols", "Verisium",
+    "UncutGems", "LineageSupportGems", "SoulCores", "Runes", "Idols", "Verisium", "Forgemarks",
 ]
 # 유니크 아이템(stash) 카테고리
 UNIQUE_TYPES = [
@@ -395,16 +409,18 @@ def fetch_leagues():
 
 
 def pick_league(leagues, wanted):
-    if not leagues:
-        sys.exit("poe.ninja 가 리그 목록을 주지 않았습니다. 잠시 후 다시 시도하세요.")
     if not wanted:
+        if not leagues:
+            sys.exit("poe.ninja 가 리그 목록을 주지 않았습니다. 잠시 후 다시 시도하세요.")
         return leagues[0]
     k = key(wanted)
     for l in leagues:
         if k in (key(l["id"]), key(l["name"])):
             return l
-    names = ", ".join(f"{l['name']}" for l in leagues)
-    sys.exit(f"리그 '{wanted}' 를 찾지 못했습니다. 조회 가능한 리그: {names}")
+    # 목록에 아직 없는 최신 리그도 직접 지정한 이름 그대로 시도한다(목록 갱신이 늦을 수 있음).
+    names = ", ".join(f"{l['name']}" for l in leagues) or "(없음)"
+    warn(f"  경고: 리그 '{wanted}' 가 poe.ninja 목록에 없어 입력한 이름 그대로 조회합니다. 목록: {names}")
+    return {"id": wanted.strip(), "name": wanted.strip()}
 
 
 # ---------------------------------------------------------------- 개요(overview) 조회
@@ -569,7 +585,10 @@ def main():
     try:
         leagues = fetch_leagues()
     except RuntimeError as e:
-        sys.exit(f"리그 목록을 받지 못했습니다: {e}")
+        if args.list or not (args.league or LEAGUE):
+            sys.exit(f"리그 목록을 받지 못했습니다: {e}")
+        warn(f"  경고: 리그 목록을 받지 못했습니다({e}). 지정한 리그 이름으로 계속합니다.")
+        leagues = []
     if args.list:
         print("poe.ninja 가 반환한 리그 목록 (첫 번째 = 현재 챌린지 리그):")
         for i, l in enumerate(leagues):
