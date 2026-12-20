@@ -1,5 +1,5 @@
 window.CRAFT_PRICES = {
- "generated_at": "2026-12-20T13:38:59+00:00",
+ "generated_at": "2026-12-20T14:18:06+00:00",
  "source": "poe.ninja",
  "league": "Conquerors of Wraeclast",
  "league_id": "Conquerors of Wraeclast",
@@ -81,16 +81,16 @@ window.CRAFT_PRICES = {
   "omen-of-catalysing-exaltation": 0.1071,
   "omen-of-sinistral-necromancy": 0.3401,
   "omen-of-dextral-necromancy": 0.1167,
-  "flesh-catalyst": 0.01748,
-  "neural-catalyst": 0.01192,
-  "carapace-catalyst": 0.009687,
-  "uul-netols-catalyst": 0.01126,
-  "xophs-catalyst": 0.1015,
-  "tuls-catalyst": 0.04736,
-  "eshs-catalyst": 0.04797,
-  "chayulas-catalyst": 0.03418,
-  "reaver-catalyst": 0.2934,
-  "sibilant-catalyst": 0.1066,
+  "flesh-catalyst": 0.01736,
+  "neural-catalyst": 0.01209,
+  "carapace-catalyst": 0.009624,
+  "uul-netols-catalyst": 0.01142,
+  "xophs-catalyst": 0.09774,
+  "tuls-catalyst": 0.04881,
+  "eshs-catalyst": 0.05045,
+  "chayulas-catalyst": 0.03569,
+  "reaver-catalyst": 0.3173,
+  "sibilant-catalyst": 0.107,
   "vaal-blacksmiths-infuser": 0.4782,
   "vaal-arcanists-infuser": 0.0008033,
   "vaal-armourers-infuser": 0.1475,
@@ -101,15 +101,15 @@ window.CRAFT_PRICES = {
   "runic-alloy": 0.01177,
   "swift-alloy": 0.009944,
   "sovereign-alloy": 0.1444,
-  "serles-triumph": 0.4895,
-  "cadigans-epiphany": 0.2228,
-  "astrids-creativity": 2.43,
-  "uhtreds-sidereus": 0.1905,
-  "kolrs-hunt": 0.3562,
-  "voranas-carnage": 0.1286,
-  "thruds-might": 0.189,
-  "katlas-gloom": 0.4756,
-  "medveds-tending": 0.03934,
+  "serles-triumph": 0.4644,
+  "cadigans-epiphany": 0.2263,
+  "astrids-creativity": 2.42,
+  "uhtreds-sidereus": 0.1892,
+  "kolrs-hunt": 0.3558,
+  "voranas-carnage": 0.1244,
+  "thruds-might": 0.1682,
+  "katlas-gloom": 0.4374,
+  "medveds-tending": 0.04024,
   "blazing-flux": 0.07152,
   "chilling-flux": 0.07734,
   "crackling-flux": 0.07006,
@@ -509,52 +509,52 @@ window.CRAFT_PRICES = {
   "flesh-catalyst": {
    "category": "Breach",
    "id": "flesh-catalyst",
-   "volume": 173.3
+   "volume": 185.3
   },
   "neural-catalyst": {
    "category": "Breach",
    "id": "neural-catalyst",
-   "volume": 109.6
+   "volume": 110.9
   },
   "carapace-catalyst": {
    "category": "Breach",
    "id": "carapace-catalyst",
-   "volume": 82.77
+   "volume": 94.52
   },
   "uul-netols-catalyst": {
    "category": "Breach",
    "id": "uul-netols-catalyst",
-   "volume": 61.75
+   "volume": 70.66
   },
   "xophs-catalyst": {
    "category": "Breach",
    "id": "xophs-catalyst",
-   "volume": 845.0
+   "volume": 885.0
   },
   "tuls-catalyst": {
    "category": "Breach",
    "id": "tuls-catalyst",
-   "volume": 398.5
+   "volume": 453.8
   },
   "eshs-catalyst": {
    "category": "Breach",
    "id": "eshs-catalyst",
-   "volume": 408.2
+   "volume": 460.6
   },
   "chayulas-catalyst": {
    "category": "Breach",
    "id": "chayulas-catalyst",
-   "volume": 149.7
+   "volume": 161.7
   },
   "reaver-catalyst": {
    "category": "Breach",
    "id": "reaver-catalyst",
-   "volume": 1644.0
+   "volume": 1977.0
   },
   "sibilant-catalyst": {
    "category": "Breach",
    "id": "sibilant-catalyst",
-   "volume": 617.7
+   "volume": 638.0
   },
   "vaal-blacksmiths-infuser": {
    "category": "Currency",
@@ -609,47 +609,47 @@ window.CRAFT_PRICES = {
   "serles-triumph": {
    "category": "Runes",
    "id": "serles-triumph",
-   "volume": 47.48
+   "volume": 47.91
   },
   "cadigans-epiphany": {
    "category": "Runes",
    "id": "cadigans-epiphany",
-   "volume": 45.31
+   "volume": 48.42
   },
   "astrids-creativity": {
    "category": "Runes",
    "id": "astrids-creativity",
-   "volume": 2096.0
+   "volume": 2213.0
   },
   "uhtreds-sidereus": {
    "category": "Runes",
    "id": "uhtreds-sidereus",
-   "volume": 23.43
+   "volume": 24.98
   },
   "kolrs-hunt": {
    "category": "Runes",
    "id": "kolrs-hunt",
-   "volume": 130.6
+   "volume": 135.8
   },
   "voranas-carnage": {
    "category": "Runes",
    "id": "voranas-carnage",
-   "volume": 6.71
+   "volume": 5.85
   },
   "thruds-might": {
    "category": "Runes",
    "id": "thruds-might",
-   "volume": 12.04
+   "volume": 9.81
   },
   "katlas-gloom": {
    "category": "Runes",
    "id": "katlas-gloom",
-   "volume": 137.0
+   "volume": 130.9
   },
   "medveds-tending": {
    "category": "Runes",
    "id": "medveds-tending",
-   "volume": 1.36
+   "volume": 1.61
   },
   "blazing-flux": {
    "category": "Expedition",
