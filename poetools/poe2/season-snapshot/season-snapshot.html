@@ -119,6 +119,7 @@ main#app.wrap{max-width:min(1440px,100%);width:100%} /* 메인 영역(표·그�
 .fold>h2{display:flow-root} /* 제목 레이아웃은 그대로(좌측 정렬), 안에 float 된 버튼만 감쌈 */
 .swp{float:right;display:inline-flex;align-items:center;gap:6px;margin:-1px 0 -1px 14px;padding:3px 11px 3px 9px;border:1px solid var(--ln2);border-radius:999px;background:transparent;color:var(--mute);font:500 12.5px/1.4 var(--sans);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .swp svg{flex:none;transition:transform .25s}
+.swp[hidden]{display:none}
 .swp:hover{color:var(--g);border-color:var(--g)}
 .swp:hover svg{transform:rotate(180deg)}
 .swp:focus-visible{outline:2px solid var(--g);outline-offset:2px}
@@ -209,7 +210,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const PAL=["var(--g)","var(--b)","var(--p)","var(--y)","var(--gem)","#f97316","#ec4899","#06b6d4"]; /* 앞 5개는 theme.css 변수, 나머지는 리그가 많을 때 쓰는 고정색 */
 const DAY=864e5;
 const FOLD=new Set(); /* 접힌 섹션 */
-const S={lin:true,sel:new Set(),cur:null,cur2:null,metric:"average",x:"day",scale:"lin",hideLow:true,unit:"auto",gm:false,past:false,view:null,pr:{inv:false,rec:false}}; /* pr: 섹션별로 예상 가격(true) / 배율(false) 표시 */ /* view: 확대해서 볼 x 구간 {a,b}, null이면 전체 */
+const S={lin:true,sel:new Set(),cur:null,cur2:null,metric:"average",x:"day",scale:"lin",hideLow:true,unit:"auto",gm:false,past:false,view:null,pr:{inv:false,rec:false},dv:{inv:true,rec:true}}; /* dv: 섹션별 배율 계산 기준 — true=디바인 오브 기준(기본), false=엑잘티드 기준 */ /* pr: 섹션별로 예상 가격(true) / 배율(false) 표시 */ /* view: 확대해서 볼 x 구간 {a,b}, null이면 전체 */
 let DATA=null,CUR=[],LG=[],LG2=[],SR=[],GM=null,DUAL=null,drawnW=0,UEFF="exalted",HAVE={divine:false,chaos:false};
 const UNITS={exalted:{n:"Exalted Orb",ko:"엑잘티드",en:"Exalted"},chaos:{n:"Chaos Orb",ko:"카오스",en:"Chaos"},divine:{n:"Divine Orb",ko:"디바인",en:"Divine"}};
 const uname=u=>T(UNITS[u].ko,UNITS[u].en);
@@ -357,11 +358,11 @@ function build(){
  <div class="chart" id="chart"></div>
  <p class="note" id="pnote"></p>
 </section>
-<section class="panel fold" data-fold="inv"><h2 title="${T("더블클릭하여 접기/펼치기","Double-click to collapse/expand")}"><span class="ht">${T("투자 기간에 따른 보유 화폐 추천 (현재 시점 기준)","Currency to hold by investment period (from now)")}</span>${swHtml("inv")}</h2>
+<section class="panel fold" data-fold="inv"><h2 title="${T("더블클릭하여 접기/펼치기","Double-click to collapse/expand")}"><span class="ht">${T("투자 기간에 따른 보유 화폐 추천 (현재 시점 기준)","Currency to hold by investment period (from now)")}</span>${bsHtml("inv")}${swHtml("inv")}</h2>
  <div class="nrow"><p class="note" id="invnote"></p>${linCb("linInv")}</div>
  <div class="rec" id="inv"></div>
 </section>
-<section class="panel fold" data-fold="rec"><h2 title="${T("더블클릭하여 접기/펼치기","Double-click to collapse/expand")}"><span class="ht">${T("진입 시점에 따른 보유 화폐 추천 (리그 시점 기준)","Currency to hold by entry timing (by league day)")}</span>${swHtml("rec")}</h2>
+<section class="panel fold" data-fold="rec"><h2 title="${T("더블클릭하여 접기/펼치기","Double-click to collapse/expand")}"><span class="ht">${T("진입 시점에 따른 보유 화폐 추천 (리그 시점 기준)","Currency to hold by entry timing (by league day)")}</span>${bsHtml("rec")}${swHtml("rec")}</h2>
  <div class="nrow"><p class="note" id="recnote"></p>${linCb("linRec")}</div>
  <div class="rec" id="rec"></div>
 </section>
@@ -651,18 +652,21 @@ function pxOf(ln,item){
   if(c&&(c.days||[]).length){
     const days=c.days,t0=ts(lv.start_date||days.map(d=>d.date).sort()[0]);
     const vols=days.map(d=>d.volume).filter(x=>x>0).sort((a,b)=>a-b),med=vols.length?vols[vols.length>>1]:0;
-    const pr=new Map();let last=0;
+    const pr=new Map(),pd=new Map();let last=0,lastD=0;
+    const dvd=new Map(((((lv.currencies||{})["Divine Orb"])||{}).days||[]).map(x=>[x.date,x])),mk=(S.metric==="open"||S.metric==="close"||S.metric==="average")?S.metric:"average";
     for(const d of days){
       const v=d[S.metric];if(!(v>0))continue;
       if(S.hideLow&&med>0&&(d.volume||0)<med*CFG.lowVolRatio)continue; /* 거래가 거의 없는 날은 제외 */
       const n=Math.round((ts(d.date)-t0)/DAY)+1;
       pr.set(n,v);if(n>last)last=n;
+      const rd=dvd.get(d.date),rate=rd&&[rd[mk],rd.average,rd.close].find(x=>x>0); /* 같은 날 디바인 시세(Exalted)로 나눠 디바인 단위로 환산 */
+      if(rate){pd.set(n,v/rate);if(n>lastD)lastD=n}
     }
-    r={pr,last};
+    r={pr,last,pd,lastD};
   }
   PX.set(key,r);return r;
 }
-const priceAt=(r,n)=>{for(let k=0;k<=CFG.priceTolDays;k++)for(const o of(k?[-k,k]:[0])){const v=r.pr.get(n+o);if(v)return v}return null}; /* 같은 날 → ±1일 → ±2일 … 순서 */
+const priceAt=(r,n,mp)=>{mp=mp||r.pr;for(let k=0;k<=CFG.priceTolDays;k++)for(const o of(k?[-k,k]:[0])){const v=mp.get(n+o);if(v)return v}return null}; /* 같은 날 → ±1일 → ±2일 … 순서 */
 /* 표(투자 기간·진입 시점)가 쓰는 리그와 범위.
    표의 행을 눌러 화폐만 바꾸면 화폐마다 데이터가 있는 리그·일차 범위가 달라 그래프 범위가 바뀌고, 그러면 표 순위도 달라집니다.
    그래서 행을 누른 시점의 리그·범위를 그대로 유지하고, 기간 바·리그 선택·화폐 드롭다운을 조작하면 해제합니다. */
@@ -708,11 +712,12 @@ function recCalc(){
       const lgv=[],lgb=[]; /* lgb: 리그별 진입 구간 가격(Exalted) 중앙값 → 예상 가격(그 구간에 거래된 가격) */
       for(const ln of names){
         const r=pxOf(ln,it);if(!r)continue;
-        const exD=Math.min(b,r.last),pe=priceAt(r,exD);if(!pe)continue;
+        const mp=S.dv.rec?r.pd:r.pr,lm=S.dv.rec?r.lastD:r.last; /* 배율 계산에 쓸 가격(디바인 또는 엑잘티드) */
+        const exD=Math.min(b,lm),pe=priceAt(r,exD,mp);if(!pe)continue;
         const rt=[],p0s=[];
         for(let t=bd.s;t<=bd.e;t++){
           if(t>=exD)continue;
-          const p0=priceAt(r,t);if(p0){rt.push(pe/p0);p0s.push(p0)}
+          const p0=priceAt(r,t,mp);if(p0){rt.push(pe/p0);p0s.push(priceAt(r,t))} /* 예상 가격은 항상 엑잘티드 */
         }
         if(rt.length){lgv.push(median(rt));lgb.push(median(p0s))} /* 이 진입 구간에 데이터가 없는 리그는 건너뜀 */
       }
@@ -738,8 +743,8 @@ function renderRec(){
       `Geometric mean of the per-league median prices traded during each entry period.`)
     :T(`각 진입 시점 대비 ${V(R.b)}일차까지의 가격 배수의 리그별 중앙값의 기하평균.`,
       `Geometric mean of the per-league medians of the price multiple from each entry time to day ${V(R.b)}.`);
-  note.innerHTML+=T(` 선택한 리그 ${V(R.names.length)}개 · ${V(R.a+"~"+R.b)}일차 · 화폐 ${V(R.items)}종 기준.${S.pr.rec?"":" 괄호 안은 최저 리그 값."}`,
-    ` Based on ${V(R.names.length)} selected league(s), day ${V(R.a+"–"+R.b)}, ${V(R.items)} currencies.${S.pr.rec?"":" Parentheses: lowest league value."}`);
+  note.innerHTML+=T(` 선택한 리그 ${V(R.names.length)}개 · ${V(R.a+"~"+R.b)}일차 · 화폐 ${V(R.items)}종 기준.${S.pr.rec?"":" 괄호 안은 최저 리그 값."}${S.pr.rec?"":S.dv.rec?" 배수는 디바인 오브 가격 기준.":" 배수는 엑잘티드 오브 가격 기준."}`,
+    ` Based on ${V(R.names.length)} selected league(s), day ${V(R.a+"–"+R.b)}, ${V(R.items)} currencies.${S.pr.rec?"":" Parentheses: lowest league value."}${S.pr.rec?"":S.dv.rec?" Multiples are in Divine Orb terms.":" Multiples are in Exalted Orb terms."}`);
   if(R.short){host.innerHTML=`<p class="emptyc">${T("구간이 너무 짧거나 화폐가 없습니다. 기간 바에서 구간을 넓혀 보세요.","The range is too short or there are no currencies. Widen it with the period bar.")}</p>`;return}
   R.bands.forEach(bd=>[...bd.pin,...bd.top].forEach(o=>SHOWN.rec.add(o.name)));
   const lab=bd=>bd.s===bd.e?T(`${bd.s}일차`,`Day ${bd.s}`):T(`${bd.s}~${bd.e}일차`,`Day ${bd.s}–${bd.e}`);
@@ -780,10 +785,11 @@ function invCalc(){
         const r=pxOf(ln,it);if(!r)continue;
         const rt=[],p1s=[];
         for(let t=t0;t<=t1;t++){
-          const e=N===Infinity?r.last:t+N; /* 팔 날: 투자 기간 뒤, 또는 그 시즌의 마지막 데이터 일차 */
-          if(e<=t||e>r.last)continue;      /* 그 시즌이 그만큼 길지 않으면 이 진입일은 건너뜀 */
-          const p0=priceAt(r,t),p1=priceAt(r,e);
-          if(p0&&p1){rt.push(p1/p0);p1s.push(p1)}
+          const mp=S.dv.inv?r.pd:r.pr,lm=S.dv.inv?r.lastD:r.last; /* 배율 계산에 쓸 가격(디바인 또는 엑잘티드) */
+          const e=N===Infinity?lm:t+N; /* 팔 날: 투자 기간 뒤, 또는 그 시즌의 마지막 데이터 일차 */
+          if(e<=t||e>lm)continue;      /* 그 시즌이 그만큼 길지 않으면 이 진입일은 건너뜀 */
+          const p0=priceAt(r,t,mp),p1=priceAt(r,e,mp);
+          if(p0&&p1){rt.push(p1/p0);p1s.push(priceAt(r,e))} /* 예상 가격은 항상 엑잘티드 */
         }
         if(rt.length){lgv.push(median(rt));lgp.push(median(p1s))} /* 이 기간을 계산할 데이터가 없는 리그는 건너뜀 */
       }
@@ -812,8 +818,8 @@ function renderInv(){
       `Geometric mean of the per-league median prices at the end of each investment period, ${V("day "+a)}${winEn}.`)
     :T(`${V(a+"일차")}${winKo} 진입 후 일정 기간이 지난 시점의 리그별 가격 배수의 중앙값의 기하평균.`,
       `Geometric mean of the per-league medians of the price multiple after each investment period, ${V("day "+a)}${winEn}.`);
-  note.innerHTML+=T(` 선택한 리그 ${V(m)}개 · 화폐 ${V(R.items)}종 기준.${S.pr.inv?"":" 괄호 안은 최저 리그 값."}`,
-    ` Based on ${V(m)} selected league(s), ${V(R.items)} currencies.${S.pr.inv?"":" Parentheses: lowest league value."}`);
+  note.innerHTML+=T(` 선택한 리그 ${V(m)}개 · 화폐 ${V(R.items)}종 기준.${S.pr.inv?"":" 괄호 안은 최저 리그 값."}${S.pr.inv?"":S.dv.inv?" 배수는 디바인 오브 가격 기준.":" 배수는 엑잘티드 오브 가격 기준."}`,
+    ` Based on ${V(m)} selected league(s), ${V(R.items)} currencies.${S.pr.inv?"":" Parentheses: lowest league value."}${S.pr.inv?"":S.dv.inv?" Multiples are in Divine Orb terms.":" Multiples are in Exalted Orb terms."}`);
   const mx=v=>`<span class="xm">x</span>`+(v>=100?Math.round(v).toLocaleString("en-US"):v>=10?v.toFixed(0):v.toFixed(1));
   const rc=(col,o)=>{ /* 디바인·카오스 오브 배율과 비교: 둘 다보다 높으면 up, 둘 다보다 낮으면 dn */
     if(PIN.includes(o.name)||!col.pin.length)return "";
@@ -846,7 +852,12 @@ const swText=t=>S.pr[t]
   :{lab:T("예상 가격","Expected price"),tip:T("예상 가격으로 표시","Show as expected price")};
 const linCb=id=>`<label class="chk" for="${id}" title="${T("끄면 두 추천 표에서 혈통 젬을 제외합니다","Uncheck to hide Lineage gems from both tables")}"><input type="checkbox" class="lincb" id="${id}"${S.lin?" checked":""}>${T("혈통 젬 포함","Include Lineage gems")}</label>`;
 const swHtml=t=>{const x=swText(t);return `<button type="button" class="swp" data-sw="${t}" title="${x.tip}" aria-label="${x.tip}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>${x.lab}</span></button>`};
+const bsText=t=>S.dv[t]
+  ?{lab:T("엑잘티드 기준","Exalted basis"),tip:T("엑잘티드 오브 기준 배수로 표시","Show multiples in Exalted Orb terms")}
+  :{lab:T("디바인 기준","Divine basis"),tip:T("디바인 오브 기준 배수로 표시","Show multiples in Divine Orb terms")};
+const bsHtml=t=>{const x=bsText(t);return `<button type="button" class="swp" data-bs="${t}" title="${x.tip}" aria-label="${x.tip}"${S.pr[t]?" hidden":""}><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>${x.lab}</span></button>`};
 function syncSw(){
+  document.querySelectorAll("[data-bs]").forEach(b=>{const t=b.dataset.bs,x=bsText(t);b.title=x.tip;b.setAttribute("aria-label",x.tip);b.querySelector("span").textContent=x.lab;b.hidden=!!S.pr[t]}); /* 예상 가격 표시 중에는 배수 기준 버튼 숨김 */
   document.querySelectorAll("[data-sw]").forEach(b=>{const x=swText(b.dataset.sw);b.title=x.tip;b.setAttribute("aria-label",x.tip);b.querySelector("span").textContent=x.lab});
 }
 /* 1 디바인의 예상 가격(Exalted). 표의 디바인 행에서 같은 방식으로 계산 */
@@ -926,6 +937,8 @@ $("app").addEventListener("click",e=>{
     }
     return;
   }
+  const bb=e.target.closest&&e.target.closest("[data-bs]");
+  if(bb){const t=bb.dataset.bs;S.dv[t]=!S.dv[t];syncSw();t==="inv"?renderInv():renderRec();return}
   const b=e.target.closest&&e.target.closest("[data-sw]");if(!b)return;
   const t=b.dataset.sw;S.pr[t]=!S.pr[t];
   syncSw();
