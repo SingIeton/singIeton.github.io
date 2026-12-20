@@ -603,8 +603,9 @@ function bindNav(){
     const [a,b]=curView(),n=Math.round((b-a)/LAY.unit)+1;
     const nd=T(`${n}일`,`${n} ${n===1?"day":"days"}`),mode=drag&&drag.mode;
     const sd=S.x==="day"?T(`${Math.ceil(a-1e-9)}일차`,`Day ${Math.ceil(a-1e-9)}`):fmtDate(a);
-    /* 왼쪽 핸들: 시작 일차 / 가운데 이동: 시작 일차 · 일수 / 오른쪽 핸들: 일수 */
-    ntip.innerHTML=`<div class="th">${mode==="l"?sd:mode==="m"?sd+" · "+nd:nd}</div>`;
+    const ed=S.x==="day"?T(`${Math.floor(b+1e-9)}일`,`Day ${Math.floor(b+1e-9)}`):fmtDate(b);
+    /* 왼쪽 핸들: 시작 일차 / 가운데 이동: 시작 일차 · 일수 / 오른쪽 핸들: 종료 일차(기간이 아닌 day) */
+    ntip.innerHTML=`<div class="th">${mode==="l"?sd:mode==="m"?sd+" · "+nd:ed}</div>`;
     ntip.style.display="block";
     const r=nav.getBoundingClientRect(),tw=ntip.offsetWidth;
     ntip.style.left=Math.max(tw/2,Math.min(r.width-tw/2,cx-r.left))+"px";
