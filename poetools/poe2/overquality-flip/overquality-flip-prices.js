@@ -2505,8 +2505,8 @@ window.OVERQUALITY_DATA = {
        "n_eff": 3.06,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.3,
-       "group_age": 1.3,
+       "age": 0.5,
+       "group_age": 1.5,
        "reason": "매물 5개(같은 판매자 보정 후 3.1개 상당), 최저가/중앙값 70%; 최저가 70 divine가 다음 매물보다 43% 싸게 혼자 떨어져 있어, 윗 매물층(100 divine)과의 중간쪽인 85 divine를 적정 시장가로 사용; 고립된 최저가라 신뢰도 1단계 하향",
        "raw": {
         "a": 70,
@@ -2515,103 +2515,103 @@ window.OVERQUALITY_DATA = {
       }
      },
      "buy0": {
-      "total": 139,
+      "total": 154,
       "listings": [
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 4,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 4,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 4,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 4,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 4,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 4,
         "c": "chaos"
        },
        {
-        "a": 5,
+        "a": 4,
         "c": "chaos"
        }
       ],
       "fair": {
        "status": "ok",
-       "a": 5,
+       "a": 2,
        "c": "chaos",
        "n": 20,
        "n_eff": 20.0,
        "confidence": "high",
        "skipped": 0,
-       "age": 0.1,
-       "group_age": 0.1,
+       "age": 0.0,
+       "group_age": 0.0,
        "reason": "매물 20개, 최저가/중앙값 100%"
       }
      },
-     "collectedAt": "2026-12-20T20:18:49Z"
+     "collectedAt": "2026-12-21T00:24:04Z"
     },
     {
      "base": "spiny-talisman",
@@ -3252,7 +3252,7 @@ window.OVERQUALITY_DATA = {
      "collectedAt": "2026-12-20T19:21:07Z"
     }
    ],
-   "collectedAt": "2026-12-20T20:18:49Z",
+   "collectedAt": "2026-12-21T00:24:04Z",
    "stopped": {
     "obliterator-bow:82": {
      "since": "2026-12-11T11:47:48Z",
@@ -3436,58 +3436,58 @@ window.OVERQUALITY_DATA = {
     }
    },
    "rates": {
-    "div": 334.1,
-    "chaos": 13.19,
+    "div": 322.9,
+    "chaos": 13.24,
     "q": {
      "whetstone": {
-      "v": 0.12,
+      "v": 0.1311,
       "u": "c"
      },
      "scrap": {
-      "v": 0.1786,
+      "v": 0.2008,
       "u": "c"
      },
      "etcher": {
-      "v": 0.1143,
+      "v": 0.1215,
       "u": "c"
      },
      "catalyst": {
-      "v": 1.295,
+      "v": 1.408,
       "u": "c",
-      "from": "tul"
+      "from": "esh"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-20T20:18:40Z",
+    "updatedAt": "2026-12-21T00:24:02Z",
     "cat": {
      "xoph": {
-      "v": 1.958,
+      "v": 2.013,
       "u": "c"
      },
      "esh": {
-      "v": 1.295,
+      "v": 1.408,
       "u": "c"
      },
      "tul": {
-      "v": 1.295,
+      "v": 1.427,
       "u": "c"
      }
     },
     "inf": {
      "blacksmith": {
-      "v": 7.645,
+      "v": 7.764,
       "u": "c"
      },
      "armourer": {
-      "v": 3.691,
+      "v": 3.597,
       "u": "c"
      },
      "catalysing": {
-      "v": 38.57,
+      "v": 35.0,
       "u": "c"
      },
      "arcanist": {
-      "v": 0.346,
+      "v": 0.3425,
       "u": "e"
      }
     }
