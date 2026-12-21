@@ -2506,28 +2506,24 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.06,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.5,
-       "group_age": 0.5,
+       "age": 0.6,
+       "group_age": 0.6,
        "reason": "매물 4개(같은 판매자 보정 후 2.1개 상당), 최저가/중앙값 100%"
       }
      },
      "buy0": {
-      "total": 192,
+      "total": 193,
       "listings": [
        {
-        "a": 1,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 1,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 1,
-        "c": "chaos"
-       },
-       {
-        "a": 1,
+        "a": 2,
         "c": "chaos"
        },
        {
@@ -2597,18 +2593,18 @@ window.OVERQUALITY_DATA = {
       ],
       "fair": {
        "status": "ok",
-       "a": 1,
+       "a": 2,
        "c": "chaos",
-       "n": 20,
-       "n_eff": 20.0,
-       "confidence": "low",
+       "n": 19,
+       "n_eff": 19.0,
+       "confidence": "high",
        "skipped": 0,
-       "age": 0.0,
-       "group_age": 0.0,
-       "reason": "매물 20개, 최저가/중앙값 50%"
+       "age": 0.3,
+       "group_age": 0.1,
+       "reason": "매물 19개, 최저가/중앙값 100%"
       }
      },
-     "collectedAt": "2026-12-21T19:58:46Z"
+     "collectedAt": "2026-12-21T21:04:39Z"
     },
     {
      "base": "spiny-talisman",
@@ -3249,7 +3245,7 @@ window.OVERQUALITY_DATA = {
      "collectedAt": "2026-12-21T20:03:02Z"
     }
    ],
-   "collectedAt": "2026-12-21T20:03:06Z",
+   "collectedAt": "2026-12-21T21:04:39Z",
    "stopped": {
     "obliterator-bow:82": {
      "since": "2026-12-11T11:47:48Z",
@@ -3433,58 +3429,58 @@ window.OVERQUALITY_DATA = {
     }
    },
    "rates": {
-    "div": 302.7,
-    "chaos": 11.27,
+    "div": 303.6,
+    "chaos": 11.15,
     "q": {
      "whetstone": {
-      "v": 0.133,
+      "v": 0.1374,
       "u": "c"
      },
      "scrap": {
-      "v": 0.1946,
+      "v": 0.1931,
       "u": "c"
      },
      "etcher": {
-      "v": 0.119,
+      "v": 0.1188,
       "u": "c"
      },
      "catalyst": {
-      "v": 1.344,
+      "v": 1.349,
       "u": "c",
       "from": "tul"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-21T19:57:29Z",
+    "updatedAt": "2026-12-21T21:04:38Z",
     "cat": {
      "xoph": {
-      "v": 2.071,
+      "v": 2.112,
       "u": "c"
      },
      "esh": {
-      "v": 1.413,
+      "v": 1.412,
       "u": "c"
      },
      "tul": {
-      "v": 1.344,
+      "v": 1.349,
       "u": "c"
      }
     },
     "inf": {
      "blacksmith": {
-      "v": 9.091,
+      "v": 9.217,
       "u": "c"
      },
      "armourer": {
-      "v": 2.815,
+      "v": 2.744,
       "u": "c"
      },
      "catalysing": {
-      "v": 1.675,
+      "v": 1.708,
       "u": "d"
      },
      "arcanist": {
-      "v": 0.2558,
+      "v": 0.2591,
       "u": "e"
      }
     }
