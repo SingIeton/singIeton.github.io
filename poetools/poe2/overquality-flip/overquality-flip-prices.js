@@ -2512,7 +2512,7 @@ window.OVERQUALITY_DATA = {
       }
      },
      "buy0": {
-      "total": 198,
+      "total": 203,
       "listings": [
        {
         "a": 1,
@@ -2535,19 +2535,15 @@ window.OVERQUALITY_DATA = {
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 1,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 1,
         "c": "chaos"
        },
        {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
+        "a": 1,
         "c": "chaos"
        },
        {
@@ -2599,16 +2595,16 @@ window.OVERQUALITY_DATA = {
        "status": "ok",
        "a": 1,
        "c": "chaos",
-       "n": 20,
-       "n_eff": 20.0,
+       "n": 19,
+       "n_eff": 19.0,
        "confidence": "low",
        "skipped": 0,
        "age": 0.1,
        "group_age": 0.1,
-       "reason": "매물 20개, 최저가/중앙값 50%"
+       "reason": "매물 19개, 최저가/중앙값 50%"
       }
      },
-     "collectedAt": "2026-12-22T02:40:52Z"
+     "collectedAt": "2026-12-22T03:30:54Z"
     },
     {
      "base": "spiny-talisman",
@@ -3249,7 +3245,7 @@ window.OVERQUALITY_DATA = {
      "collectedAt": "2026-12-21T20:03:02Z"
     }
    ],
-   "collectedAt": "2026-12-22T02:40:52Z",
+   "collectedAt": "2026-12-22T03:30:54Z",
    "stopped": {
     "obliterator-bow:82": {
      "since": "2026-12-11T11:47:48Z",
@@ -3449,24 +3445,24 @@ window.OVERQUALITY_DATA = {
       "u": "c"
      },
      "catalyst": {
-      "v": 1.504,
+      "v": 1.522,
       "u": "c",
-      "from": "tul"
+      "from": "esh"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-22T02:40:50Z",
+    "updatedAt": "2026-12-22T03:30:53Z",
     "cat": {
      "xoph": {
-      "v": 2.334,
+      "v": 2.343,
       "u": "c"
      },
      "esh": {
-      "v": 1.514,
+      "v": 1.522,
       "u": "c"
      },
      "tul": {
-      "v": 1.504,
+      "v": 1.524,
       "u": "c"
      }
     },
