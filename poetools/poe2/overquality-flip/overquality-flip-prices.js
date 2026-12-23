@@ -2511,15 +2511,51 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.06,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.5,
-       "group_age": 0.5,
+       "age": 0.7,
+       "group_age": 0.7,
        "reason": "매물 4개(같은 판매자 보정 후 2.1개 상당), 최저가/중앙값 100%"
       }
      },
      "buy0": {
-      "total": 207,
+      "total": 225,
       "listings": [
        {
+        "a": 1,
+        "c": "chaos"
+       },
+       {
+        "a": 1,
+        "c": "chaos"
+       },
+       {
+        "a": 1,
+        "c": "chaos"
+       },
+       {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
         "a": 2,
         "c": "chaos"
        },
@@ -2548,48 +2584,36 @@ window.OVERQUALITY_DATA = {
         "c": "chaos"
        },
        {
-        "a": 3,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 3,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 3,
+        "a": 2,
         "c": "chaos"
        },
        {
-        "a": 3,
-        "c": "chaos"
-       },
-       {
-        "a": 3,
-        "c": "chaos"
-       },
-       {
-        "a": 3,
-        "c": "chaos"
-       },
-       {
-        "a": 3,
+        "a": 2,
         "c": "chaos"
        }
       ],
       "fair": {
        "status": "ok",
-       "a": 2,
+       "a": 1,
        "c": "chaos",
-       "n": 14,
-       "n_eff": 14.0,
-       "confidence": "high",
+       "n": 20,
+       "n_eff": 20.0,
+       "confidence": "low",
        "skipped": 0,
-       "age": 0.1,
-       "group_age": 0.1,
-       "reason": "매물 14개, 최저가/중앙값 80%"
+       "age": 0.0,
+       "group_age": 0.0,
+       "reason": "매물 20개, 최저가/중앙값 50%"
       }
      },
-     "collectedAt": "2026-12-23T19:42:47Z"
+     "collectedAt": "2026-12-23T23:52:47Z"
     },
     {
      "base": "spiny-talisman",
@@ -3301,7 +3325,7 @@ window.OVERQUALITY_DATA = {
      "collectedAt": "2026-12-23T11:51:15Z"
     }
    ],
-   "collectedAt": "2026-12-23T19:42:47Z",
+   "collectedAt": "2026-12-23T23:52:47Z",
    "stopped": {
     "obliterator-bow:82": {
      "since": "2026-12-11T11:47:48Z",
@@ -3495,58 +3519,58 @@ window.OVERQUALITY_DATA = {
     }
    },
    "rates": {
-    "div": 310.9,
-    "chaos": 12.07,
+    "div": 318.8,
+    "chaos": 12.17,
     "q": {
      "whetstone": {
-      "v": 0.156,
+      "v": 0.165,
       "u": "c"
      },
      "scrap": {
-      "v": 0.1845,
+      "v": 0.1724,
       "u": "c"
      },
      "etcher": {
-      "v": 0.128,
+      "v": 0.1435,
       "u": "c"
      },
      "catalyst": {
-      "v": 1.122,
+      "v": 1.075,
       "u": "c",
       "from": "tul"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-23T19:42:36Z",
+    "updatedAt": "2026-12-23T23:51:40Z",
     "cat": {
      "xoph": {
-      "v": 1.941,
+      "v": 2.1,
       "u": "c"
      },
      "esh": {
-      "v": 1.162,
+      "v": 1.141,
       "u": "c"
      },
      "tul": {
-      "v": 1.122,
+      "v": 1.075,
       "u": "c"
      }
     },
     "inf": {
      "blacksmith": {
-      "v": 17.86,
+      "v": 15.9,
       "u": "c"
      },
      "armourer": {
-      "v": 2.642,
+      "v": 2.475,
       "u": "c"
      },
      "catalysing": {
-      "v": 1.606,
+      "v": 1.582,
       "u": "d"
      },
      "arcanist": {
-      "v": 0.05408,
+      "v": 0.0597,
       "u": "c"
      }
     }
