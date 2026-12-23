@@ -62,10 +62,10 @@
 결과는 이 스크립트 옆의 overquality-flip-prices.js 에 저장된다 (index.html 이 같은 폴더에서 읽음, 기존 파일이 있으면 병합).
 
 실행:
-  python overquality_flip.py                          # 기본: 전체 24종 (무기 13 + 갑옷 10 + 고유 1, QUERY_BASES = BASES), 최신 리그만,
+  python overquality_flip.py                          # 기본: 전체 25종 (무기 14 + 갑옷 10 + 고유 1, QUERY_BASES = BASES), 최신 리그만,
                                                       # 수집 중지 항목은 STOPPED_RETRY_DAYS(1일)마다 자동 재조회 (--stopped-retry 로 리그별 지정 가능)
   python overquality_flip.py "Warmonger Bow"          # 지정한 베이스 하나 (수집 중지여도 조회)
-  python overquality_flip.py all                      # 전체 24종 (요청 최대: 무기 베이스당 10회, 갑옷·고유 장비당 5회)
+  python overquality_flip.py all                      # 전체 25종 (요청 최대: 무기 베이스당 10회, 갑옷·고유 장비당 5회)
   python overquality_flip.py all --retry-stopped      # 수집 중지된 항목도 다시 조회
   python overquality_flip.py all --league "latest,previous:6" --stopped-retry "latest:1,previous:3"
       # 수집 중지 항목 재조회: 최신 1일 / 직전 3일마다
@@ -182,6 +182,7 @@ WEAPONS = {
     "Soaring Spear": 2, "Akoyan Spear": 2, "Flying Spear": 2,                       # 창
     "Spiny Talisman": 3,                                                            # 부적
     "Massive Greathammer": 3, "Ironwood Greathammer": 3,                            # 양손 철퇴
+    "Greatsword": 3,                                                                # 양손 검
 }
 # 방어구: 부위별로 오버소켓 수가 다르다 (갑옷 = 3). 방어구는 ilvl 82 이상만 조사한다 (ilvl 81 행 없음).
 # 방어력 종류(AR/EV/ES 조합)는 검색 조건에 쓰이지 않으므로 구분하지 않는다. 베이스 이름 -> 소켓 수.
