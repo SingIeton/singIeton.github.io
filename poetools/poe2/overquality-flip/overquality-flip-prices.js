@@ -2511,109 +2511,101 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.06,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.2,
-       "group_age": 0.2,
+       "age": 0.3,
+       "group_age": 0.3,
        "reason": "매물 4개(같은 판매자 보정 후 2.1개 상당), 최저가/중앙값 100%"
       }
      },
      "buy0": {
-      "total": 231,
+      "total": 210,
       "listings": [
        {
         "a": 1,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        },
        {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
+        "a": 3,
         "c": "chaos"
        }
       ],
       "fair": {
        "status": "ok",
-       "a": 1,
+       "a": 3,
        "c": "chaos",
-       "n": 20,
-       "n_eff": 20.0,
-       "confidence": "low",
-       "skipped": 0,
-       "age": 0.0,
-       "group_age": 0.2,
-       "reason": "매물 20개, 최저가/중앙값 50%"
+       "n": 17,
+       "n_eff": 17.0,
+       "confidence": "medium",
+       "skipped": 1,
+       "age": 3.1,
+       "group_age": 0.1,
+       "reason": "매물 17개, 최저가/중앙값 100%; 중앙값의 50% 미만인 최근 저가 1개 제외; 최저가 매물이 3일 전 등록이라 신뢰도 1단계 하향"
       }
      },
-     "collectedAt": "2026-12-24T07:53:07Z"
+     "collectedAt": "2026-12-24T10:25:15Z"
     },
     {
      "base": "spiny-talisman",
@@ -3263,16 +3255,21 @@ window.OVERQUALITY_DATA = {
      "ilvl": 82,
      "sockets": 3,
      "sell30": {
-      "total": 0,
-      "listings": [],
+      "total": 1,
+      "listings": [
+       {
+        "a": 500,
+        "c": "divine"
+       }
+      ],
       "fair": {
        "status": "insufficient",
        "a": null,
        "c": null,
-       "n": 0,
+       "n": 1,
        "confidence": null,
        "skipped": 0,
-       "reason": "정상 매물 0개 < 최소 2개"
+       "reason": "정상 매물 1개 < 최소 2개"
       }
      },
      "buy0": {
@@ -3289,7 +3286,7 @@ window.OVERQUALITY_DATA = {
        "reason": "최대 오버퀄리티 매물 데이터 부족으로 베이스 조회 생략"
       }
      },
-     "collectedAt": "2026-12-23T11:51:15Z"
+     "collectedAt": "2026-12-24T10:25:16Z"
     },
     {
      "base": "greatsword",
@@ -3322,10 +3319,10 @@ window.OVERQUALITY_DATA = {
        "reason": "최대 오버퀄리티 매물 데이터 부족으로 베이스 조회 생략"
       }
      },
-     "collectedAt": "2026-12-23T11:51:15Z"
+     "collectedAt": "2026-12-24T10:25:16Z"
     }
    ],
-   "collectedAt": "2026-12-24T07:53:07Z",
+   "collectedAt": "2026-12-24T10:25:16Z",
    "stopped": {
     "obliterator-bow:82": {
      "since": "2026-12-11T11:47:48Z",
@@ -3504,12 +3501,12 @@ window.OVERQUALITY_DATA = {
     },
     "greatsword:82": {
      "since": "2026-12-23T11:51:15Z",
-     "checkedAt": "2026-12-23T11:51:15Z",
+     "checkedAt": "2026-12-24T10:25:16Z",
      "reason": "최대 오버퀄리티 매물 데이터 부족 (정상 매물 2개 미만)"
     },
     "greatsword:81": {
      "since": "2026-12-23T11:51:15Z",
-     "checkedAt": "2026-12-23T11:51:15Z",
+     "checkedAt": "2026-12-24T10:25:16Z",
      "reason": "최대 오버퀄리티 매물 데이터 부족 (정상 매물 2개 미만)"
     },
     "warmonger-bow:81": {
@@ -3519,58 +3516,58 @@ window.OVERQUALITY_DATA = {
     }
    },
    "rates": {
-    "div": 293.6,
-    "chaos": 12.04,
+    "div": 291.3,
+    "chaos": 12.28,
     "q": {
      "whetstone": {
-      "v": 0.1754,
+      "v": 0.1565,
       "u": "c"
      },
      "scrap": {
-      "v": 0.1942,
+      "v": 0.1866,
       "u": "c"
      },
      "etcher": {
-      "v": 0.1481,
+      "v": 0.1188,
       "u": "c"
      },
      "catalyst": {
-      "v": 1.0,
+      "v": 1.066,
       "u": "c",
       "from": "tul"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-24T07:53:06Z",
+    "updatedAt": "2026-12-24T10:25:14Z",
     "cat": {
      "xoph": {
-      "v": 2.091,
+      "v": 2.17,
       "u": "c"
      },
      "esh": {
-      "v": 1.094,
+      "v": 1.119,
       "u": "c"
      },
      "tul": {
-      "v": 1.0,
+      "v": 1.066,
       "u": "c"
      }
     },
     "inf": {
      "blacksmith": {
-      "v": 12.8,
+      "v": 12.16,
       "u": "c"
      },
      "armourer": {
-      "v": 2.245,
+      "v": 2.028,
       "u": "c"
      },
      "catalysing": {
-      "v": 1.603,
+      "v": 1.557,
       "u": "d"
      },
      "arcanist": {
-      "v": 0.04509,
+      "v": 0.05498,
       "u": "c"
      }
     }
