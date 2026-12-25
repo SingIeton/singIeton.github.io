@@ -1,4 +1,4 @@
-/* Absent Amulet / 리그: Conquerors of Wraeclast / 수집: 2026-12-25T06:49:50Z */
+/* Absent Amulet / 리그: Conquerors of Wraeclast / 수집: 2026-12-25T16:00:23Z */
 window.AA_DATA = {
  "groups": [
   {
@@ -58,7 +58,7 @@ window.AA_DATA = {
   {
    "g": "melee",
    "s": "cast_on_elemental_ailment",
-   "n": 0,
+   "n": 1,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopCUq2Huz7HFCFCjGSNQwRmahXl3QdtN6VbM40bwL__z7ZgYpEkpciOE_MjoXfsyCKoFGRvgM0bRpcRcuzUR3D0crLJALHN1ZZdb9NXgnRDDms0BOEm4FBY72hMpWQk4Z0AAzZjpBESTTnlCvdEOI8GFVJVyOLA97vtocnED2kSlPYs5t7a-dswRkiDr26bcMn2EITXAuxIFyG1xrOwfoi_GM1_GTGtQ_g8dwVzn955ejb941C8qZu25q-79q-5fnq2vOX7tn5m6eZuUbTEoxKL--KofAhpJBgeXlpLE6-vbDEEH9bUKJ0i1LimD5C_TJCr9KzpVVEHqSjl2gIJ7LOcsj4BfiNHCKkCAAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3WoDIRCFX6V4HcK6G5qfuzxHWMToCEP9WXQsCWHfvZqkYdNmS71Zd86cTw_jhSWSlBPbXVgYCINnO5ZA5SiPFti4YHQeoNT2xwSe3vYuWyC2uNqK63D5bpBel7JBSxBvAurK-kBrl0omEsELsOAKRloh0dZdOeHeaKJUlCPoZUWLLd-sV9u2ID-lzVDv57BcrhsfjiFB1mF5-wif3RGiCEaAG-gspDF4Ei7o9IvR_peR8jyEj2NfMff4PtCr-HAaLCqkWyjeNm3X8Pd191eun54V7_ima15Z-rGfHFrrSYnJ_2SrQox5INBPozbSpuuYHcYY4pyapFeEBud0DeXNRDlLL5qZFR-TF0jgnnoolrxjXV8lTmCkqQIAAA",
    "fs": 0,
@@ -67,7 +67,7 @@ window.AA_DATA = {
   {
    "g": "melee",
    "s": "cast_on_critical",
-   "n": 7,
+   "n": 5,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S22rDMAyGX2X4uoQcynq463OUYBxHBlEfgi2PlpB3n912I92SMd_Y1q__k4Q9skCCYmDHkbmB0Fl2ZAFk9KLTwKYNo9sAKXbqAlh6O5mogdjmbkuu8_iVIGyfwgo1gX8I2GfWBbUupAjEneXSI6EUmgfyeMn8ZxpcB40Sqchcfqj2u-2hTrwPoSPk5gymzprp2zAEiL0rHhu30XTguVMczEA3LpTCKzeuD78Y9X8ZIa5DqmlqM-Y5u3W0NPvrUFVd1k1Zve-av-b66dlWTbVvyiVLO7WzojkeJJ_dZ0fpvI8DQf_yzkrocH9jg947v6YGYSWhwjW9h_RhvFilJ02tisoLSTHV5khglnLy-gRF_-fBpwIAAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3W7CMAyFX2XKNUK0RePnjueYqigkjmSRn8pxJhDquy8BhmCj03LT1Mfnq4_cs0isOCexPYs4MMYgtiKBzqT2DsQ4E3waoNR2-wSB33Y-O2Axu9iK6-P83aCCKWWLjoGuAprKOqBzc60SyxikJmTUysnEhIfKv7VZUpozgZlXsNw069Vy0xbgp3IZ6nQey2jdeHcMCbKJ8-tDhuz3QDJaCX7gk1TW4lH6aNIvRvtfRsrTkGYc-4q5hQ-RX4WH4-BQI19DNe2i7RbN-6r7K9dPz7LpmnW3eGXpx_7ho7WetHx4f7jqSJQHBvO0aKtcuizZI1GkKTWpoBktTukGyh9DapJeNDsp3jcvkcE_9TCVvGM9Xx6SwG2nAgAA",
    "fs": 0,
@@ -103,7 +103,7 @@ window.AA_DATA = {
   {
    "g": "melee",
    "s": "trinity",
-   "n": 5,
+   "n": 3,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA41S2WrDMBD8laLnYHyE5njLdxQjZGsFS3UYaVVijP-9UpIWp7VL9SJpRjO7w2pigQTFwM4TcwOhs-zMAvTRi04Dm3eMxgESdukCWHq5mKiB2O4mS6q36euBsDLBCjWBvxMos9c7al2QR4s0Jr8HDNdBY49UZB9-qo6H_alO-g-hI-RmDKZOmvlbMASI0hX3jdtoOvDcKQ5moJELpfDKjZPhl0f9X48Qt02qeW6zzSOrdbSW9TlUVZd1U1avh-avXD81-6qpjk25JmnndlE046Hni_vi2Dvv40Agn-aqhA63mRr03vktNgjbEyrc4iWkD-LFpnvi1CapvOgpptocCczam7w-AUHTW-CXAgAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3WoDIRCFX6V4HcK6G5qfuzxHWMSsIwz1ZxnHkhD23etm05C02VJv1DmeTw_jRSTWnJPYXUTsGWMQO5Ggy6SPDsSwEHzuodT2xwSB3_Y-O2CxuNqK63D5PqCDKWWLjoEmAc3I-kDnlkwYkM-Fdytb0h1nArMcQWorN-vVti6AT-0yjK_xWJ7SDHdHnyCbuJwmFbI_AqloFfiez0pbiyflo0m_GPV_GSnPQ-QwtCPmFjZEfhUWTr3DDnkKJeuqbir5vm7-yvXTs5KN3DTVK0s7tA-XjvXUqYf9w7KLRLlnME-Ntdqla1M9EkWaU5MOHaPFOd1A-SGkZ-lFs7PivfMKGfzTGaaSdxjHFxq-fEyXAgAA",
    "fs": 0,
@@ -112,7 +112,7 @@ window.AA_DATA = {
   {
    "g": "melee",
    "s": "eternal_rage",
-   "n": 4,
+   "n": 2,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopCUq2Huz5HFSESzITGSWCmVlHefdB2U7ol07gB_PN_tmVGEpFjiuQ4EudROUuOJMKQAu81kGlD8Oohx059BIsvJ5M0INncbNl1Hr8ecCtyWCqNEO6CEoX1rrSuIAct1yzwtwJ9aHDxWg0KqwJjB7rfbQ9NhnxwnaBUZFQup52-DT5CEq66b8wm00NgTjIwHq-MS6kuzDgRfzGa_zJiWofQaeoK5tGwdbjU8HNTtKmbtqavu_avvn56trSl-7ZesnRTN0ta4nFgs_vsOLgQkkcQT8OVXMfbYI0KwYU1NXI7oJJqTReQf0ngq_SsyVVRBj5gyrmZQjBLb8r6BGPpl3OcAgAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S2W7DIBBFf6XiObK8RM3ylu-oLITNUKGyWMNQJbL874U4jZw2rsoLMJd74GoYWSBBMbDjyPxA2jt2ZAH6iKIzwKYNo8sAqXbqAjh6OdlogNjmakuut_H7gHAylZU2BDgLWmbWhzamgFR0wnAU7xl60xSKniKCLDKNH6r9bnuoE-VTmAj5SVan9zTT3TEEiNIX88RdtB0g94qDHejChVL6zK2X4Rej_i8jxHVINU1txtwSO0_PEsN5MLrXNIeq6rJuyup11_yV66dnWzXVvimfWdqpXVya66Hni_1i2XvEOBDIh-4qYcK1s1YjelxTg3A9aaXXdAnpm6BYpSdNrYr3znNNYB_OEKa8Ux5fOISw35wCAAA",
    "fs": 0,
@@ -166,7 +166,7 @@ window.AA_DATA = {
   {
    "g": "projectile",
    "s": "trinity",
-   "n": 6,
+   "n": 1,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopyqNbDXZ9jihAJRrLGIQIzNYry7oO2m9ItmcYN4N_-bGMmFkhQDOw8MTcQOsvOLEAfveg0sHnHaBwg2S5dAEsvFxM1ENvdwlLU2_TlIKxMZoWawN8FlJn1jloX5NEijYn3MMN10NgjFZnDq7qsm7J6PTQJ8SF0hFyPwVRMM3_HDAGidMV94zaaDjx3ioMZaORCKbxy42T4xaj_ywhxG1LNc5sxj3ato7V2n_s6VcfD_lT_1dTPh9hXTXVsyrWQdm4XGbM99HxxXxx7530cCOTTXJXQ4TZTg947v6UGYXtChVu6hPRBvNikJ01tisqLnmLKzZHArPnk9QlJ0FtElwIAAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3YrDIBCFX2XxuoSalO3PXZ9jCWLiCMP6E8ZxaSl59zVNt7Rss6w36hzPp4fxIhJrzkkcLiIOjDGIg0jQZ9KdAzGuBJ8HKLVjlyDw29FnByxWV1txfVx-DuhgStmiY6BZQDOxPtG5igkD8rnwbmVLuudMYKoJpGS9rpu1fN82hfGlXYbpQR7La5rxbhoSZBOreVIh-w5IRavAD3xW2lo8KR9N-sWo_8tIeRkix7GdMLe8IfKrvHAaHPbIc6693G03-_qvUM8GWW9kI3fN-pWlHduHG6d66tXD_mHZR6I8MJinxlrt0rWpHokiLalJh57R4pJuoPwQ0ov0otlF8d55hQz-6QxTyTtO4xt827udlwIAAA",
    "fs": 0,
@@ -175,7 +175,7 @@ window.AA_DATA = {
   {
    "g": "projectile",
    "s": "eternal_rage",
-   "n": 3,
+   "n": 2,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopCUq2Huz5HFSESzITGSWCmVlHefdB2U7ol07gB_NufbcxIInJMkRxH4jwqZ8mRRBhS4L0GMm0IXj1k26mPYPHlZJIGJJtbWI46j18O3IpslkojhLugRGG9K60ryEbLNQv8rUAfGly8VoPCqsAYbeqmrenrrs2cD64TlKKMyhW103eMj5CEq-4bs8n0EJiTDIzHK-NSqgszTsRfjOa_jJjWIXSauoJ59GwdLvX83NeB7nfbQ_NXUz8fYktbum_rpZBu6mYZiz0ObHafHQcXQvII4mm4kut4G6xRIbiwpkZuB1RSrekC8i8JfJWeNbkqysAHTDk3UwhmyaesT2vql9ecAgAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3WoDIRCFX6V4HULcDc3PXZ4jLGLWsUj9YxxLQth3r2bTsKHZUm_UOZ5PD-OVJZKUE9tfWYhkgmd7lqDPKE8W2LBgdIlQaodTAk9vB5ctEFvcbMV1vP4ckF6VsjaWAEfBqMr6NNYuoRS9tALlR4XeNY2yp4yglpUmeLNq2hV_37QF9CVthvoqZ8qT2uFhigmyCstxEj67E6AIWoCLdBFSa3MWLqj0i9H8l5HyPIQPQ1cx99A-0KvQcI7W9IbGXDu-3ax3zV-hng28WfOWb9vVK0s3dJMbaz31YrKfLPuAmCOBeuquljbdOusMYsA5NUnfk9FmTldQvgnKWXrR9Kz46LwwBO7pDGHJO9TxDV7hdw6cAgAA",
    "fs": 0,
@@ -193,7 +193,7 @@ window.AA_DATA = {
   {
    "g": "spell",
    "s": "cast_on_critical",
-   "n": 3,
+   "n": 2,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopyqNbDXZ-jihAhRrLKIQIztYry7oO2m9ItmcYN4N_-bGNGFkhQDOw4MjcQOsuOLICMXnQa2LRhdBsg2U5dAEtvJxM1ENvcw1LUefxyELZPZoWawD8E7DPrgloXUgTiznLpkVAKzQN5vGT-0w2ug0aJVGQur-pt1VT7pkzED6Ej5PIMptqa6TtkCBB7Vzw2bqPpwHOnOJiBblwohVduXB9-Mer_MkJch1TT1GbMs3vraKn717YO1X63PdR_NfXzHcq6Kav3XbMU007tLGW2B8ln99lROu_jQNC_zFkJHe4zNui982tqEFYSKlzTe0gfxotVetLUqqi8kBRTbo4EZsknr09BH5uCpwIAAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3WoCMRCFX6XkWsTsSv2563MUCTGZwGB-lsmkKLLv3kStKHVLc7PZOXO-ncPsWWTWXLLYnkUaGFMUW5HBFNJ7D2KcCT4NUGsf-wyR3z5C8cBidrFV1-f5p0FHW8sOPQNdBbSNdUDv50ZnVikqQ8hotFeZCQ-Nf2tzpA0XAjtvYCW7pezlul9U5Jf2Bdp8Aetw_Xj3DBmKTfPrQ8US9kAqOQVh4JPSzuFRhWTzL0b3X0Yu0xA5jruGucWPiV_Fh-Pg0SBfY23kerXcdH-FejbIbtH1C_m-6l95duPu4ZOtno16eH-4mkRUBgb7tGinfb4sOSBRoik162gYHU7pFuofQ3qSXjU3Kd43r5AhPPUw1bxjO992_Ml4pwIAAA",
    "fs": 0,
@@ -220,7 +220,7 @@ window.AA_DATA = {
   {
    "g": "spell",
    "s": "archmage",
-   "n": 0,
+   "n": 1,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopCUq2Huz7HFCECZkODgMBMraK8-6DtpnRLpnED-Lc_25iRROSYIjmOxHnUbiBHEkGkwHsDZNoQvHjItlMfYcCnk00GkGyuYTnqZfxy4IPMZqUNQrgJWhbWuzam4kG8Wf5agHc7nL3RQmNVQIw2W9rSfVtnxAc3CUo9Vudi2uk7xEdI0lW3jQ3J9hCYUwysxwvjSukzs07GX4zmv4yY1iF0mrqCubc7OFxq97GtA93vtofmr6Z-vkPdtDV93rVLMd3UzVIWexRsdp8dhQsheQT5MFjFTbwO1eoQXFhTIx8EaqXXdAn5hwS-Ss-aWhVV4AJTzs00gl3yKesTpC2fCpgCAAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3WoDIRCFX6V4HULcDc3PXZ6jLGJ0bKW6yjiWhLDvXs2mIUuzpd6oczyfHsYLSyQpJ7a_sBDJhp7tWQKVUR4dsGHB6Byh1A7HBD29HHx2QGxxtRXX2-XngOx1KRvrCHAUrK6sT-vcUqL68PK9Am91g1JRRtDLShK8WfOWb9tVYXxJl6E-yNvymna4e2KCrMNynESf_RFQBCPARzoLaYw9CR90-sVo_stIeR7Ch6GrmFvePtCzvHCKzipLY6wd327Wu-avUFMDb1ZNu-Kvm_aZpxu6hytrPSnxsH9YqoCYI4GedNZIl65d9RYx4JyaZK_IGjunayhfBOUsvWhmVrx3XlgCPzlDWPIOdXwDk87N8JgCAAA",
    "fs": 0,
@@ -238,7 +238,7 @@ window.AA_DATA = {
   {
    "g": "spell",
    "s": "eternal_rage",
-   "n": 1,
+   "n": 2,
    "u": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S227DIAyGX2XiuopCUq2Huz5HFSESzITGSWCmVlHefdB2U7ol07gB_NufbcxIInJMkRxH4jwqZ8mRRBhS4L0GMm0IXj1k26mPYPHlZJIGJJtbWI46j18O3IpslkojhLugRGG9K60ryEbLNQv8rUAfGly8VoPCqsAYbba0pfu2zpgPrhOUmozKBbXTd4iPkISr7huzyfQQmJMMjMcr41KqCzNOxF-M5r-MmNYhdJq6gnm0bB0utfzc1oHud9tD81dTP9-hbtqavu7apZhu6mYpiz0ObHafHQcXQvII4mm4kut4G6xRIbiwpkZuB1RSrekC8i8JfJWeNbkqysAHTDk3UwhmyaesT2cJ6zCcAgAA",
    "u2": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA42S3WoDIRCFX6V4HULcDc3PXZ4jLGLWsUj9YxxLQth3r2bTsKHZUm_UOZ5PD-OVJZKUE9tfWYhkgmd7lqDPKE8W2LBgdIlQaodTAk9vB5ctEFvcbMV1vP4ckF6VsjaWAEfBqMr6NNYuoRS9tALlR4XeNY2yp4yglpUmeLPmLd-2q8L5kjZDfZQz5UXt8PDEBFmF5TgJn90JUAQtwEW6CKm1OQsXVPrFaP7LSHkewoehq5h7Zh_oVWY4R2t6Q2OsHd9u1rvmr1DPBt6smnbF3zftK083dJMraz31YrKfLPuAmCOBeuquljbdOusMYsA5NUnfk9FmTldQvgnKWXrR9Kz46LwwBO7pDGHJO9TxDVDqucqcAgAA",
    "fs": 0,
@@ -246,5 +246,5 @@ window.AA_DATA = {
   }
  ],
  "league": "Conquerors of Wraeclast",
- "stamp": "2026-12-25T06:49:50Z"
+ "stamp": "2026-12-25T16:00:23Z"
 };
