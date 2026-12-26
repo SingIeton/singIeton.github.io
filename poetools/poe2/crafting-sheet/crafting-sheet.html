@@ -136,6 +136,11 @@ main.wrap{box-sizing:border-box;max-width:884px;margin-inline:auto;padding-inlin
 .bl .addstep{width:calc(100% - 46px - var(--bg-gap))}
 .swap{position:absolute;top:-20px;left:calc(100% + 4.5px);width:22px;height:22px;padding:0;display:grid;place-items:center;border:1px solid var(--g);border-radius:50%;background:var(--bg);color:var(--g);cursor:pointer;z-index:1}
 .swap:hover{background:var(--g);color:var(--bg)}
+/* 분기 전체를 끌어서 다른 메인 단계 옆으로 옮기는 손잡이 (분기 칸 왼쪽 위) */
+.bgr{position:absolute;top:-20px;left:4px;width:22px;height:22px;padding:0;display:grid;place-items:center;border:1px solid var(--ln2);border-radius:50%;background:var(--bg);color:var(--mute);cursor:grab;z-index:1;touch-action:none}
+.bgr:hover,.bgr:focus-visible{border-color:var(--g);color:var(--g)}
+.bgr svg{width:13px;height:13px}
+.lane.bl.bdrag{transition:transform .15s;z-index:5}
 .step>.brk{position:absolute;left:-63px;top:50%;transform:translateY(-50%);width:17px;height:26px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--mute)}
 .step>.brk:hover{background:none;color:var(--ink)}
 .brk svg{display:block;width:17px;height:17px;stroke-width:1.2}
@@ -147,6 +152,7 @@ main.wrap{box-sizing:border-box;max-width:884px;margin-inline:auto;padding-inlin
   .lane.bl{grid-row:auto!important}
   .bl .step{margin-right:0}
   .bl .addstep{width:calc(100% - 46px)}
+  .bgr{display:none} /* 위아래로 쌓일 때는 옆에 놓이는 개념이 없으므로 숨김 */
   .swap{position:static;margin:0 0 10px 46px;border-radius:var(--r);width:auto;height:28px;padding:0 12px}
 }
 .step.dragging{transition:none;z-index:5;background:linear-gradient(var(--sf),var(--sf)),var(--bg); /* 뒤 단계가 비치지 않도록 불투명 바탕 위에 */box-shadow:0 8px 24px color-mix(in oklab,#000 40%,transparent)}
@@ -420,7 +426,7 @@ ${lk&&!s.note.trim()?"":`<textarea data-f="note" rows="1"${ro} placeholder="${T(
   const ob=document.querySelector(".layout>div>.addstep");if(ob)ob.hidden=hasBr; /* 분기 중에는 .steps 안의 메인 추가 버튼을 씀 */
   if(!hasBr){st.className="steps";st.style.gridTemplateRows="";st.innerHTML=rows(0,n);return}
   st.className="steps br";st.style.gridTemplateRows=`repeat(${n},auto) 1fr`;st.style.setProperty("--end",n+1);
-  st.innerHTML=rows(0,n)+`<button type="button" class="addstep madd" data-a="addStep" style="grid-row:${n+1}">+ ${T("단계 추가","Add step")}</button><div class="lane bl" style="grid-row:${at+1} / -1">${rows(n,R.steps.length)}<button type="button" class="addstep" data-a="addBStep">+ ${T("단계 추가","Add step")}</button><button type="button" class="swap" data-a="swapBranch" title="${T("분기 전환: 왼쪽 분기와 이 높이 아래의 메인 단계를 서로 바꿉니다","Switch branch: swap the left branch with the main steps below")}" aria-label="${T("분기 전환","Switch branch")}">${ICO.swap}</button></div>`;
+  st.innerHTML=rows(0,n)+`<button type="button" class="addstep madd" data-a="addStep" style="grid-row:${n+1}">+ ${T("단계 추가","Add step")}</button><div class="lane bl" style="grid-row:${at+1} / -1">${rows(n,R.steps.length)}<button type="button" class="addstep" data-a="addBStep">+ ${T("단계 추가","Add step")}</button>${n>2?`<button type="button" class="bgr" aria-label="${T("분기 위치 이동 (끌어서 이동, 키보드는 ↑↓)","Move branch (drag, or use ↑↓ keys)")}" title="${T("끌어서 분기를 다른 단계 옆으로 이동","Drag to move the branch beside another step")}">${ICO.grip}</button>`:""}<button type="button" class="swap" data-a="swapBranch" title="${T("분기 전환: 왼쪽 분기와 이 높이 아래의 메인 단계를 서로 바꿉니다","Switch branch: swap the left branch with the main steps below")}" aria-label="${T("분기 전환","Switch branch")}">${ICO.swap}</button></div>`;
 }
 /* 소모 재화 표의 재화 칸: 아이콘 이미지만 표시 (아이콘 파일이 없는 재화만 이름 텍스트로 대신 표시) */
 const TIC=new Map(); /* 재화 이름 → 아이콘 주소 (없으면 null) */
@@ -515,7 +521,7 @@ const catOf=()=>{ /* 저장할 category: 한글로 들어간 값(예: 장갑)은
   const c=R.category||autoCat(),en=x=>x.replace(/(_(str|dex|int))+$/,""),h=MOD_TYPES.flatMap(([g,l])=>l).find(([n])=>n===c||n.replace(/\(.*\)$/,"")===c);
   return h?en(h[1]):c;
 };
-const syncCat=f=>{const e=LIST&&LIST.find(x=>x.file===f),c=catOf();if(e&&c)e.category=c}; /* 저장한 파일의 목록 항목에도 category 반영 */
+const syncCat=f=>{const e=LIST&&LIST.find(x=>x.file===f),c=catOf();if(e&&c)e.category=c;if(e&&R.name)e.name=R.name}; /* 저장한 파일의 목록 항목에도 category·이름 반영 */
 const json=()=>{
   const used=new Set(R.steps.flatMap(s=>s.items).map(it=>nk(canon(it.c))).filter(Boolean)),pr={};
   Object.entries(R.prices||{}).forEach(([k,v])=>{if(v>0&&used.has(nk(canon(k))))pr[k]=v});
@@ -607,7 +613,7 @@ function loadNames(){ /* 목록의 표시 이름·category 를 각 레시피 파
   const L=LIST;if(!L)return;
   NAMES=NAMES.then(async()=>{
     for(const x of L){if(x.data)continue;try{window.CRAFT_RECIPE=undefined;await loadScript("recipe/"+encodeURIComponent(x.file));const o=window.CRAFT_RECIPE||{};if(o.name)x.name=String(o.name);if(typeof o.category==="string"&&o.category)x.category=o.category}catch(e){}}
-    window.CRAFT_RECIPE=undefined;if(LIST===L){sortList(L);fillList()} /* category 를 모두 읽은 뒤 카테고리 순서로 정렬 */
+    window.CRAFT_RECIPE=undefined;if(LIST===L)fillList() /* category 를 모두 읽은 뒤 다시 표시 */
   });
 }
 let NAMES=Promise.resolve(); /* 레시피 이름 읽기가 끝날 때까지 loadSel 이 기다림 (같은 window.CRAFT_RECIPE 를 공유) */
@@ -624,7 +630,7 @@ function fillList(){
     const keys=[...m.keys()].filter(k=>k); /* Map 삽입 순서 = index.js 에서 처음 발견된 카테고리 순서 */
     return keys.map(k=>`<optgroup label="${esc(lab.get(k)||k)}">${m.get(k).map(op).join("")}</optgroup>`).join("")+(m.get("")?`<optgroup label="${T("기타","Other")}">${m.get("").map(op).join("")}</optgroup>`:"");
   };
-  s.innerHTML=LIST&&LIST.length?`<option value="" disabled hidden selected>${T("레시피 선택","Select recipe")}</option>`+grp(LIST):`<option>${LIST?T("저장된 레시피 없음","No saved recipes"):"-"}</option>`;
+  s.innerHTML=LIST&&LIST.length?`<option value="" disabled hidden selected>${T("레시피 선택","Select recipe")}</option>`+grp(sortList(LIST)):`<option>${LIST?T("저장된 레시피 없음","No saved recipes"):"-"}</option>`;
   if(SEL&&LIST&&LIST.some(x=>x.file===SEL))s.value=SEL;
   /* 최소 폭으로 늘어난 만큼 가운데 묶음을 왼쪽으로 절반 옮겨, 불러오기 버튼(오른쪽 끝)은 제자리에 두고 목록만 왼쪽으로 늘림 */
   const c=s.closest(".c");
@@ -664,7 +670,7 @@ function askSave(){ /* 저장 / 저장 안 함 / 취소 */
     document.body.appendChild(d);d.showModal();
   });
 }
-/* index.js 저장 순서: 카테고리를 장신구 → 방어구 → 무기 → 그 외(주얼·플라스크·유물·서판) → 카테고리 없음 순으로, 각 묶음 안에서는 PoE2DB 아이템 타입 순서(MOD_TYPES)를 따름. 같은 카테고리 안에서는 기존 순서 유지 */
+/* 드롭다운 표시 순서 (index.js 파일의 순서는 바꾸지 않음): 카테고리를 장신구 → 방어구 → 무기 → 그 외(주얼·플라스크·유물·서판) → 카테고리 없음 순으로, 각 묶음 안에서는 PoE2DB 아이템 타입 순서(MOD_TYPES)를 따름. 같은 카테고리 안에서는 표시 이름(없으면 파일 이름)의 영문 → 한글 알파벳순 */
 const CAT_GROUP={"장신구·허리띠":0,"투구":1,"갑옷":1,"장갑":1,"장화":1,"보조 장비":1,"한손 무기":2,"양손 무기":2};
 function catRank(cat){
   const nz=r=>String(r).replace(/(_(str|dex|int))+$/,"").replace(/_/g," ").toLowerCase(),sg=e=>/^(Boots|Gloves)$/.test(e)?e:/ci$/.test(e)?e.replace(/ci$/,"cus"):e.replace(/ves$/,"ff").replace(/s$/,"");
@@ -678,10 +684,11 @@ function catRank(cat){
   }
   return[3,998]; /* 목록에 없는 카테고리는 그 외 묶음의 끝 */
 }
-const sortList=L=>{const s=L.map((x,i)=>({x,i,r:catRank(x.category)})).sort((a,b)=>a.r[0]-b.r[0]||a.r[1]-b.r[1]||a.i-b.i).map(o=>o.x);L.splice(0,L.length,...s)}; /* 목록을 카테고리 순서로 정렬 (제자리) */
+const abc=new Intl.Collator("en",{numeric:true,sensitivity:"base"}); /* en 정렬 규칙: 영문이 한글보다 앞 */
+const sortList=L=>L.map((x,i)=>({x,i,r:catRank(x.category)})).sort((a,b)=>a.r[0]-b.r[0]||a.r[1]-b.r[1]||(a.r[1]===998?abc.compare(a.x.category,b.x.category):0)||abc.compare(a.x.name||a.x.file,b.x.name||b.x.file)||a.i-b.i).map(o=>o.x); /* 정렬한 복사본을 반환 (원본 목록은 그대로) */
 function saveList(){ /* 현재 목록을 index.js 로 저장 (파일 이름만 기록) */
   if(!LIST||!LIST.length)return;
-  sortList(LIST);fillList(); /* 화면의 목록·드롭다운도 같은 순서로 */
+  fillList(); /* index.js 에는 정렬하지 않은 원래 순서로 저장 */
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([indexJs(LIST.map(x=>x.file))],{type:"text/javascript"}));a.download="index.js";a.click();URL.revokeObjectURL(a.href);
 }
@@ -938,6 +945,46 @@ $("app").addEventListener("pointerdown",e=>{
   st.classList.add("dragging");document.documentElement.classList.add("dnd");
   addEventListener("pointermove",dndMove);addEventListener("pointerup",dndEnd);addEventListener("pointercancel",dndEnd);
   dndTick();
+});
+/* 분기 전체를 끌어서 다른 메인 단계 옆으로 옮김: R.at(분기가 시작되는 메인 단계 번호)만 바꿈. 1 ~ 메인 단계 수-1 사이 */
+function moveBranchAt(k){
+  const a0=R.at;if(k===a0)return;
+  R.at=k;UNDO.push(()=>{R.at=a0});refresh();
+}
+let BD=null;
+const bdMove=e=>{
+  const D=BD;if(!D||e.pointerId!==D.id)return;
+  const want=D.tops[D.at0]+(e.clientY+scrollY-D.y0);let k=D.at0,best=Infinity;
+  for(let j=1;j<=D.n-1;j++){const d=Math.abs(D.tops[j]-want);if(d<best){best=d;k=j}} /* 분기 윗면에 가장 가까운 메인 단계 */
+  D.k=k;D.lane.style.transform=`translateY(${D.tops[k]-D.tops[D.at0]}px)`; /* 놓일 자리에 미리 붙여 보여 줌 */
+};
+function bdEnd(e){
+  const D=BD;if(!D||e.pointerId!==D.id)return;
+  BD=null;
+  removeEventListener("pointermove",bdMove);removeEventListener("pointerup",bdEnd);removeEventListener("pointercancel",bdEnd);
+  try{D.h.releasePointerCapture(D.id)}catch(x){}
+  document.documentElement.classList.remove("dnd");
+  D.lane.classList.remove("bdrag");D.lane.style.transform="";
+  if(e.type==="pointerup")moveBranchAt(D.k);
+}
+$("app").addEventListener("pointerdown",e=>{
+  const h=e.target.closest(".bgr");if(!h||e.button>0||DND||BD)return;
+  const lane=h.closest(".lane.bl"),n=mainN(),at0=Math.min(Math.max(R.at|0,0),n),ms=[...document.querySelectorAll(".steps>.step")];
+  if(!lane||n<3||ms.length!==n)return;
+  e.preventDefault();
+  const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();
+  BD={h,lane,n,at0,k:at0,id:e.pointerId,y0:e.clientY+scrollY,tops:ms.map(el=>el.getBoundingClientRect().top+scrollY)};
+  try{h.setPointerCapture(e.pointerId)}catch(x){}
+  lane.classList.add("bdrag");document.documentElement.classList.add("dnd");
+  addEventListener("pointermove",bdMove);addEventListener("pointerup",bdEnd);addEventListener("pointercancel",bdEnd);
+});
+$("app").addEventListener("keydown",e=>{ /* 키보드: 분기 손잡이에서 ↑↓ 로 한 단계씩 이동 */
+  const h=e.target.closest&&e.target.closest(".bgr");if(!h||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;
+  e.preventDefault();
+  const n=mainN(),at=Math.min(Math.max(R.at|0,0),n),k=e.key==="ArrowUp"?at-1:at+1;
+  if(k<1||k>n-1)return;
+  moveBranchAt(k);
+  const g=document.querySelector(".lane.bl .bgr");if(g)g.focus();
 });
 /* 키보드: 손잡이에 포커스를 두고 ↑↓ 로 이동 */
 $("app").addEventListener("keydown",e=>{
