@@ -249,7 +249,7 @@ function buildLG(cur){
     const vols=days.map(d=>d.volume).filter(x=>x>0).sort((a,b)=>a-b);
     const med=vols.length?vols[vols.length>>1]:0;
     days.forEach(d=>{d.t=ts(d.date);d.n=Math.round((d.t-t0)/DAY)+1;d.lowv=med>0&&(d.volume||0)<med*CFG.lowVolRatio});
-    return {name,days,start,patch:v.patch||"",first:days[0].date,last:days[days.length-1].date,
+    return {name,days,start,patch:v.patch||"",ninja:c.source==="poe.ninja",first:days[0].date,last:days[days.length-1].date,
       rates:{divine:dayMap(cs[UNITS.divine.n]),chaos:dayMap(cs[UNITS.chaos.n])}};
   }).filter(Boolean).sort((a,b)=>a.start<b.start?1:-1); /* 최신 시즌이 앞 */
 }
@@ -320,7 +320,8 @@ function geoSeries(sr,minN=2){
   }
   return pts.length?{gm:true,color:"currentColor",pts,map:new Map(pts.map(p=>[p.x,p]))}:null; /* currentColor: 라이트/다크 테마의 글자색을 따라감 */
 }
-const sname=s=>s.label?s.label:s.gm?T("기하평균","Geometric mean"):esc(nm("leagues",s.lg.name));
+const NINJA_TAG=" <small>(poe.ninja)</small>"; /* poe.ninja 에서 받은 데이터 표시 */
+const sname=s=>s.label?s.label:s.gm?T("기하평균","Geometric mean"):esc(nm("leagues",s.lg.name))+(s.lg.ninja?NINJA_TAG:"");
 function noteText(){
   return T("마우스 휠로 확대·축소. 바의 양 끝을 끌어 표시할 날짜 폭을, 바 자체를 끌어 구간을 옮길 수 있습니다. 바를 조절하면 추천 화폐 정보도 함께 변경됩니다. 그래프를 드래그하여 가격 변화(%)를 확인할 수 있습니다.","Scroll to zoom. Drag the ends of the period bar to set how many days are shown, or drag the bar to move the range. Adjusting the period bar also updates the recommended currencies below. Drag across the chart to check the % price change.");
 }
@@ -387,7 +388,7 @@ function update(){
     DUAL=[SR[0],...(g?[g]:[])];
   }
   else if(S.cur2){ /* 두 화폐 비교: 각 화폐의 (선택한 리그들) 기하평균 선만 표시. 리그가 1개면 그 리그 값 그대로 */
-    const mk=(sr,cur,color)=>{const g=geoSeries(sr,Math.min(2,sr.length));return g&&{...g,color,label:esc(nm("items",cur)),dual:true}};
+    const mk=(sr,cur,color)=>{const g=geoSeries(sr,Math.min(2,sr.length));return g&&{...g,color,label:esc(nm("items",cur))+(sr.some(o=>o.lg.ninja)?NINJA_TAG:""),dual:true}};
     DUAL=[mk(SR,S.cur,"var(--g)"),mk(seriesOf(LG2),S.cur2,"var(--b)")].filter(Boolean);
   }
   $("past").checked=S.past;$("past").disabled=!pastOk;

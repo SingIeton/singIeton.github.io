@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-POE2 커런시 일별 가격(Exalted 기준) 수집 - poe2scout API
+POE2 커런시 일별 가격(Exalted 기준) 수집 - poe2scout API (없는 항목은 poe.ninja 로 보완)
 
 수집할 리그와 커런시는 이 파일 맨 위의 '사용자 설정' 구간에서 수정합니다.
 
@@ -12,18 +12,27 @@ POE2 커런시 일별 가격(Exalted 기준) 수집 - poe2scout API
   python season_snapshot.py --use-cache                  # 이미 받은 응답은 재요청하지 않음(중단 후 이어받기)
   python season_snapshot.py --dump-currencies all.txt    # API 전체 커런시를 붙여넣기용 텍스트로 저장
   python season_snapshot.py --leagues "리그 이름,2025-08-29"   # LEAGUES 대신 수집할 리그를 직접 지정
+  python season_snapshot.py --leagues "Conquerors of Wraeclast"   # 시작일 생략 시 LEAGUES(없으면 API)의 시작일 사용
+  (기존 season-snapshot-prices.js 가 있으면 읽어서, 이번에 수집한 리그만 교체하고 나머지 리그는 유지합니다)
+  (새로 쓰기 전에 기존 파일을 raw_data/season-snapshot-prices.js.bak 으로 백업합니다)
 
 저장 위치(기본값: 이 스크립트가 있는 폴더):
   season-snapshot-prices.js                        가격 이력 결과(HTML에서 <script src>로 읽음)
   raw_data/                               API 원본 응답
     ├ 리그__커런시.json                      커런시별 가격 이력
+    ├ ninja__리그__커런시.json               poe.ninja 에서 받은 가격 이력
     └ catalog_id.json                       커런시 이름 -> item id 목록
+
+데이터 출처 구분: 결과의 leagues.<리그>.currencies.<커런시>.source 값이 "poe2scout" 또는 "poe.ninja" 입니다.
+  poe.ninja 데이터는 하루에 값 하나만 있어 open/high/low/volume 은 null 이고,
+  close/average 에 그 값(Exalted 환산)을, volume_divine 에 거래액(Divine 단위)을 기록합니다.
 """
 
 import argparse
 import datetime as dt
 import json
 import re
+import shutil
 import sys
 import time
 import urllib.error
@@ -242,6 +251,15 @@ HC_RE = re.compile(r"\b(hardcore|hc)\b", re.I)  # 하드코어: 목록/수집에
 
 _last_request = 0.0
 
+# poe.ninja (poe2scout 에 데이터가 없는 항목만 조회). overview 는 공식 문서에 있는 API 이고,
+# 일별 이력을 주는 details 는 문서에 없는 API 라 예고 없이 바뀔 수 있습니다.
+NINJA_BASE = "https://poe.ninja/poe2/api/economy"
+NINJA_INTERVAL = 2.0  # 초
+NINJA_TYPES = [  # 신규 아이템이 있을 가능성이 높은 분류부터 조회
+    "Forgemarks", "LineageSupportGems", "Fragments", "Currency", "Ritual", "Abyss", "Expedition",
+    "UncutGems", "Breach", "Essences", "Runes", "SoulCores", "Idols", "Delirium", "Verisium",
+]
+
 
 def log(msg=""):
     print(msg, flush=True)
@@ -306,6 +324,29 @@ def parse_leagues(items):
     return out
 
 
+def complete_league_args(items, api_leagues):
+    """--leagues 로 이름만 준 항목에 시작일(과 패치번호)을 채운다.
+    스크립트 상단 LEAGUES 에 같은 이름이 있으면 그 줄을, 없으면 API가 알려주는 시작일을 쓴다."""
+    known = {}
+    for line in parse_block(LEAGUES):
+        m = LEAGUE_LINE_RE.match(line)
+        if m:
+            known.setdefault(m.group(2).strip().lower(), line)
+    api_start = {l["name"].lower(): norm_date(l.get("start")) for l in api_leagues}
+    out = []
+    for item in items:
+        item, key = item.strip(), item.strip().lower()
+        if LEAGUE_LINE_RE.match(item):
+            out.append(item)
+        elif key in known:
+            out.append(known[key])
+        elif api_start.get(key):
+            out.append(f"{item}, {api_start[key]}")
+        else:
+            out.append(item)  # 시작일을 찾지 못하면 parse_leagues 가 형식 오류로 안내
+    return out
+
+
 def parse_league_ko(text):
     """LEAGUES 블록 -> {소문자 리그 이름: 한글 이름}. 줄 끝(시작일 뒤)에 한글 이름이 있는 리그만 담습니다."""
     out = {}
@@ -340,15 +381,15 @@ def selected_currency_names():
     return [n for n in parse_block(CURRENCIES_INCLUDE) if n.lower() not in exclude]
 
 
-def get_json(path, params=None, retries=4, label=None):
+def get_json(path, params=None, retries=4, label=None, base=BASE, interval=MIN_INTERVAL):
     """요청 간격은 조용히 유지하고, 재시도가 필요한 경우에만 한 줄 안내를 출력한다."""
     global _last_request
-    url = BASE + path
+    url = base + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
     tag = label or path
     for attempt in range(retries):
-        wait = MIN_INTERVAL - (time.time() - _last_request)
+        wait = interval - (time.time() - _last_request)
         if wait > 0:
             time.sleep(wait)
         _last_request = time.time()
@@ -575,7 +616,9 @@ def resolve_currencies(names, catalog, groups=None):
     for name in names:
         hit = catalog.get(name.lower()) or ucat.get(name.lower())
         if hit is None:
-            warn(f"  경고: '{name}' 을(를) 카탈로그에서 찾지 못해 건너뜁니다.")
+            log(f"  '{name}': poe2scout 카탈로그에 없어 poe.ninja 에서 찾습니다.")
+            resolved.append({"name": name, "id": None, "category": (groups or {}).get(name.lower()),
+                             "api_category": None, "kind": "ninja"})
             continue
         resolved.append({"name": hit["name"], "id": hit["id"], "category": (groups or {}).get(name.lower()) or display_category(hit["category"]),
                          "api_category": hit.get("api_category", hit["category"]), "kind": hit.get("kind", "currency")})
@@ -631,11 +674,161 @@ def fetch_history(league, currency, item_id, days, raw_dir, use_cache):
     return rows
 
 
+def load_existing(out):
+    """기존 season-snapshot-prices.js 를 읽어 dict 로 반환. 없거나 읽을 수 없으면 None."""
+    path = out / "season-snapshot-prices.js"
+    if not path.exists():
+        return None
+    try:
+        text = path.read_text(encoding="utf-8").strip()
+        prefix = "window.CURRENCY_DATA ="
+        if not text.startswith(prefix):
+            raise ValueError("형식 불일치")
+        data = json.loads(text[len(prefix):].strip().rstrip(";"))
+        if not isinstance(data.get("leagues"), dict):
+            raise ValueError("leagues 없음")
+        return data
+    except (OSError, ValueError) as e:
+        warn(f"경고: 기존 {path.name} 을(를) 읽지 못해 새로 만듭니다 ({e})")
+        return None
+
+
+def backup_existing(out, raw_dir):
+    """기존 season-snapshot-prices.js 를 새로 쓰기 전에 raw_data/season-snapshot-prices.js.bak 으로 복사(매번 덮어씀)."""
+    src = out / "season-snapshot-prices.js"
+    if not src.exists():
+        return
+    try:
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, raw_dir / "season-snapshot-prices.js.bak")
+    except OSError as e:
+        warn(f"경고: 기존 결과 백업 실패 ({e})")
+
+
 def write_output(result, out):
     out.mkdir(parents=True, exist_ok=True)
+    used_ninja = any(c.get("source") == "poe.ninja" for data in result["leagues"].values()
+                     for c in data.get("currencies", {}).values())
+    result["source"] = "api.poe2scout.com" + (", poe.ninja" if used_ninja else "")
     text = json.dumps(result, ensure_ascii=False, indent=1)
     # file:// 로 열린 HTML은 fetch()로 JSON을 못 읽으므로 <script src>로 읽는 JS 파일 하나로 저장
     (out / "season-snapshot-prices.js").write_text(f"window.CURRENCY_DATA = {text};\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------- poe.ninja (보완)
+def _norm_name(s):
+    return str(s).replace("\u2019", "'").strip().lower()
+
+
+class NinjaSource:
+    """poe2scout 에 없는 항목의 일별 가격을 poe.ninja 에서 받아 Exalted 기준으로 환산한다."""
+
+    def __init__(self, raw_dir, use_cache):
+        self.raw_dir, self.use_cache = raw_dir, use_cache
+        self.overviews, self.divine, self.dead, self._leagues = {}, {}, set(), None
+
+    def _get(self, path, params=None, label=None):
+        return get_json(path, params, label=label, base=NINJA_BASE, interval=NINJA_INTERVAL)
+
+    def _league_id(self, league):
+        if self._leagues is None:
+            try:
+                self._leagues = {str(l["name"]).lower(): l["id"] for l in self._get("/leagues", label="ninja 리그 목록")}
+            except (RuntimeError, ValueError, KeyError, TypeError) as e:
+                warn(f"  경고: poe.ninja 리그 목록 조회 실패: {e}")
+                self._leagues = {}
+        return self._leagues.get(league.lower(), league)
+
+    def _overview(self, league, kind):
+        key = (league, kind)
+        if key not in self.overviews:
+            found = {}
+            try:
+                data = self._get("/exchange/current/overview", {"league": self._league_id(league), "type": kind},
+                                 label=f"ninja {league} / {kind}")
+                lines = {l["id"]: l for l in data.get("lines", [])}
+                primary = (data.get("core") or {}).get("primary")
+                for it in data.get("items", []):
+                    if it.get("id") in lines and it.get("detailsId"):
+                        found[_norm_name(it["name"])] = {
+                            "type": kind, "id": it["detailsId"],
+                            "divine": lines[it["id"]].get("primaryValue") if primary == "divine" else None}
+            except (RuntimeError, ValueError, KeyError, TypeError, AttributeError) as e:
+                warn(f"  경고: poe.ninja {league} / {kind} 조회 실패: {e}")
+                if "HTTP 404" in str(e):  # ninja 에 없는 리그
+                    self.dead.add(league)
+            self.overviews[key] = found
+        return self.overviews[key]
+
+    def find(self, league, name):
+        for kind in NINJA_TYPES:
+            if league in self.dead:
+                break
+            hit = self._overview(league, kind).get(_norm_name(name))
+            if hit:
+                return hit
+        return None
+
+    def _details(self, league, kind, item_id, name):
+        """{상대 통화 id: {날짜: (1개당 상대 통화 수량, 거래액 Divine)}}"""
+        path = self.raw_dir / f"ninja__{safe_name(league)}__{safe_name(name)}.json"
+        if self.use_cache and path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            data = self._get("/exchange/current/details",
+                             {"league": self._league_id(league), "type": kind, "id": item_id},
+                             label=f"ninja {league} / {name}")
+            self.raw_dir.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        out = {}
+        for pair in data.get("pairs") or []:
+            days = out.setdefault(pair.get("id"), {})
+            for h in pair.get("history") or []:
+                date = norm_date(h.get("timestamp"))
+                rate, vol = h.get("rate") or 0, h.get("volumePrimaryValue") or 0
+                if date and rate > 0 and vol > 0:  # 거래 없는 날의 자리표시 값은 버림
+                    days[date] = (rate, vol)
+        return out
+
+    def rows(self, league, name):
+        """(item id, 일별 행 목록). 찾지 못하면 (None, [])."""
+        hit = self.find(league, name)
+        if not hit:
+            return None, []
+        if league not in self.divine:
+            self.divine[league] = self._details(league, "Currency", "divine-orb", "Divine Orb")
+        ex_per_div = self.divine[league].get("exalted", {})
+        chaos_per_div = self.divine[league].get("chaos", {})
+        pairs = self._details(league, hit["type"], hit["id"], name)
+        today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+        rows = []
+        for date in sorted({d for days in pairs.values() for d in days}):
+            # 그날 거래액이 가장 큰 상대 통화의 값을 쓰고, 환산할 수 없으면 다음 것을 시도
+            quotes = sorted(((days[date][1], cur, days[date][0]) for cur, days in pairs.items() if date in days),
+                            key=lambda x: x[0], reverse=True)
+            exd = ex_per_div.get(date, (None,))[0]
+            chd = chaos_per_div.get(date, (None,))[0]
+            for vol, cur, rate in quotes:
+                if cur == "exalted":
+                    value = rate
+                elif cur == "divine" and exd:
+                    value = rate * exd
+                elif cur == "chaos" and exd and chd:
+                    value = rate / chd * exd
+                else:
+                    continue
+                row = {"date": date, "open": None, "high": None, "low": None, "close": value,
+                       "average": value, "volume": None, "volume_divine": vol}
+                if date == today:
+                    row["partial"] = True
+                rows.append(row)
+                break
+        # 현재가(overview)와 크게 어긋나면 응답 형식이 바뀌었을 수 있으므로 알림
+        if rows and hit["divine"]:
+            exd = ex_per_div.get(rows[-1]["date"], (None,))[0]
+            if exd and not 1 / 3 <= rows[-1]["close"] / exd / hit["divine"] <= 3:
+                warn(f"  경고: {league} / {name} - poe.ninja 이력과 현재가 차이가 큽니다. 값을 확인하세요.")
+        return hit["id"], rows
 
 
 class HistoryLoader:
@@ -644,6 +837,8 @@ class HistoryLoader:
     def __init__(self, days, raw_dir, use_cache, starts):
         self.days, self.raw_dir, self.use_cache, self.starts = days, raw_dir, use_cache, starts
         self.cache, self.ids = {}, {}
+        self.sources, self.categories = {}, {}
+        self.ninja = NinjaSource(raw_dir, use_cache)
 
     def _load(self, league, cur, item_id):
         """이력을 받아 시작일 이후 행만 남긴다. 시작일 당일이 비어 있으면 자연히 다음 날 중
@@ -655,19 +850,30 @@ class HistoryLoader:
         key = (league, cur["name"])
         if key in self.cache:
             return self.cache[key]
-        rows, used = [], cur["id"]
-        try:
-            rows = self._load(league, cur, cur["id"])
-            if not rows:
-                alt = next((it for it in category_items(league, cur["api_category"], cur["kind"])
-                            if cur["name"].lower() in (it["name"].lower(), it.get("alias", "").lower())), None)
-                if alt and alt["id"] != cur["id"]:
-                    used = alt["id"]
-                    rows = self._load(league, cur, used)
-        except RuntimeError as e:
-            warn(f"  건너뜀({league}/{cur['name']}): {e}")
+        rows, used, source = [], cur["id"], "poe2scout"
+        if cur["id"] is not None:
+            try:
+                rows = self._load(league, cur, cur["id"])
+                if not rows:
+                    alt = next((it for it in category_items(league, cur["api_category"], cur["kind"])
+                                if cur["name"].lower() in (it["name"].lower(), it.get("alias", "").lower())), None)
+                    if alt and alt["id"] != cur["id"]:
+                        used = alt["id"]
+                        rows = self._load(league, cur, used)
+            except RuntimeError as e:
+                warn(f"  poe2scout 실패({league}/{cur['name']}): {e}")
+        if not rows and cur["kind"] != "unique":  # 유니크는 poe.ninja 보완 대상이 아님
+            try:
+                ninja_id, found = self.ninja.rows(league, cur["name"])
+                found = [r for r in found if r["date"] >= self.starts[league]]
+                if found:
+                    rows, used, source = found, ninja_id, "poe.ninja"
+                    self.categories[key] = display_category(self.ninja.find(league, cur["name"])["type"])
+            except (RuntimeError, ValueError, KeyError, TypeError, AttributeError) as e:
+                warn(f"  poe.ninja 실패({league}/{cur['name']}): {e}")
         self.cache[key] = rows
         self.ids[key] = used
+        self.sources[key] = source
         return rows
 
 
@@ -719,7 +925,7 @@ def main():
     if requested:
         by_lower = {l["name"].lower(): l["name"] for l in leagues}
         hc, unknown = [], []
-        for name, start, patch in parse_leagues(requested):
+        for name, start, patch in parse_leagues(complete_league_args(requested, leagues)):
             if is_hardcore(name):
                 hc.append(name)
             elif name.lower() not in by_lower:
@@ -785,13 +991,19 @@ def main():
         log(f"  - {lg} (시작일 {starts[lg]})")
     log(f"수집 커런시 {len(currencies)}개 / 요청 약 {todo}회 (최소 {todo * MIN_INTERVAL / 60:.1f}분 소요)\n")
 
+    # 기존 결과가 있으면 이어받고, 이번에 수집하는 리그만 교체한다(지정하지 않은 리그는 그대로 유지)
+    backup_existing(out, raw_dir)  # 덮어쓰기 전에 백업
+    prev = load_existing(out) or {}
+    prev_ko = prev.get("names_ko") or {}
+    names_ko = {"leagues": {**(prev_ko.get("leagues") or {}), **names_ko["leagues"]},
+                "items": {**(prev_ko.get("items") or {}), **names_ko["items"]}}
     result = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "source": "api.poe2scout.com",
         "quote_currency": QUOTE_CURRENCY,
         "complete": False,  # 수집이 끝까지 끝나면 True
         "names_ko": names_ko,  # {"leagues": {영어: 한글}, "items": {영어: 한글}} - HTML 이 표시용으로 읽음
-        "leagues": {},
+        "leagues": dict(prev.get("leagues") or {}),
     }
     try:
         for lg in targets:
@@ -803,7 +1015,8 @@ def main():
                     continue
                 lg_out[cur["name"]] = {
                     "item_id": loader.ids.get((lg, cur["name"]), cur["id"]),
-                    "category": cur["category"],
+                    "source": loader.sources[(lg, cur["name"])],  # "poe2scout" 또는 "poe.ninja"
+                    "category": cur["category"] or loader.categories.get((lg, cur["name"]), "Other"),
                     "first_date": rows[0]["date"],
                     "last_date": rows[-1]["date"],
                     "days": rows,
@@ -812,12 +1025,17 @@ def main():
                                          "currencies": lg_out}
                 write_output(result, out)  # 커런시 하나 끝날 때마다 저장
                 shifted = f"  [시작일 당일 데이터 없음 -> {rows[0]['date']}부터]" if rows[0]["date"] != starts[lg] else ""
-                log(f"[{lg}] ({i}/{len(currencies)}) {cur['name']}: {len(rows)}일치 "
+                tag = " [poe.ninja]" if loader.sources[(lg, cur["name"])] == "poe.ninja" else ""
+                log(f"[{lg}] ({i}/{len(currencies)}) {cur['name']}{tag}: {len(rows)}일치 "
                     f"({rows[0]['date']} ~ {rows[-1]['date']}){shifted}")
         result["complete"] = True
     except KeyboardInterrupt:
         log("\n중단됨. 지금까지 받은 결과는 저장되어 있습니다. --use-cache 로 다시 실행하면 이어받습니다.")
     write_output(result, out)
+    from_ninja = [f"{lg} / {name}" for lg, data in result["leagues"].items()
+                  for name, c in data.get("currencies", {}).items() if c.get("source") == "poe.ninja"]
+    if from_ninja:
+        log(f"\npoe.ninja 에서 받은 항목 {len(from_ninja)}개:\n  " + "\n  ".join(from_ninja))
     state = "완료" if result["complete"] else "부분 저장(중단됨)"
     log(f"\n{state}: {out / 'season-snapshot-prices.js'}")
 
