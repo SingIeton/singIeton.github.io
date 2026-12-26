@@ -1,6 +1,6 @@
 window.CURRENCY_DATA = {
- "generated_at": "2026-12-26T18:16:08+00:00",
- "source": "api.poe2scout.com",
+ "generated_at": "2026-12-26T22:56:18+00:00",
+ "source": "api.poe2scout.com, poe.ninja",
  "quote_currency": "Exalted Orb",
  "complete": true,
  "names_ko": {
@@ -69,7 +69,13 @@ window.CURRENCY_DATA = {
    "Chilling Flux": "오싹한 유동체",
    "Crackling Flux": "치직대는 유동체",
    "Void Flux": "공허 유동체",
-   "Raven-Touched Shard": "큰까마귀의 손길에 닿은 파편"
+   "Raven-Touched Shard": "큰까마귀의 손길에 닿은 파편",
+   "Silas' Hunger": "실라스의 굶주림",
+   "Jiquani's Thesis": "지콰니의 명제",
+   "Bloodvial of Komaki": "코마키의 피 약병",
+   "Bloodvial of Eldra": "엘드라의 피 약병",
+   "Bloodvial of Rithva": "리트바의 피 약병",
+   "Bloodvial of Sevira": "세비라의 피 약병"
   }
  },
  "leagues": {
@@ -79,6 +85,7 @@ window.CURRENCY_DATA = {
    "currencies": {
     "Mirror of Kalandra": {
      "item_id": 295,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -212,17 +219,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 742734.8701794414,
-       "high": 850567.7259775096,
+       "high": 882724.7694473049,
        "low": 715605.3905484341,
-       "close": 850567.7259775096,
-       "average": 758178.9820940107,
-       "volume": 908,
+       "close": 829593.9215815713,
+       "average": 776782.6478050874,
+       "volume": 1125,
        "partial": true
       }
      ]
     },
     "Hinekora's Lock": {
      "item_id": 4287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -356,17 +364,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 157266.1959888346,
-       "high": 157266.1959888346,
+       "high": 169764.871186623,
        "low": 138238.74341081118,
-       "close": 151383.69710480064,
-       "average": 147808.41716906818,
-       "volume": 2618,
+       "close": 157191.18528386622,
+       "average": 150954.40780554208,
+       "volume": 3364,
        "partial": true
       }
      ]
     },
     "Divine Orb": {
      "item_id": 291,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-11",
      "last_date": "2026-12-26",
@@ -509,17 +518,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 384.676678598096,
-       "high": 399.51513667332534,
+       "high": 417.0524292156923,
        "low": 353.6227326807874,
-       "close": 399.51513667332534,
-       "average": 369.7987528556399,
-       "volume": 21114667,
+       "close": 386.74235467464246,
+       "average": 376.64846466097055,
+       "volume": 26177289,
        "partial": true
       }
      ]
     },
     "Perfect Exalted Orb": {
      "item_id": 4285,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -653,17 +663,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 719.9739791045803,
-       "high": 798.7175814094287,
+       "high": 818.164700863617,
        "low": 691.2350728426302,
-       "close": 771.8440279699353,
-       "average": 746.8305921779984,
-       "volume": 283601,
+       "close": 759.2391988001915,
+       "average": 755.9982402925089,
+       "volume": 351703,
        "partial": true
       }
      ]
     },
     "Perfect Chaos Orb": {
      "item_id": 4277,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -797,17 +808,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 741.3208527165448,
-       "high": 986.2816295880896,
+       "high": 1017.9520093929663,
        "low": 710.1197707335917,
-       "close": 902.8447038196068,
-       "average": 859.8203400363586,
-       "volume": 214353,
+       "close": 909.9002248418702,
+       "average": 881.253024204892,
+       "volume": 263368,
        "partial": true
       }
      ]
     },
     "Greater Chaos Orb": {
      "item_id": 4275,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -941,17 +953,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 44.95256239548356,
-       "high": 46.88100369612817,
+       "high": 49.56554033031915,
        "low": 42.46581216681669,
-       "close": 46.88100369612817,
-       "average": 44.2273191032548,
-       "volume": 1314165,
+       "close": 46.41360560083824,
+       "average": 44.958162427034324,
+       "volume": 1651722,
        "partial": true
       }
      ]
     },
     "Chaos Orb": {
      "item_id": 287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-11",
      "last_date": "2026-12-26",
@@ -1094,17 +1107,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 15.513576784320822,
-       "high": 15.824237516278357,
+       "high": 16.746521316190154,
        "low": 14.423022585387274,
-       "close": 15.787558547517921,
-       "average": 14.982423443678686,
-       "volume": 294744529,
+       "close": 15.60241676283488,
+       "average": 15.221099844586748,
+       "volume": 365682050,
        "partial": true
       }
      ]
     },
     "Fracturing Orb": {
      "item_id": 294,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -1238,17 +1252,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 1002.6535224769291,
-       "high": 1057.8644616211602,
+       "high": 1082.959685466748,
        "low": 918.293565843351,
-       "close": 1057.8644616211602,
-       "average": 972.9557961482325,
-       "volume": 119433,
+       "close": 1015.8265878927514,
+       "average": 989.7884311934696,
+       "volume": 148781,
        "partial": true
       }
      ]
     },
     "Orb of Annulment": {
      "item_id": 292,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -1382,17 +1397,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 137.62375671587156,
-       "high": 143.77873520968444,
+       "high": 147.59180080268456,
        "low": 126.35769026323719,
-       "close": 141.52139411041654,
-       "average": 134.0905753657422,
-       "volume": 1690268,
+       "close": 139.7149295549956,
+       "average": 136.01121498269657,
+       "volume": 2097945,
        "partial": true
       }
      ]
     },
     "Perfect Jeweller's Orb": {
      "item_id": 4015,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -1526,17 +1542,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 161.50975576768946,
-       "high": 168.1869516312779,
+       "high": 176.45625988583424,
        "low": 145.75822181851427,
-       "close": 168.1869516312779,
-       "average": 157.30436722744332,
-       "volume": 463445,
+       "close": 166.9512584523374,
+       "average": 160.1995936938255,
+       "volume": 581545,
        "partial": true
       }
      ]
     },
     "Preserved Collarbone": {
      "item_id": 4383,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -1672,15 +1689,16 @@ window.CURRENCY_DATA = {
        "open": 65.84743052327575,
        "high": 65.84743052327575,
        "low": 45.553524196134795,
-       "close": 49.30966358438284,
-       "average": 51.33405603108445,
-       "volume": 307983,
+       "close": 48.89688698421009,
+       "average": 51.22667059584683,
+       "volume": 386533,
        "partial": true
       }
      ]
     },
     "Ancient Jawbone": {
      "item_id": 4373,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -1816,15 +1834,16 @@ window.CURRENCY_DATA = {
        "open": 2173.7059802789927,
        "high": 2413.6266188651884,
        "low": 1949.5865761158889,
-       "close": 2102.9368717973844,
-       "average": 2136.2341196260772,
-       "volume": 83434,
+       "close": 2059.7467591927216,
+       "average": 2139.9507758198224,
+       "volume": 102584,
        "partial": true
       }
      ]
     },
     "Ancient Rib": {
      "item_id": 4379,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -1958,17 +1977,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 715.0126288679835,
-       "high": 735.8772330846069,
+       "high": 772.1926529900643,
        "low": 668.0325657724732,
-       "close": 735.8772330846069,
-       "average": 692.3208168739377,
-       "volume": 69422,
+       "close": 720.0314125186344,
+       "average": 703.775119357985,
+       "volume": 85453,
        "partial": true
       }
      ]
     },
     "Ancient Collarbone": {
      "item_id": 4385,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -2102,17 +2122,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 909.4750457671879,
-       "high": 925.7520588512266,
+       "high": 1001.9059841368942,
        "low": 836.8890560229208,
-       "close": 923.9973528311951,
-       "average": 881.3547487379927,
-       "volume": 54019,
+       "close": 942.1170544483666,
+       "average": 898.159576472818,
+       "volume": 67101,
        "partial": true
       }
      ]
     },
     "Altered Collarbone": {
      "item_id": 13977,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -2248,15 +2269,16 @@ window.CURRENCY_DATA = {
        "open": 153.73403935795952,
        "high": 153.73403935795952,
        "low": 127.2290006548437,
-       "close": 148.88239786879225,
-       "average": 142.88150383942946,
-       "volume": 12109,
+       "close": 145.68767335906324,
+       "average": 143.6415595770423,
+       "volume": 15338,
        "partial": true
       }
      ]
     },
     "Omen of Light": {
      "item_id": 4351,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -2390,17 +2412,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 5177.451186767616,
-       "high": 6240.89071713445,
+       "high": 6512.998042670339,
        "low": 4941.5038398993465,
-       "close": 6240.89071713445,
-       "average": 5302.401502461567,
-       "volume": 107873,
+       "close": 6046.706785879481,
+       "average": 5494.164115764051,
+       "volume": 133406,
        "partial": true
       }
      ]
     },
     "Omen of Whittling": {
      "item_id": 420,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -2534,17 +2557,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 1421.259737919044,
-       "high": 1519.042948437292,
+       "high": 1584.4976098567183,
        "low": 1313.6830309942227,
-       "close": 1519.042948437292,
-       "average": 1387.5978039631557,
-       "volume": 356230,
+       "close": 1461.3377772079612,
+       "average": 1416.7678008207238,
+       "volume": 441347,
        "partial": true
       }
      ]
     },
     "Omen of Sinistral Annulment": {
      "item_id": 432,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -2678,17 +2702,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 2042.8775466167965,
-       "high": 2119.402404675044,
+       "high": 2527.0042200641747,
        "low": 1843.7598827691968,
-       "close": 2119.402404675044,
-       "average": 1942.0133750678226,
-       "volume": 61673,
+       "close": 2527.0042200641747,
+       "average": 2015.263728184194,
+       "volume": 78210,
        "partial": true
       }
      ]
     },
     "Omen of Sinistral Erasure": {
      "item_id": 421,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -2824,15 +2849,16 @@ window.CURRENCY_DATA = {
        "open": 1854.6231440738463,
        "high": 2035.5176703261154,
        "low": 1715.2494667809694,
-       "close": 2025.3129826157415,
-       "average": 1850.5172486679028,
-       "volume": 68872,
+       "close": 1862.956714913752,
+       "average": 1870.3082622547672,
+       "volume": 84059,
        "partial": true
       }
      ]
     },
     "Omen of Dextral Annulment": {
      "item_id": 433,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -2966,17 +2992,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 1761.815102380862,
-       "high": 1834.786184973664,
+       "high": 1953.1594825427053,
        "low": 1572.465599156764,
-       "close": 1826.6575054371576,
-       "average": 1711.4318196219829,
-       "volume": 60698,
+       "close": 1849.6418336594447,
+       "average": 1745.3735062376757,
+       "volume": 74976,
        "partial": true
       }
      ]
     },
     "Omen of Dextral Erasure": {
      "item_id": 422,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -3110,17 +3137,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 1652.3979082971725,
-       "high": 1736.9684403736019,
+       "high": 1870.4892669069422,
        "low": 1516.19522903592,
-       "close": 1736.9684403736019,
-       "average": 1618.7785627471508,
-       "volume": 66821,
+       "close": 1768.8879765954275,
+       "average": 1653.7827965908393,
+       "volume": 81634,
        "partial": true
       }
      ]
     },
     "Uncut Skill Gem (Level 20)": {
      "item_id": 4593,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -3254,17 +3282,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 1307.487876720364,
-       "high": 1307.487876720364,
+       "high": 1350.8455510430385,
        "low": 1153.9063290518054,
-       "close": 1242.7463944038636,
-       "average": 1197.0025142167763,
-       "volume": 58960,
+       "close": 1267.6091572245675,
+       "average": 1218.0977747431943,
+       "volume": 73753,
        "partial": true
       }
      ]
     },
     "Uncut Spirit Gem (Level 20)": {
      "item_id": 4553,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -3398,17 +3427,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 1117.2972343765935,
-       "high": 1263.3167864010722,
+       "high": 1343.0444590795528,
        "low": 1091.2625321870366,
-       "close": 1263.3167864010722,
-       "average": 1178.2245869560702,
-       "volume": 20755,
+       "close": 1241.7652368496454,
+       "average": 1201.4714924290336,
+       "volume": 26199,
        "partial": true
       }
      ]
     },
     "Uhtred's Exodus": {
      "item_id": 4651,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -3542,17 +3572,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 20427.658104864408,
-       "high": 20427.658104864408,
+       "high": 32246.01718712384,
        "low": 17188.24050906348,
-       "close": 20152.01351161038,
-       "average": 18423.45106748823,
-       "volume": 644,
+       "close": 28960.706559356946,
+       "average": 20336.496320885923,
+       "volume": 789,
        "partial": true
       }
      ]
     },
     "Uhtred's Omen": {
      "item_id": 4653,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -3686,17 +3717,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 4650.8314457445,
-       "high": 5378.384245790227,
+       "high": 5396.353379085478,
        "low": 3994.7730040677347,
-       "close": 5378.384245790227,
-       "average": 4703.201054782078,
-       "volume": 4803,
+       "close": 5031.734838538593,
+       "average": 4805.329646063486,
+       "volume": 5798,
        "partial": true
       }
      ]
     },
     "Uhtred's Augury": {
      "item_id": 4655,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -3830,17 +3862,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 8511.836039354896,
-       "high": 10983.822848764932,
+       "high": 11284.580659337455,
        "low": 8208.419264344395,
-       "close": 10983.822848764932,
-       "average": 9794.48503440408,
-       "volume": 2794,
+       "close": 10468.125028697048,
+       "average": 10015.537045634004,
+       "volume": 3379,
        "partial": true
       }
      ]
     },
     "Uul-Netol's Embrace": {
      "item_id": 4641,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-13",
      "last_date": "2026-12-26",
@@ -3965,17 +3998,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 58359.29891011714,
-       "high": 66592.56260132573,
+       "high": 69590.36860268404,
        "low": 55265.20291158493,
-       "close": 66592.56260132573,
-       "average": 59691.027254551016,
-       "volume": 1915,
+       "close": 64766.00846473796,
+       "average": 61115.126708158576,
+       "volume": 2385,
        "partial": true
       }
      ]
     },
     "Tul's Stillness": {
      "item_id": 4639,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-13",
      "last_date": "2026-12-26",
@@ -4100,17 +4134,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 12418.305869959364,
-       "high": 14795.359514277485,
+       "high": 15373.942080575425,
        "low": 12196.926616729435,
-       "close": 14739.074251068438,
-       "average": 13371.617498176553,
-       "volume": 2390,
+       "close": 13938.773422325034,
+       "average": 13665.094656849576,
+       "volume": 2942,
        "partial": true
       }
      ]
     },
     "Atalui's Bloodletting": {
      "item_id": 4595,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -4244,17 +4279,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 12731.71023742485,
-       "high": 12731.71023742485,
+       "high": 13938.711663325737,
        "low": 10918.246462735056,
-       "close": 12184.156651483689,
-       "average": 11642.156802197618,
-       "volume": 11629,
+       "close": 12761.303519999617,
+       "average": 11972.69871336143,
+       "volume": 14358,
        "partial": true
       }
      ]
     },
     "Rigwald's Ferocity": {
      "item_id": 4649,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -4390,15 +4426,16 @@ window.CURRENCY_DATA = {
        "open": 25347.670649590927,
        "high": 29127.211518401415,
        "low": 25310.52062382277,
-       "close": 28257.692612583454,
-       "average": 26605.54792260111,
-       "volume": 2993,
+       "close": 26647.79579306569,
+       "average": 26822.197201232935,
+       "volume": 3726,
        "partial": true
       }
      ]
     },
     "Vorana's Siege": {
      "item_id": 14011,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -4534,15 +4571,16 @@ window.CURRENCY_DATA = {
        "open": 13920.461547109071,
        "high": 15019.739672731457,
        "low": 12185.974390549613,
-       "close": 13800.513757780125,
-       "average": 13612.849051168763,
-       "volume": 16484,
+       "close": 13503.899566939866,
+       "average": 13673.517157088838,
+       "volume": 20295,
        "partial": true
       }
      ]
     },
     "Garukhan's Resolve": {
      "item_id": 4645,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -4676,17 +4714,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 150.60049706828215,
-       "high": 301.0526532413946,
+       "high": 333.00777987758204,
        "low": 107.58009756674292,
-       "close": 289.41427136488824,
-       "average": 188.91990317287951,
-       "volume": 797,
+       "close": 333.00777987758204,
+       "average": 208.4254903564276,
+       "volume": 1066,
        "partial": true
       }
      ]
     },
     "Dialla's Desire": {
      "item_id": 4629,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -4820,17 +4859,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 41396.60958808282,
-       "high": 49545.55725749244,
+       "high": 51657.21380115028,
        "low": 40002.02269484624,
-       "close": 49545.55725749244,
-       "average": 43131.60727731444,
-       "volume": 2878,
+       "close": 46946.070146944185,
+       "average": 44421.84829601889,
+       "volume": 3554,
        "partial": true
       }
      ]
     },
     "Rakiata's Flow": {
      "item_id": 4643,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -4966,15 +5006,16 @@ window.CURRENCY_DATA = {
        "open": 8181.8076656500625,
        "high": 12722.877294383203,
        "low": 7504.628191845675,
-       "close": 8596.46266294062,
-       "average": 8609.619289848044,
-       "volume": 5809,
+       "close": 8608.051123595573,
+       "average": 8658.938811158032,
+       "volume": 7138,
        "partial": true
       }
      ]
     },
     "Her Declaration": {
      "item_id": 13983,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -5110,15 +5151,16 @@ window.CURRENCY_DATA = {
        "open": 30871.82995225354,
        "high": 36557.06057587298,
        "low": 28250.482972479556,
-       "close": 33678.81144271355,
-       "average": 31921.549444501063,
-       "volume": 1761,
+       "close": 33114.81411901626,
+       "average": 32445.3090030835,
+       "volume": 2215,
        "partial": true
       }
      ]
     },
     "Atziri's Communion": {
      "item_id": 15013,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -5252,17 +5294,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 67956.98204113964,
-       "high": 70147.67921222383,
+       "high": 74541.53236547537,
        "low": 62119.07370494683,
-       "close": 70147.67921222383,
-       "average": 65394.98926298646,
-       "volume": 3705,
+       "close": 68723.56129311744,
+       "average": 66687.47653352584,
+       "volume": 4571,
        "partial": true
       }
      ]
     },
     "Seraph's Heart": {
      "item_id": 13987,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -5398,15 +5441,156 @@ window.CURRENCY_DATA = {
        "open": 7039.5065060520765,
        "high": 7197.018709430824,
        "low": 4744.421787489433,
-       "close": 6521.787915462585,
-       "average": 6308.18408395808,
-       "volume": 1036,
+       "close": 6198.815896231399,
+       "average": 6334.21778364123,
+       "volume": 1257,
+       "partial": true
+      }
+     ]
+    },
+    "Silas' Hunger": {
+     "item_id": "silas-hunger",
+     "source": "poe.ninja",
+     "category": "젬 Gem",
+     "first_date": "2026-12-14",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 5385.246,
+       "average": 5385.246,
+       "volume": null,
+       "volume_divine": 76.5
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 5377.05,
+       "average": 5377.05,
+       "volume": null,
+       "volume_divine": 343.7
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 5476.415999999999,
+       "average": 5476.415999999999,
+       "volume": null,
+       "volume_divine": 637.0
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 16370.424,
+       "average": 16370.424,
+       "volume": null,
+       "volume_divine": 2723
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 27192.44,
+       "average": 27192.44,
+       "volume": null,
+       "volume_divine": 3019
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 26978.56,
+       "average": 26978.56,
+       "volume": null,
+       "volume_divine": 4156
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 31204.199999999997,
+       "average": 31204.199999999997,
+       "volume": null,
+       "volume_divine": 4213
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 38496.92,
+       "average": 38496.92,
+       "volume": null,
+       "volume_divine": 6949
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 41252.799999999996,
+       "average": 41252.799999999996,
+       "volume": null,
+       "volume_divine": 6623
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 42843.24,
+       "average": 42843.24,
+       "volume": null,
+       "volume_divine": 7284
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 44153.93,
+       "average": 44153.93,
+       "volume": null,
+       "volume_divine": 7090
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 52069.060000000005,
+       "average": 52069.060000000005,
+       "volume": null,
+       "volume_divine": 9232
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 48724.200000000004,
+       "average": 48724.200000000004,
+       "volume": null,
+       "volume_divine": 10183,
        "partial": true
       }
      ]
     },
     "Refined Sibilant Catalyst": {
      "item_id": 13939,
+     "source": "poe2scout",
      "category": "균열 Breach",
      "first_date": "2026-12-13",
      "last_date": "2026-12-26",
@@ -5532,16 +5716,17 @@ window.CURRENCY_DATA = {
        "date": "2026-12-26",
        "open": 43.70697373670436,
        "high": 52.6760064652786,
-       "low": 33.77805736203701,
-       "close": 36.29197579818486,
-       "average": 40.973046221977306,
-       "volume": 14939,
+       "low": 27.763520089482068,
+       "close": 27.763520089482068,
+       "average": 39.06611434860691,
+       "volume": 18494,
        "partial": true
       }
      ]
     },
     "Refined Reaver Catalyst": {
      "item_id": 13937,
+     "source": "poe2scout",
      "category": "균열 Breach",
      "first_date": "2026-12-13",
      "last_date": "2026-12-26",
@@ -5666,17 +5851,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 71.92352664373665,
-       "high": 100.51300198052506,
+       "high": 114.81098905349624,
        "low": 71.52007582314081,
-       "close": 100.51300198052506,
-       "average": 82.06340010157015,
-       "volume": 17916,
+       "close": 93.20317230714154,
+       "average": 86.0448870284122,
+       "volume": 22528,
        "partial": true
       }
      ]
     },
     "Vaal Blacksmith's Infuser": {
      "item_id": 13873,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -5812,15 +5998,16 @@ window.CURRENCY_DATA = {
        "open": 344.1839499285418,
        "high": 432.0473299862833,
        "low": 287.6482360735251,
-       "close": 352.3746109299408,
-       "average": 347.10733796758564,
-       "volume": 89214,
+       "close": 330.77670783772555,
+       "average": 346.81640460870517,
+       "volume": 111236,
        "partial": true
       }
      ]
     },
     "Vaal Arcanist's Infuser": {
      "item_id": 13875,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -5955,16 +6142,17 @@ window.CURRENCY_DATA = {
        "date": "2026-12-26",
        "open": 2.6445462511757807,
        "high": 3.233398061516477,
-       "low": 0.6619764376116724,
-       "close": 3.233398061516477,
-       "average": 1.8568663158707932,
-       "volume": 10869,
+       "low": 0.4786455807409125,
+       "close": 2.047412757419167,
+       "average": 1.835541459049199,
+       "volume": 13937,
        "partial": true
       }
      ]
     },
     "Vaal Armourer's Infuser": {
      "item_id": 13871,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -6098,17 +6286,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 26.53066848538551,
-       "high": 35.38823527828299,
+       "high": 35.693936895037425,
        "low": 25.67653483800903,
-       "close": 33.79126164362909,
-       "average": 30.054003495693646,
-       "volume": 140217,
+       "close": 30.987143692806935,
+       "average": 30.809318081646353,
+       "volume": 185164,
        "partial": true
       }
      ]
     },
     "Vaal Catalysing Infuser": {
      "item_id": 13877,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -6244,15 +6433,16 @@ window.CURRENCY_DATA = {
        "open": 569.7844297889535,
        "high": 732.7754052400966,
        "low": 569.7844297889535,
-       "close": 716.1371928387847,
-       "average": 658.7164165999993,
-       "volume": 26439,
+       "close": 689.0250362704519,
+       "average": 665.2940319000734,
+       "volume": 34160,
        "partial": true
       }
      ]
     },
     "Architect's Orb": {
      "item_id": 5184,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -6388,15 +6578,16 @@ window.CURRENCY_DATA = {
        "open": 466.807596478804,
        "high": 664.020421717568,
        "low": 460.8881222889915,
-       "close": 601.7041627348771,
-       "average": 544.309309508918,
-       "volume": 57805,
+       "close": 591.3756642379288,
+       "average": 554.6663115177672,
+       "volume": 74360,
        "partial": true
       }
      ]
     },
     "Vaal Cultivation Orb": {
      "item_id": 5192,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -6530,17 +6721,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 288.6115414464453,
-       "high": 343.77803631295194,
+       "high": 361.8697472044235,
        "low": 278.82543281118535,
-       "close": 332.05907898865894,
-       "average": 312.4736288047591,
-       "volume": 62171,
+       "close": 347.4605643767616,
+       "average": 321.2431546076792,
+       "volume": 80428,
        "partial": true
       }
      ]
     },
     "Crystallised Corruption": {
      "item_id": 5186,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -6674,17 +6866,154 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 153.72525094639178,
-       "high": 154.45737341181618,
+       "high": 163.12824376216514,
        "low": 141.49891724456836,
-       "close": 154.00615095219683,
-       "average": 146.17085265791206,
-       "volume": 49376,
+       "close": 157.235789098567,
+       "average": 148.80194808371135,
+       "volume": 63250,
+       "partial": true
+      }
+     ]
+    },
+    "Jiquani's Thesis": {
+     "item_id": 5204,
+     "source": "poe2scout",
+     "category": "사원 Temple",
+     "first_date": "2026-12-13",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-13",
+       "open": 2230.436994919841,
+       "high": 2230.436994919841,
+       "low": 1215.141178241534,
+       "close": 1215.141178241534,
+       "average": 1816.4848015138869,
+       "volume": 4
+      },
+      {
+       "date": "2026-12-14",
+       "open": 2610.6974167085164,
+       "high": 4738.111035729036,
+       "low": 178,
+       "close": 2909.105468435461,
+       "average": 3324.3012752592385,
+       "volume": 23
+      },
+      {
+       "date": "2026-12-15",
+       "open": 4214.118604785215,
+       "high": 4484.600859642388,
+       "low": 1972.6874197725933,
+       "close": 4484.600859642388,
+       "average": 3439.1386669479757,
+       "volume": 49
+      },
+      {
+       "date": "2026-12-16",
+       "open": 5221.56233658546,
+       "high": 9518.815744298197,
+       "low": 4513.884513207128,
+       "close": 9163.583467618866,
+       "average": 6705.856001223936,
+       "volume": 78
+      },
+      {
+       "date": "2026-12-17",
+       "open": 8428.342685000189,
+       "high": 16170.376956989645,
+       "low": 5549.621700410171,
+       "close": 15568.150161988187,
+       "average": 10248.617272568032,
+       "volume": 147
+      },
+      {
+       "date": "2026-12-18",
+       "open": 17146.71704603322,
+       "high": 17146.71704603322,
+       "low": 9355.96767010731,
+       "close": 14303.820049444064,
+       "average": 12657.754568094448,
+       "volume": 188
+      },
+      {
+       "date": "2026-12-19",
+       "open": 13457.347755581126,
+       "high": 19450.656505008534,
+       "low": 12842.432353251643,
+       "close": 18974.244787900567,
+       "average": 15888.354735066407,
+       "volume": 211
+      },
+      {
+       "date": "2026-12-20",
+       "open": 21675.891172301574,
+       "high": 26201.362657889094,
+       "low": 16906.78697773129,
+       "close": 25893.83005637674,
+       "average": 22249.624477407764,
+       "volume": 225
+      },
+      {
+       "date": "2026-12-21",
+       "open": 24686.346795722286,
+       "high": 24686.346795722286,
+       "low": 20879.506647507154,
+       "close": 24094.336217120468,
+       "average": 22986.111040071217,
+       "volume": 222
+      },
+      {
+       "date": "2026-12-22",
+       "open": 24608.224230081883,
+       "high": 44130.34531136055,
+       "low": 23444.54659291229,
+       "close": 32954.988262417275,
+       "average": 29020.045410319628,
+       "volume": 250
+      },
+      {
+       "date": "2026-12-23",
+       "open": 32018.86916543183,
+       "high": 36498.4336266109,
+       "low": 26308.876462310134,
+       "close": 30121.73333147836,
+       "average": 30344.77940763693,
+       "volume": 260
+      },
+      {
+       "date": "2026-12-24",
+       "open": 29638.93563052701,
+       "high": 31891.015078494398,
+       "low": 20261.94827482453,
+       "close": 28042.603967862833,
+       "average": 26095.339897511672,
+       "volume": 317
+      },
+      {
+       "date": "2026-12-25",
+       "open": 25618.15651214653,
+       "high": 28938.137837974697,
+       "low": 22151.520269295273,
+       "close": 28938.137837974697,
+       "average": 25227.648989431615,
+       "volume": 343
+      },
+      {
+       "date": "2026-12-26",
+       "open": 30609.27285416278,
+       "high": 30609.27285416278,
+       "low": 24563.0965721907,
+       "close": 30355.662874783473,
+       "average": 27811.04669130063,
+       "volume": 358,
        "partial": true
       }
      ]
     },
     "Quipolatl's Thesis": {
      "item_id": 5206,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-13",
      "last_date": "2026-12-26",
@@ -6810,16 +7139,17 @@ window.CURRENCY_DATA = {
        "date": "2026-12-26",
        "open": 4359.669024111755,
        "high": 4968.884981119484,
-       "low": 3505.6939882441625,
-       "close": 3994.7917450487657,
-       "average": 4386.683557085988,
-       "volume": 287,
+       "low": 3253.546514573416,
+       "close": 3432.326400507915,
+       "average": 4208.168536784353,
+       "volume": 380,
        "partial": true
       }
      ]
     },
     "Guatelitzi's Thesis": {
      "item_id": 5200,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-12-13",
      "last_date": "2026-12-26",
@@ -6945,16 +7275,17 @@ window.CURRENCY_DATA = {
        "date": "2026-12-26",
        "open": 25980.471062240635,
        "high": 31400.470680850023,
-       "low": 24814.35616888619,
-       "close": 26139.92494407077,
-       "average": 28240.160198003487,
-       "volume": 325,
+       "low": 24719.282169620896,
+       "close": 27042.046702712967,
+       "average": 27955.381736576743,
+       "volume": 423,
        "partial": true
       }
      ]
     },
     "Aldur's Legacy": {
      "item_id": 13607,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -7088,17 +7419,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 56275.93527490968,
-       "high": 59364.288621851665,
+       "high": 60678.05939886622,
        "low": 53975.88277670756,
-       "close": 58146.93117319829,
-       "average": 56062.57746077446,
-       "volume": 4136,
+       "close": 57981.62472855683,
+       "average": 56660.366900193294,
+       "volume": 5210,
        "partial": true
       }
      ]
     },
     "Serle's Triumph": {
      "item_id": 13589,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -7232,17 +7564,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 221.1484434264363,
-       "high": 307.6565311039516,
+       "high": 340.24992781481046,
        "low": 221.1484434264363,
-       "close": 294.04711716728815,
-       "average": 251.60193737661055,
-       "volume": 3689,
+       "close": 324.4159757576057,
+       "average": 266.1843886970613,
+       "volume": 4789,
        "partial": true
       }
      ]
     },
     "Cadigan's Epiphany": {
      "item_id": 13591,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -7378,15 +7711,16 @@ window.CURRENCY_DATA = {
        "open": 165.67603845351073,
        "high": 242.2078229405045,
        "low": 158.43202639157892,
-       "close": 203.9078793618384,
-       "average": 185.99686941788926,
-       "volume": 8366,
+       "close": 177.4171062214316,
+       "average": 188.1241877630494,
+       "volume": 10548,
        "partial": true
       }
      ]
     },
     "Astrid's Creativity": {
      "item_id": 13593,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -7520,17 +7854,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 652.747240616477,
-       "high": 690.3266485686938,
+       "high": 725.5464585584284,
        "low": 523.680161394412,
-       "close": 595.4749774654601,
-       "average": 630.1619175417849,
-       "volume": 25147,
+       "close": 640.5794342390999,
+       "average": 642.425984777231,
+       "volume": 32677,
        "partial": true
       }
      ]
     },
     "Uhtred's Sidereus": {
      "item_id": 13595,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -7665,16 +8000,17 @@ window.CURRENCY_DATA = {
        "date": "2026-12-26",
        "open": 149.92517679888917,
        "high": 203.7709230124879,
-       "low": 138.1468837530691,
-       "close": 172.50284316930473,
-       "average": 168.40381760919388,
-       "volume": 9405,
+       "low": 132.6521477929896,
+       "close": 132.6521477929896,
+       "average": 165.08136451141573,
+       "volume": 12479,
        "partial": true
       }
      ]
     },
     "Kolr's Hunt": {
      "item_id": 13597,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -7810,15 +8146,16 @@ window.CURRENCY_DATA = {
        "open": 170.39378085925037,
        "high": 173.91163316583504,
        "low": 119.21545051345595,
-       "close": 119.21545051345595,
-       "average": 147.63393161981017,
-       "volume": 11456,
+       "close": 152.21929190572445,
+       "average": 146.55168696670415,
+       "volume": 14828,
        "partial": true
       }
      ]
     },
     "Vorana's Carnage": {
      "item_id": 13599,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -7952,17 +8289,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 73.84039996590722,
-       "high": 79.03752585602626,
+       "high": 87.33555906028845,
        "low": 53.063988012743806,
-       "close": 62.76427815419325,
-       "average": 64.91508628105339,
-       "volume": 3016,
+       "close": 73.20164258613174,
+       "average": 67.95472903358791,
+       "volume": 3965,
        "partial": true
       }
      ]
     },
     "Thrud's Might": {
      "item_id": 13601,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -8096,17 +8434,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 8.94821577342245,
-       "high": 19.61055501268269,
+       "high": 24.152172164407045,
        "low": 7.778479824415573,
-       "close": 15.10939495938111,
-       "average": 14.5730542935002,
-       "volume": 902,
+       "close": 22.103987917640335,
+       "average": 15.425257190105834,
+       "volume": 1193,
        "partial": true
       }
      ]
     },
     "Katla's Gloom": {
      "item_id": 13605,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -8240,17 +8579,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 124.17066548604147,
-       "high": 133.12852751188953,
+       "high": 134.47698246162003,
        "low": 105.50393218209497,
-       "close": 123.23234808931242,
-       "average": 119.9784417907972,
-       "volume": 5248,
+       "close": 134.47698246162003,
+       "average": 121.66444392979064,
+       "volume": 6916,
        "partial": true
       }
      ]
     },
     "Medved's Tending": {
      "item_id": 13603,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -8384,17 +8724,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 37.58105052488236,
-       "high": 42.70821221765649,
+       "high": 53.52415438326952,
        "low": 17.570621458892855,
-       "close": 40.16990639960417,
-       "average": 33.131612437775914,
-       "volume": 2156,
+       "close": 27.722868932868984,
+       "average": 34.19335135628817,
+       "volume": 2801,
        "partial": true
       }
      ]
     },
     "Perfect Flux": {
      "item_id": 13853,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -8528,17 +8869,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 10015.23392895552,
-       "high": 10571.292305390314,
+       "high": 11096.735551781056,
        "low": 9149.411344310889,
-       "close": 10571.292305390314,
-       "average": 9807.351340113186,
-       "volume": 12543,
+       "close": 10460.029910169293,
+       "average": 10005.875247226795,
+       "volume": 16233,
        "partial": true
       }
      ]
     },
     "Blazing Flux": {
      "item_id": 13807,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -8673,16 +9015,17 @@ window.CURRENCY_DATA = {
        "date": "2026-12-26",
        "open": 26.52809834381911,
        "high": 28.470903545214032,
-       "low": 22.40061444419488,
-       "close": 22.40061444419488,
-       "average": 24.924851510038764,
-       "volume": 42542,
+       "low": 22.138192725900634,
+       "close": 22.952779620150803,
+       "average": 24.667068839963783,
+       "volume": 54405,
        "partial": true
       }
      ]
     },
     "Chilling Flux": {
      "item_id": 13809,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -8818,15 +9161,16 @@ window.CURRENCY_DATA = {
        "open": 26.827443718852013,
        "high": 29.438851733899693,
        "low": 22.27939702949361,
-       "close": 22.860775340761172,
-       "average": 24.610042928747912,
-       "volume": 39838,
+       "close": 26.51608303579122,
+       "average": 25.071558712833053,
+       "volume": 51248,
        "partial": true
       }
      ]
     },
     "Crackling Flux": {
      "item_id": 13811,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -8960,17 +9304,18 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 21.776212195314823,
-       "high": 25.160809679728096,
+       "high": 25.283073928145527,
        "low": 21.734130583076396,
-       "close": 23.30822865546844,
-       "average": 22.990570798282263,
-       "volume": 43308,
+       "close": 22.937992986186796,
+       "average": 23.214604290375984,
+       "volume": 55781,
        "partial": true
       }
      ]
     },
     "Void Flux": {
      "item_id": 13813,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-12-12",
      "last_date": "2026-12-26",
@@ -9104,17 +9449,498 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 38.9793562614767,
-       "high": 43.55993788812359,
+       "high": 43.79665541479111,
        "low": 31.76227973974168,
-       "close": 40.14929977985687,
-       "average": 38.67777227754007,
-       "volume": 21359,
+       "close": 38.001492250973044,
+       "average": 38.939784090224485,
+       "volume": 26808,
+       "partial": true
+      }
+     ]
+    },
+    "Bloodvial of Komaki": {
+     "item_id": "bloodvial-of-komaki",
+     "source": "poe.ninja",
+     "category": "1.0",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 71.06800000000001,
+       "average": 71.06800000000001,
+       "volume": null,
+       "volume_divine": 2.53
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 143.3830357142857,
+       "average": 143.3830357142857,
+       "volume": null,
+       "volume_divine": 159.4
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 137.96056112224448,
+       "average": 137.96056112224448,
+       "volume": null,
+       "volume_divine": 370.3
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 119.92068737607401,
+       "average": 119.92068737607401,
+       "volume": null,
+       "volume_divine": 599.9
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 171.51372549019607,
+       "average": 171.51372549019607,
+       "volume": null,
+       "volume_divine": 997.4
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 193.0963780918728,
+       "average": 193.0963780918728,
+       "volume": null,
+       "volume_divine": 1060
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 233.37728900255752,
+       "average": 233.37728900255752,
+       "volume": null,
+       "volume_divine": 1292
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 191.86372093023257,
+       "average": 191.86372093023257,
+       "volume": null,
+       "volume_divine": 1347
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 184.9104935711323,
+       "average": 184.9104935711323,
+       "volume": null,
+       "volume_divine": 1198
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 178.49559422436133,
+       "average": 178.49559422436133,
+       "volume": null,
+       "volume_divine": 1392
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 166.0494905385735,
+       "average": 166.0494905385735,
+       "volume": null,
+       "volume_divine": 1360
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 175.44009397024274,
+       "average": 175.44009397024274,
+       "volume": null,
+       "volume_divine": 1372
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 228.57151138716358,
+       "average": 228.57151138716358,
+       "volume": null,
+       "volume_divine": 1587
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 268.92259864487846,
+       "average": 268.92259864487846,
+       "volume": null,
+       "volume_divine": 1984
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 251.34818941504182,
+       "average": 251.34818941504182,
+       "volume": null,
+       "volume_divine": 2137,
+       "partial": true
+      }
+     ]
+    },
+    "Bloodvial of Eldra": {
+     "item_id": "bloodvial-of-eldra",
+     "source": "poe.ninja",
+     "category": "1.0",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 15.0,
+       "average": 15.0,
+       "volume": null,
+       "volume_divine": 1.43
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 26.333505639097744,
+       "average": 26.333505639097744,
+       "volume": null,
+       "volume_divine": 16.38
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 38.12068136272545,
+       "average": 38.12068136272545,
+       "volume": null,
+       "volume_divine": 90.51
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 39.84864507600793,
+       "average": 39.84864507600793,
+       "volume": null,
+       "volume_divine": 184.4
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 54.18039215686274,
+       "average": 54.18039215686274,
+       "volume": null,
+       "volume_divine": 287.3
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 62.48798586572438,
+       "average": 62.48798586572438,
+       "volume": null,
+       "volume_divine": 323.2
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 72.15728900255755,
+       "average": 72.15728900255755,
+       "volume": null,
+       "volume_divine": 298.3
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 105.17493023255814,
+       "average": 105.17493023255814,
+       "volume": null,
+       "volume_divine": 819.5
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 97.80174201576108,
+       "average": 97.80174201576108,
+       "volume": null,
+       "volume_divine": 624.0
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 97.5135505368382,
+       "average": 97.5135505368382,
+       "volume": null,
+       "volume_divine": 937.1
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 138.1717612809316,
+       "average": 138.1717612809316,
+       "volume": null,
+       "volume_divine": 950.8
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 151.88786217697728,
+       "average": 151.88786217697728,
+       "volume": null,
+       "volume_divine": 1287
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 157.25316770186336,
+       "average": 157.25316770186336,
+       "volume": null,
+       "volume_divine": 1038
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 186.78995615783182,
+       "average": 186.78995615783182,
+       "volume": null,
+       "volume_divine": 1264
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 217.95543175487467,
+       "average": 217.95543175487467,
+       "volume": null,
+       "volume_divine": 1659,
+       "partial": true
+      }
+     ]
+    },
+    "Bloodvial of Rithva": {
+     "item_id": "bloodvial-of-rithva",
+     "source": "poe.ninja",
+     "category": "1.0",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 24.02,
+       "average": 24.02,
+       "volume": null,
+       "volume_divine": 1.2
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 28.28609022556391,
+       "average": 28.28609022556391,
+       "volume": null,
+       "volume_divine": 9.76
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 28.634428857715427,
+       "average": 28.634428857715427,
+       "volume": null,
+       "volume_divine": 48.18
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 23.921678783873098,
+       "average": 23.921678783873098,
+       "volume": null,
+       "volume_divine": 85.72
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 22.77647058823529,
+       "average": 22.77647058823529,
+       "volume": null,
+       "volume_divine": 77.91
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 24.123763250883393,
+       "average": 24.123763250883393,
+       "volume": null,
+       "volume_divine": 90.49
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 22.540562659846543,
+       "average": 22.540562659846543,
+       "volume": null,
+       "volume_divine": 61.05
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 17.22572093023256,
+       "average": 17.22572093023256,
+       "volume": null,
+       "volume_divine": 56.82
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 14.996267109083366,
+       "average": 14.996267109083366,
+       "volume": null,
+       "volume_divine": 38.2
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 13.739022584228062,
+       "average": 13.739022584228062,
+       "volume": null,
+       "volume_divine": 58.76
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 14.049490538573508,
+       "average": 14.049490538573508,
+       "volume": null,
+       "volume_divine": 59.2
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 12.617267032106499,
+       "average": 12.617267032106499,
+       "volume": null,
+       "volume_divine": 40.76
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 15.12049689440994,
+       "average": 15.12049689440994,
+       "volume": null,
+       "volume_divine": 52.03
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 15.932084495815065,
+       "average": 15.932084495815065,
+       "volume": null,
+       "volume_divine": 57.07
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 16.09470752089137,
+       "average": 16.09470752089137,
+       "volume": null,
+       "volume_divine": 48.09,
        "partial": true
       }
      ]
     },
     "Raven-Touched Shard": {
      "item_id": 13953,
+     "source": "poe2scout",
      "category": "키 Key",
      "first_date": "2026-12-13",
      "last_date": "2026-12-26",
@@ -9239,11 +10065,1291 @@ window.CURRENCY_DATA = {
       {
        "date": "2026-12-26",
        "open": 55044.19578624071,
-       "high": 69710.26936056356,
+       "high": 73712.92728691334,
        "low": 54364.135461918304,
-       "close": 69710.26936056356,
-       "average": 61270.67759257436,
-       "volume": 1653,
+       "close": 68868.20922032607,
+       "average": 63208.34025147174,
+       "volume": 2102,
+       "partial": true
+      }
+     ]
+    },
+    "Bloodvial of Sevira": {
+     "item_id": "bloodvial-of-sevira",
+     "source": "poe.ninja",
+     "category": "피 약병 Bloodvial",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 28.03,
+       "average": 28.03,
+       "volume": null,
+       "volume_divine": 0.03174
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 153.9375469924812,
+       "average": 153.9375469924812,
+       "volume": null,
+       "volume_divine": 31.83
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 104.34877755511022,
+       "average": 104.34877755511022,
+       "volume": null,
+       "volume_divine": 156.3
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 71.7025776602776,
+       "average": 71.7025776602776,
+       "volume": null,
+       "volume_divine": 459.3
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 92.07215686274509,
+       "average": 92.07215686274509,
+       "volume": null,
+       "volume_divine": 1104
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 145.16766784452295,
+       "average": 145.16766784452295,
+       "volume": null,
+       "volume_divine": 1006
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 149.39994884910485,
+       "average": 149.39994884910485,
+       "volume": null,
+       "volume_divine": 691.8
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 135.84511627906977,
+       "average": 135.84511627906977,
+       "volume": null,
+       "volume_divine": 912.6
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 112.01559518871838,
+       "average": 112.01559518871838,
+       "volume": null,
+       "volume_divine": 823.3
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 109.2419844502036,
+       "average": 109.2419844502036,
+       "volume": null,
+       "volume_divine": 717.1
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 104.20960698689956,
+       "average": 104.20960698689956,
+       "volume": null,
+       "volume_divine": 725.8
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 93.60810493343773,
+       "average": 93.60810493343773,
+       "volume": null,
+       "volume_divine": 658.5
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 105.84347826086959,
+       "average": 105.84347826086959,
+       "volume": null,
+       "volume_divine": 724.9
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 90.92275807094461,
+       "average": 90.92275807094461,
+       "volume": null,
+       "volume_divine": 556.6
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 88.29526462395543,
+       "average": 88.29526462395543,
+       "volume": null,
+       "volume_divine": 568.8,
+       "partial": true
+      }
+     ]
+    },
+    "Sanguine Iron": {
+     "item_id": "sanguine-iron",
+     "source": "poe.ninja",
+     "category": "제련의 징표 Forgemark",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 39.2,
+       "average": 39.2,
+       "volume": null,
+       "volume_divine": 25.63
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 93.51296992481203,
+       "average": 93.51296992481203,
+       "volume": null,
+       "volume_divine": 533.3
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 129.58689378757515,
+       "average": 129.58689378757515,
+       "volume": null,
+       "volume_divine": 1164
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 136.4722405816259,
+       "average": 136.4722405816259,
+       "volume": null,
+       "volume_divine": 2357
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 167.92470588235292,
+       "average": 167.92470588235292,
+       "volume": null,
+       "volume_divine": 2617
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 215.51978798586572,
+       "average": 215.51978798586572,
+       "volume": null,
+       "volume_divine": 3181
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 242.0361636828644,
+       "average": 242.0361636828644,
+       "volume": null,
+       "volume_divine": 3347
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 229.67627906976745,
+       "average": 229.67627906976745,
+       "volume": null,
+       "volume_divine": 5006
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 231.72492741600993,
+       "average": 231.72492741600993,
+       "volume": null,
+       "volume_divine": 4502
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 234.68037763791187,
+       "average": 234.68037763791187,
+       "volume": null,
+       "volume_divine": 5305
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 272.36098981077146,
+       "average": 272.36098981077146,
+       "volume": null,
+       "volume_divine": 4454
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 277.7000391542678,
+       "average": 277.7000391542678,
+       "volume": null,
+       "volume_divine": 4446
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 239.28186335403728,
+       "average": 239.28186335403728,
+       "volume": null,
+       "volume_divine": 4013
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 265.4889597449183,
+       "average": 265.4889597449183,
+       "volume": null,
+       "volume_divine": 4800
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 274.6629526462396,
+       "average": 274.6629526462396,
+       "volume": null,
+       "volume_divine": 5275,
+       "partial": true
+      }
+     ]
+    },
+    "Sovereign Iron": {
+     "item_id": "sovereign-iron",
+     "source": "poe.ninja",
+     "category": "제련의 징표 Forgemark",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 193.64400000000003,
+       "average": 193.64400000000003,
+       "volume": null,
+       "volume_divine": 13.5
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 364.97499999999997,
+       "average": 364.97499999999997,
+       "volume": null,
+       "volume_divine": 145.1
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 514.2719999999999,
+       "average": 514.2719999999999,
+       "volume": null,
+       "volume_divine": 404.5
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 503.72934567085264,
+       "average": 503.72934567085264,
+       "volume": null,
+       "volume_divine": 777.0
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 653.8917647058822,
+       "average": 653.8917647058822,
+       "volume": null,
+       "volume_divine": 980.0
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 950.37,
+       "average": 950.37,
+       "volume": null,
+       "volume_divine": 1420
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1086.3451662404093,
+       "average": 1086.3451662404093,
+       "volume": null,
+       "volume_divine": 1431
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1237.5210000000002,
+       "average": 1237.5210000000002,
+       "volume": null,
+       "volume_divine": 1669
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1373.9279999999999,
+       "average": 1373.9279999999999,
+       "volume": null,
+       "volume_divine": 1928
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1411.956,
+       "average": 1411.956,
+       "volume": null,
+       "volume_divine": 2463
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1678.08,
+       "average": 1678.08,
+       "volume": null,
+       "volume_divine": 2996
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1580.535,
+       "average": 1580.535,
+       "volume": null,
+       "volume_divine": 2298
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1460.64,
+       "average": 1460.64,
+       "volume": null,
+       "volume_divine": 2135
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1709.2160000000001,
+       "average": 1709.2160000000001,
+       "volume": null,
+       "volume_divine": 2738
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1799.28,
+       "average": 1799.28,
+       "volume": null,
+       "volume_divine": 3034,
+       "partial": true
+      }
+     ]
+    },
+    "Incurable Hide": {
+     "item_id": "incurable-hide",
+     "source": "poe.ninja",
+     "category": "제련의 징표 Forgemark",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 20.596949891067542,
+       "average": 20.596949891067542,
+       "volume": null,
+       "volume_divine": 25.42
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 37.04633458646616,
+       "average": 37.04633458646616,
+       "volume": null,
+       "volume_divine": 264.7
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 51.82304609218437,
+       "average": 51.82304609218437,
+       "volume": null,
+       "volume_divine": 895.2
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 57.774289491077326,
+       "average": 57.774289491077326,
+       "volume": null,
+       "volume_divine": 1588
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 79.3035294117647,
+       "average": 79.3035294117647,
+       "volume": null,
+       "volume_divine": 2206
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 101.17102473498232,
+       "average": 101.17102473498232,
+       "volume": null,
+       "volume_divine": 3361
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 118.33795396419436,
+       "average": 118.33795396419436,
+       "volume": null,
+       "volume_divine": 2968
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 98.3126511627907,
+       "average": 98.3126511627907,
+       "volume": null,
+       "volume_divine": 2807
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 101.19220240564081,
+       "average": 101.19220240564081,
+       "volume": null,
+       "volume_divine": 3230
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 95.72636060718253,
+       "average": 95.72636060718253,
+       "volume": null,
+       "volume_divine": 3969
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 123.12663755458516,
+       "average": 123.12663755458516,
+       "volume": null,
+       "volume_divine": 4310
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 106.82619420516836,
+       "average": 106.82619420516836,
+       "volume": null,
+       "volume_divine": 3477
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 93.87308488612838,
+       "average": 93.87308488612838,
+       "volume": null,
+       "volume_divine": 3183
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 102.59713033080908,
+       "average": 102.59713033080908,
+       "volume": null,
+       "volume_divine": 3337
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 117.77715877437326,
+       "average": 117.77715877437326,
+       "volume": null,
+       "volume_divine": 3813,
+       "partial": true
+      }
+     ]
+    },
+    "Undying Hide": {
+     "item_id": "undying-hide",
+     "source": "poe.ninja",
+     "category": "제련의 징표 Forgemark",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 112.796,
+       "average": 112.796,
+       "volume": null,
+       "volume_divine": 4
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 288.611,
+       "average": 288.611,
+       "volume": null,
+       "volume_divine": 54.14
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 489.435,
+       "average": 489.435,
+       "volume": null,
+       "volume_divine": 213.5
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 501.6057501652346,
+       "average": 501.6057501652346,
+       "volume": null,
+       "volume_divine": 580.7
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 652.0972549019608,
+       "average": 652.0972549019608,
+       "volume": null,
+       "volume_divine": 726.3
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 873.3439929328622,
+       "average": 873.3439929328622,
+       "volume": null,
+       "volume_divine": 1031
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1150.036,
+       "average": 1150.036,
+       "volume": null,
+       "volume_divine": 990.7
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1171.2790000000002,
+       "average": 1171.2790000000002,
+       "volume": null,
+       "volume_divine": 1214
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1269.9882206553298,
+       "average": 1269.9882206553298,
+       "volume": null,
+       "volume_divine": 1304
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1356.0303591262496,
+       "average": 1356.0303591262496,
+       "volume": null,
+       "volume_divine": 1736
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1714.56,
+       "average": 1714.56,
+       "volume": null,
+       "volume_divine": 1905
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1626.57,
+       "average": 1626.57,
+       "volume": null,
+       "volume_divine": 1847
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1357.0645962732922,
+       "average": 1357.0645962732922,
+       "volume": null,
+       "volume_divine": 1495
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1698.878,
+       "average": 1698.878,
+       "volume": null,
+       "volume_divine": 1880
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1735.821727019499,
+       "average": 1735.821727019499,
+       "volume": null,
+       "volume_divine": 2112,
+       "partial": true
+      }
+     ]
+    },
+    "Auric Gold": {
+     "item_id": "auric-gold",
+     "source": "poe.ninja",
+     "category": "제련의 징표 Forgemark",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 29.71,
+       "average": 29.71,
+       "volume": null,
+       "volume_divine": 20.45
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 95.94050751879698,
+       "average": 95.94050751879698,
+       "volume": null,
+       "volume_divine": 376.7
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 208.3462124248497,
+       "average": 208.3462124248497,
+       "volume": null,
+       "volume_divine": 1298
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 243.02676801057498,
+       "average": 243.02676801057498,
+       "volume": null,
+       "volume_divine": 2311
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 302.16784313725486,
+       "average": 302.16784313725486,
+       "volume": null,
+       "volume_divine": 2717
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 391.293816254417,
+       "average": 391.293816254417,
+       "volume": null,
+       "volume_divine": 3627
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 441.6026086956522,
+       "average": 441.6026086956522,
+       "volume": null,
+       "volume_divine": 3323
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 445.06781395348844,
+       "average": 445.06781395348844,
+       "volume": null,
+       "volume_divine": 4280
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 478.8373289091663,
+       "average": 478.8373289091663,
+       "volume": null,
+       "volume_divine": 5096
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 581.5069233617178,
+       "average": 581.5069233617178,
+       "volume": null,
+       "volume_divine": 7616
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 628.5764192139737,
+       "average": 628.5764192139737,
+       "volume": null,
+       "volume_divine": 5717
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 598.0584573218481,
+       "average": 598.0584573218481,
+       "volume": null,
+       "volume_divine": 5532
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 598.6456728778468,
+       "average": 598.6456728778468,
+       "volume": null,
+       "volume_divine": 4290
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 712.8234356317259,
+       "average": 712.8234356317259,
+       "volume": null,
+       "volume_divine": 5434
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 651.309192200557,
+       "average": 651.309192200557,
+       "volume": null,
+       "volume_divine": 6369,
+       "partial": true
+      }
+     ]
+    },
+    "Eternal Gold": {
+     "item_id": "eternal-gold",
+     "source": "poe.ninja",
+     "category": "제련의 징표 Forgemark",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 147.352,
+       "average": 147.352,
+       "volume": null,
+       "volume_divine": 5.33
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 326.793,
+       "average": 326.793,
+       "volume": null,
+       "volume_divine": 63.01
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 502.58399999999995,
+       "average": 502.58399999999995,
+       "volume": null,
+       "volume_divine": 256.9
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 482.61830799735617,
+       "average": 482.61830799735617,
+       "volume": null,
+       "volume_divine": 802.9
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 637.5341176470588,
+       "average": 637.5341176470588,
+       "volume": null,
+       "volume_divine": 941.9
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 853.4711130742049,
+       "average": 853.4711130742049,
+       "volume": null,
+       "volume_divine": 1133
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1049.7854731457799,
+       "average": 1049.7854731457799,
+       "volume": null,
+       "volume_divine": 1079
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1135.4971162790698,
+       "average": 1135.4971162790698,
+       "volume": null,
+       "volume_divine": 1662
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1248.2110327664868,
+       "average": 1248.2110327664868,
+       "volume": null,
+       "volume_divine": 1715
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1439.109,
+       "average": 1439.109,
+       "volume": null,
+       "volume_divine": 2107
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1617.2800000000002,
+       "average": 1617.2800000000002,
+       "volume": null,
+       "volume_divine": 2190
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1595.8799999999999,
+       "average": 1595.8799999999999,
+       "volume": null,
+       "volume_divine": 2211
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1448.468,
+       "average": 1448.468,
+       "volume": null,
+       "volume_divine": 1958
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1674.7560000000003,
+       "average": 1674.7560000000003,
+       "volume": null,
+       "volume_divine": 2505
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 1772.8200000000002,
+       "average": 1772.8200000000002,
+       "volume": null,
+       "volume_divine": 2666,
+       "partial": true
+      }
+     ]
+    },
+    "Raw Bloodstone": {
+     "item_id": "raw-bloodstone",
+     "source": "poe.ninja",
+     "category": "제련의 징표 Forgemark",
+     "first_date": "2026-12-12",
+     "last_date": "2026-12-26",
+     "days": [
+      {
+       "date": "2026-12-12",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 4.53,
+       "average": 4.53,
+       "volume": null,
+       "volume_divine": 0.5306
+      },
+      {
+       "date": "2026-12-13",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 9.47,
+       "average": 9.47,
+       "volume": null,
+       "volume_divine": 4.6
+      },
+      {
+       "date": "2026-12-14",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 19.32384769539078,
+       "average": 19.32384769539078,
+       "volume": null,
+       "volume_divine": 23.64
+      },
+      {
+       "date": "2026-12-15",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 19.174818241903502,
+       "average": 19.174818241903502,
+       "volume": null,
+       "volume_divine": 34.46
+      },
+      {
+       "date": "2026-12-16",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 26.779607843137253,
+       "average": 26.779607843137253,
+       "volume": null,
+       "volume_divine": 63.3
+      },
+      {
+       "date": "2026-12-17",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 37.72659010600706,
+       "average": 37.72659010600706,
+       "volume": null,
+       "volume_divine": 83.23
+      },
+      {
+       "date": "2026-12-18",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 50.303938618925834,
+       "average": 50.303938618925834,
+       "volume": null,
+       "volume_divine": 89.38
+      },
+      {
+       "date": "2026-12-19",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 42.85423255813954,
+       "average": 42.85423255813954,
+       "volume": null,
+       "volume_divine": 88.13
+      },
+      {
+       "date": "2026-12-20",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 41.98954790543343,
+       "average": 41.98954790543343,
+       "volume": null,
+       "volume_divine": 109.9
+      },
+      {
+       "date": "2026-12-21",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 48.36582747130692,
+       "average": 48.36582747130692,
+       "volume": null,
+       "volume_divine": 138.2
+      },
+      {
+       "date": "2026-12-22",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 58.07860262008734,
+       "average": 58.07860262008734,
+       "volume": null,
+       "volume_divine": 169.7
+      },
+      {
+       "date": "2026-12-23",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 68.97439310884886,
+       "average": 68.97439310884886,
+       "volume": null,
+       "volume_divine": 201.7
+      },
+      {
+       "date": "2026-12-24",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 80.89465838509318,
+       "average": 80.89465838509318,
+       "volume": null,
+       "volume_divine": 230.8
+      },
+      {
+       "date": "2026-12-25",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 88.03850139497808,
+       "average": 88.03850139497808,
+       "volume": null,
+       "volume_divine": 272.6
+      },
+      {
+       "date": "2026-12-26",
+       "open": null,
+       "high": null,
+       "low": null,
+       "close": 99.57660167130919,
+       "average": 99.57660167130919,
+       "volume": null,
+       "volume_divine": 334.0,
        "partial": true
       }
      ]
@@ -9256,6 +11362,7 @@ window.CURRENCY_DATA = {
    "currencies": {
     "Mirror of Kalandra": {
      "item_id": 295,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-06",
      "last_date": "2026-12-07",
@@ -10101,6 +12208,7 @@ window.CURRENCY_DATA = {
     },
     "Hinekora's Lock": {
      "item_id": 4287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -10955,6 +13063,7 @@ window.CURRENCY_DATA = {
     },
     "Divine Orb": {
      "item_id": 291,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-04",
      "last_date": "2026-12-07",
@@ -11818,6 +13927,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Exalted Orb": {
      "item_id": 4285,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -12672,6 +14782,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Chaos Orb": {
      "item_id": 4277,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -13526,6 +15637,7 @@ window.CURRENCY_DATA = {
     },
     "Greater Chaos Orb": {
      "item_id": 4275,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -14380,6 +16492,7 @@ window.CURRENCY_DATA = {
     },
     "Chaos Orb": {
      "item_id": 287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-04",
      "last_date": "2026-12-07",
@@ -15243,6 +17356,7 @@ window.CURRENCY_DATA = {
     },
     "Fracturing Orb": {
      "item_id": 294,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -16097,6 +18211,7 @@ window.CURRENCY_DATA = {
     },
     "Orb of Annulment": {
      "item_id": 292,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -16951,6 +19066,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Jeweller's Orb": {
      "item_id": 4015,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -17805,6 +19921,7 @@ window.CURRENCY_DATA = {
     },
     "Preserved Collarbone": {
      "item_id": 4383,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -18659,6 +20776,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Jawbone": {
      "item_id": 4373,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -19513,6 +21631,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Rib": {
      "item_id": 4379,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -20367,6 +22486,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Collarbone": {
      "item_id": 4385,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -21221,6 +23341,7 @@ window.CURRENCY_DATA = {
     },
     "Altered Collarbone": {
      "item_id": 13977,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -22075,6 +24196,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Light": {
      "item_id": 4351,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -22929,6 +25051,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Whittling": {
      "item_id": 420,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -23783,6 +25906,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Annulment": {
      "item_id": 432,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -24637,6 +26761,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Erasure": {
      "item_id": 421,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -25491,6 +27616,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Annulment": {
      "item_id": 433,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -26345,6 +28471,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Erasure": {
      "item_id": 422,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -27199,6 +29326,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Skill Gem (Level 20)": {
      "item_id": 4593,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -28053,6 +30181,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Spirit Gem (Level 20)": {
      "item_id": 4553,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -28907,6 +31036,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Exodus": {
      "item_id": 4651,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -29761,6 +31891,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Omen": {
      "item_id": 4653,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -30615,6 +32746,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Augury": {
      "item_id": 4655,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -31469,6 +33601,7 @@ window.CURRENCY_DATA = {
     },
     "Uul-Netol's Embrace": {
      "item_id": 4641,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-06",
      "last_date": "2026-12-07",
@@ -32314,6 +34447,7 @@ window.CURRENCY_DATA = {
     },
     "Tul's Stillness": {
      "item_id": 4639,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -33168,6 +35302,7 @@ window.CURRENCY_DATA = {
     },
     "Atalui's Bloodletting": {
      "item_id": 4595,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -34022,6 +36157,7 @@ window.CURRENCY_DATA = {
     },
     "Rigwald's Ferocity": {
      "item_id": 4649,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -34876,6 +37012,7 @@ window.CURRENCY_DATA = {
     },
     "Vorana's Siege": {
      "item_id": 14011,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -35730,6 +37867,7 @@ window.CURRENCY_DATA = {
     },
     "Garukhan's Resolve": {
      "item_id": 4645,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -36584,6 +38722,7 @@ window.CURRENCY_DATA = {
     },
     "Dialla's Desire": {
      "item_id": 4629,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -37438,6 +39577,7 @@ window.CURRENCY_DATA = {
     },
     "Rakiata's Flow": {
      "item_id": 4643,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -38292,6 +40432,7 @@ window.CURRENCY_DATA = {
     },
     "Her Declaration": {
      "item_id": 13983,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -39146,6 +41287,7 @@ window.CURRENCY_DATA = {
     },
     "Atziri's Communion": {
      "item_id": 15013,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -40000,6 +42142,7 @@ window.CURRENCY_DATA = {
     },
     "Seraph's Heart": {
      "item_id": 13987,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -40854,6 +42997,7 @@ window.CURRENCY_DATA = {
     },
     "Refined Sibilant Catalyst": {
      "item_id": 13939,
+     "source": "poe2scout",
      "category": "균열 Breach",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -41708,6 +43852,7 @@ window.CURRENCY_DATA = {
     },
     "Refined Reaver Catalyst": {
      "item_id": 13937,
+     "source": "poe2scout",
      "category": "균열 Breach",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -42562,6 +44707,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Blacksmith's Infuser": {
      "item_id": 13873,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -43416,6 +45562,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Arcanist's Infuser": {
      "item_id": 13875,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -44270,6 +46417,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Armourer's Infuser": {
      "item_id": 13871,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -45124,6 +47272,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Catalysing Infuser": {
      "item_id": 13877,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -45978,6 +48127,7 @@ window.CURRENCY_DATA = {
     },
     "Architect's Orb": {
      "item_id": 5184,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -46832,6 +48982,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Cultivation Orb": {
      "item_id": 5192,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -47686,6 +49837,7 @@ window.CURRENCY_DATA = {
     },
     "Crystallised Corruption": {
      "item_id": 5186,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -48538,8 +50690,855 @@ window.CURRENCY_DATA = {
       }
      ]
     },
+    "Jiquani's Thesis": {
+     "item_id": 5204,
+     "source": "poe2scout",
+     "category": "사원 Temple",
+     "first_date": "2026-09-06",
+     "last_date": "2026-12-07",
+     "days": [
+      {
+       "date": "2026-09-06",
+       "open": 1278.1465212836533,
+       "high": 3493.1166444985965,
+       "low": 1113.7365009974365,
+       "close": 3056.8448099612106,
+       "average": 2159.5175047166017,
+       "volume": 13
+      },
+      {
+       "date": "2026-09-07",
+       "open": 2474.2778030219893,
+       "high": 5015.597461420174,
+       "low": 2177.7601440914727,
+       "close": 5015.597461420174,
+       "average": 3548.450928049859,
+       "volume": 49
+      },
+      {
+       "date": "2026-09-08",
+       "open": 5859.278219405528,
+       "high": 14280.00923445864,
+       "low": 4740.03872512433,
+       "close": 13745.573513277495,
+       "average": 8287.95380466829,
+       "volume": 77
+      },
+      {
+       "date": "2026-09-09",
+       "open": 13532.810798344452,
+       "high": 26713.45521125929,
+       "low": 11178.765577047765,
+       "close": 26713.45521125929,
+       "average": 16665.97659932411,
+       "volume": 79
+      },
+      {
+       "date": "2026-09-10",
+       "open": 27310.968858956236,
+       "high": 41822.74684011951,
+       "low": 17392.15367774308,
+       "close": 26065.034361704293,
+       "average": 24774.325664866046,
+       "volume": 84
+      },
+      {
+       "date": "2026-09-11",
+       "open": 25086.480747243662,
+       "high": 29699.75374000956,
+       "low": 19092.392572415127,
+       "close": 29699.75374000956,
+       "average": 24039.788799528877,
+       "volume": 127
+      },
+      {
+       "date": "2026-09-12",
+       "open": 33025.79134923828,
+       "high": 48537.57666347362,
+       "low": 32169.156488385637,
+       "close": 37626.698191197866,
+       "average": 39631.046903658615,
+       "volume": 112
+      },
+      {
+       "date": "2026-09-13",
+       "open": 35898.188734929485,
+       "high": 41751.256486050974,
+       "low": 31551.15520646503,
+       "close": 41751.256486050974,
+       "average": 35397.92440588372,
+       "volume": 136
+      },
+      {
+       "date": "2026-09-14",
+       "open": 44283.824816045155,
+       "high": 71256.84507231464,
+       "low": 41596.61253355967,
+       "close": 48132.75626208866,
+       "average": 51387.733382641156,
+       "volume": 133
+      },
+      {
+       "date": "2026-09-15",
+       "open": 50689.34009064611,
+       "high": 57433.45130826012,
+       "low": 45766.838536199706,
+       "close": 50480.287428364674,
+       "average": 50858.06276669112,
+       "volume": 123
+      },
+      {
+       "date": "2026-09-16",
+       "open": 52746.351597238274,
+       "high": 81316.46626082198,
+       "low": 47923.77169086709,
+       "close": 73014.63005157355,
+       "average": 59967.87670946104,
+       "volume": 128
+      },
+      {
+       "date": "2026-09-17",
+       "open": 78711.91635932472,
+       "high": 82628.12408767523,
+       "low": 57532.817067821,
+       "close": 64047.01118434706,
+       "average": 68493.88508521266,
+       "volume": 93
+      },
+      {
+       "date": "2026-09-18",
+       "open": 62186.53057239657,
+       "high": 82643.01897770082,
+       "low": 62186.53057239657,
+       "close": 78068.13140400015,
+       "average": 72464.59437139511,
+       "volume": 124
+      },
+      {
+       "date": "2026-09-19",
+       "open": 83745.29214183049,
+       "high": 85992.63055089038,
+       "low": 50278.36136149278,
+       "close": 51473.82721088538,
+       "average": 68868.83215623636,
+       "volume": 143
+      },
+      {
+       "date": "2026-09-20",
+       "open": 58258.52912800291,
+       "high": 69318.26885081228,
+       "low": 45013.36124833378,
+       "close": 69182.07817087199,
+       "average": 56637.32366056394,
+       "volume": 180
+      },
+      {
+       "date": "2026-09-21",
+       "open": 69363.21921402986,
+       "high": 79731.31659127127,
+       "low": 61932.40503130083,
+       "close": 65128.556954449654,
+       "average": 70490.63924208876,
+       "volume": 127
+      },
+      {
+       "date": "2026-09-22",
+       "open": 65779.72194247894,
+       "high": 93895.66593756397,
+       "low": 64868.48878561796,
+       "close": 67802.01701021875,
+       "average": 71460.17116711447,
+       "volume": 127
+      },
+      {
+       "date": "2026-09-23",
+       "open": 65324.975348390595,
+       "high": 92024.549211509,
+       "low": 65324.975348390595,
+       "close": 72831.37032906114,
+       "average": 75161.48881187824,
+       "volume": 102
+      },
+      {
+       "date": "2026-09-24",
+       "open": 73311.7093011563,
+       "high": 84657.37206625006,
+       "low": 70759.43318179909,
+       "close": 72723.44664107235,
+       "average": 77600.42807068801,
+       "volume": 97
+      },
+      {
+       "date": "2026-09-25",
+       "open": 71693.31948755158,
+       "high": 85383.13669064273,
+       "low": 60240.65943976296,
+       "close": 60240.65943976296,
+       "average": 75005.31745132671,
+       "volume": 116
+      },
+      {
+       "date": "2026-09-26",
+       "open": 74584.57027267861,
+       "high": 151157.72700653097,
+       "low": 68863.15977824575,
+       "close": 106439.95952260426,
+       "average": 92280.70398040286,
+       "volume": 142
+      },
+      {
+       "date": "2026-09-27",
+       "open": 109808.1033793593,
+       "high": 109808.1033793593,
+       "low": 97385.92213297778,
+       "close": 99729.56975185669,
+       "average": 104248.54481715838,
+       "volume": 110
+      },
+      {
+       "date": "2026-09-28",
+       "open": 102881.25863798818,
+       "high": 104597.27090439516,
+       "low": 85574.30161904954,
+       "close": 86202.16792419547,
+       "average": 94883.3671899491,
+       "volume": 124
+      },
+      {
+       "date": "2026-09-29",
+       "open": 88080.8677257682,
+       "high": 263180.23765168455,
+       "low": 88080.8677257682,
+       "close": 263180.23765168455,
+       "average": 112154.72920336688,
+       "volume": 75
+      },
+      {
+       "date": "2026-09-30",
+       "open": 127116.2976956524,
+       "high": 210313.92112871885,
+       "low": 127116.2976956524,
+       "close": 163985.4117510855,
+       "average": 166149.35986466645,
+       "volume": 94
+      },
+      {
+       "date": "2026-10-01",
+       "open": 167529.1387295957,
+       "high": 195413.2397332256,
+       "low": 125535.5938930689,
+       "close": 128565.30724839398,
+       "average": 156403.63099977886,
+       "volume": 100
+      },
+      {
+       "date": "2026-10-02",
+       "open": 139302.42326908707,
+       "high": 148917.66752382985,
+       "low": 128274.97027187429,
+       "close": 140100.09802825292,
+       "average": 138240.96096418102,
+       "volume": 89
+      },
+      {
+       "date": "2026-10-03",
+       "open": 143013.7087350043,
+       "high": 145663.88587875228,
+       "low": 118144.53426995708,
+       "close": 137891.62551441282,
+       "average": 137518.58599530312,
+       "volume": 105
+      },
+      {
+       "date": "2026-10-04",
+       "open": 132119.35329160036,
+       "high": 169279.48947649152,
+       "low": 130628.84993900517,
+       "close": 169279.48947649152,
+       "average": 141960.41928598806,
+       "volume": 100
+      },
+      {
+       "date": "2026-10-05",
+       "open": 154151.326769368,
+       "high": 331382.1662072426,
+       "low": 123320.39211187874,
+       "close": 234201.02661375748,
+       "average": 202949.33995958063,
+       "volume": 139
+      },
+      {
+       "date": "2026-10-06",
+       "open": 245131.60685397932,
+       "high": 257249.56632959546,
+       "low": 200788.0664782005,
+       "close": 218873.9073631668,
+       "average": 230522.19063122894,
+       "volume": 72
+      },
+      {
+       "date": "2026-10-07",
+       "open": 216931.94422756904,
+       "high": 268501.86535173276,
+       "low": 202494.67030027823,
+       "close": 235334.79209141844,
+       "average": 234213.38593346433,
+       "volume": 60
+      },
+      {
+       "date": "2026-10-08",
+       "open": 247960.36863033488,
+       "high": 502130.12681945437,
+       "low": 237957.87334679268,
+       "close": 283768.97283638956,
+       "average": 289441.2927618727,
+       "volume": 94
+      },
+      {
+       "date": "2026-10-09",
+       "open": 307410.2589437231,
+       "high": 468087.98479102587,
+       "low": 152280.43493474027,
+       "close": 169572.6156035021,
+       "average": 253576.6192144694,
+       "volume": 160
+      },
+      {
+       "date": "2026-10-10",
+       "open": 170364.61644706622,
+       "high": 246698.63098044653,
+       "low": 170364.61644706622,
+       "close": 208966.27457233542,
+       "average": 199348.31692008453,
+       "volume": 106
+      },
+      {
+       "date": "2026-10-11",
+       "open": 200128.584795874,
+       "high": 257866.2919319185,
+       "low": 192606.81037726047,
+       "close": 232179.92070987832,
+       "average": 217702.42764741194,
+       "volume": 103
+      },
+      {
+       "date": "2026-10-12",
+       "open": 233801.91121947212,
+       "high": 318034.5250548722,
+       "low": 179661.44938607674,
+       "close": 184757.62251134714,
+       "average": 223320.0835236221,
+       "volume": 66
+      },
+      {
+       "date": "2026-10-13",
+       "open": 168854.66986330066,
+       "high": 219035.53596015665,
+       "low": 168854.66986330066,
+       "close": 194839.86702486107,
+       "average": 197163.39603852344,
+       "volume": 52
+      },
+      {
+       "date": "2026-10-14",
+       "open": 194816.74940500513,
+       "high": 206758.33109191325,
+       "low": 174955.9894114164,
+       "close": 177134.53771475825,
+       "average": 191140.86277248428,
+       "volume": 62
+      },
+      {
+       "date": "2026-10-15",
+       "open": 171018.58239831164,
+       "high": 187201.9064844302,
+       "low": 156150.81865248026,
+       "close": 174185.62061637707,
+       "average": 173663.0250996318,
+       "volume": 50
+      },
+      {
+       "date": "2026-10-16",
+       "open": 175717.04943564264,
+       "high": 197385.55898163674,
+       "low": 155619.23196490045,
+       "close": 175586.58032642046,
+       "average": 173429.2337871009,
+       "volume": 66
+      },
+      {
+       "date": "2026-10-17",
+       "open": 168970.83640033018,
+       "high": 239754.28819107832,
+       "low": 157631.09116725164,
+       "close": 176255.44750584097,
+       "average": 184111.183040537,
+       "volume": 51
+      },
+      {
+       "date": "2026-10-18",
+       "open": 182607.78019879226,
+       "high": 211878.46516253194,
+       "low": 104630.77226925128,
+       "close": 179516.14103554637,
+       "average": 163150.89051275968,
+       "volume": 72
+      },
+      {
+       "date": "2026-10-19",
+       "open": 179762.94104705777,
+       "high": 197167.21004507277,
+       "low": 167317.68276724144,
+       "close": 181109.63605799136,
+       "average": 179925.83289199017,
+       "volume": 42
+      },
+      {
+       "date": "2026-10-20",
+       "open": 176463.88328686755,
+       "high": 179704.59115742097,
+       "low": 140716.49263666317,
+       "close": 179704.59115742097,
+       "average": 162251.31999597792,
+       "volume": 46
+      },
+      {
+       "date": "2026-10-21",
+       "open": 155733.2432679043,
+       "high": 188908.78540004021,
+       "low": 131967.21172070445,
+       "close": 188908.78540004021,
+       "average": 164793.36087738335,
+       "volume": 42
+      },
+      {
+       "date": "2026-10-22",
+       "open": 206033.96271485192,
+       "high": 220129.99294718078,
+       "low": 157891.89537827775,
+       "close": 209037.64955465763,
+       "average": 199878.87066206092,
+       "volume": 45
+      },
+      {
+       "date": "2026-10-23",
+       "open": 200322.47914139484,
+       "high": 210578.4154156989,
+       "low": 183417.0703176583,
+       "close": 206488.31742448432,
+       "average": 199765.80454879662,
+       "volume": 46
+      },
+      {
+       "date": "2026-10-24",
+       "open": 192749.02225378976,
+       "high": 216649.42400526293,
+       "low": 162016.92944834323,
+       "close": 216649.42400526293,
+       "average": 191418.7097792941,
+       "volume": 50
+      },
+      {
+       "date": "2026-10-25",
+       "open": 191499.6004759787,
+       "high": 236970.89283512995,
+       "low": 180924.59482960118,
+       "close": 188151.65894955574,
+       "average": 204770.6545796694,
+       "volume": 38
+      },
+      {
+       "date": "2026-10-26",
+       "open": 200054.85172639662,
+       "high": 200054.85172639662,
+       "low": 179862.26384247738,
+       "close": 187317.61983720277,
+       "average": 191440.33681539295,
+       "volume": 30
+      },
+      {
+       "date": "2026-10-27",
+       "open": 186459.7580767649,
+       "high": 201268.23732312545,
+       "low": 162668.99731518212,
+       "close": 182912.51475161855,
+       "average": 188016.44719157205,
+       "volume": 34
+      },
+      {
+       "date": "2026-10-28",
+       "open": 184976.77837758113,
+       "high": 216536.2814678239,
+       "low": 75233.48468755628,
+       "close": 165896.535254185,
+       "average": 180169.51059364085,
+       "volume": 52
+      },
+      {
+       "date": "2026-10-29",
+       "open": 156784.35306141613,
+       "high": 212161.8863538146,
+       "low": 156784.35306141613,
+       "close": 176912.78166885895,
+       "average": 187850.85501818993,
+       "volume": 29
+      },
+      {
+       "date": "2026-10-30",
+       "open": 166661.97526522464,
+       "high": 226954.59609649834,
+       "low": 154400.4009425755,
+       "close": 180411.92553947476,
+       "average": 198082.41735879588,
+       "volume": 32
+      },
+      {
+       "date": "2026-10-31",
+       "open": 192069.78888452938,
+       "high": 300581.5338221008,
+       "low": 183367.60583412182,
+       "close": 300581.5338221008,
+       "average": 222887.24319959027,
+       "volume": 37
+      },
+      {
+       "date": "2026-11-01",
+       "open": 266172.56487778906,
+       "high": 315116.3996849792,
+       "low": 240869.5409612348,
+       "close": 258124.5865207993,
+       "average": 266771.97193594114,
+       "volume": 28
+      },
+      {
+       "date": "2026-11-02",
+       "open": 256135.95550324407,
+       "high": 268312.20658873854,
+       "low": 208815.2104879705,
+       "close": 208815.2104879705,
+       "average": 243180.89929503217,
+       "volume": 23
+      },
+      {
+       "date": "2026-11-03",
+       "open": 240262.46819042714,
+       "high": 249800.72723581354,
+       "low": 218738.15298193236,
+       "close": 218738.15298193236,
+       "average": 233231.5603353851,
+       "volume": 36
+      },
+      {
+       "date": "2026-11-04",
+       "open": 241769.78741104784,
+       "high": 281057.99995329825,
+       "low": 150049.3731327693,
+       "close": 262372.5916274021,
+       "average": 252315.47246189436,
+       "volume": 22
+      },
+      {
+       "date": "2026-11-05",
+       "open": 273542.36464517604,
+       "high": 352376.9424198424,
+       "low": 202375.54323537485,
+       "close": 202375.54323537485,
+       "average": 262877.1025535088,
+       "volume": 24
+      },
+      {
+       "date": "2026-11-06",
+       "open": 190539.21617035335,
+       "high": 227116.51331425458,
+       "low": 157705.2922517956,
+       "close": 179445.25117047588,
+       "average": 187779.27293393525,
+       "volume": 23
+      },
+      {
+       "date": "2026-11-07",
+       "open": 227177.137528956,
+       "high": 251301.46751534587,
+       "low": 177292.83807496174,
+       "close": 197384.496536305,
+       "average": 213969.9221225898,
+       "volume": 21
+      },
+      {
+       "date": "2026-11-08",
+       "open": 198945.2024841325,
+       "high": 397714.93067563744,
+       "low": 173121.13336986053,
+       "close": 276056.4455673981,
+       "average": 254365.39303537644,
+       "volume": 21
+      },
+      {
+       "date": "2026-11-09",
+       "open": 242210.02914050577,
+       "high": 258018.8826155084,
+       "low": 32169.815608919384,
+       "close": 152790.74938918775,
+       "average": 214454.1000620378,
+       "volume": 25
+      },
+      {
+       "date": "2026-11-10",
+       "open": 191116.61003717475,
+       "high": 199392.3880111508,
+       "low": 100723.9955789519,
+       "close": 130215.52409869,
+       "average": 167330.86070560283,
+       "volume": 21
+      },
+      {
+       "date": "2026-11-11",
+       "open": 146188.56414911314,
+       "high": 157668.0548196134,
+       "low": 106598.71071016924,
+       "close": 108922.7610513383,
+       "average": 135585.45887564216,
+       "volume": 22
+      },
+      {
+       "date": "2026-11-12",
+       "open": 136588.72376919887,
+       "high": 152009.9356647013,
+       "low": 87353.97844119967,
+       "close": 97795.46461292627,
+       "average": 127864.12618301378,
+       "volume": 23
+      },
+      {
+       "date": "2026-11-13",
+       "open": 99818.67282964375,
+       "high": 142278.1010480307,
+       "low": 94845.61990292539,
+       "close": 123859.29239794472,
+       "average": 121632.2442356531,
+       "volume": 21
+      },
+      {
+       "date": "2026-11-14",
+       "open": 143155.4669040753,
+       "high": 165652.1501277776,
+       "low": 111509.12027050964,
+       "close": 136246.09118778288,
+       "average": 142929.8041708872,
+       "volume": 13
+      },
+      {
+       "date": "2026-11-15",
+       "open": 106005.34860682196,
+       "high": 200093.84115249192,
+       "low": 106005.34860682196,
+       "close": 188175.20118063866,
+       "average": 171664.3092812216,
+       "volume": 10
+      },
+      {
+       "date": "2026-11-16",
+       "open": 128351.00303220376,
+       "high": 209832.18729254906,
+       "low": 121673.39814325096,
+       "close": 121673.39814325096,
+       "average": 167468.91547942942,
+       "volume": 11
+      },
+      {
+       "date": "2026-11-17",
+       "open": 108931.59116574265,
+       "high": 174370.3642738543,
+       "low": 106954.96833064333,
+       "close": 106954.96833064333,
+       "average": 138202.18503459592,
+       "volume": 23
+      },
+      {
+       "date": "2026-11-18",
+       "open": 127479.45833333334,
+       "high": 127479.45833333334,
+       "low": 69925.86277023802,
+       "close": 79948.03112499346,
+       "average": 102101.82901883493,
+       "volume": 16
+      },
+      {
+       "date": "2026-11-19",
+       "open": 85086.71815664117,
+       "high": 193240.7735019601,
+       "low": 85086.71815664117,
+       "close": 193240.7735019601,
+       "average": 130734.7460613591,
+       "volume": 5
+      },
+      {
+       "date": "2026-11-20",
+       "open": 156912.35816596198,
+       "high": 165984.7902467344,
+       "low": 107598.03179190753,
+       "close": 116001.82161261908,
+       "average": 136556.7844562328,
+       "volume": 11
+      },
+      {
+       "date": "2026-11-21",
+       "open": 88330.50472563304,
+       "high": 151772.6111428419,
+       "low": 80530.23613445203,
+       "close": 86714.79598364481,
+       "average": 114018.62938892045,
+       "volume": 12
+      },
+      {
+       "date": "2026-11-22",
+       "open": 121592.63051819334,
+       "high": 151609.85606458219,
+       "low": 101396.07757240014,
+       "close": 101396.07757240014,
+       "average": 130983.75380947947,
+       "volume": 14
+      },
+      {
+       "date": "2026-11-23",
+       "open": 110758.36534119568,
+       "high": 153531.09206290313,
+       "low": 110758.36534119568,
+       "close": 152538.1866665859,
+       "average": 138088.64076686162,
+       "volume": 9
+      },
+      {
+       "date": "2026-11-24",
+       "open": 124423.36746856615,
+       "high": 210330.18688972256,
+       "low": 18605.496183206105,
+       "close": 193379.78491048075,
+       "average": 133831.81336648355,
+       "volume": 11
+      },
+      {
+       "date": "2026-11-25",
+       "open": 195014.20324847515,
+       "high": 270469.68175044644,
+       "low": 118143.85065946002,
+       "close": 118143.85065946002,
+       "average": 195897.09891128028,
+       "volume": 15
+      },
+      {
+       "date": "2026-11-26",
+       "open": 159899.63855961474,
+       "high": 159899.63855961474,
+       "low": 98571.29471134527,
+       "close": 104461.28474685583,
+       "average": 125354.84831451994,
+       "volume": 17
+      },
+      {
+       "date": "2026-11-27",
+       "open": 157437.9254303654,
+       "high": 157437.9254303654,
+       "low": 85413.55859217427,
+       "close": 93996.2265775439,
+       "average": 114095.75100283115,
+       "volume": 13
+      },
+      {
+       "date": "2026-11-28",
+       "open": 94614.48654433216,
+       "high": 112963.0485896194,
+       "low": 73090.6258118385,
+       "close": 73090.6258118385,
+       "average": 96842.5222757046,
+       "volume": 17
+      },
+      {
+       "date": "2026-11-29",
+       "open": 79582.33648265408,
+       "high": 129052.17720893509,
+       "low": 79582.33648265408,
+       "close": 80096.02955609203,
+       "average": 108788.03375041098,
+       "volume": 13
+      },
+      {
+       "date": "2026-11-30",
+       "open": 112673.81359040014,
+       "high": 133605.32265545154,
+       "low": 111755.79547106693,
+       "close": 132020.5361140138,
+       "average": 123170.1755107992,
+       "volume": 8
+      },
+      {
+       "date": "2026-12-01",
+       "open": 125375.93574065267,
+       "high": 142971.89449074125,
+       "low": 125375.93574065267,
+       "close": 142971.89449074125,
+       "average": 135603.41735925703,
+       "volume": 4
+      },
+      {
+       "date": "2026-12-02",
+       "open": 153131.2975301774,
+       "high": 153131.2975301774,
+       "low": 153131.2975301774,
+       "close": 153131.2975301774,
+       "average": 153131.2975301774,
+       "volume": 2
+      },
+      {
+       "date": "2026-12-03",
+       "open": 178329.95510991552,
+       "high": 178329.95510991552,
+       "low": 86575.7037095812,
+       "close": 86575.7037095812,
+       "average": 142163.9384783961,
+       "volume": 10
+      },
+      {
+       "date": "2026-12-04",
+       "open": 127237.76546500697,
+       "high": 165750.16196370166,
+       "low": 76690.47448248041,
+       "close": 102232.85379841164,
+       "average": 129544.84507700475,
+       "volume": 10
+      },
+      {
+       "date": "2026-12-05",
+       "open": 85629.96588121184,
+       "high": 132077.8300980767,
+       "low": 85629.96588121184,
+       "close": 132077.8300980767,
+       "average": 107264.09231694411,
+       "volume": 6
+      },
+      {
+       "date": "2026-12-06",
+       "open": 168659.04836537634,
+       "high": 191148.66245368638,
+       "low": 92418.9570476097,
+       "close": 92418.9570476097,
+       "average": 129565.71032034766,
+       "volume": 5
+      },
+      {
+       "date": "2026-12-07",
+       "open": 114544.13520816968,
+       "high": 114544.13520816968,
+       "low": 107920.65770974812,
+       "close": 107920.65770974812,
+       "average": 111232.3964589589,
+       "volume": 2
+      }
+     ]
+    },
     "Quipolatl's Thesis": {
      "item_id": 5206,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-06",
      "last_date": "2026-12-07",
@@ -49385,6 +52384,7 @@ window.CURRENCY_DATA = {
     },
     "Guatelitzi's Thesis": {
      "item_id": 5200,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-09-06",
      "last_date": "2026-12-07",
@@ -50230,6 +53230,7 @@ window.CURRENCY_DATA = {
     },
     "Aldur's Legacy": {
      "item_id": 13607,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -51084,6 +54085,7 @@ window.CURRENCY_DATA = {
     },
     "Serle's Triumph": {
      "item_id": 13589,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -51938,6 +54940,7 @@ window.CURRENCY_DATA = {
     },
     "Cadigan's Epiphany": {
      "item_id": 13591,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -52792,6 +55795,7 @@ window.CURRENCY_DATA = {
     },
     "Astrid's Creativity": {
      "item_id": 13593,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -53646,6 +56650,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Sidereus": {
      "item_id": 13595,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -54500,6 +57505,7 @@ window.CURRENCY_DATA = {
     },
     "Kolr's Hunt": {
      "item_id": 13597,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -55354,6 +58360,7 @@ window.CURRENCY_DATA = {
     },
     "Vorana's Carnage": {
      "item_id": 13599,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -56208,6 +59215,7 @@ window.CURRENCY_DATA = {
     },
     "Thrud's Might": {
      "item_id": 13601,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -57062,6 +60070,7 @@ window.CURRENCY_DATA = {
     },
     "Katla's Gloom": {
      "item_id": 13605,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -57916,6 +60925,7 @@ window.CURRENCY_DATA = {
     },
     "Medved's Tending": {
      "item_id": 13603,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -58770,6 +61780,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Flux": {
      "item_id": 13853,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -59624,6 +62635,7 @@ window.CURRENCY_DATA = {
     },
     "Blazing Flux": {
      "item_id": 13807,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -60478,6 +63490,7 @@ window.CURRENCY_DATA = {
     },
     "Chilling Flux": {
      "item_id": 13809,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -61332,6 +64345,7 @@ window.CURRENCY_DATA = {
     },
     "Crackling Flux": {
      "item_id": 13811,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -62186,6 +65200,7 @@ window.CURRENCY_DATA = {
     },
     "Void Flux": {
      "item_id": 13813,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-09-05",
      "last_date": "2026-12-07",
@@ -63040,6 +66055,7 @@ window.CURRENCY_DATA = {
     },
     "Raven-Touched Shard": {
      "item_id": 13953,
+     "source": "poe2scout",
      "category": "키 Key",
      "first_date": "2026-09-06",
      "last_date": "2026-12-07",
@@ -63891,6 +66907,7 @@ window.CURRENCY_DATA = {
    "currencies": {
     "Mirror of Kalandra": {
      "item_id": 295,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -65618,6 +68635,7 @@ window.CURRENCY_DATA = {
     },
     "Hinekora's Lock": {
      "item_id": 4287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -67354,6 +70372,7 @@ window.CURRENCY_DATA = {
     },
     "Divine Orb": {
      "item_id": 291,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-29",
      "last_date": "2026-12-07",
@@ -69099,6 +72118,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Exalted Orb": {
      "item_id": 4285,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -70835,6 +73855,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Chaos Orb": {
      "item_id": 4277,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -72571,6 +75592,7 @@ window.CURRENCY_DATA = {
     },
     "Greater Chaos Orb": {
      "item_id": 4275,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -74307,6 +77329,7 @@ window.CURRENCY_DATA = {
     },
     "Chaos Orb": {
      "item_id": 287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-29",
      "last_date": "2026-12-07",
@@ -76052,6 +79075,7 @@ window.CURRENCY_DATA = {
     },
     "Fracturing Orb": {
      "item_id": 294,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -77788,6 +80812,7 @@ window.CURRENCY_DATA = {
     },
     "Orb of Annulment": {
      "item_id": 292,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -79524,6 +82549,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Jeweller's Orb": {
      "item_id": 4015,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -81260,6 +84286,7 @@ window.CURRENCY_DATA = {
     },
     "Preserved Collarbone": {
      "item_id": 4383,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -82996,6 +86023,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Jawbone": {
      "item_id": 4373,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -84732,6 +87760,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Rib": {
      "item_id": 4379,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -86468,6 +89497,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Collarbone": {
      "item_id": 4385,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -88204,6 +91234,7 @@ window.CURRENCY_DATA = {
     },
     "Altered Collarbone": {
      "item_id": 13977,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -89940,6 +92971,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Light": {
      "item_id": 4351,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -91676,6 +94708,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Whittling": {
      "item_id": 420,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -93412,6 +96445,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Annulment": {
      "item_id": 432,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -95148,6 +98182,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Erasure": {
      "item_id": 421,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -96884,6 +99919,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Annulment": {
      "item_id": 433,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -98620,6 +101656,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Erasure": {
      "item_id": 422,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -100356,6 +103393,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Skill Gem (Level 20)": {
      "item_id": 4593,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -102092,6 +105130,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Spirit Gem (Level 20)": {
      "item_id": 4553,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -103828,6 +106867,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Exodus": {
      "item_id": 4651,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -105555,6 +108595,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Omen": {
      "item_id": 4653,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -107282,6 +110323,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Augury": {
      "item_id": 4655,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -109009,6 +112051,7 @@ window.CURRENCY_DATA = {
     },
     "Uul-Netol's Embrace": {
      "item_id": 4641,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -110736,6 +113779,7 @@ window.CURRENCY_DATA = {
     },
     "Tul's Stillness": {
      "item_id": 4639,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -112472,6 +115516,7 @@ window.CURRENCY_DATA = {
     },
     "Atalui's Bloodletting": {
      "item_id": 4595,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -114208,6 +117253,7 @@ window.CURRENCY_DATA = {
     },
     "Rigwald's Ferocity": {
      "item_id": 4649,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -115944,6 +118990,7 @@ window.CURRENCY_DATA = {
     },
     "Vorana's Siege": {
      "item_id": 14011,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -117680,6 +120727,7 @@ window.CURRENCY_DATA = {
     },
     "Garukhan's Resolve": {
      "item_id": 4645,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -119416,6 +122464,7 @@ window.CURRENCY_DATA = {
     },
     "Dialla's Desire": {
      "item_id": 4629,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -121152,6 +124201,7 @@ window.CURRENCY_DATA = {
     },
     "Rakiata's Flow": {
      "item_id": 4643,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -122888,6 +125938,7 @@ window.CURRENCY_DATA = {
     },
     "Her Declaration": {
      "item_id": 13983,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -124624,6 +127675,7 @@ window.CURRENCY_DATA = {
     },
     "Atziri's Communion": {
      "item_id": 15013,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-06-05",
      "last_date": "2026-12-07",
@@ -126306,6 +129358,7 @@ window.CURRENCY_DATA = {
     },
     "Seraph's Heart": {
      "item_id": 13987,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -128033,6 +131086,7 @@ window.CURRENCY_DATA = {
     },
     "Refined Sibilant Catalyst": {
      "item_id": 13939,
+     "source": "poe2scout",
      "category": "균열 Breach",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -129760,6 +132814,7 @@ window.CURRENCY_DATA = {
     },
     "Refined Reaver Catalyst": {
      "item_id": 13937,
+     "source": "poe2scout",
      "category": "균열 Breach",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -131487,6 +134542,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Blacksmith's Infuser": {
      "item_id": 13873,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -133223,6 +136279,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Arcanist's Infuser": {
      "item_id": 13875,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -134950,6 +138007,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Armourer's Infuser": {
      "item_id": 13871,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -136686,6 +139744,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Catalysing Infuser": {
      "item_id": 13877,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -138413,6 +141472,7 @@ window.CURRENCY_DATA = {
     },
     "Architect's Orb": {
      "item_id": 5184,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -140149,6 +143209,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Cultivation Orb": {
      "item_id": 5192,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -141885,6 +144946,7 @@ window.CURRENCY_DATA = {
     },
     "Crystallised Corruption": {
      "item_id": 5186,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -143619,8 +146681,1656 @@ window.CURRENCY_DATA = {
       }
      ]
     },
+    "Jiquani's Thesis": {
+     "item_id": 5204,
+     "source": "poe2scout",
+     "category": "사원 Temple",
+     "first_date": "2026-05-31",
+     "last_date": "2026-12-07",
+     "days": [
+      {
+       "date": "2026-05-31",
+       "open": 12,
+       "high": 976.1014780385631,
+       "low": 12,
+       "close": 784.3108758100835,
+       "average": 505.76203296253516,
+       "volume": 5
+      },
+      {
+       "date": "2026-06-01",
+       "open": 1171.4666745419863,
+       "high": 1963.9246253027895,
+       "low": 323,
+       "close": 1929.7290239227323,
+       "average": 1410.3269551912406,
+       "volume": 12
+      },
+      {
+       "date": "2026-06-02",
+       "open": 2096.270930375916,
+       "high": 2863.4030334146196,
+       "low": 59,
+       "close": 2833.755983071409,
+       "average": 1849.6835084406039,
+       "volume": 42
+      },
+      {
+       "date": "2026-06-03",
+       "open": 2169.064621072412,
+       "high": 2355.9034167491523,
+       "low": 1727.3532719816938,
+       "close": 2317.849094172977,
+       "average": 2112.373449965377,
+       "volume": 62
+      },
+      {
+       "date": "2026-06-04",
+       "open": 2645.9653860795665,
+       "high": 3776.1943404380336,
+       "low": 1989.0294229884382,
+       "close": 3776.1943404380336,
+       "average": 2590.030266725147,
+       "volume": 90
+      },
+      {
+       "date": "2026-06-05",
+       "open": 3391.636087494871,
+       "high": 3855.804782806721,
+       "low": 2428.221660691004,
+       "close": 2561.964454247419,
+       "average": 2872.448598325582,
+       "volume": 124
+      },
+      {
+       "date": "2026-06-06",
+       "open": 2683.2798490468854,
+       "high": 3282.687676171987,
+       "low": 2210.3305695484773,
+       "close": 2623.1872730020104,
+       "average": 2555.5104720820996,
+       "volume": 169
+      },
+      {
+       "date": "2026-06-07",
+       "open": 3023.289444580274,
+       "high": 3277.5995419008705,
+       "low": 1983.6337793522125,
+       "close": 2027.2967355782419,
+       "average": 2571.4499208138463,
+       "volume": 247
+      },
+      {
+       "date": "2026-06-08",
+       "open": 1817.9419370769579,
+       "high": 3354.8818432308353,
+       "low": 1667.026289249158,
+       "close": 3132.727959775365,
+       "average": 2586.0068875224392,
+       "volume": 260
+      },
+      {
+       "date": "2026-06-09",
+       "open": 3255.5415783848225,
+       "high": 6160.681924327859,
+       "low": 3222.260121348965,
+       "close": 5821.29079860034,
+       "average": 4486.126494079529,
+       "volume": 211
+      },
+      {
+       "date": "2026-06-10",
+       "open": 5727.529772097317,
+       "high": 7347.388000251139,
+       "low": 5215.424638473103,
+       "close": 6684.779876191392,
+       "average": 6213.252001668658,
+       "volume": 250
+      },
+      {
+       "date": "2026-06-11",
+       "open": 6465.086997812308,
+       "high": 6664.112013274475,
+       "low": 5226.330645481829,
+       "close": 5377.615676732834,
+       "average": 6073.449529448865,
+       "volume": 245
+      },
+      {
+       "date": "2026-06-12",
+       "open": 5879.136471994255,
+       "high": 7170.3349897348935,
+       "low": 5595.236386153923,
+       "close": 6489.238252383413,
+       "average": 6172.344030883709,
+       "volume": 271
+      },
+      {
+       "date": "2026-06-13",
+       "open": 6561.505952402334,
+       "high": 9130.792109202734,
+       "low": 6270.790430681598,
+       "close": 8334.843700020503,
+       "average": 7678.886710620434,
+       "volume": 369
+      },
+      {
+       "date": "2026-06-14",
+       "open": 8574.61631690612,
+       "high": 16490.785220570873,
+       "low": 7837.846760636362,
+       "close": 16490.785220570873,
+       "average": 11101.357589436933,
+       "volume": 383
+      },
+      {
+       "date": "2026-06-15",
+       "open": 16159.006235567938,
+       "high": 20486.191581553634,
+       "low": 11963.679708919506,
+       "close": 14055.346915000862,
+       "average": 17370.72102518327,
+       "volume": 334
+      },
+      {
+       "date": "2026-06-16",
+       "open": 14578.148040480191,
+       "high": 17596.952081509644,
+       "low": 14578.148040480191,
+       "close": 16734.274140242684,
+       "average": 16140.599582264806,
+       "volume": 338
+      },
+      {
+       "date": "2026-06-17",
+       "open": 15552.735626849644,
+       "high": 20130.857185581863,
+       "low": 14285.988892207208,
+       "close": 16688.16458789142,
+       "average": 16954.31706894498,
+       "volume": 374
+      },
+      {
+       "date": "2026-06-18",
+       "open": 16179.559605334214,
+       "high": 27314.708965696907,
+       "low": 15345.035107606476,
+       "close": 24426.596447447864,
+       "average": 19577.930949255413,
+       "volume": 366
+      },
+      {
+       "date": "2026-06-19",
+       "open": 22795.291079716917,
+       "high": 43515.77382509478,
+       "low": 18800.987044872807,
+       "close": 43515.77382509478,
+       "average": 27736.490140026308,
+       "volume": 363
+      },
+      {
+       "date": "2026-06-20",
+       "open": 42087.459593117586,
+       "high": 45785.75114824595,
+       "low": 32792.66011852083,
+       "close": 40722.817808882806,
+       "average": 40659.73122752819,
+       "volume": 416
+      },
+      {
+       "date": "2026-06-21",
+       "open": 41800.809539213005,
+       "high": 56768.28495589517,
+       "low": 40548.33964398414,
+       "close": 56768.28495589517,
+       "average": 48132.11052014994,
+       "volume": 446
+      },
+      {
+       "date": "2026-06-22",
+       "open": 59030.89275546037,
+       "high": 68814.1340341508,
+       "low": 52008.104865630674,
+       "close": 68814.1340341508,
+       "average": 58965.57796444385,
+       "volume": 417
+      },
+      {
+       "date": "2026-06-23",
+       "open": 69793.89095699454,
+       "high": 86134.18437630999,
+       "low": 60407.1173241211,
+       "close": 86134.18437630999,
+       "average": 71774.28961035819,
+       "volume": 404
+      },
+      {
+       "date": "2026-06-24",
+       "open": 89201.28876999217,
+       "high": 107340.70863268235,
+       "low": 72926.84764605503,
+       "close": 100519.03555210627,
+       "average": 86429.09462229548,
+       "volume": 377
+      },
+      {
+       "date": "2026-06-25",
+       "open": 92827.21730893634,
+       "high": 101827.99069298632,
+       "low": 75618.57871904821,
+       "close": 100015.27680417465,
+       "average": 89336.26566234231,
+       "volume": 333
+      },
+      {
+       "date": "2026-06-26",
+       "open": 98161.06125056987,
+       "high": 114750.72448166725,
+       "low": 81624.65381288424,
+       "close": 114750.72448166725,
+       "average": 104468.63161959058,
+       "volume": 390
+      },
+      {
+       "date": "2026-06-27",
+       "open": 111018.90545622578,
+       "high": 136065.18069381974,
+       "low": 105881.72411560822,
+       "close": 136065.18069381974,
+       "average": 115865.2978873769,
+       "volume": 457
+      },
+      {
+       "date": "2026-06-28",
+       "open": 131871.09606427222,
+       "high": 146045.29127011308,
+       "low": 100383.45774333406,
+       "close": 110484.60192320826,
+       "average": 117770.91056434279,
+       "volume": 551
+      },
+      {
+       "date": "2026-06-29",
+       "open": 114509.1524967342,
+       "high": 174844.22195394288,
+       "low": 111473.37089496212,
+       "close": 174844.22195394288,
+       "average": 136104.50089541613,
+       "volume": 463
+      },
+      {
+       "date": "2026-06-30",
+       "open": 168313.00869714154,
+       "high": 227618.34177405338,
+       "low": 157987.60408045838,
+       "close": 227618.34177405338,
+       "average": 185176.16665841217,
+       "volume": 465
+      },
+      {
+       "date": "2026-07-01",
+       "open": 224111.51734025293,
+       "high": 310221.5402666216,
+       "low": 224111.51734025293,
+       "close": 277915.1558400489,
+       "average": 272136.603562721,
+       "volume": 398
+      },
+      {
+       "date": "2026-07-02",
+       "open": 290196.42383590044,
+       "high": 329742.8913724976,
+       "low": 257359.02271274308,
+       "close": 290229.63746328064,
+       "average": 290082.32877901493,
+       "volume": 425
+      },
+      {
+       "date": "2026-07-03",
+       "open": 317082.64049756114,
+       "high": 339993.2317497368,
+       "low": 264277.08623352816,
+       "close": 299317.0493391603,
+       "average": 300278.8145728473,
+       "volume": 461
+      },
+      {
+       "date": "2026-07-04",
+       "open": 305449.1443789862,
+       "high": 368081.074226569,
+       "low": 304583.55951486086,
+       "close": 306485.04431194864,
+       "average": 331600.81265421986,
+       "volume": 485
+      },
+      {
+       "date": "2026-07-05",
+       "open": 309076.65932207805,
+       "high": 352633.6283404055,
+       "low": 287788.5993632593,
+       "close": 340032.9919264777,
+       "average": 325958.49003453815,
+       "volume": 507
+      },
+      {
+       "date": "2026-07-06",
+       "open": 324636.5065446421,
+       "high": 351006.8226911037,
+       "low": 299849.89667568926,
+       "close": 351006.8226911037,
+       "average": 325110.8998638059,
+       "volume": 443
+      },
+      {
+       "date": "2026-07-07",
+       "open": 337392.1456272833,
+       "high": 386252.4876343382,
+       "low": 317173.7515201286,
+       "close": 326218.8747925603,
+       "average": 336594.1930575114,
+       "volume": 441
+      },
+      {
+       "date": "2026-07-08",
+       "open": 401708.59296762565,
+       "high": 408017.7101469526,
+       "low": 349768.2358418116,
+       "close": 392268.72009169153,
+       "average": 376385.607025986,
+       "volume": 364
+      },
+      {
+       "date": "2026-07-09",
+       "open": 384525.2648212058,
+       "high": 393062.6002939652,
+       "low": 314388.04726103554,
+       "close": 327192.62704514083,
+       "average": 355964.4952936624,
+       "volume": 355
+      },
+      {
+       "date": "2026-07-10",
+       "open": 345560.11456684966,
+       "high": 368541.91857283766,
+       "low": 297614.6755031585,
+       "close": 309294.74786502187,
+       "average": 334081.25779014867,
+       "volume": 380
+      },
+      {
+       "date": "2026-07-11",
+       "open": 308780.7798268054,
+       "high": 340480.5882381824,
+       "low": 259943.79225496706,
+       "close": 259943.79225496706,
+       "average": 304333.02292884426,
+       "volume": 422
+      },
+      {
+       "date": "2026-07-12",
+       "open": 276284.65985414013,
+       "high": 311561.6555401986,
+       "low": 274904.93599320686,
+       "close": 275066.36310030305,
+       "average": 292007.2027553104,
+       "volume": 392
+      },
+      {
+       "date": "2026-07-13",
+       "open": 282714.72917272145,
+       "high": 296226.7408179794,
+       "low": 253131.27902452252,
+       "close": 265987.83405700076,
+       "average": 278113.5587879381,
+       "volume": 343
+      },
+      {
+       "date": "2026-07-14",
+       "open": 265707.5497410188,
+       "high": 265707.5497410188,
+       "low": 232952.24093280706,
+       "close": 233624.43569762848,
+       "average": 249374.1759195053,
+       "volume": 381
+      },
+      {
+       "date": "2026-07-15",
+       "open": 238719.3701965634,
+       "high": 260625.0139753721,
+       "low": 219665.17341203213,
+       "close": 227752.7577818018,
+       "average": 240915.83036975656,
+       "volume": 321
+      },
+      {
+       "date": "2026-07-16",
+       "open": 250669.54818666884,
+       "high": 280262.59070035286,
+       "low": 230618.11060114478,
+       "close": 236641.98810774734,
+       "average": 253626.60536064522,
+       "volume": 293
+      },
+      {
+       "date": "2026-07-17",
+       "open": 242337.81272964037,
+       "high": 284706.08294289856,
+       "low": 234844.62296313306,
+       "close": 260966.703289685,
+       "average": 261675.08066377765,
+       "volume": 269
+      },
+      {
+       "date": "2026-07-18",
+       "open": 260577.661125117,
+       "high": 274927.2877894592,
+       "low": 232225.27730507366,
+       "close": 242433.8777750317,
+       "average": 256249.55374024366,
+       "volume": 362
+      },
+      {
+       "date": "2026-07-19",
+       "open": 242634.32062758133,
+       "high": 272321.1552060858,
+       "low": 235304.12069675056,
+       "close": 244007.05116725463,
+       "average": 253332.01840396083,
+       "volume": 331
+      },
+      {
+       "date": "2026-07-20",
+       "open": 246305.56145549618,
+       "high": 268634.3317592767,
+       "low": 226197.32730711254,
+       "close": 230769.94616311096,
+       "average": 248297.8861393585,
+       "volume": 249
+      },
+      {
+       "date": "2026-07-21",
+       "open": 237974.75782282918,
+       "high": 245095.39322098118,
+       "low": 216900.58846192755,
+       "close": 235314.61624221268,
+       "average": 233081.726059115,
+       "volume": 226
+      },
+      {
+       "date": "2026-07-22",
+       "open": 247141.1922089998,
+       "high": 268472.3610625777,
+       "low": 222883.918301805,
+       "close": 226716.3767297369,
+       "average": 246770.52737811033,
+       "volume": 230
+      },
+      {
+       "date": "2026-07-23",
+       "open": 226434.78876501578,
+       "high": 267971.80415688606,
+       "low": 218507.95325450067,
+       "close": 233376.54933705245,
+       "average": 239453.74590259185,
+       "volume": 241
+      },
+      {
+       "date": "2026-07-24",
+       "open": 236018.71040295166,
+       "high": 294662.70858022815,
+       "low": 231546.92443465025,
+       "close": 253931.77990545696,
+       "average": 260715.44783525603,
+       "volume": 194
+      },
+      {
+       "date": "2026-07-25",
+       "open": 261814.96735403044,
+       "high": 295559.74634287186,
+       "low": 246815.82369377612,
+       "close": 255249.1406551868,
+       "average": 269036.13378376747,
+       "volume": 162
+      },
+      {
+       "date": "2026-07-26",
+       "open": 247850.30519722847,
+       "high": 266760.84514346084,
+       "low": 213337.48186052343,
+       "close": 213337.48186052343,
+       "average": 250182.24110614974,
+       "volume": 183
+      },
+      {
+       "date": "2026-07-27",
+       "open": 249246.88401470808,
+       "high": 256176.53846532528,
+       "low": 229069.54703679346,
+       "close": 229069.54703679346,
+       "average": 240749.69909457394,
+       "volume": 140
+      },
+      {
+       "date": "2026-07-28",
+       "open": 218841.47740030987,
+       "high": 252759.5341573163,
+       "low": 218841.47740030987,
+       "close": 232170.0251610296,
+       "average": 236614.8705827626,
+       "volume": 127
+      },
+      {
+       "date": "2026-07-29",
+       "open": 226376.48943081775,
+       "high": 243417.08530888628,
+       "low": 214296.32527426156,
+       "close": 226122.80090108342,
+       "average": 228032.20095547967,
+       "volume": 147
+      },
+      {
+       "date": "2026-07-30",
+       "open": 238006.7980586948,
+       "high": 238006.7980586948,
+       "low": 178832.3619935117,
+       "close": 178832.3619935117,
+       "average": 221397.32507634338,
+       "volume": 136
+      },
+      {
+       "date": "2026-07-31",
+       "open": 197652.9673283097,
+       "high": 215175.66258928183,
+       "low": 187648.57842258646,
+       "close": 202349.86590105496,
+       "average": 203620.9780612268,
+       "volume": 145
+      },
+      {
+       "date": "2026-08-01",
+       "open": 203529.80512236626,
+       "high": 238036.49561477953,
+       "low": 189529.94719285535,
+       "close": 220295.8223071502,
+       "average": 219111.9947990734,
+       "volume": 152
+      },
+      {
+       "date": "2026-08-02",
+       "open": 217199.75521183063,
+       "high": 230342.81753235182,
+       "low": 186173.75973269864,
+       "close": 186173.75973269864,
+       "average": 211220.40937984115,
+       "volume": 132
+      },
+      {
+       "date": "2026-08-03",
+       "open": 196652.17229926024,
+       "high": 205528.32288346207,
+       "low": 184571.9627230686,
+       "close": 194949.42361620776,
+       "average": 195799.16998053042,
+       "volume": 136
+      },
+      {
+       "date": "2026-08-04",
+       "open": 197520.59340311165,
+       "high": 206838.87329385724,
+       "low": 182811.36189630238,
+       "close": 202759.02782155518,
+       "average": 194141.39058313248,
+       "volume": 99
+      },
+      {
+       "date": "2026-08-05",
+       "open": 197637.02133585655,
+       "high": 204563.4253377043,
+       "low": 181653.80833390082,
+       "close": 190210.74577694733,
+       "average": 195008.73487784385,
+       "volume": 81
+      },
+      {
+       "date": "2026-08-06",
+       "open": 182270.18597002004,
+       "high": 197413.6475096978,
+       "low": 166419.80763154375,
+       "close": 167835.7519311335,
+       "average": 180969.31545230345,
+       "volume": 125
+      },
+      {
+       "date": "2026-08-07",
+       "open": 175933.7921641705,
+       "high": 185068.08465363635,
+       "low": 156719.7109944472,
+       "close": 166665.02659975103,
+       "average": 172634.42117295484,
+       "volume": 135
+      },
+      {
+       "date": "2026-08-08",
+       "open": 167159.47231848096,
+       "high": 177035.7349883943,
+       "low": 132406.0323201726,
+       "close": 153825.3735741085,
+       "average": 161175.42336016832,
+       "volume": 137
+      },
+      {
+       "date": "2026-08-09",
+       "open": 155618.50136789685,
+       "high": 173545.93159095774,
+       "low": 154902.13184226042,
+       "close": 155827.6361988427,
+       "average": 163532.21029822985,
+       "volume": 107
+      },
+      {
+       "date": "2026-08-10",
+       "open": 161082.7288638382,
+       "high": 169505.2406619538,
+       "low": 135684.73423179594,
+       "close": 147403.33549392203,
+       "average": 155411.95377401283,
+       "volume": 93
+      },
+      {
+       "date": "2026-08-11",
+       "open": 136893.19215684448,
+       "high": 160328.20847065476,
+       "low": 130336.03068217459,
+       "close": 130336.03068217459,
+       "average": 147722.18535437595,
+       "volume": 124
+      },
+      {
+       "date": "2026-08-12",
+       "open": 128258.03465723949,
+       "high": 151120.16413783905,
+       "low": 128258.03465723949,
+       "close": 134170.84509664262,
+       "average": 138714.26157652005,
+       "volume": 101
+      },
+      {
+       "date": "2026-08-13",
+       "open": 131764.03259941944,
+       "high": 160218.62960153958,
+       "low": 129769.04781439791,
+       "close": 160218.62960153958,
+       "average": 139274.0760684184,
+       "volume": 85
+      },
+      {
+       "date": "2026-08-14",
+       "open": 159811.2475062436,
+       "high": 159811.2475062436,
+       "low": 137194.51245354445,
+       "close": 158961.49958323708,
+       "average": 149299.6828624511,
+       "volume": 80
+      },
+      {
+       "date": "2026-08-15",
+       "open": 154562.9936123679,
+       "high": 178938.2618553113,
+       "low": 118196.62161736953,
+       "close": 123018.72336113556,
+       "average": 147151.73047175046,
+       "volume": 143
+      },
+      {
+       "date": "2026-08-16",
+       "open": 116864.65512481755,
+       "high": 148408.67027424654,
+       "low": 116864.65512481755,
+       "close": 132177.79650701664,
+       "average": 130934.67096290553,
+       "volume": 120
+      },
+      {
+       "date": "2026-08-17",
+       "open": 139657.0216231621,
+       "high": 177690.33883592888,
+       "low": 134374.7368557098,
+       "close": 147959.62976483835,
+       "average": 150077.16835546138,
+       "volume": 92
+      },
+      {
+       "date": "2026-08-18",
+       "open": 150403.09992274162,
+       "high": 164475.74308733566,
+       "low": 127932.4106107386,
+       "close": 148358.1471563978,
+       "average": 148692.40655639773,
+       "volume": 113
+      },
+      {
+       "date": "2026-08-19",
+       "open": 148129.793064004,
+       "high": 178019.3046549481,
+       "low": 148129.793064004,
+       "close": 158472.39356680313,
+       "average": 159676.55177562978,
+       "volume": 98
+      },
+      {
+       "date": "2026-08-20",
+       "open": 155911.95826173868,
+       "high": 180584.94039455117,
+       "low": 155911.95826173868,
+       "close": 177759.49471338151,
+       "average": 171677.5768618623,
+       "volume": 70
+      },
+      {
+       "date": "2026-08-21",
+       "open": 174419.10687163164,
+       "high": 210801.29624139675,
+       "low": 173917.38155280115,
+       "close": 177511.1099705101,
+       "average": 188984.2337407878,
+       "volume": 85
+      },
+      {
+       "date": "2026-08-22",
+       "open": 195073.8454523996,
+       "high": 201574.8559016946,
+       "low": 168814.46129349407,
+       "close": 177128.2890235811,
+       "average": 183072.3734561005,
+       "volume": 80
+      },
+      {
+       "date": "2026-08-23",
+       "open": 169448.6923514609,
+       "high": 188944.09296953926,
+       "low": 159088.88011154978,
+       "close": 173983.93054998128,
+       "average": 174257.5913824369,
+       "volume": 96
+      },
+      {
+       "date": "2026-08-24",
+       "open": 165811.84496780045,
+       "high": 182445.44371425777,
+       "low": 165811.84496780045,
+       "close": 178023.43856330003,
+       "average": 174926.64573227768,
+       "volume": 64
+      },
+      {
+       "date": "2026-08-25",
+       "open": 175731.99240592986,
+       "high": 183708.22936996658,
+       "low": 160503.27645565322,
+       "close": 163723.8191464584,
+       "average": 171227.91482320824,
+       "volume": 73
+      },
+      {
+       "date": "2026-08-26",
+       "open": 158820.38781093206,
+       "high": 197252.10776389702,
+       "low": 158820.38781093206,
+       "close": 177506.2851985368,
+       "average": 172163.41812466303,
+       "volume": 75
+      },
+      {
+       "date": "2026-08-27",
+       "open": 167207.32645518688,
+       "high": 184139.17019655995,
+       "low": 142385.21797426406,
+       "close": 142385.21797426406,
+       "average": 169885.8369439524,
+       "volume": 80
+      },
+      {
+       "date": "2026-08-28",
+       "open": 158761.1032641524,
+       "high": 205522.79304868562,
+       "low": 145827.1072318356,
+       "close": 202722.80267250628,
+       "average": 182537.49240875655,
+       "volume": 80
+      },
+      {
+       "date": "2026-08-29",
+       "open": 198543.98444792614,
+       "high": 225070.01258793546,
+       "low": 185572.35098621805,
+       "close": 192296.44270861437,
+       "average": 206361.84363943574,
+       "volume": 88
+      },
+      {
+       "date": "2026-08-30",
+       "open": 203391.24549411066,
+       "high": 231036.50316106985,
+       "low": 189165.937248449,
+       "close": 192954.21120069228,
+       "average": 203313.26118738615,
+       "volume": 75
+      },
+      {
+       "date": "2026-08-31",
+       "open": 209610.35861401373,
+       "high": 321801.7429637168,
+       "low": 171974.46124613305,
+       "close": 178872.37373627364,
+       "average": 207606.9355380443,
+       "volume": 80
+      },
+      {
+       "date": "2026-09-01",
+       "open": 176729.95237761943,
+       "high": 192754.9153689168,
+       "low": 147254.3763097129,
+       "close": 190094.4301831862,
+       "average": 174284.35029114934,
+       "volume": 62
+      },
+      {
+       "date": "2026-09-02",
+       "open": 178271.48049012278,
+       "high": 203963.45473793722,
+       "low": 167887.09536215183,
+       "close": 187286.9307663605,
+       "average": 186693.83548301735,
+       "volume": 54
+      },
+      {
+       "date": "2026-09-03",
+       "open": 175659.42031486533,
+       "high": 221125.96448983197,
+       "low": 175659.42031486533,
+       "close": 211998.48364166368,
+       "average": 195691.6674969403,
+       "volume": 56
+      },
+      {
+       "date": "2026-09-04",
+       "open": 218342.3998245916,
+       "high": 281778.702829162,
+       "low": 204204.71962021242,
+       "close": 271981.95345808385,
+       "average": 245017.31071422942,
+       "volume": 42
+      },
+      {
+       "date": "2026-09-05",
+       "open": 256494.23347284034,
+       "high": 307902.9593810808,
+       "low": 234768.85238623753,
+       "close": 306899.279170724,
+       "average": 269666.33720940363,
+       "volume": 20
+      },
+      {
+       "date": "2026-09-06",
+       "open": 307555.0545797922,
+       "high": 364587.7132525383,
+       "low": 248777.94757373794,
+       "close": 268174.311484039,
+       "average": 301747.0262689192,
+       "volume": 19
+      },
+      {
+       "date": "2026-09-07",
+       "open": 379277.77081834787,
+       "high": 428192.7307289324,
+       "low": 295549.5876349362,
+       "close": 295549.5876349362,
+       "average": 362678.57600760035,
+       "volume": 11
+      },
+      {
+       "date": "2026-09-08",
+       "open": 320642.8440024052,
+       "high": 432360.70165297214,
+       "low": 255118.7230187176,
+       "close": 311113.57582369377,
+       "average": 336540.41106152144,
+       "volume": 12
+      },
+      {
+       "date": "2026-09-09",
+       "open": 507535.3823243594,
+       "high": 507535.3823243594,
+       "low": 236844.46671834108,
+       "close": 236844.46671834108,
+       "average": 296979.34347490536,
+       "volume": 8
+      },
+      {
+       "date": "2026-09-10",
+       "open": 330975.40785895893,
+       "high": 330975.40785895893,
+       "low": 182051.17372881353,
+       "close": 214131.56994829507,
+       "average": 223126.11739772983,
+       "volume": 11
+      },
+      {
+       "date": "2026-09-11",
+       "open": 190880.72844059404,
+       "high": 236957.32433349462,
+       "low": 190880.72844059404,
+       "close": 236957.32433349462,
+       "average": 218727.17868073296,
+       "volume": 6
+      },
+      {
+       "date": "2026-09-12",
+       "open": 251170.52984396304,
+       "high": 261575.50930624246,
+       "low": 110482.32645149242,
+       "close": 176221.61298732943,
+       "average": 204902.76731183217,
+       "volume": 7
+      },
+      {
+       "date": "2026-09-13",
+       "open": 252935.8195091756,
+       "high": 252935.8195091756,
+       "low": 150578.77489685966,
+       "close": 162081.19853674757,
+       "average": 207209.0379510163,
+       "volume": 9
+      },
+      {
+       "date": "2026-09-14",
+       "open": 195601.87572682704,
+       "high": 290531.0818128728,
+       "low": 160664.5959719521,
+       "close": 179538.52917355072,
+       "average": 200977.80946669466,
+       "volume": 6
+      },
+      {
+       "date": "2026-09-15",
+       "open": 131232.15509700062,
+       "high": 231703.31213094376,
+       "low": 108021.53960584178,
+       "close": 108021.53960584178,
+       "average": 177418.72336021595,
+       "volume": 5
+      },
+      {
+       "date": "2026-09-16",
+       "open": 125311.39219261128,
+       "high": 243972.43122009572,
+       "low": 125311.39219261128,
+       "close": 243972.43122009572,
+       "average": 186528.98979317173,
+       "volume": 4
+      },
+      {
+       "date": "2026-09-17",
+       "open": 189418.60396790295,
+       "high": 189418.60396790295,
+       "low": 118389.03140668033,
+       "close": 166580.68431258568,
+       "average": 163184.07360710457,
+       "volume": 8
+      },
+      {
+       "date": "2026-09-18",
+       "open": 179326.82153690598,
+       "high": 190206.4180505074,
+       "low": 113274.78394883996,
+       "close": 190206.4180505074,
+       "average": 165444.66514041825,
+       "volume": 5
+      },
+      {
+       "date": "2026-09-19",
+       "open": 211997.46886053786,
+       "high": 254982.45545903593,
+       "low": 151026.96369038842,
+       "close": 254982.45545903593,
+       "average": 206002.29600332072,
+       "volume": 4
+      },
+      {
+       "date": "2026-09-20",
+       "open": 224400.3767227941,
+       "high": 246907.22621363198,
+       "low": 213972.03574182553,
+       "close": 246907.22621363198,
+       "average": 228426.54622608385,
+       "volume": 4
+      },
+      {
+       "date": "2026-09-21",
+       "open": 262761.7534803517,
+       "high": 285841.53345801926,
+       "low": 262761.7534803517,
+       "close": 285841.53345801926,
+       "average": 274301.64346918545,
+       "volume": 2
+      },
+      {
+       "date": "2026-09-22",
+       "open": 192356.31172982918,
+       "high": 192356.31172982918,
+       "low": 128956.23837773816,
+       "close": 172329.80475607465,
+       "average": 164547.45162121402,
+       "volume": 3
+      },
+      {
+       "date": "2026-09-23",
+       "open": 171117.14825056712,
+       "high": 171117.14825056712,
+       "low": 144474.93378785893,
+       "close": 154046.86668378042,
+       "average": 157158.88211287477,
+       "volume": 7
+      },
+      {
+       "date": "2026-09-24",
+       "open": 141929.83348003722,
+       "high": 167282.40869391675,
+       "low": 116790.1186484312,
+       "close": 116790.1186484312,
+       "average": 146240.91031330582,
+       "volume": 8
+      },
+      {
+       "date": "2026-09-25",
+       "open": 134196.4460437599,
+       "high": 153301.60209407817,
+       "low": 115701.28277316922,
+       "close": 115701.28277316922,
+       "average": 132680.46525780766,
+       "volume": 8
+      },
+      {
+       "date": "2026-09-26",
+       "open": 118850.7295604503,
+       "high": 234092.30873821612,
+       "low": 118850.7295604503,
+       "close": 206508.34060772337,
+       "average": 176422.96482226878,
+       "volume": 7
+      },
+      {
+       "date": "2026-09-27",
+       "open": 158727.45502645502,
+       "high": 222458.39889041093,
+       "low": 158727.45502645502,
+       "close": 192001.55490067435,
+       "average": 182430.52258392304,
+       "volume": 5
+      },
+      {
+       "date": "2026-09-28",
+       "open": 210884.19496022802,
+       "high": 210884.19496022802,
+       "low": 104338.66767125105,
+       "close": 170986.2075722964,
+       "average": 165673.50809092817,
+       "volume": 8
+      },
+      {
+       "date": "2026-09-29",
+       "open": 172817.17145145903,
+       "high": 172817.17145145903,
+       "low": 172817.17145145903,
+       "close": 172817.17145145903,
+       "average": 172817.17145145903,
+       "volume": 1
+      },
+      {
+       "date": "2026-09-30",
+       "open": 86790.78028096384,
+       "high": 127616.32914463557,
+       "low": 86790.78028096384,
+       "close": 111842.82528752471,
+       "average": 103347.81207468302,
+       "volume": 4
+      },
+      {
+       "date": "2026-10-01",
+       "open": 87212.74570722796,
+       "high": 154997.3658209947,
+       "low": 87212.74570722796,
+       "close": 154997.3658209947,
+       "average": 129046.94179141268,
+       "volume": 4
+      },
+      {
+       "date": "2026-10-02",
+       "open": 147895.90361445784,
+       "high": 187615.87289187717,
+       "low": 141524.43190116846,
+       "close": 145445.63806592277,
+       "average": 153446.58695191273,
+       "volume": 6
+      },
+      {
+       "date": "2026-10-03",
+       "open": 99571.76486286137,
+       "high": 153600.06373410308,
+       "low": 99571.76486286137,
+       "close": 153600.06373410308,
+       "average": 126585.91429848222,
+       "volume": 2
+      },
+      {
+       "date": "2026-10-04",
+       "open": 164434.32546567885,
+       "high": 188612.99273858924,
+       "low": 141585.66057162898,
+       "close": 162675.22410614442,
+       "average": 163260.1721325099,
+       "volume": 6
+      },
+      {
+       "date": "2026-10-05",
+       "open": 143708.72921933336,
+       "high": 143708.72921933336,
+       "low": 143708.72921933336,
+       "close": 143708.72921933336,
+       "average": 143708.72921933336,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-06",
+       "open": 159347.2169027126,
+       "high": 159347.2169027126,
+       "low": 93438.59463021813,
+       "close": 93438.59463021813,
+       "average": 131115.37927850883,
+       "volume": 5
+      },
+      {
+       "date": "2026-10-07",
+       "open": 115423.38090505531,
+       "high": 136188.34350271712,
+       "low": 105352.97873785748,
+       "close": 128260.19250933421,
+       "average": 121306.22391374104,
+       "volume": 5
+      },
+      {
+       "date": "2026-10-08",
+       "open": 140468.45413864253,
+       "high": 168297.8147170515,
+       "low": 86544.74126172208,
+       "close": 86544.74126172208,
+       "average": 129162.1718760018,
+       "volume": 5
+      },
+      {
+       "date": "2026-10-09",
+       "open": 167791.37948967985,
+       "high": 192956.19964032972,
+       "low": 167791.37948967985,
+       "close": 192956.19964032972,
+       "average": 180373.7895650048,
+       "volume": 2
+      },
+      {
+       "date": "2026-10-10",
+       "open": 223770.98494568284,
+       "high": 223770.98494568284,
+       "low": 139725.04045307444,
+       "close": 139725.04045307444,
+       "average": 189522.66432815845,
+       "volume": 4
+      },
+      {
+       "date": "2026-10-11",
+       "open": 182122.54455035224,
+       "high": 186636.03854325644,
+       "low": 146378.15718499006,
+       "close": 146378.15718499006,
+       "average": 171712.24675953292,
+       "volume": 3
+      },
+      {
+       "date": "2026-10-12",
+       "open": 185476.20300103485,
+       "high": 204445.85529643376,
+       "low": 185476.20300103485,
+       "close": 193263.85576148264,
+       "average": 194603.72223729955,
+       "volume": 4
+      },
+      {
+       "date": "2026-10-13",
+       "open": 156559.95831517794,
+       "high": 156559.95831517794,
+       "low": 156559.95831517794,
+       "close": 156559.95831517794,
+       "average": 156559.95831517794,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-15",
+       "open": 138815.14818890346,
+       "high": 156746.2017906336,
+       "low": 122357.12719298247,
+       "close": 124909.90426497278,
+       "average": 137379.3926416734,
+       "volume": 6
+      },
+      {
+       "date": "2026-10-16",
+       "open": 118068.5729679803,
+       "high": 118068.5729679803,
+       "low": 104872.54331653469,
+       "close": 104872.54331653469,
+       "average": 111470.5581422575,
+       "volume": 2
+      },
+      {
+       "date": "2026-10-17",
+       "open": 67358.74082189675,
+       "high": 145054.3149498088,
+       "low": 67358.74082189675,
+       "close": 145054.3149498088,
+       "average": 106206.52788585276,
+       "volume": 3
+      },
+      {
+       "date": "2026-10-18",
+       "open": 154275.23534971647,
+       "high": 207582.40808771248,
+       "low": 154275.23534971647,
+       "close": 207582.40808771248,
+       "average": 174063.55811301875,
+       "volume": 4
+      },
+      {
+       "date": "2026-10-20",
+       "open": 79778.67074102368,
+       "high": 79778.67074102368,
+       "low": 79778.67074102368,
+       "close": 79778.67074102368,
+       "average": 79778.67074102368,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-21",
+       "open": 179630.8560522161,
+       "high": 179630.8560522161,
+       "low": 140707.82277165964,
+       "close": 140707.82277165964,
+       "average": 160169.33941193786,
+       "volume": 3
+      },
+      {
+       "date": "2026-10-22",
+       "open": 190691.43321467267,
+       "high": 190691.43321467267,
+       "low": 190691.43321467267,
+       "close": 190691.43321467267,
+       "average": 190691.43321467267,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-23",
+       "open": 160104.66720779223,
+       "high": 160104.66720779223,
+       "low": 119391.55134792131,
+       "close": 127973.890839451,
+       "average": 135823.3697983882,
+       "volume": 4
+      },
+      {
+       "date": "2026-10-24",
+       "open": 181431.62539923954,
+       "high": 181431.62539923954,
+       "low": 181431.62539923954,
+       "close": 181431.62539923954,
+       "average": 181431.62539923954,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-25",
+       "open": 150632.7566946328,
+       "high": 150632.7566946328,
+       "low": 103084.06292635389,
+       "close": 103084.06292635389,
+       "average": 132084.237461724,
+       "volume": 3
+      },
+      {
+       "date": "2026-10-26",
+       "open": 119919.94557508327,
+       "high": 119919.94557508327,
+       "low": 119919.94557508327,
+       "close": 119919.94557508327,
+       "average": 119919.94557508327,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-27",
+       "open": 183606.4736842105,
+       "high": 183606.4736842105,
+       "low": 183606.4736842105,
+       "close": 183606.4736842105,
+       "average": 183606.4736842105,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-28",
+       "open": 164596.67289719623,
+       "high": 164596.67289719623,
+       "low": 164596.67289719623,
+       "close": 164596.67289719623,
+       "average": 164596.67289719623,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-29",
+       "open": 182095.70580589253,
+       "high": 182095.70580589253,
+       "low": 182095.70580589253,
+       "close": 182095.70580589253,
+       "average": 182095.70580589253,
+       "volume": 1
+      },
+      {
+       "date": "2026-10-30",
+       "open": 196877.15811965812,
+       "high": 201799.85270448227,
+       "low": 196877.15811965812,
+       "close": 201799.85270448227,
+       "average": 199338.5054120702,
+       "volume": 2
+      },
+      {
+       "date": "2026-10-31",
+       "open": 111384.82931153355,
+       "high": 159634.49149728753,
+       "low": 81789.14967823344,
+       "close": 157212.57963230737,
+       "average": 126302.85515355451,
+       "volume": 6
+      },
+      {
+       "date": "2026-11-01",
+       "open": 100807.61577245822,
+       "high": 108624.17683255963,
+       "low": 100807.61577245822,
+       "close": 108624.17683255963,
+       "average": 104715.89630250892,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-02",
+       "open": 64474.00077760498,
+       "high": 121602.95825771325,
+       "low": 64474.00077760498,
+       "close": 121602.95825771325,
+       "average": 85003.32273392125,
+       "volume": 3
+      },
+      {
+       "date": "2026-11-03",
+       "open": 151723.6245274789,
+       "high": 151723.6245274789,
+       "low": 107534.73172796368,
+       "close": 107534.73172796368,
+       "average": 129629.1781277213,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-04",
+       "open": 115767.7460679858,
+       "high": 115767.7460679858,
+       "low": 115767.7460679858,
+       "close": 115767.7460679858,
+       "average": 115767.7460679858,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-06",
+       "open": 118120.1845906902,
+       "high": 118120.1845906902,
+       "low": 118120.1845906902,
+       "close": 118120.1845906902,
+       "average": 118120.1845906902,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-07",
+       "open": 48421.807318894695,
+       "high": 136207.31352498554,
+       "low": 48421.807318894695,
+       "close": 133397.4309066656,
+       "average": 100607.02037389707,
+       "volume": 4
+      },
+      {
+       "date": "2026-11-08",
+       "open": 104475.97165991903,
+       "high": 169703.008839779,
+       "low": 53371.24824037867,
+       "close": 53371.24824037867,
+       "average": 119511.30851811552,
+       "volume": 5
+      },
+      {
+       "date": "2026-11-09",
+       "open": 115016.71374764598,
+       "high": 115016.71374764598,
+       "low": 115016.71374764598,
+       "close": 115016.71374764598,
+       "average": 115016.71374764598,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-10",
+       "open": 76058.16141074762,
+       "high": 203291.08538163002,
+       "low": 76058.16141074762,
+       "close": 203291.08538163002,
+       "average": 139674.62339618884,
+       "volume": 4
+      },
+      {
+       "date": "2026-11-12",
+       "open": 104182.52655480296,
+       "high": 140554.75,
+       "low": 41372.62586241375,
+       "close": 140554.75,
+       "average": 95369.96747240557,
+       "volume": 4
+      },
+      {
+       "date": "2026-11-13",
+       "open": 86657.2231715653,
+       "high": 86657.2231715653,
+       "low": 86657.2231715653,
+       "close": 86657.2231715653,
+       "average": 86657.2231715653,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-14",
+       "open": 129827.11224489794,
+       "high": 129827.11224489794,
+       "low": 55157.278452229555,
+       "close": 55157.278452229555,
+       "average": 92492.19534856375,
+       "volume": 3
+      },
+      {
+       "date": "2026-11-15",
+       "open": 38946.117723353935,
+       "high": 185247.70486014956,
+       "low": 38946.117723353935,
+       "close": 46270.09114524508,
+       "average": 74754.09375905056,
+       "volume": 9
+      },
+      {
+       "date": "2026-11-16",
+       "open": 39303.28005901156,
+       "high": 39303.28005901156,
+       "low": 39303.28005901156,
+       "close": 39303.28005901156,
+       "average": 39303.28005901156,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-17",
+       "open": 48368.17818889971,
+       "high": 50379.91425710239,
+       "low": 48368.17818889971,
+       "close": 50379.91425710239,
+       "average": 49374.046223001045,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-18",
+       "open": 49560.276662636024,
+       "high": 115605.77370739625,
+       "low": 49560.276662636024,
+       "close": 115605.77370739625,
+       "average": 82583.02518501613,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-19",
+       "open": 91625.69503980404,
+       "high": 124876.67462971812,
+       "low": 91625.69503980404,
+       "close": 124876.67462971812,
+       "average": 108251.18483476108,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-20",
+       "open": 92946.9191049914,
+       "high": 92946.9191049914,
+       "low": 92946.9191049914,
+       "close": 92946.9191049914,
+       "average": 92946.9191049914,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-21",
+       "open": 132483.24931255728,
+       "high": 172878.89920424405,
+       "low": 132483.24931255728,
+       "close": 172878.89920424405,
+       "average": 152681.07425840065,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-22",
+       "open": 60074.557455441245,
+       "high": 60074.557455441245,
+       "low": 60074.557455441245,
+       "close": 60074.557455441245,
+       "average": 60074.557455441245,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-24",
+       "open": 73393.92205069562,
+       "high": 169736.7848350341,
+       "low": 73393.92205069562,
+       "close": 156787.8712150621,
+       "average": 133306.19270026396,
+       "volume": 4
+      },
+      {
+       "date": "2026-11-26",
+       "open": 139169.60110331333,
+       "high": 154738.94728207373,
+       "low": 139169.60110331333,
+       "close": 154738.94728207373,
+       "average": 146954.27419269353,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-27",
+       "open": 146194.67402789518,
+       "high": 178783.80606184722,
+       "low": 146194.67402789518,
+       "close": 178783.80606184722,
+       "average": 162489.2400448712,
+       "volume": 2
+      },
+      {
+       "date": "2026-11-28",
+       "open": 140647.8386440678,
+       "high": 140647.8386440678,
+       "low": 140647.8386440678,
+       "close": 140647.8386440678,
+       "average": 140647.8386440678,
+       "volume": 1
+      },
+      {
+       "date": "2026-11-29",
+       "open": 119430.53527980536,
+       "high": 119430.53527980536,
+       "low": 119430.53527980536,
+       "close": 119430.53527980536,
+       "average": 119430.53527980536,
+       "volume": 1
+      },
+      {
+       "date": "2026-12-02",
+       "open": 138004.58007040736,
+       "high": 138004.58007040736,
+       "low": 138004.58007040736,
+       "close": 138004.58007040736,
+       "average": 138004.58007040736,
+       "volume": 1
+      },
+      {
+       "date": "2026-12-03",
+       "open": 153952.64484243494,
+       "high": 153952.64484243494,
+       "low": 153952.64484243494,
+       "close": 153952.64484243494,
+       "average": 153952.64484243494,
+       "volume": 1
+      },
+      {
+       "date": "2026-12-05",
+       "open": 107368.8885640082,
+       "high": 197387.38819555345,
+       "low": 107368.8885640082,
+       "close": 113231.89964157707,
+       "average": 139329.39213371288,
+       "volume": 3
+      },
+      {
+       "date": "2026-12-06",
+       "open": 41832.8080591088,
+       "high": 41832.8080591088,
+       "low": 41832.8080591088,
+       "close": 41832.8080591088,
+       "average": 41832.8080591088,
+       "volume": 1
+      },
+      {
+       "date": "2026-12-07",
+       "open": 119674.39862986212,
+       "high": 119674.39862986212,
+       "low": 119674.39862986212,
+       "close": 119674.39862986212,
+       "average": 119674.39862986212,
+       "volume": 1
+      }
+     ]
+    },
     "Quipolatl's Thesis": {
      "item_id": 5206,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -145105,6 +149815,7 @@ window.CURRENCY_DATA = {
     },
     "Guatelitzi's Thesis": {
      "item_id": 5200,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -146724,6 +151435,7 @@ window.CURRENCY_DATA = {
     },
     "Aldur's Legacy": {
      "item_id": 13607,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -148451,6 +153163,7 @@ window.CURRENCY_DATA = {
     },
     "Serle's Triumph": {
      "item_id": 13589,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -150187,6 +154900,7 @@ window.CURRENCY_DATA = {
     },
     "Cadigan's Epiphany": {
      "item_id": 13591,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -151923,6 +156637,7 @@ window.CURRENCY_DATA = {
     },
     "Astrid's Creativity": {
      "item_id": 13593,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -153659,6 +158374,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Sidereus": {
      "item_id": 13595,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -155386,6 +160102,7 @@ window.CURRENCY_DATA = {
     },
     "Kolr's Hunt": {
      "item_id": 13597,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -157122,6 +161839,7 @@ window.CURRENCY_DATA = {
     },
     "Vorana's Carnage": {
      "item_id": 13599,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -158831,6 +163549,7 @@ window.CURRENCY_DATA = {
     },
     "Thrud's Might": {
      "item_id": 13601,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -160522,6 +165241,7 @@ window.CURRENCY_DATA = {
     },
     "Katla's Gloom": {
      "item_id": 13605,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -162240,6 +166960,7 @@ window.CURRENCY_DATA = {
     },
     "Medved's Tending": {
      "item_id": 13603,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -163958,6 +168679,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Flux": {
      "item_id": 13853,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -165694,6 +170416,7 @@ window.CURRENCY_DATA = {
     },
     "Blazing Flux": {
      "item_id": 13807,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -167430,6 +172153,7 @@ window.CURRENCY_DATA = {
     },
     "Chilling Flux": {
      "item_id": 13809,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -169166,6 +173890,7 @@ window.CURRENCY_DATA = {
     },
     "Crackling Flux": {
      "item_id": 13811,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -170902,6 +175627,7 @@ window.CURRENCY_DATA = {
     },
     "Void Flux": {
      "item_id": 13813,
+     "source": "poe2scout",
      "category": "탐험 Expedition",
      "first_date": "2026-05-30",
      "last_date": "2026-12-07",
@@ -172638,6 +177364,7 @@ window.CURRENCY_DATA = {
     },
     "Raven-Touched Shard": {
      "item_id": 13953,
+     "source": "poe2scout",
      "category": "키 Key",
      "first_date": "2026-05-31",
      "last_date": "2026-12-07",
@@ -174371,6 +179098,7 @@ window.CURRENCY_DATA = {
    "currencies": {
     "Mirror of Kalandra": {
      "item_id": 295,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-14",
      "last_date": "2026-05-25",
@@ -175846,6 +180574,7 @@ window.CURRENCY_DATA = {
     },
     "Hinekora's Lock": {
      "item_id": 4287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -177330,6 +182059,7 @@ window.CURRENCY_DATA = {
     },
     "Divine Orb": {
      "item_id": 291,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-12",
      "last_date": "2026-05-25",
@@ -178823,6 +183553,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Exalted Orb": {
      "item_id": 4285,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -180307,6 +185038,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Chaos Orb": {
      "item_id": 4277,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -181791,6 +186523,7 @@ window.CURRENCY_DATA = {
     },
     "Greater Chaos Orb": {
      "item_id": 4275,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -183275,6 +188008,7 @@ window.CURRENCY_DATA = {
     },
     "Chaos Orb": {
      "item_id": 287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-12",
      "last_date": "2026-05-25",
@@ -184768,6 +189502,7 @@ window.CURRENCY_DATA = {
     },
     "Fracturing Orb": {
      "item_id": 294,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -186252,6 +190987,7 @@ window.CURRENCY_DATA = {
     },
     "Orb of Annulment": {
      "item_id": 292,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -187736,6 +192472,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Jeweller's Orb": {
      "item_id": 4015,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -189220,6 +193957,7 @@ window.CURRENCY_DATA = {
     },
     "Preserved Collarbone": {
      "item_id": 4383,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -190704,6 +195442,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Jawbone": {
      "item_id": 4373,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -192188,6 +196927,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Rib": {
      "item_id": 4379,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -193672,6 +198412,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Collarbone": {
      "item_id": 4385,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -195156,6 +199897,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Light": {
      "item_id": 4351,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -196640,6 +201382,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Whittling": {
      "item_id": 420,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -198124,6 +202867,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Annulment": {
      "item_id": 432,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-12-14",
      "last_date": "2026-05-25",
@@ -199599,6 +204343,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Erasure": {
      "item_id": 421,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -201083,6 +205828,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Annulment": {
      "item_id": 433,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-12-14",
      "last_date": "2026-05-25",
@@ -202558,6 +207304,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Erasure": {
      "item_id": 422,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -204042,6 +208789,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Skill Gem (Level 20)": {
      "item_id": 4593,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -205526,6 +210274,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Spirit Gem (Level 20)": {
      "item_id": 4553,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -207010,6 +211759,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Exodus": {
      "item_id": 4651,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-14",
      "last_date": "2026-05-25",
@@ -208485,6 +213235,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Omen": {
      "item_id": 4653,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -209969,6 +214720,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Augury": {
      "item_id": 4655,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-14",
      "last_date": "2026-05-25",
@@ -211444,6 +216196,7 @@ window.CURRENCY_DATA = {
     },
     "Uul-Netol's Embrace": {
      "item_id": 4641,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -212928,6 +217681,7 @@ window.CURRENCY_DATA = {
     },
     "Tul's Stillness": {
      "item_id": 4639,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -214412,6 +219166,7 @@ window.CURRENCY_DATA = {
     },
     "Atalui's Bloodletting": {
      "item_id": 4595,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -215896,6 +220651,7 @@ window.CURRENCY_DATA = {
     },
     "Rigwald's Ferocity": {
      "item_id": 4649,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -217380,6 +222136,7 @@ window.CURRENCY_DATA = {
     },
     "Garukhan's Resolve": {
      "item_id": 4645,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -218864,6 +223621,7 @@ window.CURRENCY_DATA = {
     },
     "Dialla's Desire": {
      "item_id": 4629,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -220348,6 +225106,7 @@ window.CURRENCY_DATA = {
     },
     "Rakiata's Flow": {
      "item_id": 4643,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -221832,6 +226591,7 @@ window.CURRENCY_DATA = {
     },
     "Architect's Orb": {
      "item_id": 5184,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -223316,6 +228076,7 @@ window.CURRENCY_DATA = {
     },
     "Vaal Cultivation Orb": {
      "item_id": 5192,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -224800,6 +229561,7 @@ window.CURRENCY_DATA = {
     },
     "Crystallised Corruption": {
      "item_id": 5186,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -226282,8 +231044,1494 @@ window.CURRENCY_DATA = {
       }
      ]
     },
+    "Jiquani's Thesis": {
+     "item_id": 5204,
+     "source": "poe2scout",
+     "category": "사원 Temple",
+     "first_date": "2025-12-13",
+     "last_date": "2026-05-25",
+     "days": [
+      {
+       "date": "2025-12-13",
+       "open": 18,
+       "high": 18,
+       "low": 18,
+       "close": 18,
+       "average": 18,
+       "volume": 1
+      },
+      {
+       "date": "2025-12-14",
+       "open": 23,
+       "high": 100,
+       "low": 16,
+       "close": 73.12245006328652,
+       "average": 62.348746244420866,
+       "volume": 26
+      },
+      {
+       "date": "2025-12-15",
+       "open": 40.333333333333336,
+       "high": 868.0952864255289,
+       "low": 40.333333333333336,
+       "close": 386.6556612158004,
+       "average": 375.419982134439,
+       "volume": 64
+      },
+      {
+       "date": "2025-12-16",
+       "open": 318.49259304557734,
+       "high": 711.8466324863799,
+       "low": 318.49259304557734,
+       "close": 711.8466324863799,
+       "average": 497.5339992915615,
+       "volume": 87
+      },
+      {
+       "date": "2025-12-17",
+       "open": 613.4532274626192,
+       "high": 1339.1097786027685,
+       "low": 594.4236697787471,
+       "close": 990.7055043948134,
+       "average": 928.3735561453242,
+       "volume": 86
+      },
+      {
+       "date": "2025-12-18",
+       "open": 958.5248704482605,
+       "high": 2428.944284096446,
+       "low": 958.5248704482605,
+       "close": 1820.3540499851179,
+       "average": 1719.5081566506356,
+       "volume": 88
+      },
+      {
+       "date": "2025-12-19",
+       "open": 1959.0532258083506,
+       "high": 2627.0546941026037,
+       "low": 1572.9780902404118,
+       "close": 1907.3374375877447,
+       "average": 2113.593998994493,
+       "volume": 97
+      },
+      {
+       "date": "2025-12-20",
+       "open": 1495.0515383159027,
+       "high": 2148.2502238841503,
+       "low": 1316.7857841385508,
+       "close": 2034.6911365320743,
+       "average": 1765.3315563024046,
+       "volume": 139
+      },
+      {
+       "date": "2025-12-21",
+       "open": 2145.996670608559,
+       "high": 4803.286326646131,
+       "low": 2145.996670608559,
+       "close": 4067.521225851276,
+       "average": 3107.9505428827197,
+       "volume": 156
+      },
+      {
+       "date": "2025-12-22",
+       "open": 4316.133496625799,
+       "high": 4316.133496625799,
+       "low": 3359.6242864607657,
+       "close": 3716.3623873038377,
+       "average": 3807.119678828116,
+       "volume": 151
+      },
+      {
+       "date": "2025-12-23",
+       "open": 3966.5681154387107,
+       "high": 5470.470374436756,
+       "low": 3496.9742851367178,
+       "close": 5470.470374436756,
+       "average": 4100.1714175629,
+       "volume": 157
+      },
+      {
+       "date": "2025-12-24",
+       "open": 4988.915966941987,
+       "high": 6326.410185389473,
+       "low": 4788.86526945251,
+       "close": 5873.684344477125,
+       "average": 5387.881774772376,
+       "volume": 147
+      },
+      {
+       "date": "2025-12-25",
+       "open": 6457.686934575931,
+       "high": 7485.317136081401,
+       "low": 5472.52873827762,
+       "close": 7088.648427288115,
+       "average": 6493.273364013382,
+       "volume": 169
+      },
+      {
+       "date": "2025-12-26",
+       "open": 7437.686516255154,
+       "high": 7891.383278164225,
+       "low": 4978.593956237956,
+       "close": 4978.593956237956,
+       "average": 7041.507109631795,
+       "volume": 230
+      },
+      {
+       "date": "2025-12-27",
+       "open": 4201.557538804146,
+       "high": 5582.65726305858,
+       "low": 2676.46155328585,
+       "close": 3683.2344229785026,
+       "average": 4029.9826835343392,
+       "volume": 371
+      },
+      {
+       "date": "2025-12-28",
+       "open": 3487.8491439654317,
+       "high": 4400.456252409695,
+       "low": 2795.8198302649043,
+       "close": 4400.456252409695,
+       "average": 3295.8646016740363,
+       "volume": 459
+      },
+      {
+       "date": "2025-12-29",
+       "open": 3745.8266680682505,
+       "high": 5128.39143860622,
+       "low": 2584.898769821478,
+       "close": 3546.613594025289,
+       "average": 3833.30504886153,
+       "volume": 507
+      },
+      {
+       "date": "2025-12-30",
+       "open": 3014.439695019944,
+       "high": 4007.465305265289,
+       "low": 3014.439695019944,
+       "close": 3295.908156676652,
+       "average": 3631.9194621749753,
+       "volume": 740
+      },
+      {
+       "date": "2025-12-31",
+       "open": 3362.6509782112075,
+       "high": 3541.5250023824174,
+       "low": 1717.0383574490452,
+       "close": 1815.7902759778415,
+       "average": 2607.959943882152,
+       "volume": 786
+      },
+      {
+       "date": "2026-01-01",
+       "open": 1714.480660399319,
+       "high": 2030.249000386486,
+       "low": 1045.6443127935324,
+       "close": 1045.6443127935324,
+       "average": 1642.178787773484,
+       "volume": 991
+      },
+      {
+       "date": "2026-01-02",
+       "open": 1035.2089756245632,
+       "high": 1248.7015941409898,
+       "low": 952.2632547358036,
+       "close": 952.2632547358036,
+       "average": 1123.184897214951,
+       "volume": 1298
+      },
+      {
+       "date": "2026-01-03",
+       "open": 905.9603001630293,
+       "high": 1359.6335941666237,
+       "low": 714.033127715156,
+       "close": 714.033127715156,
+       "average": 1070.7344867629438,
+       "volume": 1198
+      },
+      {
+       "date": "2026-01-04",
+       "open": 814.2619111608337,
+       "high": 1036.9340502391185,
+       "low": 743.7471876537182,
+       "close": 849.0710128848136,
+       "average": 885.3666519961166,
+       "volume": 1143
+      },
+      {
+       "date": "2026-01-05",
+       "open": 869.6166798055473,
+       "high": 1010.972433480256,
+       "low": 418.32606684356216,
+       "close": 439.5631324962373,
+       "average": 758.7208727835068,
+       "volume": 1023
+      },
+      {
+       "date": "2026-01-06",
+       "open": 395.86661878426287,
+       "high": 439.2762818032982,
+       "low": 327.80484997474144,
+       "close": 376.1136146391956,
+       "average": 366.04976401201856,
+       "volume": 1080
+      },
+      {
+       "date": "2026-01-07",
+       "open": 323.56652532089913,
+       "high": 577.1392470907724,
+       "low": 323.56652532089913,
+       "close": 391.7212239573836,
+       "average": 442.44022925714506,
+       "volume": 1049
+      },
+      {
+       "date": "2026-01-08",
+       "open": 402.345662888371,
+       "high": 691.4796437373745,
+       "low": 374.8986732438054,
+       "close": 486.3474895342815,
+       "average": 471.47700979311094,
+       "volume": 1076
+      },
+      {
+       "date": "2026-01-09",
+       "open": 447.8569383172895,
+       "high": 1008.7650441176808,
+       "low": 416.1764439476972,
+       "close": 843.5543700126915,
+       "average": 662.6377698542423,
+       "volume": 1237
+      },
+      {
+       "date": "2026-01-10",
+       "open": 789.8411887515815,
+       "high": 789.8411887515815,
+       "low": 494.536510276188,
+       "close": 666.230929944507,
+       "average": 635.1328639434631,
+       "volume": 957
+      },
+      {
+       "date": "2026-01-11",
+       "open": 587.2492574853017,
+       "high": 799.0499852258814,
+       "low": 520.0333169400063,
+       "close": 647.4338461838913,
+       "average": 618.9475486610737,
+       "volume": 1019
+      },
+      {
+       "date": "2026-01-12",
+       "open": 571.9973019917229,
+       "high": 931.7589216311557,
+       "low": 472.63729730711856,
+       "close": 472.63729730711856,
+       "average": 591.561700979373,
+       "volume": 860
+      },
+      {
+       "date": "2026-01-13",
+       "open": 634.7147150886689,
+       "high": 634.7147150886689,
+       "low": 408.56295924915884,
+       "close": 514.7364399711897,
+       "average": 557.1848871238591,
+       "volume": 881
+      },
+      {
+       "date": "2026-01-14",
+       "open": 402.2748808493372,
+       "high": 827.3850680092596,
+       "low": 402.2748808493372,
+       "close": 434.84236329134484,
+       "average": 589.9682515303757,
+       "volume": 716
+      },
+      {
+       "date": "2026-01-15",
+       "open": 550.3286967272635,
+       "high": 781.0052661250853,
+       "low": 499.91716625630204,
+       "close": 524.100618399567,
+       "average": 637.7955227937833,
+       "volume": 703
+      },
+      {
+       "date": "2026-01-16",
+       "open": 557.7471543148495,
+       "high": 1282.6958773612466,
+       "low": 483.56398646624694,
+       "close": 973.054957315194,
+       "average": 621.013715679269,
+       "volume": 837
+      },
+      {
+       "date": "2026-01-17",
+       "open": 1106.8649099672364,
+       "high": 1258.605821385082,
+       "low": 753.8882886341759,
+       "close": 753.8882886341759,
+       "average": 997.5240313262028,
+       "volume": 1052
+      },
+      {
+       "date": "2026-01-18",
+       "open": 838.5463701489927,
+       "high": 859.1104177576005,
+       "low": 495.3918282688717,
+       "close": 495.3918282688717,
+       "average": 738.9146805012502,
+       "volume": 890
+      },
+      {
+       "date": "2026-01-19",
+       "open": 532.6374858048522,
+       "high": 795.6993728820329,
+       "low": 476.4164194516603,
+       "close": 685.4543225681246,
+       "average": 595.6898964015187,
+       "volume": 855
+      },
+      {
+       "date": "2026-01-20",
+       "open": 609.5086726549777,
+       "high": 831.5667597194863,
+       "low": 609.5086726549777,
+       "close": 777.3625062241816,
+       "average": 725.7411805174983,
+       "volume": 770
+      },
+      {
+       "date": "2026-01-21",
+       "open": 815.6968623267649,
+       "high": 1828.0865370970444,
+       "low": 783.5575115249702,
+       "close": 1029.1214865300924,
+       "average": 1032.3064719438596,
+       "volume": 660
+      },
+      {
+       "date": "2026-01-22",
+       "open": 1139.293044968044,
+       "high": 2245.9350516730105,
+       "low": 1022.6882256050827,
+       "close": 1051.1357320887837,
+       "average": 1538.4670846083447,
+       "volume": 729
+      },
+      {
+       "date": "2026-01-23",
+       "open": 1242.3956010640268,
+       "high": 1433.2950575175835,
+       "low": 664.2006447339235,
+       "close": 886.6412465682806,
+       "average": 973.6435304152196,
+       "volume": 656
+      },
+      {
+       "date": "2026-01-24",
+       "open": 933.0366499487986,
+       "high": 1159.7407650633236,
+       "low": 741.3526109229293,
+       "close": 786.8926415973805,
+       "average": 933.5930483208967,
+       "volume": 600
+      },
+      {
+       "date": "2026-01-25",
+       "open": 701.0818294716154,
+       "high": 1000.8268973435167,
+       "low": 649.8367344761286,
+       "close": 770.5036543843531,
+       "average": 817.9427179608997,
+       "volume": 725
+      },
+      {
+       "date": "2026-01-26",
+       "open": 945.4231664781473,
+       "high": 945.4231664781473,
+       "low": 610.9411685081769,
+       "close": 721.3466667206199,
+       "average": 722.6097215295846,
+       "volume": 515
+      },
+      {
+       "date": "2026-01-27",
+       "open": 739.391023886601,
+       "high": 950.2339146941705,
+       "low": 552.1021109978278,
+       "close": 766.6770699456297,
+       "average": 719.6973714981165,
+       "volume": 476
+      },
+      {
+       "date": "2026-01-28",
+       "open": 728.6991840446691,
+       "high": 850.6886974460816,
+       "low": 504.7032633383131,
+       "close": 772.7343498461933,
+       "average": 699.8809890319508,
+       "volume": 456
+      },
+      {
+       "date": "2026-01-29",
+       "open": 889.0570096892127,
+       "high": 898.9496375747948,
+       "low": 529.9375406838376,
+       "close": 801.7706527045264,
+       "average": 753.9549617365782,
+       "volume": 445
+      },
+      {
+       "date": "2026-01-30",
+       "open": 776.9675556994824,
+       "high": 1100.2207482676351,
+       "low": 440.24538279370597,
+       "close": 879.6643651288865,
+       "average": 745.1908800119699,
+       "volume": 422
+      },
+      {
+       "date": "2026-01-31",
+       "open": 884.0397773051911,
+       "high": 1104.5785137480373,
+       "low": 596.0533933724747,
+       "close": 828.8974401628428,
+       "average": 829.9155705795712,
+       "volume": 577
+      },
+      {
+       "date": "2026-02-01",
+       "open": 717.9597741275791,
+       "high": 952.0957290467333,
+       "low": 466.74662041587425,
+       "close": 540.9691853885395,
+       "average": 656.8486250227417,
+       "volume": 547
+      },
+      {
+       "date": "2026-02-02",
+       "open": 436.19987990304446,
+       "high": 847.0249417685102,
+       "low": 396.5885037735797,
+       "close": 847.0249417685102,
+       "average": 574.0678360713886,
+       "volume": 410
+      },
+      {
+       "date": "2026-02-03",
+       "open": 776.3369857804937,
+       "high": 1404.63059424953,
+       "low": 431.6851449499958,
+       "close": 845.9226944147457,
+       "average": 881.6503329422386,
+       "volume": 332
+      },
+      {
+       "date": "2026-02-04",
+       "open": 938.8771160565789,
+       "high": 1474.2450638791834,
+       "low": 615.5840429643098,
+       "close": 1005.7350168304363,
+       "average": 1038.9112731579248,
+       "volume": 389
+      },
+      {
+       "date": "2026-02-05",
+       "open": 1056.8780214736869,
+       "high": 1937.3950061436383,
+       "low": 862.2783311086778,
+       "close": 1213.753269657665,
+       "average": 1280.726871467077,
+       "volume": 341
+      },
+      {
+       "date": "2026-02-06",
+       "open": 1288.5845689419327,
+       "high": 2040.6071154229005,
+       "low": 585.7911621751483,
+       "close": 960.2637939456461,
+       "average": 1153.3701101769211,
+       "volume": 309
+      },
+      {
+       "date": "2026-02-07",
+       "open": 1183.6857196082074,
+       "high": 1582.7130642858403,
+       "low": 535.7783464423514,
+       "close": 994.0198011719381,
+       "average": 986.9672208896404,
+       "volume": 325
+      },
+      {
+       "date": "2026-02-08",
+       "open": 698.4619916308754,
+       "high": 1358.9569812524155,
+       "low": 590.7859738555378,
+       "close": 771.5282446225222,
+       "average": 873.483088319732,
+       "volume": 335
+      },
+      {
+       "date": "2026-02-09",
+       "open": 1276.0736478218912,
+       "high": 1319.894080003603,
+       "low": 537.9785304394106,
+       "close": 1007.1329552399146,
+       "average": 857.5600339151988,
+       "volume": 276
+      },
+      {
+       "date": "2026-02-10",
+       "open": 649.4176601100478,
+       "high": 1077.8012427470637,
+       "low": 427.97505837086084,
+       "close": 961.275553811658,
+       "average": 753.695227993273,
+       "volume": 289
+      },
+      {
+       "date": "2026-02-11",
+       "open": 918.9139575216908,
+       "high": 1127.7080205424008,
+       "low": 514.2881741428406,
+       "close": 938.624591268927,
+       "average": 847.1923936118355,
+       "volume": 258
+      },
+      {
+       "date": "2026-02-12",
+       "open": 985.4724179262643,
+       "high": 1164.1212225572494,
+       "low": 319.12566353051494,
+       "close": 735.8051449626455,
+       "average": 667.8031536557907,
+       "volume": 273
+      },
+      {
+       "date": "2026-02-13",
+       "open": 821.9528498474905,
+       "high": 1058.196211222012,
+       "low": 563.1318044423158,
+       "close": 757.780771745471,
+       "average": 801.3872423873005,
+       "volume": 244
+      },
+      {
+       "date": "2026-02-14",
+       "open": 867.5413335088971,
+       "high": 1155.5100189644331,
+       "low": 684.0636617629253,
+       "close": 727.111769909567,
+       "average": 885.633545683375,
+       "volume": 283
+      },
+      {
+       "date": "2026-02-15",
+       "open": 511.22255088214075,
+       "high": 1108.4337210351218,
+       "low": 464.78788409019893,
+       "close": 526.8995218566752,
+       "average": 749.0576179091466,
+       "volume": 293
+      },
+      {
+       "date": "2026-02-16",
+       "open": 480.99632382943537,
+       "high": 1212.7927645526338,
+       "low": 461.5120464275586,
+       "close": 513.3495690816876,
+       "average": 796.2146532550846,
+       "volume": 187
+      },
+      {
+       "date": "2026-02-17",
+       "open": 429.33836548765964,
+       "high": 842.2143163968689,
+       "low": 307.74416753966614,
+       "close": 307.74416753966614,
+       "average": 609.6619291222379,
+       "volume": 249
+      },
+      {
+       "date": "2026-02-18",
+       "open": 680.4147121114006,
+       "high": 1003.0935971457584,
+       "low": 416.95769793782785,
+       "close": 637.9280238315412,
+       "average": 705.4454082561097,
+       "volume": 225
+      },
+      {
+       "date": "2026-02-19",
+       "open": 809.8463025577821,
+       "high": 1016.5275360991876,
+       "low": 408.9483390255545,
+       "close": 506.3425641373729,
+       "average": 685.4044920333525,
+       "volume": 213
+      },
+      {
+       "date": "2026-02-20",
+       "open": 518.3747326083118,
+       "high": 780.7314022660755,
+       "low": 335.2714071859981,
+       "close": 335.2714071859981,
+       "average": 560.5524462297179,
+       "volume": 235
+      },
+      {
+       "date": "2026-02-21",
+       "open": 490.2352755220213,
+       "high": 805.857851355039,
+       "low": 418.8896694532869,
+       "close": 780.9961734845974,
+       "average": 609.7098876241685,
+       "volume": 244
+      },
+      {
+       "date": "2026-02-22",
+       "open": 537.0166890435517,
+       "high": 802.0200809560102,
+       "low": 379.49422503274883,
+       "close": 598.8235156033419,
+       "average": 587.0328089110209,
+       "volume": 195
+      },
+      {
+       "date": "2026-02-23",
+       "open": 574.5488263351667,
+       "high": 814.3661508641634,
+       "low": 322.9876142075461,
+       "close": 544.7202953286952,
+       "average": 552.6017730531433,
+       "volume": 185
+      },
+      {
+       "date": "2026-02-24",
+       "open": 476.1709780556527,
+       "high": 720.8479821337663,
+       "low": 344.5317064217093,
+       "close": 543.7233930681575,
+       "average": 548.8517942895402,
+       "volume": 203
+      },
+      {
+       "date": "2026-02-25",
+       "open": 592.2672514636233,
+       "high": 702.5159911055086,
+       "low": 340.73758077370815,
+       "close": 507.15784329026366,
+       "average": 560.396571183565,
+       "volume": 173
+      },
+      {
+       "date": "2026-02-26",
+       "open": 490.5448517954261,
+       "high": 804.8277233156333,
+       "low": 429.7549570731688,
+       "close": 615.0872212126128,
+       "average": 620.0397095429572,
+       "volume": 156
+      },
+      {
+       "date": "2026-02-27",
+       "open": 556.653828763327,
+       "high": 816.7653688974353,
+       "low": 400.76922198858836,
+       "close": 591.1719057069641,
+       "average": 644.5774741274355,
+       "volume": 208
+      },
+      {
+       "date": "2026-02-28",
+       "open": 636.2966614733674,
+       "high": 968.8147914616142,
+       "low": 393.04092446688566,
+       "close": 533.5683898424581,
+       "average": 655.6302180092283,
+       "volume": 160
+      },
+      {
+       "date": "2026-03-01",
+       "open": 620.3970479328694,
+       "high": 976.4442217590915,
+       "low": 324.3149902622889,
+       "close": 324.3149902622889,
+       "average": 569.7271595122703,
+       "volume": 233
+      },
+      {
+       "date": "2026-03-02",
+       "open": 614.9068764992725,
+       "high": 869.1671697113293,
+       "low": 250,
+       "close": 397.657332642437,
+       "average": 569.6472704838383,
+       "volume": 145
+      },
+      {
+       "date": "2026-03-03",
+       "open": 469.8828097615196,
+       "high": 905.0808632019814,
+       "low": 369.0132533435765,
+       "close": 672.6864720912284,
+       "average": 626.6331615622142,
+       "volume": 160
+      },
+      {
+       "date": "2026-03-04",
+       "open": 534.1192411214356,
+       "high": 809.4401774644831,
+       "low": 312.82073071368455,
+       "close": 600.1860044234107,
+       "average": 565.9529855674339,
+       "volume": 159
+      },
+      {
+       "date": "2026-03-05",
+       "open": 601.7196210934896,
+       "high": 814.3403011053389,
+       "low": 345.21111601400037,
+       "close": 602.0265124433397,
+       "average": 594.5592104496244,
+       "volume": 170
+      },
+      {
+       "date": "2026-03-06",
+       "open": 798.2863378164367,
+       "high": 843.5307286687494,
+       "low": 223.29792437671634,
+       "close": 599.2568416974907,
+       "average": 576.4968623817898,
+       "volume": 160
+      },
+      {
+       "date": "2026-03-07",
+       "open": 575.0208186983821,
+       "high": 668.3211733569054,
+       "low": 199.35456260791725,
+       "close": 410.0390862297815,
+       "average": 492.32382144811993,
+       "volume": 140
+      },
+      {
+       "date": "2026-03-08",
+       "open": 356.580504982393,
+       "high": 569.5430524713111,
+       "low": 215.927891156755,
+       "close": 434.89562745918283,
+       "average": 420.1619713041384,
+       "volume": 162
+      },
+      {
+       "date": "2026-03-09",
+       "open": 383.9537311446707,
+       "high": 676.4167335650415,
+       "low": 170,
+       "close": 300,
+       "average": 395.8525387800288,
+       "volume": 89
+      },
+      {
+       "date": "2026-03-10",
+       "open": 376.9421436876644,
+       "high": 753.5497507995414,
+       "low": 111.61873794319796,
+       "close": 111.61873794319796,
+       "average": 326.6392357199539,
+       "volume": 77
+      },
+      {
+       "date": "2026-03-11",
+       "open": 370.57461111969104,
+       "high": 454.4948713251933,
+       "low": 70,
+       "close": 268.65847169906965,
+       "average": 256.9469597701664,
+       "volume": 87
+      },
+      {
+       "date": "2026-03-12",
+       "open": 195.2636305054156,
+       "high": 510.31102288230323,
+       "low": 15.394542772861357,
+       "close": 287.1859339259979,
+       "average": 243.1969605525993,
+       "volume": 110
+      },
+      {
+       "date": "2026-03-13",
+       "open": 298.11080247587614,
+       "high": 298.11080247587614,
+       "low": 64.14285714285714,
+       "close": 237.74451405605328,
+       "average": 217.27444291962183,
+       "volume": 94
+      },
+      {
+       "date": "2026-03-14",
+       "open": 175.81764584365627,
+       "high": 473.4993988775826,
+       "low": 76.45624347407448,
+       "close": 233.6570592196361,
+       "average": 217.9652039479148,
+       "volume": 155
+      },
+      {
+       "date": "2026-03-15",
+       "open": 280,
+       "high": 640,
+       "low": 155,
+       "close": 296.05107278727303,
+       "average": 368.4118191854319,
+       "volume": 96
+      },
+      {
+       "date": "2026-03-16",
+       "open": 572.7714121508798,
+       "high": 620,
+       "low": 144.28418613197894,
+       "close": 548.2188662197278,
+       "average": 392.0042510726831,
+       "volume": 125
+      },
+      {
+       "date": "2026-03-17",
+       "open": 388.26393777816776,
+       "high": 713.6026204667553,
+       "low": 114.11816041718221,
+       "close": 449.3256543205093,
+       "average": 427.3946082764029,
+       "volume": 105
+      },
+      {
+       "date": "2026-03-18",
+       "open": 479.66089479158944,
+       "high": 696.6663619882244,
+       "low": 28,
+       "close": 30,
+       "average": 494.24656787096256,
+       "volume": 76
+      },
+      {
+       "date": "2026-03-19",
+       "open": 30,
+       "high": 682.3888038339811,
+       "low": 30,
+       "close": 411.668636643011,
+       "average": 397.19987365522485,
+       "volume": 59
+      },
+      {
+       "date": "2026-03-20",
+       "open": 727.3350244510983,
+       "high": 1076.8180519355801,
+       "low": 343.7136758878552,
+       "close": 1076.8180519355801,
+       "average": 564.5597923140809,
+       "volume": 67
+      },
+      {
+       "date": "2026-03-21",
+       "open": 1393.989124213613,
+       "high": 1460.02709739262,
+       "low": 256.6899525671032,
+       "close": 588.0744197126076,
+       "average": 792.6391192548843,
+       "volume": 105
+      },
+      {
+       "date": "2026-03-22",
+       "open": 666.1717262772595,
+       "high": 1031.775161073763,
+       "low": 237.40853128543546,
+       "close": 237.40853128543546,
+       "average": 513.1923543376266,
+       "volume": 100
+      },
+      {
+       "date": "2026-03-23",
+       "open": 360.8683526070374,
+       "high": 697,
+       "low": 231.6786163674288,
+       "close": 377.04996468191973,
+       "average": 386.9001283742978,
+       "volume": 90
+      },
+      {
+       "date": "2026-03-24",
+       "open": 497.3464009542428,
+       "high": 502.5305027706378,
+       "low": 147.96460708091024,
+       "close": 487.48486221448974,
+       "average": 398.6461840028391,
+       "volume": 80
+      },
+      {
+       "date": "2026-03-25",
+       "open": 362.5,
+       "high": 589,
+       "low": 99.63537384555464,
+       "close": 168.7426546575568,
+       "average": 373.3178646763023,
+       "volume": 123
+      },
+      {
+       "date": "2026-03-26",
+       "open": 261.56597855113375,
+       "high": 735.0559218311981,
+       "low": 162.33095208817497,
+       "close": 590.8764184593646,
+       "average": 472.2899715621599,
+       "volume": 77
+      },
+      {
+       "date": "2026-03-27",
+       "open": 386.5081261950287,
+       "high": 713.3235936578511,
+       "low": 100,
+       "close": 434.2018816149356,
+       "average": 433.4536144805706,
+       "volume": 66
+      },
+      {
+       "date": "2026-03-28",
+       "open": 275.7889454384647,
+       "high": 909.5565159755737,
+       "low": 243.5805687409847,
+       "close": 909.5565159755737,
+       "average": 555.2734893035162,
+       "volume": 94
+      },
+      {
+       "date": "2026-03-29",
+       "open": 873.9529199907479,
+       "high": 888.1329731762272,
+       "low": 161,
+       "close": 673.1649230422591,
+       "average": 616.855244443221,
+       "volume": 94
+      },
+      {
+       "date": "2026-03-30",
+       "open": 117.93922742262114,
+       "high": 920.4472628379126,
+       "low": 65,
+       "close": 584.1184202647199,
+       "average": 662.9457710784429,
+       "volume": 45
+      },
+      {
+       "date": "2026-03-31",
+       "open": 916.9116034193348,
+       "high": 1089.735083257562,
+       "low": 204.62737327122906,
+       "close": 627.3217042192377,
+       "average": 607.5174892213176,
+       "volume": 96
+      },
+      {
+       "date": "2026-04-01",
+       "open": 614.4121662033964,
+       "high": 1166.7919177131303,
+       "low": 455.4055363968133,
+       "close": 783.0649250700887,
+       "average": 807.9492408123748,
+       "volume": 55
+      },
+      {
+       "date": "2026-04-02",
+       "open": 671.307586893177,
+       "high": 1356.1676815873157,
+       "low": 596.0252609710878,
+       "close": 916.2978039781623,
+       "average": 970.0335452122424,
+       "volume": 87
+      },
+      {
+       "date": "2026-04-03",
+       "open": 737.8006451786158,
+       "high": 1327.6207423957972,
+       "low": 300,
+       "close": 373.7968661495601,
+       "average": 654.4953282181964,
+       "volume": 90
+      },
+      {
+       "date": "2026-04-04",
+       "open": 589.7300804737172,
+       "high": 1280.8974115648102,
+       "low": 67,
+       "close": 608.6458605147499,
+       "average": 543.7479942873921,
+       "volume": 128
+      },
+      {
+       "date": "2026-04-05",
+       "open": 1176.0937590014403,
+       "high": 1176.0937590014403,
+       "low": 236.09381612939606,
+       "close": 926.3060095015547,
+       "average": 802.1540170096753,
+       "volume": 80
+      },
+      {
+       "date": "2026-04-06",
+       "open": 661.6418088260534,
+       "high": 1238.2155689234496,
+       "low": 245.09142070384286,
+       "close": 245.09142070384286,
+       "average": 683.7387731453795,
+       "volume": 75
+      },
+      {
+       "date": "2026-04-07",
+       "open": 735.8982405869862,
+       "high": 1432.3371695492256,
+       "low": 239.73775842971605,
+       "close": 501.2002058906491,
+       "average": 751.1269994795641,
+       "volume": 137
+      },
+      {
+       "date": "2026-04-08",
+       "open": 556.3121825980294,
+       "high": 1055.0258482552474,
+       "low": 228.11516558969197,
+       "close": 480.966852069583,
+       "average": 570.6787846560942,
+       "volume": 37
+      },
+      {
+       "date": "2026-04-09",
+       "open": 699,
+       "high": 977.1441850968931,
+       "low": 232.5983384005214,
+       "close": 664.6706398988536,
+       "average": 644.558924030704,
+       "volume": 50
+      },
+      {
+       "date": "2026-04-10",
+       "open": 877.2954894921727,
+       "high": 888.6136872087637,
+       "low": 242.8361903726185,
+       "close": 574.3346696318179,
+       "average": 558.6302025189767,
+       "volume": 60
+      },
+      {
+       "date": "2026-04-11",
+       "open": 548.7122154727159,
+       "high": 1137.1412672906743,
+       "low": 220.10968732581736,
+       "close": 1137.1412672906743,
+       "average": 621.9806662701944,
+       "volume": 123
+      },
+      {
+       "date": "2026-04-12",
+       "open": 188.1716436422456,
+       "high": 904.9128518896448,
+       "low": 101,
+       "close": 620.2621108973326,
+       "average": 533.306285593692,
+       "volume": 70
+      },
+      {
+       "date": "2026-04-13",
+       "open": 615.8838627038583,
+       "high": 1343.8425043074817,
+       "low": 207.98148326328987,
+       "close": 1071.488118983492,
+       "average": 667.1081562535967,
+       "volume": 55
+      },
+      {
+       "date": "2026-04-14",
+       "open": 1307.5509664198576,
+       "high": 1307.5509664198576,
+       "low": 66,
+       "close": 1073.0181877427622,
+       "average": 889.4459274579882,
+       "volume": 56
+      },
+      {
+       "date": "2026-04-15",
+       "open": 1315.6377848658453,
+       "high": 1315.6377848658453,
+       "low": 434.7299229017276,
+       "close": 568.0903981055595,
+       "average": 854.4734439919899,
+       "volume": 39
+      },
+      {
+       "date": "2026-04-16",
+       "open": 432.79201096140673,
+       "high": 1204.4944962667237,
+       "low": 200.39227415208236,
+       "close": 814.1354033433264,
+       "average": 687.6110939029986,
+       "volume": 46
+      },
+      {
+       "date": "2026-04-17",
+       "open": 753.6350113713197,
+       "high": 1134.966893794153,
+       "low": 343.6433737631977,
+       "close": 703.3157910320097,
+       "average": 675.0629656798329,
+       "volume": 89
+      },
+      {
+       "date": "2026-04-18",
+       "open": 372.3541237120408,
+       "high": 987.9481802196997,
+       "low": 360.6773336360979,
+       "close": 584.3405004583846,
+       "average": 669.3470592557259,
+       "volume": 106
+      },
+      {
+       "date": "2026-04-19",
+       "open": 565.8899710390298,
+       "high": 1147.7404231776925,
+       "low": 80,
+       "close": 1108.9652506620032,
+       "average": 735.6314635322315,
+       "volume": 124
+      },
+      {
+       "date": "2026-04-20",
+       "open": 877.652413190653,
+       "high": 1500,
+       "low": 398.83538083831763,
+       "close": 608.2631045216356,
+       "average": 821.5582905390934,
+       "volume": 67
+      },
+      {
+       "date": "2026-04-21",
+       "open": 559.8139649191083,
+       "high": 1318.2977389361033,
+       "low": 324.08725921681986,
+       "close": 324.08725921681986,
+       "average": 787.9327510414827,
+       "volume": 93
+      },
+      {
+       "date": "2026-04-22",
+       "open": 804.5962257941226,
+       "high": 1455.5133232110156,
+       "low": 625.2856091257811,
+       "close": 1389.2046496677733,
+       "average": 1138.725186343937,
+       "volume": 54
+      },
+      {
+       "date": "2026-04-23",
+       "open": 1599.5661665501143,
+       "high": 5401.6067401134305,
+       "low": 624.5727135050241,
+       "close": 975.3563290887745,
+       "average": 1222.7161219322268,
+       "volume": 62
+      },
+      {
+       "date": "2026-04-24",
+       "open": 1699,
+       "high": 25532.079491729175,
+       "low": 637.7356108069388,
+       "close": 2530.324192431798,
+       "average": 3034.449057062035,
+       "volume": 42
+      },
+      {
+       "date": "2026-04-25",
+       "open": 1074.2107777672022,
+       "high": 4513.985463490998,
+       "low": 624.9360413903077,
+       "close": 911.7788668354266,
+       "average": 1404.1724649731113,
+       "volume": 49
+      },
+      {
+       "date": "2026-04-26",
+       "open": 742.5102343540799,
+       "high": 7338.075460053662,
+       "low": 742.5102343540799,
+       "close": 2918.409668519131,
+       "average": 2668.9883294396045,
+       "volume": 45
+      },
+      {
+       "date": "2026-04-27",
+       "open": 2662.422573412711,
+       "high": 3524.3146539924633,
+       "low": 664.1278705440175,
+       "close": 1598.8215234253846,
+       "average": 1909.8628776817318,
+       "volume": 81
+      },
+      {
+       "date": "2026-04-28",
+       "open": 1493.2866624789647,
+       "high": 5192.734984895694,
+       "low": 916.104095131384,
+       "close": 2102.982141824415,
+       "average": 2466.6904905428237,
+       "volume": 80
+      },
+      {
+       "date": "2026-04-29",
+       "open": 3400.4523944147654,
+       "high": 4053.556922006933,
+       "low": 769.8683532959883,
+       "close": 2052.276134731824,
+       "average": 2136.3616631159985,
+       "volume": 58
+      },
+      {
+       "date": "2026-04-30",
+       "open": 1812.4215325618231,
+       "high": 2152.1117529996786,
+       "low": 848.0860066536986,
+       "close": 1474.3419875353584,
+       "average": 1458.0268079745963,
+       "volume": 62
+      },
+      {
+       "date": "2026-05-01",
+       "open": 1067.5528314698845,
+       "high": 1621.14688934742,
+       "low": 368.31307161851123,
+       "close": 924.3558387179488,
+       "average": 1129.9910930728097,
+       "volume": 84
+      },
+      {
+       "date": "2026-05-02",
+       "open": 847.7921055651336,
+       "high": 1623.037895908162,
+       "low": 676.7924268847038,
+       "close": 1327.7545932283995,
+       "average": 1075.5602407738018,
+       "volume": 61
+      },
+      {
+       "date": "2026-05-03",
+       "open": 1325.8019099275843,
+       "high": 1709.4411904550198,
+       "low": 613.7459272736536,
+       "close": 1379.3164432485323,
+       "average": 1351.5041793164628,
+       "volume": 49
+      },
+      {
+       "date": "2026-05-04",
+       "open": 1249.933829012013,
+       "high": 1470.2238835909163,
+       "low": 609.1697138883111,
+       "close": 1134.9976662814586,
+       "average": 1118.651175399359,
+       "volume": 50
+      },
+      {
+       "date": "2026-05-05",
+       "open": 1863.3661669512314,
+       "high": 1863.3661669512314,
+       "low": 186.01310705992788,
+       "close": 849.519917072998,
+       "average": 871.5271519870944,
+       "volume": 66
+      },
+      {
+       "date": "2026-05-06",
+       "open": 1022.6648271773556,
+       "high": 1250.9076771930345,
+       "low": 102,
+       "close": 1229.2465676530653,
+       "average": 845.0576997755752,
+       "volume": 46
+      },
+      {
+       "date": "2026-05-07",
+       "open": 1001.3437288977447,
+       "high": 1581.9177264889945,
+       "low": 192.66480046764917,
+       "close": 1047.671823801625,
+       "average": 1086.7553523994236,
+       "volume": 33
+      },
+      {
+       "date": "2026-05-08",
+       "open": 545.6812673729538,
+       "high": 1395.8555530477547,
+       "low": 348.7814958733808,
+       "close": 384.0363497905903,
+       "average": 785.4745391809286,
+       "volume": 35
+      },
+      {
+       "date": "2026-05-09",
+       "open": 337.40476132526413,
+       "high": 1305.2208749153308,
+       "low": 227.96407717735224,
+       "close": 657.0467020778545,
+       "average": 817.0795043963811,
+       "volume": 69
+      },
+      {
+       "date": "2026-05-10",
+       "open": 631.3366384080049,
+       "high": 753.9606335831919,
+       "low": 304.093654586616,
+       "close": 488.54352414061964,
+       "average": 503.6016689261453,
+       "volume": 57
+      },
+      {
+       "date": "2026-05-11",
+       "open": 365.99146635942486,
+       "high": 1348.012346506249,
+       "low": 160.63053293430818,
+       "close": 1156.2972250383675,
+       "average": 789.7695703969655,
+       "volume": 65
+      },
+      {
+       "date": "2026-05-12",
+       "open": 1039.5233167744332,
+       "high": 2725.728614366443,
+       "low": 70,
+       "close": 1979.4584390497098,
+       "average": 1237.7697939080988,
+       "volume": 50
+      },
+      {
+       "date": "2026-05-13",
+       "open": 1735.3961193948887,
+       "high": 4021.9632381506553,
+       "low": 433.40179896220553,
+       "close": 588.9630481165385,
+       "average": 1554.837945728543,
+       "volume": 50
+      },
+      {
+       "date": "2026-05-14",
+       "open": 611.618179974387,
+       "high": 2176.395299913816,
+       "low": 368.4284245929747,
+       "close": 1124.9924309018375,
+       "average": 1268.1121204434116,
+       "volume": 49
+      },
+      {
+       "date": "2026-05-15",
+       "open": 1093.327487684729,
+       "high": 2461.5650737583146,
+       "low": 378.7000157317535,
+       "close": 1735.3505592981046,
+       "average": 1254.420669081047,
+       "volume": 50
+      },
+      {
+       "date": "2026-05-16",
+       "open": 1397.7671806812186,
+       "high": 1685.6058603315705,
+       "low": 66,
+       "close": 1029.074193909,
+       "average": 1084.2938813557453,
+       "volume": 40
+      },
+      {
+       "date": "2026-05-17",
+       "open": 250.90726847853693,
+       "high": 1474.7904712689951,
+       "low": 250.90726847853693,
+       "close": 291.04347646205156,
+       "average": 1070.3348318338458,
+       "volume": 49
+      },
+      {
+       "date": "2026-05-18",
+       "open": 68,
+       "high": 1635.6586744326664,
+       "low": 68,
+       "close": 1364.0920866590648,
+       "average": 1050.8438653100739,
+       "volume": 65
+      },
+      {
+       "date": "2026-05-19",
+       "open": 1481.6701316188496,
+       "high": 7164.016789111429,
+       "low": 1481.6701316188496,
+       "close": 4447.911163101604,
+       "average": 3158.3715225535566,
+       "volume": 56
+      },
+      {
+       "date": "2026-05-20",
+       "open": 2422.5000118836356,
+       "high": 14442.326548570883,
+       "low": 1235.036629410517,
+       "close": 5327.5468493296585,
+       "average": 5450.585930937336,
+       "volume": 31
+      },
+      {
+       "date": "2026-05-21",
+       "open": 1824.6364896486282,
+       "high": 6211.69346822321,
+       "low": 1242.1490308966495,
+       "close": 3282.589929138019,
+       "average": 3767.991779238468,
+       "volume": 60
+      },
+      {
+       "date": "2026-05-22",
+       "open": 2760.5386068621433,
+       "high": 9859.160452827768,
+       "low": 2116.282373241707,
+       "close": 3382.6781400864147,
+       "average": 5153.006024317157,
+       "volume": 55
+      },
+      {
+       "date": "2026-05-23",
+       "open": 1910.4230785232025,
+       "high": 5338.700470336887,
+       "low": 265.91682419659736,
+       "close": 1053.9668661384114,
+       "average": 2265.8032529564744,
+       "volume": 85
+      },
+      {
+       "date": "2026-05-24",
+       "open": 2241.573299246035,
+       "high": 8058.365496904207,
+       "low": 1737.085533534386,
+       "close": 8058.365496904207,
+       "average": 4251.847876014485,
+       "volume": 65
+      },
+      {
+       "date": "2026-05-25",
+       "open": 757.1970414527791,
+       "high": 13647.205896232965,
+       "low": 757.1970414527791,
+       "close": 3625.723531139204,
+       "average": 7343.880532991706,
+       "volume": 61
+      }
+     ]
+    },
     "Quipolatl's Thesis": {
      "item_id": 5206,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -227768,6 +234016,7 @@ window.CURRENCY_DATA = {
     },
     "Guatelitzi's Thesis": {
      "item_id": 5200,
+     "source": "poe2scout",
      "category": "사원 Temple",
      "first_date": "2025-12-13",
      "last_date": "2026-05-25",
@@ -229258,6 +235507,7 @@ window.CURRENCY_DATA = {
    "currencies": {
     "Mirror of Kalandra": {
      "item_id": 295,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -230166,6 +236416,7 @@ window.CURRENCY_DATA = {
     },
     "Hinekora's Lock": {
      "item_id": 4287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -231083,6 +237334,7 @@ window.CURRENCY_DATA = {
     },
     "Divine Orb": {
      "item_id": 291,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -232000,6 +238252,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Exalted Orb": {
      "item_id": 4285,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -232917,6 +239170,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Chaos Orb": {
      "item_id": 4277,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -233834,6 +240088,7 @@ window.CURRENCY_DATA = {
     },
     "Greater Chaos Orb": {
      "item_id": 4275,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -234751,6 +241006,7 @@ window.CURRENCY_DATA = {
     },
     "Chaos Orb": {
      "item_id": 287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -235668,6 +241924,7 @@ window.CURRENCY_DATA = {
     },
     "Fracturing Orb": {
      "item_id": 294,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -236585,6 +242842,7 @@ window.CURRENCY_DATA = {
     },
     "Orb of Annulment": {
      "item_id": 292,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -237502,6 +243760,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Jeweller's Orb": {
      "item_id": 4015,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -238419,6 +244678,7 @@ window.CURRENCY_DATA = {
     },
     "Preserved Collarbone": {
      "item_id": 4383,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -239336,6 +245596,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Jawbone": {
      "item_id": 4373,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -240253,6 +246514,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Rib": {
      "item_id": 4379,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -241170,6 +247432,7 @@ window.CURRENCY_DATA = {
     },
     "Ancient Collarbone": {
      "item_id": 4385,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -242087,6 +248350,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Light": {
      "item_id": 4351,
+     "source": "poe2scout",
      "category": "심연 Abyss",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -243004,6 +249268,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Whittling": {
      "item_id": 420,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -243921,6 +250186,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Annulment": {
      "item_id": 432,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -244829,6 +251095,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Erasure": {
      "item_id": 421,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -245737,6 +252004,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Annulment": {
      "item_id": 433,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -246654,6 +252922,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Erasure": {
      "item_id": 422,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -247562,6 +253831,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Skill Gem (Level 20)": {
      "item_id": 4593,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -248479,6 +254749,7 @@ window.CURRENCY_DATA = {
     },
     "Uncut Spirit Gem (Level 20)": {
      "item_id": 4553,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -249387,6 +255658,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Exodus": {
      "item_id": 4651,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -250304,6 +256576,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Omen": {
      "item_id": 4653,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-09-01",
      "last_date": "2025-12-08",
@@ -251203,6 +257476,7 @@ window.CURRENCY_DATA = {
     },
     "Uhtred's Augury": {
      "item_id": 4655,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -252111,6 +258385,7 @@ window.CURRENCY_DATA = {
     },
     "Uul-Netol's Embrace": {
      "item_id": 4641,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -253019,6 +259294,7 @@ window.CURRENCY_DATA = {
     },
     "Tul's Stillness": {
      "item_id": 4639,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-31",
      "last_date": "2025-12-08",
@@ -253927,6 +260203,7 @@ window.CURRENCY_DATA = {
     },
     "Atalui's Bloodletting": {
      "item_id": 4595,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -254844,6 +261121,7 @@ window.CURRENCY_DATA = {
     },
     "Rigwald's Ferocity": {
      "item_id": 4649,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -255761,6 +262039,7 @@ window.CURRENCY_DATA = {
     },
     "Garukhan's Resolve": {
      "item_id": 4645,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -256678,6 +262957,7 @@ window.CURRENCY_DATA = {
     },
     "Dialla's Desire": {
      "item_id": 4629,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -257595,6 +263875,7 @@ window.CURRENCY_DATA = {
     },
     "Rakiata's Flow": {
      "item_id": 4643,
+     "source": "poe2scout",
      "category": "젬 Gem",
      "first_date": "2025-08-30",
      "last_date": "2025-12-08",
@@ -258518,6 +264799,7 @@ window.CURRENCY_DATA = {
    "currencies": {
     "Mirror of Kalandra": {
      "item_id": 295,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-04-07",
      "last_date": "2025-08-26",
@@ -259804,6 +266086,7 @@ window.CURRENCY_DATA = {
     },
     "Divine Orb": {
      "item_id": 291,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-04-05",
      "last_date": "2025-08-27",
@@ -261117,6 +267400,7 @@ window.CURRENCY_DATA = {
     },
     "Chaos Orb": {
      "item_id": 287,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-04-05",
      "last_date": "2025-08-27",
@@ -262430,6 +268714,7 @@ window.CURRENCY_DATA = {
     },
     "Fracturing Orb": {
      "item_id": 294,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-04-05",
      "last_date": "2025-08-26",
@@ -263734,6 +270019,7 @@ window.CURRENCY_DATA = {
     },
     "Orb of Annulment": {
      "item_id": 292,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-04-05",
      "last_date": "2025-08-26",
@@ -265038,6 +271324,7 @@ window.CURRENCY_DATA = {
     },
     "Perfect Jeweller's Orb": {
      "item_id": 4015,
+     "source": "poe2scout",
      "category": "화폐 Currency",
      "first_date": "2025-04-05",
      "last_date": "2025-08-26",
@@ -266342,6 +272629,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Whittling": {
      "item_id": 420,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-04-06",
      "last_date": "2025-08-26",
@@ -267637,6 +273925,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Annulment": {
      "item_id": 432,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-04-06",
      "last_date": "2025-08-26",
@@ -268932,6 +275221,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Sinistral Erasure": {
      "item_id": 421,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-04-07",
      "last_date": "2025-08-26",
@@ -270218,6 +276508,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Annulment": {
      "item_id": 433,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-04-07",
      "last_date": "2025-08-26",
@@ -271504,6 +277795,7 @@ window.CURRENCY_DATA = {
     },
     "Omen of Dextral Erasure": {
      "item_id": 422,
+     "source": "poe2scout",
      "category": "의식 Ritual",
      "first_date": "2025-04-07",
      "last_date": "2025-08-26",
