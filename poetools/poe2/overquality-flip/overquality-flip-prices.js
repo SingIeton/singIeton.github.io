@@ -1925,36 +1925,28 @@ window.OVERQUALITY_DATA = {
        "n_eff": 4.0,
        "confidence": "medium",
        "skipped": 0,
-       "age": 0.0,
-       "group_age": 0.1,
+       "age": 0.1,
+       "group_age": 0.2,
        "reason": "매물 4개, 최저가/중앙값 92%"
       }
      },
      "buy0": {
-      "total": 227,
+      "total": 257,
       "listings": [
        {
-        "a": 2,
+        "a": 1,
         "c": "divine"
        },
        {
-        "a": 2,
+        "a": 1,
         "c": "divine"
        },
        {
-        "a": 2,
+        "a": 1,
         "c": "divine"
        },
        {
-        "a": 2,
-        "c": "divine"
-       },
-       {
-        "a": 2,
-        "c": "divine"
-       },
-       {
-        "a": 2,
+        "a": 1,
         "c": "divine"
        },
        {
@@ -2012,18 +2004,18 @@ window.OVERQUALITY_DATA = {
       ],
       "fair": {
        "status": "ok",
-       "a": 2,
+       "a": 1,
        "c": "divine",
-       "n": 19,
-       "n_eff": 19.0,
-       "confidence": "high",
+       "n": 17,
+       "n_eff": 17.0,
+       "confidence": "low",
        "skipped": 0,
        "age": 0.0,
-       "group_age": 0.1,
-       "reason": "매물 19개, 최저가/중앙값 100%"
+       "group_age": 0.0,
+       "reason": "매물 17개, 최저가/중앙값 50%"
       }
      },
-     "collectedAt": "2026-12-27T11:27:31Z"
+     "collectedAt": "2026-12-27T13:19:40Z"
     },
     {
      "base": "obliterator-bow",
@@ -2063,14 +2055,18 @@ window.OVERQUALITY_DATA = {
      "ilvl": 82,
      "sockets": 3,
      "sell30": {
-      "total": 4,
+      "total": 5,
       "listings": [
        {
-        "a": 260,
+        "a": 199,
         "c": "divine"
        },
        {
-        "a": 270,
+        "a": 200,
+        "c": "divine"
+       },
+       {
+        "a": 250,
         "c": "divine"
        },
        {
@@ -2084,25 +2080,21 @@ window.OVERQUALITY_DATA = {
       ],
       "fair": {
        "status": "ok",
-       "a": 260,
+       "a": 199,
        "c": "divine",
-       "n": 4,
-       "n_eff": 4.0,
-       "confidence": "medium",
+       "n": 5,
+       "n_eff": 5.0,
+       "confidence": "high",
        "skipped": 0,
        "age": 0.0,
        "group_age": 0.0,
-       "reason": "매물 4개, 최저가/중앙값 96%"
+       "reason": "매물 5개, 최저가/중앙값 80%"
       }
      },
      "buy0": {
-      "total": 64,
+      "total": 77,
       "listings": [
        {
-        "a": 37,
-        "c": "divine"
-       },
-       {
         "a": 38,
         "c": "divine"
        },
@@ -2127,11 +2119,15 @@ window.OVERQUALITY_DATA = {
         "c": "divine"
        },
        {
-        "a": 40,
+        "a": 39,
         "c": "divine"
        },
        {
-        "a": 40,
+        "a": 39,
+        "c": "divine"
+       },
+       {
+        "a": 39,
         "c": "divine"
        },
        {
@@ -2181,18 +2177,18 @@ window.OVERQUALITY_DATA = {
       ],
       "fair": {
        "status": "ok",
-       "a": 37,
+       "a": 38,
        "c": "divine",
        "n": 20,
-       "n_eff": 19.5,
+       "n_eff": 20.0,
        "confidence": "high",
        "skipped": 0,
        "age": 0.0,
        "group_age": 0.0,
-       "reason": "매물 20개(같은 판매자 보정 후 19.5개 상당), 최저가/중앙값 92%"
+       "reason": "매물 20개, 최저가/중앙값 95%"
       }
      },
-     "collectedAt": "2026-12-27T11:27:40Z"
+     "collectedAt": "2026-12-27T13:19:42Z"
     },
     {
      "base": "warmonger-bow",
@@ -2433,6 +2429,22 @@ window.OVERQUALITY_DATA = {
       "total": 8,
       "listings": [
        {
+        "a": 399,
+        "c": "divine"
+       },
+       {
+        "a": 399,
+        "c": "divine"
+       },
+       {
+        "a": 399,
+        "c": "divine"
+       },
+       {
+        "a": 399,
+        "c": "divine"
+       },
+       {
         "a": 400,
         "c": "divine"
        },
@@ -2442,22 +2454,6 @@ window.OVERQUALITY_DATA = {
        },
        {
         "a": 750,
-        "c": "divine"
-       },
-       {
-        "a": 799,
-        "c": "divine"
-       },
-       {
-        "a": 799,
-        "c": "divine"
-       },
-       {
-        "a": 799,
-        "c": "divine"
-       },
-       {
-        "a": 799,
         "c": "divine"
        },
        {
@@ -2467,119 +2463,115 @@ window.OVERQUALITY_DATA = {
       ],
       "fair": {
        "status": "ok",
-       "a": 575.0,
+       "a": 399,
        "c": "divine",
        "n": 8,
        "n_eff": 5.56,
-       "confidence": "low",
+       "confidence": "high",
        "skipped": 0,
-       "age": 0.1,
+       "age": 0.0,
        "group_age": 0.0,
-       "reason": "매물 8개(같은 판매자 보정 후 5.6개 상당), 최저가/중앙값 50%; 최저가 400 divine가 다음 매물보다 88% 싸게 혼자 떨어져 있어, 윗 매물층(750 divine)과의 중간쪽인 575 divine를 적정 시장가로 사용; 고립된 최저가라 신뢰도 1단계 하향",
-       "raw": {
-        "a": 400,
-        "c": "divine"
-       }
+       "reason": "매물 8개(같은 판매자 보정 후 5.6개 상당), 최저가/중앙값 100%"
       }
      },
      "buy0": {
-      "total": 83,
+      "total": 108,
       "listings": [
+       {
+        "a": 13,
+        "c": "divine"
+       },
+       {
+        "a": 14,
+        "c": "divine"
+       },
+       {
+        "a": 14,
+        "c": "divine"
+       },
+       {
+        "a": 14,
+        "c": "divine"
+       },
+       {
+        "a": 14,
+        "c": "divine"
+       },
+       {
+        "a": 14,
+        "c": "divine"
+       },
+       {
+        "a": 14,
+        "c": "divine"
+       },
+       {
+        "a": 14,
+        "c": "divine"
+       },
        {
         "a": 15,
         "c": "divine"
        },
        {
-        "a": 19,
+        "a": 15,
+        "c": "divine"
+       },
+       {
+        "a": 15,
+        "c": "divine"
+       },
+       {
+        "a": 15,
+        "c": "divine"
+       },
+       {
+        "a": 15,
+        "c": "divine"
+       },
+       {
+        "a": 15,
+        "c": "divine"
+       },
+       {
+        "a": 15,
+        "c": "divine"
+       },
+       {
+        "a": 16,
+        "c": "divine"
+       },
+       {
+        "a": 17,
+        "c": "divine"
+       },
+       {
+        "a": 17,
+        "c": "divine"
+       },
+       {
+        "a": 18,
         "c": "divine"
        },
        {
         "a": 19,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
-        "c": "divine"
-       },
-       {
-        "a": 20,
         "c": "divine"
        }
       ],
       "fair": {
        "status": "ok",
-       "a": 15,
+       "a": 13,
        "c": "divine",
        "n": 20,
-       "n_eff": 18.06,
+       "n_eff": 20.0,
        "confidence": "high",
        "skipped": 0,
-       "age": 0.5,
+       "age": 0.0,
        "group_age": 0.0,
-       "reason": "매물 20개(같은 판매자 보정 후 18.1개 상당), 최저가/중앙값 75%"
+       "reason": "매물 20개, 최저가/중앙값 87%"
       }
      },
-     "collectedAt": "2026-12-27T11:27:42Z"
+     "collectedAt": "2026-12-27T13:19:51Z"
     },
     {
      "base": "sinister-quarterstaff",
@@ -2827,8 +2819,28 @@ window.OVERQUALITY_DATA = {
       }
      },
      "buy0": {
-      "total": 284,
+      "total": 302,
       "listings": [
+       {
+        "a": 1,
+        "c": "chaos"
+       },
+       {
+        "a": 1,
+        "c": "chaos"
+       },
+       {
+        "a": 1,
+        "c": "chaos"
+       },
+       {
+        "a": 1,
+        "c": "chaos"
+       },
+       {
+        "a": 1,
+        "c": "chaos"
+       },
        {
         "a": 1,
         "c": "chaos"
@@ -2866,39 +2878,15 @@ window.OVERQUALITY_DATA = {
         "c": "chaos"
        },
        {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
+        "a": 2,
+        "c": "chaos"
+       },
+       {
         "a": 3,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
-        "c": "chaos"
-       },
-       {
-        "a": 4,
         "c": "chaos"
        }
       ],
@@ -2906,16 +2894,16 @@ window.OVERQUALITY_DATA = {
        "status": "ok",
        "a": 1,
        "c": "chaos",
-       "n": 18,
-       "n_eff": 18.0,
-       "confidence": "low",
+       "n": 17,
+       "n_eff": 17.0,
+       "confidence": "high",
        "skipped": 0,
        "age": 0.0,
-       "group_age": 0.0,
-       "reason": "매물 18개, 최저가/중앙값 40%; 저가 8개가 몰려 있어 실제 시세로 간주"
+       "group_age": 0.1,
+       "reason": "매물 17개, 최저가/중앙값 100%"
       }
      },
-     "collectedAt": "2026-12-27T11:27:51Z"
+     "collectedAt": "2026-12-27T13:19:52Z"
     },
     {
      "base": "spiny-talisman",
@@ -3220,48 +3208,20 @@ window.OVERQUALITY_DATA = {
        "n_eff": 2.0,
        "confidence": "low",
        "skipped": 0,
-       "age": 0.7,
-       "group_age": 0.7,
+       "age": 0.8,
+       "group_age": 0.8,
        "reason": "매물 2개, 최저가/중앙값 80%; 매물 2개뿐이라 이상치 판정 불가, 최저가 사용"
       }
      },
      "buy0": {
-      "total": 265,
+      "total": 260,
       "listings": [
        {
-        "a": 2,
+        "a": 1,
         "c": "chaos"
        },
        {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
-        "c": "chaos"
-       },
-       {
-        "a": 2,
+        "a": 1,
         "c": "chaos"
        },
        {
@@ -3306,23 +3266,51 @@ window.OVERQUALITY_DATA = {
        },
        {
         "a": 3,
+        "c": "chaos"
+       },
+       {
+        "a": 3,
+        "c": "chaos"
+       },
+       {
+        "a": 3,
+        "c": "chaos"
+       },
+       {
+        "a": 4,
+        "c": "chaos"
+       },
+       {
+        "a": 4,
+        "c": "chaos"
+       },
+       {
+        "a": 4,
+        "c": "chaos"
+       },
+       {
+        "a": 4,
+        "c": "chaos"
+       },
+       {
+        "a": 4,
         "c": "chaos"
        }
       ],
       "fair": {
        "status": "ok",
-       "a": 2,
+       "a": 3,
        "c": "chaos",
-       "n": 20,
-       "n_eff": 20.0,
-       "confidence": "medium",
-       "skipped": 0,
+       "n": 18,
+       "n_eff": 18.0,
+       "confidence": "high",
+       "skipped": 2,
        "age": 0.0,
        "group_age": 0.0,
-       "reason": "매물 20개, 최저가/중앙값 67%"
+       "reason": "매물 18개, 최저가/중앙값 100%; 중앙값의 50% 미만인 최근 저가 2개 제외"
       }
      },
-     "collectedAt": "2026-12-27T11:27:53Z"
+     "collectedAt": "2026-12-27T13:20:01Z"
     },
     {
      "base": "the-taming",
@@ -3752,7 +3740,7 @@ window.OVERQUALITY_DATA = {
      "collectedAt": "2026-12-26T16:41:52Z"
     }
    ],
-   "collectedAt": "2026-12-27T11:27:53Z",
+   "collectedAt": "2026-12-27T13:20:01Z",
    "stopped": {
     "obliterator-bow:81": {
      "since": "2026-12-11T11:47:48Z",
@@ -3926,58 +3914,58 @@ window.OVERQUALITY_DATA = {
     }
    },
    "rates": {
-    "div": 354.6,
-    "chaos": 14.92,
+    "div": 353.7,
+    "chaos": 15.07,
     "q": {
      "whetstone": {
-      "v": 0.108,
+      "v": 0.105,
       "u": "c"
      },
      "scrap": {
-      "v": 0.1623,
+      "v": 0.1626,
       "u": "c"
      },
      "etcher": {
-      "v": 0.1117,
+      "v": 0.1112,
       "u": "c"
      },
      "catalyst": {
-      "v": 0.9259,
+      "v": 0.9901,
       "u": "c",
       "from": "tul"
      }
     },
     "source": "poe.ninja",
-    "updatedAt": "2026-12-27T11:27:29Z",
+    "updatedAt": "2026-12-27T13:19:39Z",
     "cat": {
      "xoph": {
-      "v": 1.75,
+      "v": 1.807,
       "u": "c"
      },
      "esh": {
-      "v": 0.9524,
+      "v": 1.011,
       "u": "c"
      },
      "tul": {
-      "v": 0.9259,
+      "v": 0.9901,
       "u": "c"
      }
     },
     "inf": {
      "blacksmith": {
-      "v": 1.098,
+      "v": 1.17,
       "u": "d"
      },
      "armourer": {
-      "v": 2.074,
+      "v": 2.06,
       "u": "c"
      },
      "catalysing": {
-      "v": 2.141,
+      "v": 2.236,
       "u": "d"
      },
      "arcanist": {
-      "v": 0.06949,
+      "v": 0.07485,
       "u": "c"
      }
     }
