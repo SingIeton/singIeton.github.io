@@ -1,0 +1,32 @@
+{
+  "win_pos": [
+    1940,
+    30
+  ],
+  "region": [
+    201,
+    245,
+    263,
+    115
+  ],
+  "extra": 0,
+  "interval_ms": 0,
+  "need": 1,
+  "sound": true,
+  "volume": 0.5038888888888889,
+  "block": true,
+  "guard": true,
+  "rules": "정신력 >= 47, 최대 생명력 >= 7,",
+  "show_region": false,
+  "filter_history": [
+    "정신력 >= 47, 최대 생명력 >= 7,",
+    "마나 최대치 >= 165,"
+  ],
+  "hl_mode": false,
+  "sound_kind": "벨",
+  "sound_file": "",
+  "hotkeys": {
+    "hk_auto": null,
+    "hk_manual": null
+  }
+}
