@@ -279,8 +279,8 @@ const trim=(x,d)=>x.toLocaleString(LANG==="en"?"en-US":"ko-KR",{minimumFractionD
 const fm=(ex,d=1)=>S.div>0?trim(ex/S.div,ex/S.div>=1?0:d)+" D":Math.round(ex).toLocaleString(LANG==="en"?"en-US":"ko-KR")+" E";
 const fmM=ex=>{const u=S.div>0?ex/S.div:ex;return trim(u,u>=1?0:1)+(S.div>0?" D":" E")};  /* 예상 마진: 1 이상이면 정수, 0~1이면 소수 한 자리 */
 /* 거래소 링크: 수집기(build_query)와 같은 조건. 최대 오버퀄리티 시장가 = 퀄리티 30 이상, 베이스 = 퀄리티 제한 없음(필터 생략). ilvl 82 는 82 이상, 81 은 정확히 81 */
-const tradeUrl=(b,v,side)=>{const il=v===81?{min:81,max:81}:{min:v},mf={ilvl:il,corrupted:{option:"false"},mirrored:{option:"false"},fractured_item:{option:"false"}};if(side!=="buy0")mf.quality={min:30};
- const body={query:{status:{option:"securable"},type:b.en,filters:{type_filters:{filters:{rarity:{option:"normal"}}},misc_filters:{filters:mf},equipment_filters:{filters:{rune_sockets:{min:b.sockets,max:b.sockets}}}}},sort:{price:"asc"}};
+const tradeUrl=(b,v,side)=>{const il=v===81?{min:81,max:81}:{min:v},tf={rarity:{option:"normal"},ilvl:il},mf={corrupted:{option:"false"},mirrored:{option:"false"},fractured_item:{option:"false"}};if(side!=="buy0")tf.quality={min:30};
+ const body={query:{status:{option:"securable"},type:b.en,filters:{type_filters:{filters:tf},misc_filters:{filters:mf},equipment_filters:{filters:{rune_sockets:{min:b.sockets,max:b.sockets}}}}},sort:{price:"asc"}};
  return"https://www.pathofexile.com/trade2/search/poe2/"+encodeURIComponent(S.league)+"?q="+encodeURIComponent(JSON.stringify(body))};
 const nm=b=>LANG==="en"?`${esc(b.en)}${b.ko?`<span class="en">${esc(b.ko)}</span>`:""}`:`${esc(b.ko||b.en)}${b.ko?`<span class="en">${esc(b.en)}</span>`:""}`;
 /* 베이스 열 폭 = 모든 탭의 장비명 중 가장 넓은 것 + 좌우 여백(12px×2). 탭을 바꿔도 같은 폭이라 iLvl 위치가 고정됨 */

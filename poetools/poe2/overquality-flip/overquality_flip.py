@@ -240,7 +240,8 @@ def slug(name):
 # 모든 규칙에서 '가장 오래된 요청이 윈도우 밖으로 나가는 순간' 바로 다음 요청을 보낸다. 한도는 절대 넘기지 않는다.
 RATE_MARGIN = 1        # 한도보다 이만큼 적게만 쓴다 (초과하면 최대 30분 차단이라 여유를 둔다)
 RATE_PAD = 0.5         # 윈도우가 풀리는 시각에 더하는 여유(초): 서버/클라이언트 지연 차이 대비
-MIN_GAP = 0.3          # 요청 사이 최소 간격(초)
+MIN_GAP = 1.0          # 요청 사이 최소 간격(초)
+RATE_USE = 0.6         # 각 한도 중 실제로 쓰는 비율 (--rate-use 로 조절). 낮을수록 느리지만 차단 위험이 줄고 브라우저 검색 여유가 남는다
 RATE_HEADERS = ("X-Rate-Limit-Ip", "X-Rate-Limit-Account")
 # 첫 응답을 받기 전의 계획·예상 시간 계산과 첫 요청 페이싱용 (실제 값은 응답 헤더로 매번 갱신된다)
 DEFAULT_RULES = {
@@ -280,7 +281,7 @@ class RateLimiter:
             wait, why = self.last + MIN_GAP - now, ""
         ts = self.times.get(kind, [])
         for limit, period, _ in self.rules.get(kind, []):
-            cap = max(1, limit - RATE_MARGIN)
+            cap = max(1, min(limit - RATE_MARGIN, int(limit * RATE_USE)))
             stamps = sorted([t for t in ts if t > now - period] +
                             [t for t in self.pseudo.get((kind, limit, period), []) if t > now - period])
             if len(stamps) >= cap:
@@ -872,16 +873,17 @@ def _range(lo, hi):
 
 
 def build_query(base_name, spec, sockets):
-    misc = {}
+    # trade2 (PoE2) 는 ilvl·quality 가 misc_filters 가 아니라 type_filters 에 있다
+    types = {"rarity": {"option": "unique" if base_name in UNIQUES else "normal"}}
     if spec["ilvl_min"] is not None:                    # 고유 장비는 ilvl 조건 없음
-        misc["ilvl"] = _range(spec["ilvl_min"], spec["ilvl_max"])
+        types["ilvl"] = _range(spec["ilvl_min"], spec["ilvl_max"])
     if spec["q_min"] is not None:                       # q_min 이 None 이면 퀄리티 제한 없음 (필터 생략)
-        misc["quality"] = _range(spec["q_min"], spec["q_max"])
-    misc.update({
+        types["quality"] = _range(spec["q_min"], spec["q_max"])
+    misc = {
         "corrupted": {"option": "false"},
         "mirrored": {"option": "false"},
         "fractured_item": {"option": "false"},
-    })
+    }
     if base_name in UNIQUES:                            # 고유 장비: Rarity=Unique, 이름 + 베이스 타입, 소켓 조건 없음
         return {
             "query": {
@@ -889,7 +891,7 @@ def build_query(base_name, spec, sockets):
                 "name": base_name,
                 "type": UNIQUES[base_name],
                 "filters": {
-                    "type_filters": {"filters": {"rarity": {"option": "unique"}}},
+                    "type_filters": {"filters": types},
                     "misc_filters": {"filters": misc},
                 },
             },
@@ -900,7 +902,7 @@ def build_query(base_name, spec, sockets):
             "status": {"option": "securable"},
             "type": base_name,
             "filters": {
-                "type_filters": {"filters": {"rarity": {"option": "normal"}}},
+                "type_filters": {"filters": types},
                 "misc_filters": {"filters": misc},
                 "equipment_filters": {
                     "filters": {"rune_sockets": {"min": sockets, "max": sockets}}
@@ -1414,7 +1416,12 @@ def main():
                          f"지정하지 않은 리그는 {STOPPED_RETRY_DAYS}일 (STOPPED_RETRY_DAYS). 0 이하면 자동 재조회 안 함")
     ap.add_argument("--no-rates", action="store_true", help="poe.ninja 환율 갱신을 건너뜀")
     ap.add_argument("--rates-only", action="store_true", help="poe.ninja 환율만 갱신하고 끝냄 (GGG 검색 없음)")
+    ap.add_argument("--rate-use", type=float, default=RATE_USE,
+                    help="레이트리밋 한도 중 사용할 비율 0.1~1.0 (기본: %(default)s, 차단되면 0.4 처럼 낮춤)")
     args = ap.parse_args()
+    if not 0.1 <= args.rate_use <= 1.0:
+        sys.exit("--rate-use 는 0.1 ~ 1.0 사이로 지정하세요")
+    globals()["RATE_USE"] = args.rate_use
 
     explicit = args.target.lower() != "all"
     if not explicit:
