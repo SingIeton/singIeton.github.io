@@ -216,6 +216,17 @@ body{background:#161617}
 .exts .ext{white-space:nowrap;text-decoration:none;font-family:var(--sans);font-size:13px;color:#adb5bd}
 .exts .ext:hover{color:#dee2e6}
 .exts .ext+.ext{margin-left:8px}
+/* PoE2DB 로고 + 검색 박스 */
+.exts,.pdb-box{height:var(--cat-h);align-items:center}
+.pdb-box{display:flex;align-items:center;gap:12px;flex:none}
+.pdb-search{position:relative;margin:0}
+.pdb-search input{box-sizing:border-box;width:170px;height:34px;padding:4px 12px;font:15px system-ui,-apple-system,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:#dee2e6;background:#010203;border:1px solid #4a5057;border-radius:5px}
+.pdb-search input:focus{outline:0;border-color:#86b7fe;box-shadow:0 0 0 3px rgba(13,110,253,.25)}
+.pdb-list{position:absolute;top:calc(100% + 2px);right:0;z-index:50;width:300px;max-width:90vw;max-height:360px;overflow-y:auto;margin:0;padding:4px 0;list-style:none;background:#212529;border:1px solid #495057;border-radius:6px}
+.pdb-list li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;font:13px/1.4 var(--sans);color:#dee2e6;cursor:pointer}
+.pdb-list li small{color:#8b949e;text-align:right}
+.pdb-list li:hover,.pdb-list li[aria-selected=true]{background:#343a40}
+@media(max-width:860px){.toprow{flex-direction:column-reverse;align-items:stretch}.exts,.pdb-box{align-self:flex-end}}
 </style>
 </head>
 <body>
@@ -224,6 +235,7 @@ body{background:#161617}
   <div class="toprow">
   <div class="bar" id="types"></div>
   <span class="exts"><a class="ext" id="pdbLink" href="https://poe2db.tw/kr/Modifiers" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a><a class="ext" href="https://www.craftofexile.com/?game=poe2" target="_blank" rel="noopener noreferrer">Craft of Exile ↗</a></span>
+  <span class="pdb-box"><form class="pdb-search" id="pdbForm" role="search" action="https://poe2db.tw/kr/search" method="get" target="_blank" rel="noopener noreferrer"><input type="search" name="q" id="pdbQ" placeholder="Search" aria-label="PoE2DB 검색" autocomplete="off" aria-controls="pdbList"><ul class="pdb-list" id="pdbList" role="listbox" hidden></ul></form></span>
   </div>
   <div id="subs"></div>
   <div class="bar" id="currency"></div>
@@ -887,5 +899,42 @@ paint();
 })();
 </script>
 <!-- ▲▲ 미리보기 끝 ▲▲ -->
+<script>
+/* PoE2DB 검색 자동완성. 목록을 못 받으면 Enter 시 PoE2DB 검색 주소로 이동 */
+(()=>{
+const HEADER="https://cdn.poe2db.tw/js/poedb_header.b88c216703b438b7.js"; /* poe2db 갱신 시 바뀔 수 있음 */
+const q=document.getElementById("pdbQ"),list=document.getElementById("pdbList"),form=document.getElementById("pdbForm");
+let data=null,loading=null,hits=[],sel=-1;
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r});
+const load=()=>loading||(loading=get(HEADER).then(r=>r.text()).then(t=>{const m=t.match(/autocompletecb_kr\.[a-z0-9]+\.json/i);if(!m)throw new Error("index");return get("https://cdn.poe2db.tw/json/"+m[0])}).then(r=>r.json()).then(d=>{data=d;show()}).catch(e=>{console.warn("PoE2DB 자동완성 로드 실패",e);loading=null}));
+const url=v=>new URL(v,"https://poe2db.tw/kr/").href;
+const open=it=>{window.open(url(it.value),"_blank","noopener,noreferrer");close()};
+const close=()=>{list.hidden=true;sel=-1};
+function show(){
+  const k=q.value.trim().toLowerCase();
+  hits=!data||!k?[]:data.map(it=>{const l=String(it.label||"").toLowerCase();return[l.startsWith(k)?0:l.includes(k)?1:String(it.value).toLowerCase().includes(k)?2:3,it]}).filter(x=>x[0]<3).sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1]);
+  sel=-1;
+  list.replaceChildren(...hits.map(it=>{const li=document.createElement("li"),n=document.createElement("span"),d=document.createElement("small");li.setAttribute("role","option");n.textContent=it.label;d.textContent=it.desc||"";li.append(n,d);li.addEventListener("mousedown",e=>{e.preventDefault();open(it)});return li}));
+  list.hidden=!hits.length;
+}
+q.addEventListener("focus",()=>{load();show()});
+q.addEventListener("input",()=>{load();show()});
+q.addEventListener("blur",close);
+q.addEventListener("keydown",e=>{
+  if(e.isComposing)return;
+  if(e.key==="Escape")return close();
+  if((e.key!=="ArrowDown"&&e.key!=="ArrowUp")||list.hidden)return;
+  e.preventDefault();
+  sel=(sel+(e.key==="ArrowDown"?1:sel<0?0:-1)+hits.length)%hits.length;
+  [...list.children].forEach((li,i)=>li.setAttribute("aria-selected",i===sel));
+  list.children[sel].scrollIntoView({block:"nearest"});
+});
+form.addEventListener("submit",e=>{
+  if(!q.value.trim())return e.preventDefault();
+  const it=hits[sel<0?0:sel];
+  if(it){e.preventDefault();open(it)}
+});
+})();
+</script>
 </body>
 </html>
