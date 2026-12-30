@@ -325,9 +325,9 @@
 # 3 "Reaping Staff" "Roaring Staff" "Ashen Staff" "Gelid Staff" "Voltaic Staff" "Pyrophyte Staff" "Paralysing Staff" "Sanctified Staff"
 
 # [ Sceptre ]
-# 1 "Rattling Sceptre"
-# 2 "Shrine Sceptre"
-# 3 "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
+# 1 "Rattling Sceptre" "Chronal Sceptre"
+# 2 "Shrine Sceptre" "Omen Sceptre" "Clasped Sceptre"
+# 3 "Wrath Sceptre" "Stoic Sceptre"
 
 # [ Tower Shield ]
 # 1 "Tawhoan Tower Shield" 
@@ -691,16 +691,16 @@ Show
 	SetBackgroundColor 255 255 255 255
     MinimapIcon 0 Red Square
 # [ Sceptre ]
-# 1 "Rattling Sceptre"
-# 2 "Shrine Sceptre"
-# 3 "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
+# 1 "Rattling Sceptre" "Chronal Sceptre"
+# 2 "Shrine Sceptre" "Omen Sceptre" "Clasped Sceptre"
+# 3 "Wrath Sceptre" "Stoic Sceptre"
 Show
     Corrupted False
     # ItemLevel >= 81
     Sockets >= 2
     Rarity Normal Magic Rare
     Class == "Sceptres"
-    BaseType == "Rattling Sceptre"
+    BaseType == "Rattling Sceptre" "Chronal Sceptre"
     SetFontSize 45
     SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -1068,6 +1068,7 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Crossbow ]
 # 1 "Siege Crossbow" "Desolate Crossbow"
 # 2 "Flexed Crossbow"
@@ -1092,6 +1093,7 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Dagger ]
 # 1 
 # 2 
@@ -1106,6 +1108,7 @@ Show
 	# SetBorderColor 0 240 190 255
 	# SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Quarterstaff ]
 # 1 "Sinister Quarterstaff"
 # 2 "Dreaming Quarterstaff"
@@ -1130,6 +1133,7 @@ Show
 	# SetBorderColor 0 240 190 255
 	# SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Spear ]
 # 1 "Soaring Spear"
 # 2 "Akoyan Spear" "Flying Spear"
@@ -1154,6 +1158,7 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Talisman ]
 # 1 "Spiny Talisman"
 # 2 "Maji Talisman" 
@@ -1168,6 +1173,7 @@ Show
 	# SetBorderColor 0 240 190 255
 	# SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Trap ]
 # 1 
 # 2 
@@ -1182,6 +1188,7 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Wand ]
 # 1 "Dueling Wand"
 # 2 "Siphoning Wand" "Withered Wand" "Attuned Wand" "Galvanic Wand"
@@ -1206,6 +1213,7 @@ Show
 	# SetBorderColor 0 240 190 255
 	# SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Staff ]
 # 1 "Chiming Staff"
 # 2 
@@ -1222,29 +1230,41 @@ Show
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
 # [ Sceptre ]
-# 1 "Rattling Sceptre"
-# 2 "Shrine Sceptre"
-# 3 "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
+# 1 "Rattling Sceptre" "Chronal Sceptre"
+# 2 "Shrine Sceptre" "Omen Sceptre" "Clasped Sceptre"
+# 3 "Wrath Sceptre" "Stoic Sceptre"
+
 Show
     # ItemLevel >= 82
     Rarity Rare
     UnidentifiedItemTier >= 4
-    BaseType == "Rattling Sceptre"
+    BaseType == "Rattling Sceptre" "Chronal Sceptre"
 	SetFontSize 42
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
 Show
-    ItemLevel >= 82
+    # ItemLevel >= 82
     Rarity Rare
     UnidentifiedItemTier >= 4
-    BaseType == "Shrine Sceptre" "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
+    BaseType == "Rattling Sceptre" "Chronal Sceptre"
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 1 Cyan Square
+Show
+    # ItemLevel >= 82
+    Rarity Rare
+    UnidentifiedItemTier >= 4
+    BaseType == "Shrine Sceptre" "Omen Sceptre" "Clasped Sceptre"
 	SetFontSize 42
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 2 Cyan Square
+
 # [ Tower Shield ]
 # 1 "Tawhoan Tower Shield" 
 # 2 "Vaal Tower Shield"
@@ -1258,14 +1278,17 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Targe ]
 # 1 
 # 2 
 # 3 
+
 # [ Crest Shield ]
 # 1 
 # 2 
 # 3 
+
 # [ Quiver ]
 # 1 "Primed Quiver" 
 # 2 "Visceral Quiver" "Toxic Quiver" "Volant Quiver"
@@ -1280,6 +1303,7 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 # [ Focus ]
 # 1 "Tasalian Focus"
 # 2 "Sacred Focus"
@@ -1294,6 +1318,7 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 1 Cyan Square
+
 
 #===============================================================================================================
 # [0033] Weapons (Unidentified Magic/Rare Low)
@@ -1541,29 +1566,29 @@ Show
     # MinimapIcon 2 Cyan Square
 
 # [ Sceptre ]
-# 1 "Rattling Sceptre"
-# 2 "Shrine Sceptre"
-# 3 "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
+# 1 "Rattling Sceptre" "Chronal Sceptre"
+# 2 "Shrine Sceptre" "Omen Sceptre" "Clasped Sceptre"
+# 3 "Wrath Sceptre" "Stoic Sceptre"
 Show
     ItemLevel >= 82
     Rarity Rare Magic
     UnidentifiedItemTier >= 3
-    BaseType == "Rattling Sceptre"
+    BaseType == "Rattling Sceptre" "Chronal Sceptre"
 	SetFontSize 40
 	SetTextColor 0 240 190 255
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 2 Cyan Square
-# Show
-    # ItemLevel >= 82
-    # Rarity Rare
-    # UnidentifiedItemTier >= 3
-    # BaseType == "Shrine Sceptre" "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
-	# SetFontSize 40
-	# SetTextColor 0 240 190 255
-	# SetBorderColor 0 240 190 255
-	# SetBackgroundColor 0 75 30 255
-    # MinimapIcon 2 Cyan Square
+Show
+    ItemLevel >= 82
+    Rarity Rare
+    UnidentifiedItemTier >= 3
+    BaseType == "Shrine Sceptre" "Omen Sceptre" "Clasped Sceptre"
+	SetFontSize 40
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+    MinimapIcon 2 Cyan Square
 
 # [ Tower Shield ]
 # 1 "Tawhoan Tower Shield"
@@ -1837,24 +1862,12 @@ Show
 	SetBorderColor 0 240 190 255
 	SetBackgroundColor 0 75 30 255
     MinimapIcon 2 Cyan Square
-# Show
-    # Rarity Rare
-    # UnidentifiedItemTier >= 2
-    # BaseType == "Secured Wraps" "Vaal Wraps" "Elegant Wraps" "War Wraps"
-	# SetFontSize 41
-	# SetTextColor 0 240 190 255
-	# SetBorderColor 0 240 190 255
-	# SetBackgroundColor 0 75 30 255
-    # MinimapIcon 2 Cyan Square
-# Show
-    # Rarity Rare
-    # UnidentifiedItemTier >= 2
-    # BaseType == "Polished Bracers"
-	# SetFontSize 41
-	# SetTextColor 0 240 190 255
-	# SetBorderColor 0 240 190 255
-	# SetBackgroundColor 0 75 30 255
-    # MinimapIcon 2 Cyan Square
+Show
+    Rarity Rare
+    Class == "Gloves"
+    BaseArmour > 0
+    BaseEnergyShield 0
+	SetFontSize 41
 Show
     Rarity Rare
     UnidentifiedItemTier >= 2
@@ -2333,13 +2346,6 @@ Show
 	SetFontSize 42
     PlayEffect Green Temp
 	MinimapIcon 1 Green Square
-Show
-    Mirrored False
-    Corrupted False
-    Rarity Normal
-    ItemLevel >= 81
-    BaseType == "Sinister Quarterstaff"
-	SetFontSize 40
 
 # [ Spear ]
 # 1 "Soaring Spear"
@@ -2432,9 +2438,9 @@ Show
 	# MinimapIcon 2 White Square
 
 # [ Sceptre ]
-# 1 "Rattling Sceptre"
-# 2 "Shrine Sceptre"
-# 3 "Wrath Sceptre" "Omen Sceptre" "Stoic Sceptre"
+# 1 "Rattling Sceptre" "Chronal Sceptre"
+# 2 "Shrine Sceptre" "Omen Sceptre" "Clasped Sceptre"
+# 3 "Wrath Sceptre" "Stoic Sceptre"
 # Show
     # Mirrored False
     # Corrupted False
@@ -4368,7 +4374,7 @@ Show # $type->relics->generic $tier->any !exotics_dtier
 
 Show # $type->gems->lineage $tier->s !apex_s
 	Class == "Skill Gems" "Support Gems"
-    BaseType == "Garukhan's Resolve" "Uul-Netol's Embrace" "Atziri's Communion" "Dialla's Desire" "Uhtred's Exodus" "Her Declaration" "Rigwald's Ferocity" "Seraph's Heart" "Rakiata's Flow" "Esh's Radiance" "Uhtred's Augury"
+    BaseType == "Uul-Netol's Embrace" "Atziri's Communion" "Dialla's Desire" "Uhtred's Exodus" "Her Declaration" "Rigwald's Ferocity" "Uhtred's Augury"
     SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -4379,7 +4385,7 @@ Show # $type->gems->lineage $tier->s !apex_s
 
 Show # %H8 $type->gems->lineage $tier->a !uniques_a
 	Class == "Skill Gems" "Support Gems"
-    BaseType == "Tul's Stillness" "Xoph's Pyre" "Vorana's Siege" "Uhtred's Omen" "Olroth's Conviction" "Breachlord's Rift" "Atalui's Bloodletting" "Ixchel's Torment" "Arbiter's Ignition" 
+    BaseType == "Tul's Stillness" "Xoph's Pyre" "Seraph's Heart" "Rakiata's Flow" "Vorana's Siege" "Uhtred's Omen" "Esh's Radiance" "Olroth's Conviction" "Breachlord's Rift" "Atalui's Bloodletting" "Ixchel's Torment" "Khatal's Rejuvenation" "Hyrri's Draw" "Zerphi's Infamy" "Medved's Felling"
 	SetFontSize 42
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -4390,7 +4396,7 @@ Show # %H8 $type->gems->lineage $tier->a !uniques_a
 
 Show # $type->gems->lineage $tier->b !uniques_b
 	Class == "Skill Gems" "Support Gems"
-    BaseType == "Khatal's Rejuvenation" "Breachlord's Amalgam" "Catha's Brilliance" "Esh's Prowess" "Amanamu's Tithe"
+    BaseType == "Breachlord's Amalgam" "Catha's Brilliance" "Esh's Prowess" "Amanamu's Tithe" "Garukhan's Resolve"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -4401,7 +4407,7 @@ Show # $type->gems->lineage $tier->b !uniques_b
 
 Show # $type->gems->lineage $tier->x !uniques_1.0.0
 	Class == "Skill Gems" "Support Gems"
-    BaseType == "Darktongue's Reproach" "Greatwolf's Bane" "Hyrri's Draw" "Innocence's Ambition" "Lundara's Gale" "Meginord's Pride" "Ngamahu's Fire" "Sevira's Devotion" "Sevira's Malice" "Silas' Hunger" "Solerai's Spite" "Viridi's Lead"
+    BaseType == "Darktongue's Reproach" "Greatwolf's Bane" "Innocence's Ambition" "Lundara's Gale" "Meginord's Pride" "Ngamahu's Fire" "Sevira's Devotion" "Sevira's Malice" "Silas' Hunger" "Solerai's Spite" "Viridi's Lead"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -4412,7 +4418,7 @@ Show # $type->gems->lineage $tier->x !uniques_1.0.0
 
 Show # $type->gems->lineage $tier->x !uniques_0.5.0
 	Class == "Skill Gems" "Support Gems"
-    BaseType == "Dreamer's Knell" "Eonyr's Thunder" "Medved's Felling" "Mórrigan's Insight" "Oisín's Oath" "Olroth's Hubris" "Prototype Seventeen" "Styrn's Ferocity" "Styrn's Mountain" "Tasalio's Rhythm" "Trickster's Shard" "Tul's Avalanche" "Uhtred's Constellation" "Uhtred's Rite" "Zarokh's Refrain" "Zarokh's Revolt"
+    BaseType == "Dreamer's Knell" "Eonyr's Thunder" "Mórrigan's Insight" "Oisín's Oath" "Olroth's Hubris" "Prototype Seventeen" "Styrn's Ferocity" "Styrn's Mountain" "Tasalio's Rhythm" "Trickster's Shard" "Tul's Avalanche" "Uhtred's Constellation" "Uhtred's Rite" "Zarokh's Refrain" "Zarokh's Revolt"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -4435,7 +4441,7 @@ Show # $type->gems->lineage $tier->x !uniques_0.4.0
 
 Show # %H6 $type->gems->lineage $tier->c !uniques_c
 	Class == "Skill Gems" "Support Gems"
-	BaseType == "Ailith's Chimes" "Brutus' Brain" "Tecrod's Revenge" "Tangmazu's Thurible" "Zerphi's Infamy" "Arbiter's Reach" "Atziri's Impatience" "Sione's Temper" "Kalisa's Crescendo" "Kurgal's Leash"
+	BaseType == "Ailith's Chimes" "Brutus' Brain" "Tecrod's Revenge" "Tangmazu's Thurible" "Arbiter's Reach" "Atziri's Impatience" "Sione's Temper" "Kalisa's Crescendo" "Kurgal's Leash" "Arbiter's Ignition"
     SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -4514,7 +4520,6 @@ Show
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
 	Continue
-
 
 Show # %H5 $type->gems->uncut $tier->spirit19 !typebased_gems1
 	GemLevel 19
@@ -4647,14 +4652,13 @@ Show # %H5 $type->gems->uncut $tier->skillcampaign !typebased_gems2
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
-
 Hide # Mid League # %H5 $type->gems->uncut $tier->supportcampaign !typebased_gems2
 	AreaLevel >= 81
     BaseType "Uncut Support Gem"
 	SetFontSize 38
 	SetTextColor 20 240 240
 	SetBorderColor 20 240 240
-    
+
 Show # Mid League # %H5 $type->gems->uncut $tier->supportcampaign !typebased_gems2
 	BaseType "Uncut Support Gem"
 	SetFontSize 38
@@ -5556,7 +5560,15 @@ Show # %H6 $type->currency->essence $tier->d !essence_e
     SetTextColor 240 207 132
 	SetBorderColor 240 207 132
 
-Show # Early League (Essence) # %H6 $type->currency->essence $tier->d !essence_f
+Hide # Early League (Essence) # %H6 $type->currency->essence $tier->d !essence_f
+    AreaLevel >= 81
+	Class == "Incubators" "Stackable Currency"
+    BaseType == "Greater Essence of Insulation" "Greater Essence of Thawing" "Greater Essence of Grounding"
+	SetFontSize 40
+    SetTextColor 240 207 132
+	SetBorderColor 240 207 132
+
+Hide # Early League (Essence) # %H6 $type->currency->essence $tier->d !essence_f
 	Class == "Incubators" "Stackable Currency"
     BaseType == "Greater Essence of Insulation" "Greater Essence of Thawing" "Greater Essence of Grounding"
 	SetFontSize 40
@@ -5815,7 +5827,7 @@ Show # $type->uniques $tier->t1 !apex_s_general
 
 Show # $type->uniques $tier->t1 !apex_s_seasonal
 	Rarity Unique
-	BaseType == "Winged Dagger" "Cursed Blade" "Commander Sword" "Runeforged Hardwood Spear" "Chain Tiara" "Perching Staff" "Glacial Fortress" "Grand Spear" "Plumed Cap" "Ornate Gauntlets" "Tribal Mask"
+	BaseType == "Lamellar Mail" "Winged Dagger" "Cursed Blade" "Commander Sword" "Runeforged Hardwood Spear" "Chain Tiara" "Perching Staff" "Glacial Fortress" "Grand Spear" "Plumed Cap" "Ornate Gauntlets" "Tribal Mask"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -5839,7 +5851,7 @@ Show # $type->uniques $tier->t2 !uniques_a_general
 
 Show # $type->uniques $tier->t2 !uniques_a_seasonal
 	Rarity Unique
-	BaseType == "Composite bow" "Vampiric Longsword" "Morning Star" "Covetous Blade" "Heartwood Shortbow" "Moulded Mitts" "Giant Maul" "Stoic Sceptre" "Twisted Wand" "Pronged Spear" "Warding Quarterstaff" "Heartwood Shortbow" "Aberrant Sledge" "Venerable Defender" "Grand Manchettes" "Sacred Focus"
+	BaseType == "Lavish Crown" "Composite bow" "Vampiric Longsword" "Morning Star" "Covetous Blade" "Heartwood Shortbow" "Moulded Mitts" "Giant Maul" "Stoic Sceptre" "Twisted Wand" "Pronged Spear" "Warding Quarterstaff" "Heartwood Shortbow" "Aberrant Sledge" "Venerable Defender" "Grand Manchettes" "Sacred Focus"
 	SetFontSize 45
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -6083,7 +6095,7 @@ Show # %H5 $type->uniques $tier->t3boss !uniques_xbossdrop
 
 Show # %H5 $type->uniques $tier->t3 !uniques_b
 	Rarity Unique
-	BaseType == "Bold Sabatons" "Tense Crossbow" "Bloodletting Dagger" "Seaglass Spear" "Altar Robe" "Crone Knife" "Clasped Sceptre" "Volant Quiver" "Frayed Shoes" "Barrier Quarterstaff" "Laminate Buckler" "Gladiator Armour" "Shortsword" "Ornate Belt" "Arced Blade" "Bastard Sword" "Reefsteel Greaves" "Spiral Wraps" "Titan Mitts" "Rope Cuffs" "Flanged Mace" "Trimmed Greaves" "Iron Buckler" "Hunting Shoes" "Furtive Wraps" "Gilded Vestments" "Aeonic Quarterstaff" "Embroidered Gloves" "Amethyst Charm" "Scale Mail" "Burnished Gauntlets" "Wrapped Sandals" "Gauze Wraps" "Covert Hood" "Warden Bow" "Nettle Talisman" "Iron Crown" "Broadhead Quiver" "Lumbering Talisman" "Amphora Relic" "Assassin Garb" "Barricade Tower Shield" "Bolstered Mitts" "Coffer Relic" "Crescent Quarterstaff" "Double Belt" "Doubled Gauntlets" "Emblem Crest Shield" "Execratus Hammer" "Feathered Tiara" "Fierce Greathelm" "Heavy Crown" "Helix Spear" "Hooded Mask" "Hunter Hood" "Linen Belt" "Long Belt" "Mail Belt" "Pauascale Gloves" "Pelage Targe" "Plated Mace" "Pointed Maul" "Ruby Ring" "Sacral Quiver" "Seal Relic" "Secured Leggings" "Solid Mask" "Spined Bracers" "Stone Tower Shield" "Tapestry Relic" "Tense Crossbow" "Torn Gloves" "Toxic Quiver" "Vaal Cuirass" "Voodoo Focus" "Wrapped Greathelm"
+	BaseType == "Roaring Staff" "Bold Sabatons" "Tense Crossbow" "Bloodletting Dagger" "Seaglass Spear" "Altar Robe" "Crone Knife" "Clasped Sceptre" "Volant Quiver" "Frayed Shoes" "Barrier Quarterstaff" "Laminate Buckler" "Gladiator Armour" "Shortsword" "Ornate Belt" "Arced Blade" "Bastard Sword" "Reefsteel Greaves" "Spiral Wraps" "Titan Mitts" "Rope Cuffs" "Flanged Mace" "Trimmed Greaves" "Iron Buckler" "Hunting Shoes" "Furtive Wraps" "Gilded Vestments" "Aeonic Quarterstaff" "Embroidered Gloves" "Amethyst Charm" "Scale Mail" "Burnished Gauntlets" "Wrapped Sandals" "Gauze Wraps" "Covert Hood" "Warden Bow" "Nettle Talisman" "Iron Crown" "Broadhead Quiver" "Lumbering Talisman" "Amphora Relic" "Assassin Garb" "Barricade Tower Shield" "Bolstered Mitts" "Coffer Relic" "Crescent Quarterstaff" "Double Belt" "Doubled Gauntlets" "Emblem Crest Shield" "Execratus Hammer" "Feathered Tiara" "Fierce Greathelm" "Heavy Crown" "Helix Spear" "Hooded Mask" "Hunter Hood" "Linen Belt" "Long Belt" "Mail Belt" "Pauascale Gloves" "Pelage Targe" "Plated Mace" "Pointed Maul" "Ruby Ring" "Sacral Quiver" "Seal Relic" "Secured Leggings" "Solid Mask" "Spined Bracers" "Stone Tower Shield" "Tapestry Relic" "Tense Crossbow" "Torn Gloves" "Toxic Quiver" "Vaal Cuirass" "Voodoo Focus" "Wrapped Greathelm"
 	SetFontSize 34
 	SetTextColor 188 96 37 255
 	SetBorderColor 188 96 37 255
@@ -6101,7 +6113,7 @@ Show # %H4 $type->uniques $tier->hideable !uniques_c
 
 Show # %H4 $type->uniques $tier->hideable !uniques_c
 	Rarity Unique
-	BaseType == "Galvanic Wand" "Sickle Sword" "Crude Bow" "Plated Vestments" "Spiritbone Crown" "Pyrophyte Staff" "Felt Cap" "Plate Belt" "Iron Ring" "Ancient Visor" "Rawhide Belt" "Revered Vestments" "Acrid Wand" "Aged Cuffs" "Artillery Bow" "Ashen Staff" "Attuned Wand" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Brimmed Helm" "Bronze Greaves" "Chain Mail" "Changeling Talisman" "Cleric Vestments" "Cloaked Mail" "Covered Sabatons" "Cowled Helm" "Crescent Targe" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Dyad Crossbow" "Effigial Tower Shield" "Elementalist Robe" "Elite Greathelm" "Embossed Boots" "Engraved Focus" "Familial Talisman" "Feathered Robe" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Forge Maul" "Full Plate" "Gelid Staff" "Goldcast Cuffs" "Gothic Quarterstaff" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Hermit Garb" "Hewn Mask" "Hexer's Robe" "Horned Crown" "Hunting Spear" "Intricate Gloves" "Iron Cuirass" "Ironhead Spear" "Jingling Crest Shield" "Kalguuran Cuffs" "Keth Raiment" "Knight Armour" "Lace Hood" "Laced Boots" "Lamellar Mail" "Leather Buckler" "Leather Vest" "Linen Wraps" "Lizardscale Boots" "Long Quarterstaff" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Maraketh Cuirass" "Oak Greathammer" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Plate Gauntlets" "Plated Buckler" "Scholar's Raiment" "Quilted Vest" "Raider Plate" "Rattling Sceptre" "Recurve Bow" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Rogue Armour" "Rough Greaves" "Rusted Cuirass" "Rusted Greathelm" "Scout's Vest" "Sectioned Bracers" "Serpentscale Coat" "Shabby Hood" "Shaman Mantle" "Shielded Helm" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Smithing Hammer" "Soldier Greathelm" "Sombre Gloves" "Spiked Buckler" "Splintered Tower Shield" "Stacked Sabatons" "Steel Plate" "Steelpoint Quarterstaff" "Studded Boots" "Stitched Gloves" "Straw Sandals" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tempered Mitts" "Temple Maul" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Twig Circlet" "Twig Focus" "Vagabond Armour" "Veiled Mask" "Velour Shoes" "Vicious Talisman" "Visored Helm" "Volatile Wand" "Voltaic Staff" "Votive Raiment" "War Spear" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Quarterstaff" "Zealot Bow"
+	BaseType == "Frigid Wand" "Sturdy Crossbow" "Galvanic Wand" "Sickle Sword" "Crude Bow" "Plated Vestments" "Spiritbone Crown" "Pyrophyte Staff" "Felt Cap" "Plate Belt" "Iron Ring" "Ancient Visor" "Rawhide Belt" "Revered Vestments" "Acrid Wand" "Aged Cuffs" "Artillery Bow" "Ashen Staff" "Attuned Wand" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Brimmed Helm" "Bronze Greaves" "Chain Mail" "Changeling Talisman" "Cleric Vestments" "Cloaked Mail" "Covered Sabatons" "Cowled Helm" "Crescent Targe" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Dyad Crossbow" "Effigial Tower Shield" "Elementalist Robe" "Elite Greathelm" "Embossed Boots" "Engraved Focus" "Familial Talisman" "Feathered Robe" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Forge Maul" "Full Plate" "Gelid Staff" "Goldcast Cuffs" "Gothic Quarterstaff" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Hermit Garb" "Hewn Mask" "Hexer's Robe" "Horned Crown" "Hunting Spear" "Intricate Gloves" "Iron Cuirass" "Ironhead Spear" "Jingling Crest Shield" "Kalguuran Cuffs" "Keth Raiment" "Knight Armour" "Lace Hood" "Laced Boots" "Lamellar Mail" "Leather Buckler" "Leather Vest" "Linen Wraps" "Lizardscale Boots" "Long Quarterstaff" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Maraketh Cuirass" "Oak Greathammer" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Plate Gauntlets" "Plated Buckler" "Scholar's Raiment" "Quilted Vest" "Raider Plate" "Rattling Sceptre" "Recurve Bow" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Rogue Armour" "Rough Greaves" "Rusted Cuirass" "Rusted Greathelm" "Scout's Vest" "Sectioned Bracers" "Serpentscale Coat" "Shabby Hood" "Shaman Mantle" "Shielded Helm" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Smithing Hammer" "Soldier Greathelm" "Sombre Gloves" "Spiked Buckler" "Splintered Tower Shield" "Stacked Sabatons" "Steel Plate" "Steelpoint Quarterstaff" "Studded Boots" "Stitched Gloves" "Straw Sandals" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tempered Mitts" "Temple Maul" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Twig Circlet" "Twig Focus" "Vagabond Armour" "Veiled Mask" "Velour Shoes" "Vicious Talisman" "Visored Helm" "Volatile Wand" "Voltaic Staff" "Votive Raiment" "War Spear" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Quarterstaff" "Zealot Bow"
 	SetFontSize 24
 	SetTextColor 188 96 37 255
 
@@ -6181,7 +6193,7 @@ Show # $type->fragments->generic $tier->s !fragments_s
 	MinimapIcon 0 Red Hexagon
 
 Show # $type->fragments->generic $tier->a !fragments_a
-	BaseType == "Weathered Crisis Fragment" "Ancient Crisis Fragment" "Head of the King" "The Triskelion Reforged" "Delirium Tablet" 
+	BaseType == "Weathered Crisis Fragment" "Ancient Crisis Fragment" "Head of the King" "The Triskelion Reforged"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -6190,18 +6202,18 @@ Show # $type->fragments->generic $tier->a !fragments_a
 	PlayEffect Red
 	MinimapIcon 0 Red Hexagon
 
-Show # $type->fragments->generic $tier->b !fragments_b
-	BaseType == "Irradiated Tablet" "Abyss Tablet" "Breach Tablet" "Ritual Tablet"
-	SetFontSize 42
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 220 0 255 255
-    PlayAlertSound 2 300
-	PlayEffect Purple
-	MinimapIcon 1 Yellow Hexagon
+# Show # $type->fragments->generic $tier->b !fragments_b
+	# BaseType == 
+	# SetFontSize 42
+	# SetTextColor 255 255 255 255
+	# SetBorderColor 255 255 255 255
+	# SetBackgroundColor 220 0 255 255
+    # PlayAlertSound 2 300
+	# PlayEffect Purple
+	# MinimapIcon 1 Yellow Hexagon
 
 Show # $type->fragments->generic $tier->c !fragments_c
-    BaseType == "An Audience with the King" 
+    BaseType == "An Audience with the King" "Delirium Tablet" "Irradiated Tablet" "Abyss Tablet" "Breach Tablet" "Ritual Tablet"
 	SetFontSize 43
 	SetTextColor 200 75 200 255
 	SetBorderColor 200 75 200 255
@@ -6211,7 +6223,7 @@ Show # $type->fragments->generic $tier->c !fragments_c
 	MinimapIcon 2 Purple Hexagon
 
 Show # $type->fragments->generic $tier->d !fragments_d
-    BaseType == "Call of the Shadows"
+    BaseType == "Call of the Shadows" "Delirium Tablet" "Expedition Tablet"
 	SetFontSize 43
 	SetTextColor 200 75 200 255
 	SetBorderColor 200 75 200 255
@@ -6220,7 +6232,7 @@ Show # $type->fragments->generic $tier->d !fragments_d
 
 Show # $type->fragments->generic $tier->e !fragments_normal
     Rarity Normal
-    BaseType == "Expedition Tablet" "Overseer Tablet"
+    BaseType == "Overseer Tablet"
 	SetFontSize 42
 	SetTextColor 200 75 200 255
 	SetBorderColor 200 75 200 255
