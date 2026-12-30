@@ -7,7 +7,8 @@ on:
     #   01:33 UTC (KST 10:33) : 전날(UTC) 캔들이 확정된 뒤의 값을 받음
     #   13:33 UTC (KST 22:33) : 진행 중인 오늘 캔들(partial)을 한 번 더 갱신
     # 평소(--use-cache) 한 번 실행에 약 10~12분 걸리므로 월 사용량은 약 600분입니다.
-    - cron: "33 1,13 * * *"
+    # - cron: "33 1,13 * * *"
+    - cron: "0 4 * * *"   # 매일 1회, 13:00 KST (04:00 UTC)
   workflow_dispatch:             # Actions 탭의 "Run workflow" 버튼으로 수동 실행
     inputs:
       allow_shrink:
