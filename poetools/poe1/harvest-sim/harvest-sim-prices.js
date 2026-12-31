@@ -1,20 +1,20 @@
 window.HARVEST_SIM_PRICES = {
  "version": 2,
  "source": "poe.ninja",
- "updatedAt": "2026-12-31T02:51:28Z",
+ "updatedAt": "2026-12-31T11:19:57Z",
  "order": [
   "Covens",
   "Allflame"
  ],
  "leagues": {
   "Covens": {
-   "ratio": 206.3,
+   "ratio": 205.0,
    "lifeforce": {
-    "yellow": 29.04,
-    "blue": 26.4,
-    "purple": 27.52
+    "yellow": 29.39,
+    "blue": 28.42,
+    "purple": 28.1
    },
-   "updatedAt": "2026-12-31T02:51:28Z"
+   "updatedAt": "2026-12-31T11:19:57Z"
   },
   "Allflame": {
    "ratio": 516.3,
