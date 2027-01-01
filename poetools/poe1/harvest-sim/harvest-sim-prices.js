@@ -1,20 +1,20 @@
 window.HARVEST_SIM_PRICES = {
  "version": 2,
  "source": "poe.ninja",
- "updatedAt": "2027-01-01T00:50:29Z",
+ "updatedAt": "2027-01-01T08:35:25Z",
  "order": [
   "Covens",
   "Allflame"
  ],
  "leagues": {
   "Covens": {
-   "ratio": 198.1,
+   "ratio": 199.9,
    "lifeforce": {
-    "yellow": 31.07,
-    "blue": 29.74,
-    "purple": 30.37
+    "yellow": 30.35,
+    "blue": 27.89,
+    "purple": 28.62
    },
-   "updatedAt": "2027-01-01T00:50:29Z"
+   "updatedAt": "2027-01-01T08:35:25Z"
   },
   "Allflame": {
    "ratio": 516.3,
@@ -36,17 +36,17 @@ window.HARVEST_SIM_PRICES = {
    }
   },
   "Standard": {
-   "ratio": 788.3,
+   "ratio": 783.3,
    "lifeforce": {
-    "yellow": 4.22,
-    "blue": 3.88,
-    "purple": 3.99
+    "yellow": 3.93,
+    "blue": 3.81,
+    "purple": 3.94
    },
    "scarab": {
     "doubling": 9.2,
     "lineage": 8.6
    },
-   "updatedAt": "2026-12-31T18:55:07Z",
+   "updatedAt": "2027-01-01T08:35:25Z",
    "fragment": {
     "sacrifice": 0.79,
     "mortal": 41.79,
